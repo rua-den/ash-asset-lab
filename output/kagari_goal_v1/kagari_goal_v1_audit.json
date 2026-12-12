@@ -1,0 +1,651 @@
+{
+ "weights": {
+  "K_Belt": {
+   "verts": 709,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "K_Boots": {
+   "verts": 1178,
+   "unweighted": 0,
+   "max_influences": 3
+  },
+  "K_Cape": {
+   "verts": 1448,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "K_Gloves": {
+   "verts": 227,
+   "unweighted": 0,
+   "max_influences": 4
+  },
+  "K_Hair": {
+   "verts": 1654,
+   "unweighted": 0,
+   "max_influences": 1
+  },
+  "K_Hardware": {
+   "verts": 72,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "K_Hood": {
+   "verts": 1820,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "K_LeatherRig": {
+   "verts": 184,
+   "unweighted": 0,
+   "max_influences": 4
+  },
+  "K_Mantle": {
+   "verts": 1744,
+   "unweighted": 0,
+   "max_influences": 3
+  },
+  "K_Outfit": {
+   "verts": 1142,
+   "unweighted": 0,
+   "max_influences": 4
+  },
+  "K_Seams": {
+   "verts": 80,
+   "unweighted": 0,
+   "max_influences": 4
+  },
+  "K_TunicPanels": {
+   "verts": 618,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "K_Wraps": {
+   "verts": 1260,
+   "unweighted": 0,
+   "max_influences": 2
+  },
+  "Eyebrows": {
+   "verts": 432,
+   "unweighted": 0,
+   "max_influences": 1
+  }
+ },
+ "images": [
+  {
+   "name": "kg_cloth_normal",
+   "size": [
+    512,
+    512
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "kg_hair_albedo",
+   "size": [
+    256,
+    512
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "kg_leather_normal",
+   "size": [
+    512,
+    512
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "T_Eye_Brown",
+   "size": [
+    256,
+    256
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "T_Eye_Normal.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "has_data": false
+  },
+  {
+   "name": "T_Hair_2_BaseColor",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "T_Hair_2_Normal",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "has_data": false
+  },
+  {
+   "name": "T_Superhero_Female_Dark_BaseColor",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "T_Superhero_Female_Normal",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "has_data": true
+  },
+  {
+   "name": "T_Superhero_Female_Roughness",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "has_data": false
+  }
+ ],
+ "materials": 13,
+ "clipping_pct_verts_inside_body_max_over_6_samples": {
+  "A_TPose": {
+   "K_Cape": 0.0,
+   "K_Hood": 9.73,
+   "K_Mantle": 3.38,
+   "K_Outfit": 0.35,
+   "K_TunicPanels": 1.46
+  },
+  "Crouch_Fwd_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 10.22,
+   "K_Mantle": 4.64,
+   "K_Outfit": 1.23,
+   "K_TunicPanels": 32.04
+  },
+  "Crouch_Idle_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 9.95,
+   "K_Mantle": 3.15,
+   "K_Outfit": 1.4,
+   "K_TunicPanels": 29.29
+  },
+  "Dance_Loop": {
+   "K_Cape": 2.28,
+   "K_Hood": 8.08,
+   "K_Mantle": 2.24,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 1.94
+  },
+  "Death01": {
+   "K_Cape": 2.83,
+   "K_Hood": 10.22,
+   "K_Mantle": 3.67,
+   "K_Outfit": 1.14,
+   "K_TunicPanels": 17.15
+  },
+  "Driving_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 7.69,
+   "K_Mantle": 2.12,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 29.45
+  },
+  "Fixing_Kneeling": {
+   "K_Cape": 1.52,
+   "K_Hood": 9.62,
+   "K_Mantle": 2.98,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 12.46
+  },
+  "Hit_Chest": {
+   "K_Cape": 4.49,
+   "K_Hood": 8.08,
+   "K_Mantle": 2.81,
+   "K_Outfit": 1.05,
+   "K_TunicPanels": 2.43
+  },
+  "Hit_Head": {
+   "K_Cape": 3.11,
+   "K_Hood": 7.91,
+   "K_Mantle": 2.69,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 2.43
+  },
+  "Idle_Loop": {
+   "K_Cape": 3.04,
+   "K_Hood": 8.13,
+   "K_Mantle": 2.69,
+   "K_Outfit": 0.61,
+   "K_TunicPanels": 2.43
+  },
+  "Idle_Talking_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 8.85,
+   "K_Mantle": 3.5,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 2.43
+  },
+  "Idle_Torch_Loop": {
+   "K_Cape": 3.04,
+   "K_Hood": 8.96,
+   "K_Mantle": 3.61,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 2.43
+  },
+  "Interact": {
+   "K_Cape": 3.25,
+   "K_Hood": 7.97,
+   "K_Mantle": 3.33,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 2.43
+  },
+  "Jog_Fwd_Loop": {
+   "K_Cape": 3.25,
+   "K_Hood": 9.01,
+   "K_Mantle": 2.69,
+   "K_Outfit": 1.05,
+   "K_TunicPanels": 21.68
+  },
+  "Jump_Land": {
+   "K_Cape": 2.9,
+   "K_Hood": 9.56,
+   "K_Mantle": 5.39,
+   "K_Outfit": 1.05,
+   "K_TunicPanels": 24.6
+  },
+  "Jump_Loop": {
+   "K_Cape": 2.56,
+   "K_Hood": 9.29,
+   "K_Mantle": 4.36,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 3.56
+  },
+  "Jump_Start": {
+   "K_Cape": 1.8,
+   "K_Hood": 9.62,
+   "K_Mantle": 4.3,
+   "K_Outfit": 0.88,
+   "K_TunicPanels": 14.08
+  },
+  "PickUp_Table": {
+   "K_Cape": 3.73,
+   "K_Hood": 8.68,
+   "K_Mantle": 3.1,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 2.75
+  },
+  "Pistol_Aim_Down": {
+   "K_Cape": 0.0,
+   "K_Hood": 8.74,
+   "K_Mantle": 4.07,
+   "K_Outfit": 1.05,
+   "K_TunicPanels": 5.02
+  },
+  "Pistol_Aim_Neutral": {
+   "K_Cape": 0.0,
+   "K_Hood": 7.86,
+   "K_Mantle": 3.15,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 2.59
+  },
+  "Pistol_Aim_Up": {
+   "K_Cape": 0.0,
+   "K_Hood": 10.66,
+   "K_Mantle": 2.64,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 0.81
+  },
+  "Pistol_Idle_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 8.52,
+   "K_Mantle": 3.21,
+   "K_Outfit": 1.14,
+   "K_TunicPanels": 2.75
+  },
+  "Pistol_Reload": {
+   "K_Cape": 2.62,
+   "K_Hood": 9.12,
+   "K_Mantle": 4.13,
+   "K_Outfit": 1.23,
+   "K_TunicPanels": 2.75
+  },
+  "Pistol_Shoot": {
+   "K_Cape": 0.0,
+   "K_Hood": 7.91,
+   "K_Mantle": 3.33,
+   "K_Outfit": 1.4,
+   "K_TunicPanels": 2.59
+  },
+  "Punch_Cross": {
+   "K_Cape": 2.07,
+   "K_Hood": 10.05,
+   "K_Mantle": 4.24,
+   "K_Outfit": 0.79,
+   "K_TunicPanels": 4.05
+  },
+  "Punch_Jab": {
+   "K_Cape": 2.35,
+   "K_Hood": 10.55,
+   "K_Mantle": 5.5,
+   "K_Outfit": 0.79,
+   "K_TunicPanels": 4.05
+  },
+  "Push_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 10.77,
+   "K_Mantle": 3.33,
+   "K_Outfit": 1.14,
+   "K_TunicPanels": 27.51
+  },
+  "Roll": {
+   "K_Cape": 2.56,
+   "K_Hood": 9.84,
+   "K_Mantle": 5.73,
+   "K_Outfit": 1.14,
+   "K_TunicPanels": 28.16
+  },
+  "Roll_RM": {
+   "K_Cape": 2.56,
+   "K_Hood": 9.84,
+   "K_Mantle": 5.73,
+   "K_Outfit": 1.14,
+   "K_TunicPanels": 28.16
+  },
+  "Sitting_Enter": {
+   "K_Cape": 2.0,
+   "K_Hood": 8.13,
+   "K_Mantle": 2.47,
+   "K_Outfit": 1.05,
+   "K_TunicPanels": 28.16
+  },
+  "Sitting_Exit": {
+   "K_Cape": 1.59,
+   "K_Hood": 9.62,
+   "K_Mantle": 3.73,
+   "K_Outfit": 1.93,
+   "K_TunicPanels": 30.1
+  },
+  "Sitting_Idle_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 7.8,
+   "K_Mantle": 1.55,
+   "K_Outfit": 1.23,
+   "K_TunicPanels": 27.99
+  },
+  "Sitting_Talking_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 10.16,
+   "K_Mantle": 3.78,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 28.48
+  },
+  "Spell_Simple_Enter": {
+   "K_Cape": 3.66,
+   "K_Hood": 9.23,
+   "K_Mantle": 4.13,
+   "K_Outfit": 0.61,
+   "K_TunicPanels": 2.75
+  },
+  "Spell_Simple_Exit": {
+   "K_Cape": 3.8,
+   "K_Hood": 9.18,
+   "K_Mantle": 3.9,
+   "K_Outfit": 0.7,
+   "K_TunicPanels": 2.75
+  },
+  "Spell_Simple_Idle_Loop": {
+   "K_Cape": 3.59,
+   "K_Hood": 9.34,
+   "K_Mantle": 2.92,
+   "K_Outfit": 0.61,
+   "K_TunicPanels": 2.75
+  },
+  "Spell_Simple_Shoot": {
+   "K_Cape": 3.45,
+   "K_Hood": 9.29,
+   "K_Mantle": 2.92,
+   "K_Outfit": 0.61,
+   "K_TunicPanels": 2.43
+  },
+  "Sprint_Loop": {
+   "K_Cape": 2.49,
+   "K_Hood": 9.67,
+   "K_Mantle": 2.64,
+   "K_Outfit": 0.96,
+   "K_TunicPanels": 22.33
+  },
+  "Swim_Fwd_Loop": {
+   "K_Cape": 0.0,
+   "K_Hood": 12.03,
+   "K_Mantle": 3.15,
+   "K_Outfit": 1.49,
+   "K_TunicPanels": 18.93
+  },
+  "Swim_Idle_Loop": {
+   "K_Cape": 0.07,
+   "K_Hood": 9.56,
+   "K_Mantle": 6.08,
+   "K_Outfit": 0.44,
+   "K_TunicPanels": 2.27
+  },
+  "Sword_Attack": {
+   "K_Cape": 2.69,
+   "K_Hood": 9.34,
+   "K_Mantle": 4.36,
+   "K_Outfit": 0.88,
+   "K_TunicPanels": 14.08
+  },
+  "Sword_Attack_RM": {
+   "K_Cape": 2.69,
+   "K_Hood": 9.34,
+   "K_Mantle": 4.36,
+   "K_Outfit": 0.88,
+   "K_TunicPanels": 14.08
+  },
+  "Sword_Idle": {
+   "K_Cape": 2.69,
+   "K_Hood": 8.96,
+   "K_Mantle": 2.92,
+   "K_Outfit": 0.53,
+   "K_TunicPanels": 4.21
+  },
+  "Walk_Formal_Loop": {
+   "K_Cape": 2.97,
+   "K_Hood": 7.8,
+   "K_Mantle": 2.75,
+   "K_Outfit": 0.88,
+   "K_TunicPanels": 12.62
+  },
+  "Walk_Loop": {
+   "K_Cape": 2.42,
+   "K_Hood": 8.3,
+   "K_Mantle": 2.41,
+   "K_Outfit": 0.79,
+   "K_TunicPanels": 10.68
+  }
+ },
+ "clipping_worst_clip_pct": {
+  "K_Cape": 4.49,
+  "K_Hood": 12.03,
+  "K_Mantle": 6.08,
+  "K_Outfit": 1.93,
+  "K_TunicPanels": 32.04
+ },
+ "clipping_clips_over_2pct": [
+  "A_TPose:K_Hood=9.73",
+  "A_TPose:K_Mantle=3.38",
+  "Crouch_Fwd_Loop:K_Hood=10.22",
+  "Crouch_Fwd_Loop:K_Mantle=4.64",
+  "Crouch_Fwd_Loop:K_TunicPanels=32.04",
+  "Crouch_Idle_Loop:K_Hood=9.95",
+  "Crouch_Idle_Loop:K_Mantle=3.15",
+  "Crouch_Idle_Loop:K_TunicPanels=29.29",
+  "Dance_Loop:K_Cape=2.28",
+  "Dance_Loop:K_Hood=8.08",
+  "Dance_Loop:K_Mantle=2.24",
+  "Death01:K_Cape=2.83",
+  "Death01:K_Hood=10.22",
+  "Death01:K_Mantle=3.67",
+  "Death01:K_TunicPanels=17.15",
+  "Driving_Loop:K_Hood=7.69",
+  "Driving_Loop:K_Mantle=2.12",
+  "Driving_Loop:K_TunicPanels=29.45",
+  "Fixing_Kneeling:K_Hood=9.62",
+  "Fixing_Kneeling:K_Mantle=2.98",
+  "Fixing_Kneeling:K_TunicPanels=12.46",
+  "Hit_Chest:K_Cape=4.49",
+  "Hit_Chest:K_Hood=8.08",
+  "Hit_Chest:K_Mantle=2.81",
+  "Hit_Chest:K_TunicPanels=2.43",
+  "Hit_Head:K_Cape=3.11",
+  "Hit_Head:K_Hood=7.91",
+  "Hit_Head:K_Mantle=2.69",
+  "Hit_Head:K_TunicPanels=2.43",
+  "Idle_Loop:K_Cape=3.04",
+  "Idle_Loop:K_Hood=8.13",
+  "Idle_Loop:K_Mantle=2.69",
+  "Idle_Loop:K_TunicPanels=2.43",
+  "Idle_Talking_Loop:K_Hood=8.85",
+  "Idle_Talking_Loop:K_Mantle=3.5",
+  "Idle_Talking_Loop:K_TunicPanels=2.43",
+  "Idle_Torch_Loop:K_Cape=3.04",
+  "Idle_Torch_Loop:K_Hood=8.96",
+  "Idle_Torch_Loop:K_Mantle=3.61",
+  "Idle_Torch_Loop:K_TunicPanels=2.43",
+  "Interact:K_Cape=3.25",
+  "Interact:K_Hood=7.97",
+  "Interact:K_Mantle=3.33",
+  "Interact:K_TunicPanels=2.43",
+  "Jog_Fwd_Loop:K_Cape=3.25",
+  "Jog_Fwd_Loop:K_Hood=9.01",
+  "Jog_Fwd_Loop:K_Mantle=2.69",
+  "Jog_Fwd_Loop:K_TunicPanels=21.68",
+  "Jump_Land:K_Cape=2.9",
+  "Jump_Land:K_Hood=9.56",
+  "Jump_Land:K_Mantle=5.39",
+  "Jump_Land:K_TunicPanels=24.6",
+  "Jump_Loop:K_Cape=2.56",
+  "Jump_Loop:K_Hood=9.29",
+  "Jump_Loop:K_Mantle=4.36",
+  "Jump_Loop:K_TunicPanels=3.56",
+  "Jump_Start:K_Hood=9.62",
+  "Jump_Start:K_Mantle=4.3",
+  "Jump_Start:K_TunicPanels=14.08",
+  "PickUp_Table:K_Cape=3.73",
+  "PickUp_Table:K_Hood=8.68",
+  "PickUp_Table:K_Mantle=3.1",
+  "PickUp_Table:K_TunicPanels=2.75",
+  "Pistol_Aim_Down:K_Hood=8.74",
+  "Pistol_Aim_Down:K_Mantle=4.07",
+  "Pistol_Aim_Down:K_TunicPanels=5.02",
+  "Pistol_Aim_Neutral:K_Hood=7.86",
+  "Pistol_Aim_Neutral:K_Mantle=3.15",
+  "Pistol_Aim_Neutral:K_TunicPanels=2.59",
+  "Pistol_Aim_Up:K_Hood=10.66",
+  "Pistol_Aim_Up:K_Mantle=2.64",
+  "Pistol_Idle_Loop:K_Hood=8.52",
+  "Pistol_Idle_Loop:K_Mantle=3.21",
+  "Pistol_Idle_Loop:K_TunicPanels=2.75",
+  "Pistol_Reload:K_Cape=2.62",
+  "Pistol_Reload:K_Hood=9.12",
+  "Pistol_Reload:K_Mantle=4.13",
+  "Pistol_Reload:K_TunicPanels=2.75",
+  "Pistol_Shoot:K_Hood=7.91",
+  "Pistol_Shoot:K_Mantle=3.33",
+  "Pistol_Shoot:K_TunicPanels=2.59",
+  "Punch_Cross:K_Cape=2.07",
+  "Punch_Cross:K_Hood=10.05",
+  "Punch_Cross:K_Mantle=4.24",
+  "Punch_Cross:K_TunicPanels=4.05",
+  "Punch_Jab:K_Cape=2.35",
+  "Punch_Jab:K_Hood=10.55",
+  "Punch_Jab:K_Mantle=5.5",
+  "Punch_Jab:K_TunicPanels=4.05",
+  "Push_Loop:K_Hood=10.77",
+  "Push_Loop:K_Mantle=3.33",
+  "Push_Loop:K_TunicPanels=27.51",
+  "Roll:K_Cape=2.56",
+  "Roll:K_Hood=9.84",
+  "Roll:K_Mantle=5.73",
+  "Roll:K_TunicPanels=28.16",
+  "Roll_RM:K_Cape=2.56",
+  "Roll_RM:K_Hood=9.84",
+  "Roll_RM:K_Mantle=5.73",
+  "Roll_RM:K_TunicPanels=28.16",
+  "Sitting_Enter:K_Hood=8.13",
+  "Sitting_Enter:K_Mantle=2.47",
+  "Sitting_Enter:K_TunicPanels=28.16",
+  "Sitting_Exit:K_Hood=9.62",
+  "Sitting_Exit:K_Mantle=3.73",
+  "Sitting_Exit:K_TunicPanels=30.1",
+  "Sitting_Idle_Loop:K_Hood=7.8",
+  "Sitting_Idle_Loop:K_TunicPanels=27.99",
+  "Sitting_Talking_Loop:K_Hood=10.16",
+  "Sitting_Talking_Loop:K_Mantle=3.78",
+  "Sitting_Talking_Loop:K_TunicPanels=28.48",
+  "Spell_Simple_Enter:K_Cape=3.66",
+  "Spell_Simple_Enter:K_Hood=9.23",
+  "Spell_Simple_Enter:K_Mantle=4.13",
+  "Spell_Simple_Enter:K_TunicPanels=2.75",
+  "Spell_Simple_Exit:K_Cape=3.8",
+  "Spell_Simple_Exit:K_Hood=9.18",
+  "Spell_Simple_Exit:K_Mantle=3.9",
+  "Spell_Simple_Exit:K_TunicPanels=2.75",
+  "Spell_Simple_Idle_Loop:K_Cape=3.59",
+  "Spell_Simple_Idle_Loop:K_Hood=9.34",
+  "Spell_Simple_Idle_Loop:K_Mantle=2.92",
+  "Spell_Simple_Idle_Loop:K_TunicPanels=2.75",
+  "Spell_Simple_Shoot:K_Cape=3.45",
+  "Spell_Simple_Shoot:K_Hood=9.29",
+  "Spell_Simple_Shoot:K_Mantle=2.92",
+  "Spell_Simple_Shoot:K_TunicPanels=2.43",
+  "Sprint_Loop:K_Cape=2.49",
+  "Sprint_Loop:K_Hood=9.67",
+  "Sprint_Loop:K_Mantle=2.64",
+  "Sprint_Loop:K_TunicPanels=22.33",
+  "Swim_Fwd_Loop:K_Hood=12.03",
+  "Swim_Fwd_Loop:K_Mantle=3.15",
+  "Swim_Fwd_Loop:K_TunicPanels=18.93",
+  "Swim_Idle_Loop:K_Hood=9.56",
+  "Swim_Idle_Loop:K_Mantle=6.08",
+  "Swim_Idle_Loop:K_TunicPanels=2.27",
+  "Sword_Attack:K_Cape=2.69",
+  "Sword_Attack:K_Hood=9.34",
+  "Sword_Attack:K_Mantle=4.36",
+  "Sword_Attack:K_TunicPanels=14.08",
+  "Sword_Attack_RM:K_Cape=2.69",
+  "Sword_Attack_RM:K_Hood=9.34",
+  "Sword_Attack_RM:K_Mantle=4.36",
+  "Sword_Attack_RM:K_TunicPanels=14.08",
+  "Sword_Idle:K_Cape=2.69",
+  "Sword_Idle:K_Hood=8.96",
+  "Sword_Idle:K_Mantle=2.92",
+  "Sword_Idle:K_TunicPanels=4.21",
+  "Walk_Formal_Loop:K_Cape=2.97",
+  "Walk_Formal_Loop:K_Hood=7.8",
+  "Walk_Formal_Loop:K_Mantle=2.75",
+  "Walk_Formal_Loop:K_TunicPanels=12.62",
+  "Walk_Loop:K_Cape=2.42",
+  "Walk_Loop:K_Hood=8.3",
+  "Walk_Loop:K_Mantle=2.41",
+  "Walk_Loop:K_TunicPanels=10.68"
+ ],
+ "contact_sheet": "D:\\stu\\repo\\ash\\ash-lab-git\\output\\kagari_goal_v1\\kagari_goal_v1_before_after.png"
+}

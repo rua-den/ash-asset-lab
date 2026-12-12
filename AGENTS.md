@@ -61,5 +61,8 @@ Results: `reports/POC-01.md`. The ASH repo is `D:\stu\repo\ash\ash-requiem` (sep
 - Run Python that reads untrusted files with `python -I`.
 - Hardware: 4 GB VRAM — keep EEVEE previews ≤ 2048 px; Cycles/GPU AI generation needs care.
 
+## Kagari goal model (scripts/kagari/)
+`run_all.ps1` builds the costume on the real Female base (modular `kg_*.py` piece builders + `kagari_goal_build.py`), exports the GLB and renders 9 views; `kagari_goal_audit.py` does weight/texture/clipping audit + before/after sheet; `godot_scratch/` is a throw-away Godot project for runtime GLB checks. Report: `reports/KAGARI_GOAL_IMPLEMENTATION.md`. Work on branch `feat/kagari-goal-model-v1`; never merge to main or touch `ash-requiem`.
+
 ## Next steps (Phase 2 candidates)
 Batch runner over a folder; LOD/triangle-budget checks; texture-size budget gate; Godot import check (read-only in ASH); ComfyUI texture generation (local) once a ComfyUI path is confirmed (a copy exists at `D:\stu\comfyui-test`, not yet evaluated).

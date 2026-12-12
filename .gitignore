@@ -5,3 +5,10 @@ output/**/*.glb
 # Per-run logs
 output/**/blender.log
 __pycache__/
+scratch/
+
+# Kagari goal outputs: keep lightweight previews only
+output/kagari_goal_v1/before/
+output/kagari_goal_v1/review/
+output/kagari_goal_v1/textures/
+output/kagari_goal_v1/checkpoints/

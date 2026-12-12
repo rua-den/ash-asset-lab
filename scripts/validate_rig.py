@@ -191,7 +191,7 @@ def main():
     rep["errors"] = errors
     if "--json" in sys.argv:
         json.dump(rep, open(sys.argv[sys.argv.index("--json") + 1], "w", encoding="utf-8"), indent=2)
-    print(json.dumps(rep, indent=1)[:6000])
+    print(json.dumps(rep, indent=1))
     sys.exit(1 if errors else 0)
 
 
