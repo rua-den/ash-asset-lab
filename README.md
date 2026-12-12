@@ -1,0 +1,14 @@
+# ASH Asset Lab — Phase 1
+
+Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
+
+```powershell
+.\scripts\run_pipeline.ps1 -Source input\Skeleton_Rogue.glb -Name kagari_test
+```
+Produces in `output\kagari_test\`: `.blend`, `.glb`, EEVEE `_preview.png`, `_metrics.json`, `_validation.json`.
+
+- Agent instructions: [AGENTS.md](AGENTS.md) (also used by `CLAUDE.md`)
+- Results: [reports/BENCHMARK.md](reports/BENCHMARK.md)
+- Asset sources/licenses: [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md)
+
+Requires Blender (official build; tested 5.3.1 via `winget install BlenderFoundation.Blender`) and Python 3 for the validator.

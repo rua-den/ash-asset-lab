@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "errors": [],
+  "bytes": 4174632,
+  "meshes": 10,
+  "primitives": 10,
+  "triangles": 5278,
+  "vertices": 5397,
+  "nodes": 52,
+  "materials": 2,
+  "skins": 1,
+  "joints": 41,
+  "animations": 95,
+  "extensions_used": [],
+  "textures": [
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 17037
+    }
+  ]
+}

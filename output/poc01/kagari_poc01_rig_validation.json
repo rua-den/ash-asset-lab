@@ -1,0 +1,174 @@
+{
+  "skeleton": {
+    "original_joints": 65,
+    "exported_joints": 65,
+    "missing": [],
+    "extra": [],
+    "parent_mismatch": [],
+    "position_drift_over_tol": [],
+    "worst_position_error_m": 1.2e-06,
+    "tolerance_m": 0.001
+  },
+  "primitives": [
+    {
+      "node": "Eyebrows",
+      "skinned": true,
+      "vertices": 912,
+      "max_joint_index": 54,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "Eyes",
+      "skinned": true,
+      "vertices": 556,
+      "max_joint_index": 54,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Belt",
+      "skinned": true,
+      "vertices": 240,
+      "max_joint_index": 60,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Boots",
+      "skinned": true,
+      "vertices": 1088,
+      "max_joint_index": 63,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_ForearmWraps",
+      "skinned": true,
+      "vertices": 424,
+      "max_joint_index": 49,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Hood",
+      "skinned": true,
+      "vertices": 713,
+      "max_joint_index": 54,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Jerkin",
+      "skinned": true,
+      "vertices": 770,
+      "max_joint_index": 60,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Mantle",
+      "skinned": true,
+      "vertices": 770,
+      "max_joint_index": 54,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Sleeves",
+      "skinned": true,
+      "vertices": 454,
+      "max_joint_index": 53,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Trousers",
+      "skinned": true,
+      "vertices": 957,
+      "max_joint_index": 61,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "KagariShroud",
+      "skinned": true,
+      "vertices": 285,
+      "max_joint_index": 53,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "Superhero_Female",
+      "skinned": true,
+      "vertices": 7380,
+      "max_joint_index": 63,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    }
+  ],
+  "skinned_primitives": 12,
+  "rigid_primitives": [],
+  "animations": {
+    "clips": 45,
+    "channels": 8775,
+    "bad_targets": 0,
+    "targets_not_in_original_skeleton": [],
+    "clip_names_sample": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop"
+    ]
+  },
+  "materials": [
+    "MI_Hair_2",
+    "MI_Eyes",
+    "K_Gold",
+    "K_Leather",
+    "K_Bone",
+    "K_Crimson",
+    "K_CrimsonDark",
+    "MI_Superhero_Female"
+  ],
+  "valid": true,
+  "errors": []
+}

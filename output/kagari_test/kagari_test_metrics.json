@@ -1,0 +1,62 @@
+{
+  "blender_version": "5.3.1",
+  "input": "D:\\stu\\repo\\ash\\ASH-Asset-Lab\\input\\Skeleton_Rogue.glb",
+  "input_bytes": 4827024,
+  "steps": {
+    "clean": {
+      "seconds": 0.047,
+      "ok": true
+    },
+    "import": {
+      "seconds": 1.594,
+      "ok": true
+    },
+    "stats": {
+      "seconds": 0.052,
+      "ok": true
+    },
+    "save_blend": {
+      "seconds": 0.046,
+      "ok": true
+    },
+    "setup_preview": {
+      "seconds": 0.001,
+      "ok": true
+    },
+    "render_preview": {
+      "seconds": 0.781,
+      "ok": true
+    },
+    "export_glb": {
+      "seconds": 13.46,
+      "ok": true
+    }
+  },
+  "errors": [],
+  "outputs": {
+    "blend": "D:\\stu\\repo\\ash\\ASH-Asset-Lab\\output\\kagari_test\\kagari_test.blend",
+    "glb": "D:\\stu\\repo\\ash\\ASH-Asset-Lab\\output\\kagari_test\\kagari_test.glb",
+    "preview": "D:\\stu\\repo\\ash\\ASH-Asset-Lab\\output\\kagari_test\\kagari_test_preview.png",
+    "metrics": "D:\\stu\\repo\\ash\\ASH-Asset-Lab\\output\\kagari_test\\kagari_test_metrics.json"
+  },
+  "stats": {
+    "mesh_objects": 10,
+    "triangles": 5278,
+    "vertices": 5259,
+    "armatures": 1,
+    "bones": 41,
+    "materials": 2,
+    "actions": 95,
+    "textures": [
+      {
+        "name": "skeleton_texture",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  "total_seconds": 15.98,
+  "blend_bytes": 7123854,
+  "glb_bytes": 4174632,
+  "preview_bytes": 1110992
+}

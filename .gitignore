@@ -1,0 +1,7 @@
+# Large, regenerable binaries (reproduce with scripts/, see AGENTS.md)
+*.blend
+*.blend1
+output/**/*.glb
+# Per-run logs
+output/**/blender.log
+__pycache__/
