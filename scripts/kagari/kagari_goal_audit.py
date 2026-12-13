@@ -1,6 +1,6 @@
 """Blender-side audit of the finished model (run headless):
  - weights: unweighted vertices and max influences per vertex, per costume object
- - clipping: share of costume vertices that end up INSIDE the body (hidden _ProxyBody) over sampled frames of every UAL clip
+ - clipping: nearest-normal penetration heuristic against _ProxyBody; 12 evenly spaced frames per UAL clip
  - material/texture references: after re-opening the .blend (images packed / present)
  - contact sheet: before/after PNGs composed with numpy (no extra dependencies)
 Usage: blender -b --factory-startup -P kagari_goal_audit.py -- --blend X.blend --out-dir DIR [--before-dir DIR]"""
@@ -71,16 +71,19 @@ def inside_fraction(ob, bvh, tol):
 
 
 clip = {}
+sample_counts = {}
+worst_frames = {}
 check = [o for o in costume if o.name in ("K_Cape", "K_Mantle", "K_Hood", "K_Outfit", "K_TunicPanels")]
 for name, tr in tracks.items():
     tr.mute = False
     strip = tr.strips[0]
     f0, f1 = int(strip.frame_start), int(strip.frame_end)
     res = {}
-    worst = 0.0
-    for k in range(6):
-        f = f0 + (f1 - f0) * k / 5
-        bpy.context.scene.frame_set(int(f))
+    frames = sorted({round(f0 + (f1 - f0) * k / 11) for k in range(12)})
+    sample_counts[name] = len(frames)
+    worst_frames[name] = {}
+    for f in frames:
+        bpy.context.scene.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
         be = body.evaluated_get(dg)
         me = be.to_mesh()
@@ -92,12 +95,20 @@ for name, tr in tracks.items():
         be.to_mesh_clear()
         for o in check:
             bad, n = inside_fraction(o, bvh, 0.003)
-            frac = bad / max(1, n)
-            res[o.name] = max(res.get(o.name, 0.0), frac)
+            if n == 0:
+                raise RuntimeError(f"empty clipping sample: {name}/{o.name}/{f}")
+            frac = bad / n
+            if o.name not in res or frac > res[o.name]:
+                res[o.name] = frac
+                worst_frames[name][o.name] = f
         bm.free()
     tr.mute = True
     clip[name] = {k: round(v * 100, 2) for k, v in res.items()}
-rep["clipping_pct_verts_inside_body_max_over_6_samples"] = clip
+rep["clipping_pct_verts_inside_body_max_over_12_samples"] = clip
+rep["clipping_sample_counts"] = sample_counts
+rep["clipping_worst_frames"] = worst_frames
+rep["clipping_tolerance_m"] = 0.003
+rep["clipping_max_nearest_distance_m"] = 0.12
 agg = {}
 for c in clip.values():
     for k, v in c.items():
