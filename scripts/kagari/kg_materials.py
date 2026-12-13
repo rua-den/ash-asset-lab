@@ -72,6 +72,15 @@ def cape_albedo(hex_base, n=512):
     return np.dstack((rgb, np.ones((n, n)))).astype(np.float32)
 
 
+def roughness_variation(base, seed, n=256, amplitude=0.06, wear=0.0):
+    """Small, tileable roughness shifts with sparse worn patches."""
+    broad = _periodic_noise(n, 18, seed, aniso=(0.6, 1.0)) - 0.5
+    fine = _periodic_noise(n, 58, seed + 31, aniso=(0.8, 1.0))
+    patch = np.clip((fine - 0.62) * 3.0, 0.0, 1.0)
+    values = base + amplitude * broad + wear * patch
+    return np.dstack((np.clip(values, 0.08, 0.98),) * 3 + (np.ones((n, n)),)).astype(np.float32)
+
+
 def hair_albedo(hex_base, w=256, h=512):
     """Strand-streaked hair colour; streaks run along V (root -> tip)."""
     # work in sRGB values so the saved PNG round-trips
@@ -106,7 +115,7 @@ def _principled(m):
 
 
 def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, normal_strength=0.6,
-                  color_img=None, uv_scale=1.0):
+                  color_img=None, uv_scale=1.0, roughness_img=None):
     m = bpy.data.materials.new(name)
     b = _principled(m)
     nt = m.node_tree
@@ -119,6 +128,10 @@ def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, n
             b.inputs[k].default_value = 0.25
             break
     m.use_backface_culling = False  # exported as glTF doubleSided
+    if roughness_img is not None:
+        rt = nt.nodes.new("ShaderNodeTexImage")
+        rt.image = roughness_img
+        nt.links.new(rt.outputs["Color"], b.inputs["Roughness"])
     if color_img is not None:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = color_img
@@ -148,16 +161,25 @@ def build_materials(palette, tex_dir):
     grain = save_image("kg_leather_normal", leather_normal(strength=0.007), tex_dir, "Non-Color")
     hair = save_image("kg_hair_albedo", hair_albedo(palette["hair"]), tex_dir, "sRGB")
     cape_color = save_image("kg_cape_albedo", cape_albedo(palette["wine"]), tex_dir, "sRGB")
+    rough = {
+        "wine": save_image("kg_rough_wine", roughness_variation(0.86, 41, wear=0.025), tex_dir, "Non-Color"),
+        "wine_dark": save_image("kg_rough_wine_dark", roughness_variation(0.90, 43, wear=0.03), tex_dir, "Non-Color"),
+        "charcoal": save_image("kg_rough_charcoal", roughness_variation(0.90, 47, wear=0.02), tex_dir, "Non-Color"),
+        "ivory": save_image("kg_rough_ivory", roughness_variation(0.92, 53, wear=0.015), tex_dir, "Non-Color"),
+        "brass": save_image("kg_rough_brass", roughness_variation(0.48, 59, amplitude=0.035, wear=0.02), tex_dir, "Non-Color"),
+        "leather": save_image("kg_rough_leather", roughness_variation(0.62, 61, amplitude=0.05, wear=0.035), tex_dir, "Non-Color"),
+        "thread": save_image("kg_rough_thread", roughness_variation(0.80, 67, amplitude=0.04, wear=0.01), tex_dir, "Non-Color"),
+    }
     M = {
-        "wine": make_material("K_Wine", palette["wine"], 0.86, 0, layered, 0.55),
-        "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, layered, 0.55),
-        "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.9, 0, weave, 0.55),
-        "ivory": make_material("K_Ivory", palette["ivory"], 0.92, 0, weave, 0.45),
-        "brass": make_material("K_Brass", palette["brass"], 0.48, 0.65),
-        "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.11),
-        "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4),
+        "wine": make_material("K_Wine", palette["wine"], 0.86, 0, layered, 0.55, roughness_img=rough["wine"]),
+        "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, layered, 0.55, roughness_img=rough["wine_dark"]),
+        "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.9, 0, weave, 0.55, roughness_img=rough["charcoal"]),
+        "ivory": make_material("K_Ivory", palette["ivory"], 0.92, 0, weave, 0.45, roughness_img=rough["ivory"]),
+        "brass": make_material("K_Brass", palette["brass"], 0.48, 0.65, roughness_img=rough["brass"]),
+        "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.11, roughness_img=rough["leather"]),
+        "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4, roughness_img=rough["thread"]),
         "hair": make_material("K_Hair", None, 0.5, 0, None, color_img=hair),
-        "wine_cape": make_material("K_WineCape", None, 0.88, 0, layered, 0.65, color_img=cape_color),
+        "wine_cape": make_material("K_WineCape", None, 0.88, 0, layered, 0.65, color_img=cape_color, roughness_img=rough["wine"]),
     }
     return M
 
