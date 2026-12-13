@@ -131,7 +131,7 @@ def build_materials(palette, tex_dir):
     return M
 
 
-def retune_skin_and_brows():
+def retune_skin_and_brows(palette):
     """Base-asset materials: the glTF's roughness texture is not shipped, so skin rendered like
     plastic. Give it a real roughness and drop the dangling texture link; darken brows to match hair."""
     optional_normals = {
@@ -156,7 +156,7 @@ def retune_skin_and_brows():
         if mat.name == "MI_Hair_2":  # eyebrows
             for l in list(b.inputs["Base Color"].links):
                 mat.node_tree.links.remove(l)
-            b.inputs["Base Color"].default_value = C.hex_lin("#16151A")
+            b.inputs["Base Color"].default_value = C.hex_lin(palette["hair"])
             b.inputs["Roughness"].default_value = 0.6
         optional_normal = optional_normals.get(mat.name)
         for node in list(mat.node_tree.nodes):
@@ -174,3 +174,81 @@ def retune_skin_and_brows():
     for image in list(bpy.data.images):
         if image.source == "FILE" and image.users == 0:
             bpy.data.images.remove(image)
+
+
+def _uv_mask(name, fn, size=512):
+    """Create a packed grayscale RGBA mask in the imported head UV space."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    u = (xx + 0.5) / size
+    v = (yy + 0.5) / size
+    a = np.clip(fn(u, v), 0.0, 1.0).astype(np.float32)
+    arr = np.dstack((a, a, a, np.ones_like(a))).astype(np.float32)
+    img = bpy.data.images.new(name, size, size, alpha=False)
+    img.pixels.foreach_set(arr.ravel())
+    img.colorspace_settings.name = "Non-Color"
+    img.pack()
+    return img
+
+
+def apply_face_material_uv(body, palette, scar=False):
+    """Apply small UV-space lip/freckle overlays to front head polygons only."""
+    src = bpy.data.materials.get("MI_Superhero_Female")
+    if src is None:
+        return 0
+    face = src.copy()
+    face.name = "K_FaceAlbedo"
+    nt = face.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    if bsdf is None:
+        return 0
+    link = next(iter(bsdf.inputs["Base Color"].links), None)
+    if link is None:
+        return 0
+    out = link.from_socket
+    for old in list(bsdf.inputs["Base Color"].links):
+        nt.links.remove(old)
+
+    def overlay(mask, color, strength):
+        nonlocal out
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = mask
+        scale = nt.nodes.new("ShaderNodeMath")
+        scale.operation = "MULTIPLY"
+        scale.inputs[1].default_value = strength
+        nt.links.new(tex.outputs["Color"], scale.inputs[0])
+        mix = nt.nodes.new("ShaderNodeMixRGB")
+        mix.blend_type = "MIX"
+        mix.inputs[2].default_value = C.hex_lin(color)
+        nt.links.new(scale.outputs[0], mix.inputs[0])
+        nt.links.new(out, mix.inputs[1])
+        out = mix.outputs[0]
+
+    # UV landmarks measured from the Quaternius head: mouth near (0.184, 0.755),
+    # cheeks on the two sides of that island.
+    def lip(u, v):
+        return np.exp(-(((u - 0.184) / 0.026) ** 2 + ((v - 0.755) / 0.012) ** 2) * 2.0)
+
+    def freckles(u, v):
+        side = (((u > 0.085) & (u < 0.15)) | ((u > 0.218) & (u < 0.283)))
+        band = (v > 0.715) & (v < 0.79)
+        # Deterministic fine dots from smooth UV-space waves; no random state.
+        dots = (np.sin(u * 910.0) * np.sin(v * 870.0) > 0.72).astype(np.float32)
+        return dots * side * band
+
+    overlay(_uv_mask("kg_face_lips", lip), palette["wine_dark"], 0.32)
+    overlay(_uv_mask("kg_face_freckles", freckles), palette["hair"], 0.055)
+    if scar:
+        def scar_mask(u, v):
+            line = np.abs(v - (0.755 + (u - 0.118) * 0.7)) < 0.004
+            return line * (u > 0.105) * (u < 0.14) * (v > 0.73) * (v < 0.78)
+        overlay(_uv_mask("kg_face_scar", scar_mask), palette["thread"], 0.5)
+    nt.links.new(out, bsdf.inputs["Base Color"])
+
+    body.data.materials.append(face)
+    idx = len(body.data.materials) - 1
+    count = 0
+    for poly in body.data.polygons:
+        if poly.center.z > 1.49 and poly.center.y < 0.055:
+            poly.material_index = idx
+            count += 1
+    return count

@@ -27,6 +27,7 @@ import kg_belt  # noqa: E402
 import kg_boots  # noqa: E402
 import kg_cape  # noqa: E402
 import kg_common as C  # noqa: E402
+import kg_face  # noqa: E402
 import kg_hair  # noqa: E402
 import kg_gloves  # noqa: E402
 import kg_hood  # noqa: E402
@@ -45,6 +46,7 @@ p.add_argument("--out-dir", required=True)
 p.add_argument("--name", default="kagari_goal_v1")
 p.add_argument("--only", default="", help="comma list of pieces to build (debug), default all")
 p.add_argument("--no-export", action="store_true")
+p.add_argument("--face-scar", action="store_true", help="enable the optional non-canon cheek scar")
 a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 OUT = os.path.abspath(a.out_dir)
 os.makedirs(os.path.join(OUT, "checkpoints"), exist_ok=True)
@@ -90,7 +92,7 @@ def main():
 
     palette = KM.load_palette(a.palette)
     M = KM.build_materials(palette, os.path.join(OUT, "textures"))
-    KM.retune_skin_and_brows()
+    KM.retune_skin_and_brows(palette)
     rig = C.Rig(arm, body)
 
     # hidden clipping proxy: untouched copy of the original body (never exported)
@@ -98,6 +100,9 @@ def main():
     proxy.data = body.data.copy()
     proxy.name = "_ProxyBody"
     bpy.context.scene.collection.objects.link(proxy)
+
+    step("face", lambda: (kg_face.apply(body, scar=a.face_scar),
+                           KM.apply_face_material_uv(body, palette, a.face_scar))[0])
 
     brows = bpy.data.objects["Eyebrows"]
     step("decimate_brows", lambda: C.decimate(brows, 0.4))
