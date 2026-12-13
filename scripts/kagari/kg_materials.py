@@ -36,15 +36,17 @@ def _normal_from_height(h, strength):
     return np.dstack((rgb, np.ones_like(h))).astype(np.float32)
 
 
-def cloth_normal(n=512, threads=96, strength=0.03):
+def cloth_normal(n=512, threads=64, strength=0.0018):
     y, x = np.mgrid[0:n, 0:n] / n
-    X, Y = 2 * np.pi * threads * x, 2 * np.pi * threads * y
-    warp = (0.5 + 0.5 * np.sin(X)) ** 1.4
-    weft = (0.5 + 0.5 * np.sin(Y)) ** 1.4
-    parity = (np.floor(x * threads) + np.floor(y * threads)) % 2
-    h = np.where(parity == 0, warp, weft)
-    h = 0.75 * h + 0.5 * _periodic_noise(n, 90, 1) * 0.6 + 0.3 * _periodic_noise(n, 14, 2)
-    return _normal_from_height(h, strength)
+    u, v = np.pi * threads * x, np.pi * threads * y
+    # Smoothly alternate the raised warp and weft at thread crossings.
+    # Keep the slopes shallow enough for filtered gameplay-scale normals.
+    weave = 0.5 + 0.5 * np.cos(u) * np.cos(v)
+    warp = np.cos(u) ** 4
+    weft = np.cos(v) ** 4
+    height = 0.7 * (weave * warp + (1 - weave) * weft)
+    height += 0.3 * _periodic_noise(n, 42, 1)
+    return _normal_from_height(height, strength)
 
 
 def leather_normal(n=512, strength=0.012):
@@ -55,13 +57,12 @@ def leather_normal(n=512, strength=0.012):
 
 def hair_albedo(hex_base, w=256, h=512):
     """Strand-streaked hair colour; streaks run along V (root -> tip)."""
-    base = np.array(C.hex_lin(hex_base)[:3])
     # work in sRGB values so the saved PNG round-trips
     srgb = np.array([int(hex_base.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
     streak = _periodic_noise(max(w, h), 90, 5, aniso=(0.12, 1.0))[:h, :w]
     fine = _periodic_noise(max(w, h), 220, 6, aniso=(0.05, 1.0))[:h, :w]
     k = 0.55 + 0.9 * streak + 0.35 * (fine - 0.5)
-    tip = np.linspace(1.0, 0.8, h)[:, None]  # roots slightly lighter than tips? keep subtle
+    tip = np.linspace(1.0, 0.8, h)[:, None]
     rgb = np.clip(srgb[None, None, :] * (k * tip)[:, :, None], 0, 1)
     rgb[..., 2] = np.clip(rgb[..., 2] * 1.06, 0, 1)  # faint cool sheen
     return np.dstack((rgb, np.ones((h, w)))).astype(np.float32)
@@ -132,10 +133,13 @@ def build_materials(palette, tex_dir):
     return M
 
 
-def retune_skin_and_brows(hair_mat_color_hex=HAIR_HEX):
+def retune_skin_and_brows():
     """Base-asset materials: the glTF's roughness texture is not shipped, so skin rendered like
     plastic. Give it a real roughness and drop the dangling texture link; darken brows to match hair."""
-    out = {}
+    optional_normals = {
+        "MI_Hair_2": "T_Hair_2_Normal",
+        "MI_Eyes": "T_Eye_Normal",
+    }
     for mat in bpy.data.materials:
         if not mat.use_nodes:
             continue
@@ -150,12 +154,25 @@ def retune_skin_and_brows(hair_mat_color_hex=HAIR_HEX):
                 if k in b.inputs:
                     b.inputs[k].default_value = 0.3
                     break
-            # pull the albedo slightly toward a warm, less saturated tone (design: pale mature skin)
-            out["skin"] = mat
+            b.inputs["Metallic"].default_value = 0.0
         if mat.name == "MI_Hair_2":  # eyebrows
             for l in list(b.inputs["Base Color"].links):
                 mat.node_tree.links.remove(l)
             b.inputs["Base Color"].default_value = C.hex_lin("#16151A")
             b.inputs["Roughness"].default_value = 0.6
-            out["brows"] = mat
-    return out
+        optional_normal = optional_normals.get(mat.name)
+        for node in list(mat.node_tree.nodes):
+            if node.type != "TEX_IMAGE" or node.image is None:
+                continue
+            image = node.image
+            if mat.name == "MI_Superhero_Female" and image.name == "T_Superhero_Female_Roughness":
+                mat.node_tree.nodes.remove(node)
+            elif mat.name == "MI_Hair_2" and image.name == "T_Hair_2_BaseColor":
+                mat.node_tree.nodes.remove(node)
+            elif optional_normal and image.name.startswith(optional_normal) and not all(image.size):
+                for link in list(b.inputs["Normal"].links):
+                    mat.node_tree.links.remove(link)
+                mat.node_tree.nodes.remove(node)
+    for image in list(bpy.data.images):
+        if image.source == "FILE" and image.users == 0:
+            bpy.data.images.remove(image)

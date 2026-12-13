@@ -1,11 +1,12 @@
 """Independent GLB validator (pure stdlib, no Blender needed).
 
-    python -I scripts/validate_glb.py output/kagari_test/kagari_test.glb [--json out.json]
+    python -I scripts/validate_glb.py output/kagari_test/kagari_test.glb [--json out.json] [--embedded-textures]
 
 Checks: header/magic/version/length, chunk layout, JSON parse, buffer length,
 bufferView/accessor bounds, triangle count, texture sizes (PNG/JPEG headers),
 skins, animations. Exit code 1 on any error.
 """
+import argparse
 import json
 import struct
 import sys
@@ -15,7 +16,7 @@ NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT2": 4, "MAT3": 9, "MA
 
 
 def image_size(data):
-    if data[:8] == b"\x89PNG\r\n\x1a\n":
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", data[16:24])
     if data[:2] == b"\xff\xd8":  # JPEG: scan for SOF marker
         i = 2
@@ -31,7 +32,18 @@ def image_size(data):
     return None
 
 
-def validate(path):
+def texture_references(material):
+    """Yield texture slots in core PBR materials and their extensions."""
+    for key, value in material.items():
+        if key == "extras" or not isinstance(value, dict):
+            continue
+        if key.endswith("Texture"):
+            yield key, value.get("index")
+        else:
+            yield from texture_references(value)
+
+
+def validate(path, embedded_textures=False):
     errors, info = [], {}
     raw = open(path, "rb").read()
     info["bytes"] = len(raw)
@@ -87,15 +99,34 @@ def validate(path):
                 skins=len(j.get("skins", [])), joints=sum(len(s["joints"]) for s in j.get("skins", [])),
                 animations=len(j.get("animations", [])), extensions_used=j.get("extensionsUsed", []))
     textures = []
-    for im in j.get("images", []):
+    images = j.get("images", [])
+    for i, im in enumerate(images):
+        if embedded_textures and ("bufferView" not in im or "uri" in im):
+            errors.append(f"image {i} is not embedded in the GLB")
         if "bufferView" in im:
-            bv = bvs[im["bufferView"]]
+            view = im["bufferView"]
+            if type(view) is not int or not 0 <= view < len(bvs):
+                errors.append(f"image {i} has an invalid bufferView")
+                continue
+            bv = bvs[view]
             data = binchunk[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
             sz = image_size(data)
             textures.append({"mime": im.get("mimeType"), "width": sz[0] if sz else None,
                              "height": sz[1] if sz else None, "bytes": len(data)})
-            if not sz:
-                errors.append("could not read image header")
+            if not sz or min(sz) < 1:
+                errors.append(f"could not read image {i} dimensions")
+            elif embedded_textures and max(sz) > 2048:
+                errors.append(f"image {i} exceeds 2048 pixels")
+    if embedded_textures:
+        gltf_textures = j.get("textures", [])
+        for i, texture in enumerate(gltf_textures):
+            source = texture.get("source")
+            if type(source) is not int or not 0 <= source < len(images):
+                errors.append(f"texture {i} has an invalid image source")
+        for i, material in enumerate(j.get("materials", [])):
+            for slot, index in texture_references(material):
+                if type(index) is not int or not 0 <= index < len(gltf_textures):
+                    errors.append(f"material {i} has an invalid {slot} reference")
     info["textures"] = textures
     if not tris:
         errors.append("no triangles found")
@@ -103,10 +134,16 @@ def validate(path):
 
 
 if __name__ == "__main__":
-    errs, inf = validate(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("glb")
+    parser.add_argument("--json")
+    parser.add_argument("--embedded-textures", action="store_true",
+                        help="require embedded PNG/JPEG textures within the 2048-pixel budget")
+    args = parser.parse_args()
+    errs, inf = validate(args.glb, embedded_textures=args.embedded_textures)
     out = {"valid": not errs, "errors": errs, **inf}
-    if "--json" in sys.argv:
-        with open(sys.argv[sys.argv.index("--json") + 1], "w", encoding="utf-8") as f:
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
             json.dump(out, f, indent=2)
     print(json.dumps(out, indent=2))
     sys.exit(1 if errs else 0)

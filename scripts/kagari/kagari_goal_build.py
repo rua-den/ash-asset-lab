@@ -134,7 +134,7 @@ def main():
     proxy.parent = arm
     proxy.hide_set(True)
     proxy.hide_render = True
-    # relative texture paths + pack, then final save
+    step("pack_textures", bpy.ops.file.pack_all)
     step("save_blend", lambda: bpy.ops.wm.save_as_mainfile(filepath=paths["blend"]))
 
     if not a.no_export:

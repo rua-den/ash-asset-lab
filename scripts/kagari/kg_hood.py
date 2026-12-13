@@ -2,6 +2,8 @@
 drapes over neck and shoulders, a back tail, folds, a rolled rim and thin red piping."""
 import math
 
+import bmesh
+
 import kg_common as C
 
 # z, centre-y, rx, ry_front, ry_back   (head: width +-0.088, front y -0.09, back y +0.11, top 1.767)
@@ -17,14 +19,17 @@ TAB = [(1.37, 0.040, 0.150, 0.120, 0.150),
        (1.78, 0.020, 0.100, 0.094, 0.118),
        (1.80, 0.032, 0.062, 0.058, 0.074),
        (1.815, 0.045, 0.0, 0.0, 0.0)]
-ZS = [1.37, 1.40, 1.43] + [round(1.45 + 0.016 * k, 4) for k in range(21)] + [1.785, 1.80, 1.815]
+OPEN_BOTTOM, OPEN_TOP = 1.473, 1.741
+ZS = sorted([1.37, 1.40, 1.43] + [round(1.45 + 0.016 * k, 4) for k in range(21)]
+            + [OPEN_BOTTOM, OPEN_TOP, 1.785, 1.80, 1.815])
 
 
 def alpha(z):
     """Half-angle of the face opening at height z (semi-ellipse, 0 above the brim / below the chin)."""
-    zc, half, amax = 1.607, 0.134, 1.08
-    t = 1 - ((z - zc) / half) ** 2
-    return amax * math.sqrt(t) if t > 0 else 0.0
+    if not OPEN_BOTTOM < z < OPEN_TOP:
+        return 0.0
+    progress = (z - OPEN_BOTTOM) / (OPEN_TOP - OPEN_BOTTOM)
+    return 2.16 * math.sqrt(progress * (1 - progress))
 
 
 def ring(z, N):
@@ -55,19 +60,21 @@ def build(rig, M, N=48):
     rows = [ring(z, N) for z in ZS]
     bm = C.loft(rows, closed=False, uv_scale=(2.5, 1.5), cap_last=False, flip=True)
     # close the crown with a small cap by welding the last (tiny) ring
-    import bmesh
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     for f in bm.faces:
         f.material_index = 0
-    # rim roll along the opening and a bottom hem roll (material 0 = wine), piping (material 1)
-    left = [r[0] for r in rows if alpha(ZS[rows.index(r)]) > 0.02]
-    right = [r[-1] for r in rows if alpha(ZS[rows.index(r)]) > 0.02]
-    arch = left + right[::-1]
-    rim = C.tube(arch, 0.0062, sides=6, closed=False)
-    hem = C.tube(rows[0], 0.0055, sides=5, closed=False)
-    inl = [r[1] for r in rows if alpha(ZS[rows.index(r)]) > 0.02]
-    inr = [r[-2] for r in rows if alpha(ZS[rows.index(r)]) > 0.02]
-    pipe = C.tube(inl + inr[::-1], 0.0022, sides=4, closed=False)
+    # Follow both edges to the shared endpoints. Bridging the last interior
+    # row with a straight rim segment left a triangular gap over the brow.
+    bottom = rows[ZS.index(OPEN_BOTTOM)][0]
+    top = rows[ZS.index(OPEN_TOP)][0]
+    opening_rows = [row for z, row in zip(ZS, rows) if OPEN_BOTTOM < z < OPEN_TOP]
+    arch = [bottom] + [row[0] for row in opening_rows] + [top] + [row[-1] for row in reversed(opening_rows)]
+    rim = C.tube(arch, 0.0062, sides=6, closed=True)
+    hem = C.tube(rows[0][:-1], 0.0055, sides=5, closed=True)
+    piping = [point + C.Vector((0, -0.006, 0)) for point in arch]
+    pipe = C.tube(piping, 0.0017, sides=4, closed=True)
+    C.box_uv(rim, 3.3)
+    C.box_uv(hem, 3.3)
     for f in pipe.faces:
         f.material_index = 1
     for t in (rim, hem):

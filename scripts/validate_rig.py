@@ -136,7 +136,7 @@ def main():
     rep["skeleton"] = {"original_joints": len(old), "exported_joints": len(new), "missing": missing,
                        "extra": extra, "parent_mismatch": bad_parent, "position_drift_over_tol": drift,
                        "worst_position_error_m": round(worst, 7), "tolerance_m": tol}
-    if missing or bad_parent or drift:
+    if missing or extra or bad_parent or drift:
         errors.append("skeleton differs from original")
 
     # 2. skinning
@@ -162,7 +162,9 @@ def main():
                        verts_sum_off_by_over_0_01=sum(1 for d in devs if d > 0.01))
             if oor or row["unweighted"] or row["verts_sum_off_by_over_0_01"]:
                 errors.append(f"skinning problem in {name}")
-        elif skin is None and any(k.startswith("JOINTS") for k in a):
+        elif skin is not None:
+            errors.append(f"{name} has a skin but is missing JOINTS_0 or WEIGHTS_0")
+        elif any(k.startswith("JOINTS") for k in a):
             errors.append(f"{name} has JOINTS but no skin")
         sk.append(row)
     rep["primitives"] = sk
@@ -175,7 +177,7 @@ def main():
     for an in anims:
         for ch in an["channels"]:
             t = ch["target"].get("node")
-            if t is None or t >= len(nodes):
+            if type(t) is not int or not 0 <= t < len(nodes):
                 bad_target += 1
             else:
                 nm = nodes[t].get("name")
@@ -184,8 +186,8 @@ def main():
     rep["animations"] = {"clips": len(anims), "channels": sum(len(a["channels"]) for a in anims),
                          "bad_targets": bad_target, "targets_not_in_original_skeleton": sorted(unknown_joint)[:10],
                          "clip_names_sample": [a.get("name") for a in anims[:6]]}
-    if bad_target:
-        errors.append("animation channels with invalid targets")
+    if bad_target or unknown_joint:
+        errors.append("animation channels with invalid or non-original joint targets")
     rep["materials"] = [m.get("name") for m in j.get("materials", [])]
     rep["valid"] = not errors
     rep["errors"] = errors

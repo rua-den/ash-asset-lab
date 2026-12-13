@@ -1,9 +1,8 @@
 """Fitted charcoal outfit (tunic + sleeves + trousers) cut from the real body surface, plus tunic
 skirt panels. Generic `body_shell` is reused by the boots module."""
-import math
-
 import bmesh
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 import kg_common as C
 
@@ -67,92 +66,85 @@ def build_outfit(rig, M, ratio=0.42):
     return ob
 
 
-def panel(rig, side, z_belt=1.115, z_hem=0.74, cols=11, rows=10):
-    """Tunic skirt panel hanging from the belt: side=-1 front, +1 back. The cloth clears the widest
-    part of the body above it (running min/max of the body surface)."""
-    zs = [C.lerp(z_belt, z_hem, j / (rows - 1)) for j in range(rows)]
-    ys, run = [], None
-    for z in zs:
-        cy, prof = rig.ring_profile(z, bins=48)
-        y = cy - prof[0][1] if side < 0 else cy + prof[24][1]
-        run = y if run is None else (min(run, y) if side < 0 else max(run, y))
-        ys.append(run)
-    rows_pts = []
-    for j, z in enumerate(zs):
+def panel_surface(rig, front_back, x, z):
+    hit, _ = rig.ray((x, front_back * 0.5, z), (0, -front_back, 0))
+    if hit is None:
+        raise ValueError(f"tunic panel lacks a body reference at x={x:.4f}, z={z:.4f}")
+    return hit
+
+
+# Profiles are keyed by normalized height from belt to hem. Values are in meters:
+# inner/outer widths, side flare, face clearance, weight sample height, cross-panel tilt.
+FRONT_HEM = 0.78
+FRONT_HEM_SLOPE = 0.067
+FRONT_HEM_FLARE = 0.001
+FRONT_HEM_CURVE = -0.0012
+FRONT_PROFILE = (
+    (0.0, 0.0107, 0.1115, 0.0, 0.015, -0.0257, 0.0146),
+    (1 / 3, 0.0407, 0.1344, 0.0002, 0.0013, -0.001, 0.0019),
+    (2 / 3, 0.043, 0.1595, 0.0252, 0.005, 0.0005, -0.0356),
+    (1.0, 0.151, 0.1801, 0.0676, 0.0119, -0.0163, 0.0974),
+)
+BACK_PROFILE = (
+    (0.0, 0.012, 0.105, 0.0, 0.036, 0.0, 0.0),
+    (1 / 3, 0.060, 0.138, 0.012, 0.043, 0.0, 0.0),
+    (2 / 3, 0.108, 0.171, 0.033, 0.050, 0.0, 0.0),
+    (1.0, 0.108, 0.171, 0.035, 0.057, 0.0, 0.0),
+)
+
+
+def panel(rig, side, leg, rows=10, cols=6):
+    """Build a curved flap and its body-derived skinning references."""
+    front = side < 0
+    profile = FRONT_PROFILE if front else BACK_PROFILE
+    hem_height = FRONT_HEM if front else 0.79
+    grid, weights = [], []
+    for j in range(rows):
         t = j / (rows - 1)
-        half = 0.10 + 0.075 * t
+        z = C.lerp(1.115, hem_height, t)
+        inner, outer, flare, clearance, weight_height, tilt = C.table(profile, t)
         row = []
         for i in range(cols):
-            u = -1 + 2 * i / (cols - 1)
-            y = ys[j] + side * (0.026 + 0.045 * t ** 1.3) - side * 0.05 * u * u * (1 - t)
-            y += side * 0.010 * math.sin(4 * math.pi * u + 2 * t) * t
-            zz = z
-            row.append(Vector((u * half, y, zz)))
-        rows_pts.append(row)
-    return rows_pts
-
-
-def split_panel(grid):
-    """Split a front/back panel into two disconnected leg-following flaps.
-
-    Keep a narrow center opening, wider at the hem. Even the trim tube
-    vertices remain on their assigned side (minimum gap > trim radius).
-    """
-    center = len(grid[0]) // 2
-    if len(grid[0]) < 5 or len(grid[0]) % 2 == 0:
-        raise ValueError("panel grid needs an odd number of columns >= 5")
-    halves = []
-    for sign in (-1, 1):
-        half = []
-        for j, row in enumerate(grid):
-            t = j / (len(grid) - 1)
-            gap = C.lerp(0.008, 0.020, t)
-            cols = row[:center + 1] if sign < 0 else row[center:]
-            pts = [v.copy() for v in cols]
-            inner = pts[-1] if sign < 0 else pts[0]
-            inner.x = sign * gap
-            half.append(pts)
-        halves.append(half)
-    return halves
+            u = i / (cols - 1)
+            x = leg * C.lerp(inner, outer, u)
+            # Raise the outer front corner to clear the forearm stroke.
+            height = z + FRONT_HEM_SLOPE * t ** 3 * (u - 0.35) if front else z
+            point = panel_surface(rig, side, x, height)
+            reference = panel_surface(rig, side, x, height + weight_height)
+            bow = 4 * u * (1 - u) * t ** 2 if front else 0.0
+            row.append(point + Vector((leg * (flare + FRONT_HEM_FLARE * bow),
+                                       side * (clearance + tilt * (u - 0.5) + FRONT_HEM_CURVE * bow), 0)))
+            weights.append(rig.surface_weights(reference))
+        grid.append(row)
+    return grid, weights
 
 
 def build_panels(rig, M):
-    parts = []
+    parts, points, weights = [], [], []
     for side in (-1, 1):
-        for grid in split_panel(panel(rig, side, z_hem=0.76)):
-            bm = C.loft(grid, closed=False, uv_scale=(0.4, 1.3), flip=(side > 0))
-            for f in bm.faces:
-                f.material_index = 0
-            hem = C.tube(grid[-1], 0.0045, sides=5)
-            le = C.tube([r[0] for r in grid], 0.0042, sides=5)
-            re = C.tube([r[-1] for r in grid], 0.0042, sides=5)
-            pipe = C.tube(grid[-2], 0.002, sides=4)
-            for t in (hem, le, re):
-                for f in t.faces:
-                    f.material_index = 0
-            for f in pipe.faces:
-                f.material_index = 1
-            parts += [bm, hem, le, re, pipe]
-    bm = C.merge(parts)
-    ob = C.make_object("K_TunicPanels", bm, M["charcoal"])
+        for leg in (-1, 1):
+            grid, flap_weights = panel(rig, side, leg)
+            points.extend(point for row in grid for point in row)
+            weights.extend(flap_weights)
+            cloth = C.loft(grid, closed=False, uv_scale=(0.4, 1.3), flip=(side * leg < 0))
+            hem = C.tube(grid[-1], 0.003, sides=5)
+            inner = C.tube([row[0] for row in grid], 0.0028, sides=5)
+            outer = C.tube([row[-1] for row in grid], 0.0028, sides=5)
+            stitch = C.tube([p + Vector((0, side * 0.0015, 0)) for p in grid[-2]], 0.0014, sides=4)
+            for trim in (hem, inner, outer, stitch):
+                C.box_uv(trim, 3.3)
+            for face in stitch.faces:
+                face.material_index = 1
+            parts.extend((cloth, hem, inner, outer, stitch))
+
+    ob = C.make_object("K_TunicPanels", C.merge(parts), M["charcoal"])
     ob.data.materials.append(M["thread"])
     C.rig_object(ob, rig)
 
-    # Determine anatomical side from the actual armature, not a naming
-    # convention. The mesh is constructed in the rig's world-space frame.
-    thighs = ("thigh_l", "thigh_r")
-    ordered = sorted(thighs, key=lambda name: (
-        rig.arm.matrix_world @ rig.arm.data.bones[name].head_local).x)
-    if not ((rig.arm.matrix_world @ rig.arm.data.bones[ordered[0]].head_local).x < 0
-            < (rig.arm.matrix_world @ rig.arm.data.bones[ordered[1]].head_local).x):
-        raise ValueError("expected thighs on opposite sides of the center plane")
-
-    def w(co):
-        # Belt stays attached to pelvis; lower flap follows only its own leg.
-        # Unlike the previous 45% cap, hem follows thigh rotation fully.
-        t = C.smoothstep(1.10, 0.90, co.z)
-        thigh = ordered[1] if co.x > 0 else ordered[0]
-        return {"pelvis": 1 - t, thigh: t}
-
-    C.formula_weights(ob, w)
+    # Each trim ring moves with its cloth anchor so the seam follows the flap.
+    anchors = KDTree(len(points))
+    for idx, point in enumerate(points):
+        anchors.insert(point, idx)
+    anchors.balance()
+    C.formula_weights(ob, lambda point: weights[anchors.find(point)[1]])
     return ob

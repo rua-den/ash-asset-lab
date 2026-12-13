@@ -3,7 +3,7 @@
  - clipping: nearest-normal penetration heuristic against _ProxyBody; 12 evenly spaced frames per UAL clip
  - material/texture references: after re-opening the .blend (images packed / present)
  - contact sheet: before/after PNGs composed with numpy (no extra dependencies)
-Usage: blender -b --factory-startup -P kagari_goal_audit.py -- --blend X.blend --out-dir DIR [--before-dir DIR]"""
+Usage: blender -b --factory-startup -P kagari_goal_audit.py -- --blend X.blend --out-dir DIR [--before-dir DIR] [--before-prefix NAME] [--dense-clips CLIP,CLIP]"""
 import json
 import os
 import sys
@@ -72,7 +72,12 @@ def inside_fraction(ob, bvh, tol):
 
 clip = {}
 sample_counts = {}
+sample_frames = {}
 worst_frames = {}
+dense_names = set(filter(None, opt.get("--dense-clips", "").split(",")))
+if dense_names - tracks.keys():
+    raise ValueError(f"unknown dense clips: {sorted(dense_names - tracks.keys())}")
+dense_tunic = {}
 check = [o for o in costume if o.name in ("K_Cape", "K_Mantle", "K_Hood", "K_Outfit", "K_TunicPanels")]
 for name, tr in tracks.items():
     tr.mute = False
@@ -81,6 +86,11 @@ for name, tr in tracks.items():
     res = {}
     frames = sorted({round(f0 + (f1 - f0) * k / 11) for k in range(12)})
     sample_counts[name] = len(frames)
+    sample_frames[name] = frames
+    regular_frames = set(frames)
+    if name in dense_names:
+        dense_tunic[name] = {}
+        frames = range(f0, f1 + 1)
     worst_frames[name] = {}
     for f in frames:
         bpy.context.scene.frame_set(f)
@@ -94,19 +104,25 @@ for name, tr in tracks.items():
         bvh = BVHTree.FromBMesh(bm)
         be.to_mesh_clear()
         for o in check:
+            if f not in regular_frames and o.name != "K_TunicPanels":
+                continue
             bad, n = inside_fraction(o, bvh, 0.003)
             if n == 0:
                 raise RuntimeError(f"empty clipping sample: {name}/{o.name}/{f}")
             frac = bad / n
-            if o.name not in res or frac > res[o.name]:
+            if name in dense_names and o.name == "K_TunicPanels":
+                dense_tunic[name][f] = frac * 100
+            if f in regular_frames and (o.name not in res or frac > res[o.name]):
                 res[o.name] = frac
                 worst_frames[name][o.name] = f
         bm.free()
     tr.mute = True
-    clip[name] = {k: round(v * 100, 2) for k, v in res.items()}
+    clip[name] = {k: v * 100 for k, v in res.items()}
 rep["clipping_pct_verts_inside_body_max_over_12_samples"] = clip
 rep["clipping_sample_counts"] = sample_counts
+rep["clipping_sample_frames"] = sample_frames
 rep["clipping_worst_frames"] = worst_frames
+rep["dense_tunic_clipping_pct_by_frame"] = dense_tunic
 rep["clipping_tolerance_m"] = 0.003
 rep["clipping_max_nearest_distance_m"] = 0.12
 agg = {}
@@ -126,7 +142,7 @@ def load(path):
 views = ["front", "threeq", "side", "back", "sword", "roll"]
 cell = 512
 rows = []
-for d, pre in ((os.path.abspath(opt["--before-dir"]) if opt.get("--before-dir") else None, "before"), (OUT, "kagari_goal_v1")):
+for d, pre in ((os.path.abspath(opt["--before-dir"]) if opt.get("--before-dir") else None, opt.get("--before-prefix", "before")), (OUT, "kagari_goal_v1")):
     if not d:
         continue
     cells = []

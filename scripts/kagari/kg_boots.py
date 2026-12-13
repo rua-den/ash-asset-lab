@@ -4,6 +4,7 @@ import math
 
 import bmesh
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 import kg_common as C
 import kg_outfit as O
@@ -16,21 +17,17 @@ def _offset(co):
     return 0.0135 + 0.0045 * C.smoothstep(0.11, 0.02, co.z)
 
 
-def _slab_ring(bm, side, z, band=0.006, extra=0.0045, bins=20):
-    pts = [v.co for v in bm.verts if abs(v.co.z - z) < band and (v.co.x > 0) == (side > 0)]
-    cx = sum(p.x for p in pts) / len(pts)
-    cy = sum(p.y for p in pts) / len(pts)
-    rad = [0.0] * bins
-    for p in pts:
-        a = math.atan2(p.x - cx, -(p.y - cy)) % (2 * math.pi)
-        k = int(a / (2 * math.pi) * bins) % bins
-        rad[k] = max(rad[k], math.hypot(p.x - cx, p.y - cy))
+def _strap_ring(shell, center, z, clearance, bins=24):
+    """Cast inward onto the final boot shell at the height of each trim edge."""
+    ring = []
     for k in range(bins):
-        if rad[k] == 0:
-            rad[k] = sum(rad) / max(1, sum(1 for r in rad if r))
-    ring = [Vector((cx + math.sin((k + .5) / bins * 2 * math.pi) * (rad[k] + extra),
-                    cy - math.cos((k + .5) / bins * 2 * math.pi) * (rad[k] + extra), z)) for k in range(bins)]
-    return (cx, cy), ring
+        angle = k / bins * 2 * math.pi
+        radial = Vector((math.sin(angle), -math.cos(angle), 0))
+        location, _, _, _ = shell.ray_cast(Vector((*center, z)) + radial * 0.16, -radial, 0.16)
+        if location is None:
+            raise ValueError(f"boot trim lacks shell reference at z={z:.3f}, angle={angle:.2f}")
+        ring.append(location + clearance * radial)
+    return ring
 
 
 def build(rig, M, ratio=0.55):
@@ -82,17 +79,28 @@ def build(rig, M, ratio=0.55):
     # --- rolled cuff + ankle strap + brass buckle (merged into the same object, material slots)
     mb = bmesh.new()
     mb.from_mesh(ob.data)
-    ref = O.body_shell(rig, GROUPS, 0.0135, z=(-0.03, TOP), smooth=3)
+    cuff_z = TOP - 0.012
     parts = []
     brass = bmesh.new()
     for side in (1, -1):
-        (cx, cy), cuff = _slab_ring(ref, side, TOP - 0.004, extra=0.0035)
-        parts.append(C.tube(cuff, 0.0062, sides=5, closed=True))
+        boot = mb.copy()
+        other_vertices = [v for v in boot.verts if v.co.x * side < 0]
+        bmesh.ops.delete(boot, geom=other_vertices, context="VERTS")
+        shell = BVHTree.FromBMesh(boot)
+        boot.free()
+        calf, ankle = rig.bone("calf_l" if side > 0 else "calf_r")
+
+        def ring(z, clearance):
+            center = ankle.lerp(calf, (z - ankle.z) / (calf.z - ankle.z))
+            return _strap_ring(shell, (center.x, center.y), z, clearance)
+
+        cuff = C.tube(ring(cuff_z, 0.006), 0.005, sides=6, closed=True)
+        C.box_uv(cuff, 1.6)
+        parts.append(cuff)
         for zs in (0.30, 0.415):
-            (cx, cy), strap = _slab_ring(ref, side, zs, extra=0.0035)
-            rows = [[Vector((p.x, p.y, p.z - 0.011)) for p in strap], [Vector((p.x, p.y, p.z + 0.011)) for p in strap]]
+            rows = [ring(zs - 0.011, 0.004), ring(zs + 0.011, 0.004)]
             parts.append(C.loft(rows, closed=True, uv_scale=(1, 1)))
-            out = max(strap, key=lambda p: p.x * side)
+            out = max(ring(zs, 0.004), key=lambda p: p.x * side)
             bmesh.ops.create_cube(brass, size=1.0,
                                   matrix=Matrix.Translation(out + Vector((side * 0.004, 0, 0))) @
                                   Matrix.Diagonal((0.008, 0.016, 0.022, 1.0)))
@@ -107,6 +115,5 @@ def build(rig, M, ratio=0.55):
     merged.to_mesh(ob.data)
     merged.free()
     ob.data.materials.append(M["brass"])
-    ref.free()
     C.transfer_weights(ob, rig)
     return ob
