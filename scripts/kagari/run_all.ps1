@@ -15,14 +15,14 @@ try {
   function Assert-Output([string]$path) {
     if (!(Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty output: $path" }
   }
-  $files = @("$out\$name.blend","$out\$name.glb","$out\${name}_audit.json","$out\${name}_before_after.png")
+  $files = @("$out\$name.blend","$out\$name.glb","$out\${name}_audit.json","$out\${name}_before_after.png","$out\${name}_build_metrics.json","$out\${name}_rig.json","$out\${name}_quality_gate.json")
   $files += @($views | ForEach-Object { "$out\${name}_$_.png" })
   foreach ($file in $files) { if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file -Force } }
   Invoke-Checked $bl @('-b','--factory-startup','--python-exit-code','1','-P','scripts\kagari\kagari_goal_build.py','--','--female','input\poc01\female\Superhero_Female_FullBody.gltf','--ual','input\poc01\ual\UAL1_Standard.glb','--out-dir',$out,'--name',$name)
   Assert-Output "$out\$name.blend"
   Assert-Output "$out\$name.glb"
   Invoke-Checked 'python' @('-I','scripts\validate_glb.py',"$out\$name.glb")
-  Invoke-Checked 'python' @('-I','scripts\validate_rig.py',"$out\$name.glb",'--original','input\poc01\female\Superhero_Female_FullBody.gltf')
+  Invoke-Checked 'python' @('-I','scripts\validate_rig.py',"$out\$name.glb",'--original','input\poc01\female\Superhero_Female_FullBody.gltf','--json',"$out\${name}_rig.json")
   Invoke-Checked $bl @('-b','--factory-startup','--python-exit-code','1','-P','scripts\kagari\kagari_goal_render.py','--','--blend',"$out\$name.blend",'--out-dir',$out,'--prefix',$name)
   foreach ($view in $views) { Assert-Output "$out\${name}_$view.png" }
   $audit = @('-b','--factory-startup','--python-exit-code','1','-P','scripts\kagari\kagari_goal_audit.py','--','--blend',"$out\$name.blend",'--out-dir',$out)
@@ -35,7 +35,11 @@ try {
   Invoke-Checked $bl $audit
   Assert-Output "$out\${name}_audit.json"
   Assert-Output "$out\${name}_before_after.png"
-  Write-Output 'Pipeline completed. Inspect audit defects before Gold Master approval.'
+  Assert-Output "$out\${name}_build_metrics.json"
+  Assert-Output "$out\${name}_rig.json"
+  Invoke-Checked 'python' @('-I','scripts\kagari\quality_gate.py','--build',"$out\${name}_build_metrics.json",'--audit',"$out\${name}_audit.json",'--rig',"$out\${name}_rig.json",'--json',"$out\${name}_quality_gate.json")
+  Assert-Output "$out\${name}_quality_gate.json"
+  Write-Output 'Technical candidate gates passed; visual and runtime approval still required.'
 } finally {
   Pop-Location
 }
