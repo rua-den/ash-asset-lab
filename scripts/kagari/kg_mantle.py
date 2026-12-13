@@ -29,7 +29,9 @@ def layer(z0, grow, N=44):
         for i in range(N):
             az = GAP + (2 * math.pi - 2 * GAP) * i / (N - 1)
             c, s = math.cos(az), math.sin(az)
-            f = 1 + 0.05 * math.sin(8 * az + 3 * z) * (0.35 + 0.65 * C.smoothstep(1.42, 1.26, z))
+            fold_weight = 0.35 + 0.65 * C.smoothstep(1.42, 1.26, z)
+            f = 1 + 0.05 * math.sin(8 * az + 3 * z) * fold_weight
+            f += 0.0035 * math.sin(17 * az - 5 * z) * fold_weight
             ry = C.lerp(ryb, ryf, 0.5 + 0.5 * c)
             dz = -0.022 * (0.5 + 0.5 * math.cos(7 * az)) * C.clamp(1 - (z - z0) / 0.05)  # scalloped hem
             # hem swings out a little (cloth weight), more at the back

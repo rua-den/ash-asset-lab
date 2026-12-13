@@ -45,6 +45,7 @@ def ring(z, N):
         # folds: stronger on the low cowl and at the back
         wf = 0.25 + 0.75 * C.smoothstep(1.60, 1.45, z)
         f = 1 + wf * (0.040 * math.sin(6 * az + 4 * z) + 0.018 * math.sin(11 * az - 7 * z)) * (0.4 + 0.6 * bw + 0.5 * (1 - bw))
+        f += 0.004 * math.sin(17 * az + 9 * z) * wf
         x = rx * s * f
         y = yc - ry * c * f
         zz = z

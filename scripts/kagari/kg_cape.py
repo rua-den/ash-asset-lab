@@ -18,6 +18,8 @@ def point(u, t):
     amp = 0.002 + 0.085 * t ** 1.3
     fold = amp * (0.5 + 0.5 * math.sin(3 * math.pi * u + 1.2 * t))
     fine = 0.005 * (0.5 + 0.5 * math.sin(9 * math.pi * u + 5 * t))
+    # A quieter second octave keeps the broad folds readable at game distance.
+    fine += 0.0025 * (0.5 + 0.5 * math.sin(17 * math.pi * u - 3.5 * t)) * t ** 1.2
     y = C.table(BACK, z)[0] + 0.034 + 0.175 * t ** 1.5 - 0.06 * u * u * (1 - 0.5 * t) + fold + fine
     zz = z - 0.045 * (0.5 + 0.5 * math.sin(3 * math.pi * u + 1.2 * t)) * C.smoothstep(0.86, 1.0, t)
     return C.Vector((u * half * (1 + 0.03 * math.sin(3 * math.pi * u + 1.2 * t)), y, zz))
@@ -72,7 +74,9 @@ def build_emblem():
 
 def build(rig, M, cols=26, rows=34):
     grid = [[point(-1 + 2 * i / (cols - 1), j / (rows - 1)) for i in range(cols)] for j in range(rows)]
-    bm = C.loft(grid, closed=False, uv_scale=(1.7, 3.3), flip=False)
+    # Keep one continuous V span so the cape hem wear gradient appears only at
+    # the actual lower hem instead of repeating as horizontal bands.
+    bm = C.loft(grid, closed=False, uv_scale=(1.7, 1.0), flip=False)
     for f in bm.faces:
         f.material_index = 0
     edge = [r[0] for r in grid] + grid[-1][1:] + [r[-1] for r in grid[::-1]][1:]
@@ -83,7 +87,7 @@ def build(rig, M, cols=26, rows=34):
     for f in pipe.faces:
         f.material_index = 2
     bm = C.merge([bm, roll, pipe] + build_emblem())
-    ob = C.make_object("K_Cape", bm, M["wine"])
+    ob = C.make_object("K_Cape", bm, M["wine_cape"])
     ob.data.materials.append(M["wine_dark"])
     ob.data.materials.append(M["brass"])
     C.rig_object(ob, rig)

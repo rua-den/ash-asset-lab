@@ -53,6 +53,25 @@ def leather_normal(n=512, strength=0.012):
     return _normal_from_height(h, strength)
 
 
+def fold_normal(n=512):
+    """Low amplitude broad folds layered over the woven cloth normal."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    broad = 0.5 + 0.5 * np.sin(2 * np.pi * (x * 7.0 + y * 1.7))
+    fine = _periodic_noise(n, 34, 17, aniso=(0.35, 1.0))
+    return _normal_from_height(0.72 * broad + 0.28 * fine, 0.0045)
+
+
+def cape_albedo(hex_base, n=512):
+    """Subtle worn hem gradient for the cape only, in sRGB texture space."""
+    srgb = np.array([int(hex_base.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+    y, x = np.mgrid[0:n, 0:n] / n
+    wear = np.clip((y - 0.78) / 0.22, 0.0, 1.0)
+    noise = _periodic_noise(n, 28, 23)
+    factor = 1.0 - wear * (0.10 + 0.06 * noise)
+    rgb = np.clip(srgb[None, None, :] * factor[..., None], 0, 1)
+    return np.dstack((rgb, np.ones((n, n)))).astype(np.float32)
+
+
 def hair_albedo(hex_base, w=256, h=512):
     """Strand-streaked hair colour; streaks run along V (root -> tip)."""
     # work in sRGB values so the saved PNG round-trips
@@ -115,18 +134,30 @@ def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, n
 
 
 def build_materials(palette, tex_dir):
-    weave = save_image("kg_cloth_normal", cloth_normal(), tex_dir, "Non-Color")
+    weave_arr = cloth_normal()
+    fold_arr = fold_normal()
+    weave = save_image("kg_cloth_normal", weave_arr, tex_dir, "Non-Color")
+    folds = save_image("kg_fold_normal", fold_arr, tex_dir, "Non-Color")
+    # Layer the woven and broad fold normals in array space. This keeps a single
+    # valid tangent normal input for Blender and glTF export.
+    wn = weave_arr[..., :3] * 2.0 - 1.0
+    fn = fold_arr[..., :3] * 2.0 - 1.0
+    ln = wn + 0.32 * fn
+    ln /= np.linalg.norm(ln, axis=2, keepdims=True) + 1e-9
+    layered = save_image("kg_cloth_fold_normal", np.dstack((ln * 0.5 + 0.5, np.ones(ln.shape[:2]))).astype(np.float32), tex_dir, "Non-Color")
     grain = save_image("kg_leather_normal", leather_normal(), tex_dir, "Non-Color")
     hair = save_image("kg_hair_albedo", hair_albedo(palette["hair"]), tex_dir, "sRGB")
+    cape_color = save_image("kg_cape_albedo", cape_albedo(palette["wine"]), tex_dir, "sRGB")
     M = {
-        "wine": make_material("K_Wine", palette["wine"], 0.86, 0, weave, 0.55),
-        "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, weave, 0.55),
+        "wine": make_material("K_Wine", palette["wine"], 0.86, 0, layered, 0.55),
+        "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, layered, 0.55),
         "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.9, 0, weave, 0.55),
         "ivory": make_material("K_Ivory", palette["ivory"], 0.92, 0, weave, 0.45),
         "brass": make_material("K_Brass", palette["brass"], 0.48, 0.65),
         "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.18),
         "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4),
         "hair": make_material("K_Hair", None, 0.5, 0, None, color_img=hair),
+        "wine_cape": make_material("K_WineCape", None, 0.88, 0, layered, 0.65, color_img=cape_color),
     }
     return M
 
