@@ -1,34 +1,54 @@
-# Kagari — local Codex handoff
+# Kagari — handoff (goal-matching polish)
 
-> **Historical.** Written before V1 was merged to `main`; the branch and tasks below are done or superseded. Current state: `reports/KAGARI_GOAL_IMPLEMENTATION.md` and `AGENTS.md`.
+Target: get the in-game model as close as practical to `docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png`
+(spec: `KAGARI_VISUAL_GOAL_V1.md`, colours: `docs/kagari_palette_v1.json`). Read `AGENTS.md` first.
+V1 is merged to `main`; polish work lives on `feat/kagari-polish` (branch off `main`, owner merges).
+Never touch `D:\stu\repo\ash\ash-requiem`. `output/` is git-ignored: always rebuild before judging.
 
-Branch: `feat/kagari-goal-model-v1`. Read AGENTS.md and docs/PHASE_2_PLAN.md. Do not merge main, edit the ASH game repository, install dependencies, or use paid APIs.
-
-## Implemented, not yet runtime-verified
-
-- Four disconnected tunic flaps, same existing mesh object name and skeleton, thigh-driven hem weights. Candidate, not a proven clipping fix.
-- Audit up to 12 unique integer frames per animation; reports worst frame per object and clip.
-- Fail-fast runner and candidate quality gate with nine synthetic unit tests. The gate is not Gold Master approval.
-
-## Run locally
+## Run
 
 ```powershell
-git switch feat/kagari-goal-model-v1
-git pull --ff-only origin feat/kagari-goal-model-v1
 python -I scripts/kagari/test_quality_gate.py
-.\scripts\kagari\run_all.ps1
+.\scripts\kagari\run_all.ps1            # full build + validators + 9 renders + audit + gate (~3 min)
+.\scripts\kagari\run_build.ps1 -Views back,face -Prefix t1   # quick build (no export) + review renders in output\kagari_goal_v1\review
 ```
 
-Before running the runner, preserve any existing baseline artifacts outside its output directory; the runner clears stale deliverables. If the gate fails, inspect output/kagari_goal_v1/kagari_goal_v1_quality_gate.json and the audit/rig JSON. Known missing original textures may cause an expected failure. Do not disable gates to force a pass.
+Result to read: `output/kagari_goal_v1/kagari_goal_v1_build_metrics.json` (`errors` must be empty) and
+`..._quality_gate.json` (`technical_candidate_pass`). Open `output/kagari_goal_v1/kagari_goal_v1.blend` in Blender to inspect.
+Constraints kept by the gate: 65-joint skeleton + 45 clips unchanged, <=40k tris, tunic clipping <=5%.
 
-## Tasks in order
+## State (feat/kagari-polish)
 
-1. Reproduce baseline at commit 00ee581 in a separate worktree and re-audit using the same new sampling configuration; preserve both artifact sets. Compare exact clip/frame metrics, not the old six-frame aggregate alone.
-2. Inspect split panels in idle, roll, crouch, sit, run and sword attacks. Tune slit, clearances and weight transition only if evidence warrants. Check panel-to-panel and outfit intersections visually, not just the body proxy. No skeleton or clip changes.
-3. Resolve missing inherited textures with licensed originals or documented intentional fallbacks; check texture references after reopening and export. Keep provenance.
-4. Run independent GLB and rig checks, review actual gameplay-scale Godot renders and uncapped benchmark. Keep technical, visual and runtime approvals separate.
-5. Update reports/KAGARI_GOAL_IMPLEMENTATION.md with exact candidate SHA, measured results, artifacts, unresolved issues and comparison images. Commit changes to the feature branch only.
+Done on top of V1 (all gate-verified, ~31.4k tris):
+- Boots: rounded toe box (superellipse), smooth sole, chunkier straps/buckles, lace-up front.
+- Cape: raised brass sigil on the back that follows the folds.
+- Hair: hairline/bangs reach the brow, denser fringe, fuller side locks.
 
-## Verification limitations
+## Gap to goal, by piece (largest visual win first)
 
-The connector commits were read back, but Blender, Godot, PowerShell and the Python test suite have not been executed against the actual local assets. The 5% tunic gate is provisional. Nearest-normal penetration is heuristic; it does not detect every collision or guarantee visual quality. The higher sampling density changes comparability with the original report. No Gold Master status until local evidence and owner visual review exist.
+| Piece | Goal | Now | Next step |
+| --- | --- | --- | --- |
+| Face | Semi-real adult face, soft brows, scar on cheek, freckles | Quaternius face: heavy brows, plastic skin | Edit the existing head (see "Face plan"), do not rebuild it |
+| Hood/mantle | Thick folded wool, brass edge, button | Smooth, few folds | Add fold displacement + cloth normal detail; keep rim piping |
+| Cape | Heavy folds, worn hem, glowing sigil | Broad folds, plain hem | Hem wear/gradient in texture, extra fold octave |
+| Tunic/trousers | Seams, panels, knee pads | Few seams | More stitched seams/panels (kg_outfit.py), knee/shin guards |
+| Hip pouch | Rounded flap pouch + brass buckle | Plain boxes | Rebuild in kg_straps.py as a rounded lofted pouch with flap and strap |
+| Boots | Heavy lace-up boots, block heel, welt | Laces done; no distinct heel/welt | Heel block + sole welt, calmer leather normal |
+| Materials | Painted wear, edge highlights | Uniform | Per-material roughness variation, vertex-colour/texture wear |
+
+Known open item: `Sitting_Enter` hood/tunic contact peaks around 5.1% at frame 10 (see report).
+
+## Face plan (cheapest path)
+
+Keep the Quaternius head (same skeleton, weights and UAL clips; no facial bones exist, so a new mesh buys no expression).
+1. Shape: script-driven vertex displacement of the head mesh (jaw width, brow ridge height, eye size/tilt, nose bridge) in a new `scripts/kagari/kg_face.py`; keep vertex count and weights untouched.
+2. Skin/face texture: new procedural face albedo in `kg_materials.py` (lighter brows, lip colour, freckles, cheek scar, subtle eye makeup) replacing the inherited skin shading for the face region only.
+3. Optional: local ComfyUI texture generation once the ComfyUI path is confirmed and approved (`D:\stu\comfyui-test` is not evaluated). Licence rules in `AGENTS.md` apply.
+Do not hand-sculpt or import a new head: it forces a re-rig, new weights and a full re-validation for no gameplay benefit at the isometric camera.
+
+## Rules for each iteration
+
+1. Change one piece, rebuild with `run_build.ps1`, look at the render next to the goal board (same view).
+2. Run `run_all.ps1`; do not weaken gates. Read `errors` before claiming success.
+3. Report remaining differences per piece in `reports/KAGARI_GOAL_IMPLEMENTATION.md`; keep technical, visual (owner) and runtime (Godot on RTX A1000) approvals separate.
+4. Commit source and docs only. Put small evidence in `reports/kagari_goal_evidence/`.
