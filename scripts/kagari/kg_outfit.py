@@ -54,6 +54,30 @@ TORSO_ARMS_LEGS = {"spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r
 
 def build_outfit(rig, M, ratio=0.42):
     bm = body_shell(rig, TORSO_ARMS_LEGS, 0.0105, z=(0.36, 1.535), absx=0.625)
+    # Fine stitched side seams are a separate skinned mesh so the outfit shell
+    # remains a valid, independently decimated mesh for export.
+    seam_parts = []
+    for x in (-0.17, 0.17):
+        pts = []
+        for i in range(7):
+            z = 1.10 + 0.055 * i
+            hit, n = rig.ray((x, -0.7, z), (0, 1, 0), 1.5)
+            if hit is not None:
+                pts.append(hit + n * 0.012)
+        if len(pts) > 1:
+            seam = C.tube(pts, 0.0013, sides=4)
+            seam_parts.append(seam)
+    # A restrained trouser outseam follows each thigh below the tunic hem.
+    for x in (-0.20, 0.20):
+        pts = []
+        for i in range(6):
+            z = 0.43 + 0.060 * i
+            hit, n = rig.ray((x, -0.7, z), (0, 1, 0), 1.5)
+            if hit is not None:
+                pts.append(hit + n * 0.012)
+        if len(pts) > 1:
+            seam = C.tube(pts, 0.00115, sides=4)
+            seam_parts.append(seam)
     ob = C.make_object("K_Outfit", bm, M["charcoal"])
     C.decimate(ob, ratio)
     b2 = bmesh.new()
@@ -63,7 +87,12 @@ def build_outfit(rig, M, ratio=0.42):
     b2.free()
     C.rig_object(ob, rig)
     C.transfer_weights(ob, rig)
-    return ob
+    seam_ob = None
+    if seam_parts:
+        seam_ob = C.make_object("K_OutfitSeams", C.merge(seam_parts), M["thread"])
+        C.rig_object(seam_ob, rig)
+        C.transfer_weights(seam_ob, rig)
+    return [ob, seam_ob] if seam_ob is not None else ob
 
 
 def panel_surface(rig, front_back, x, z):

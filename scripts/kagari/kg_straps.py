@@ -57,6 +57,20 @@ def _thigh_ring(rig, side, zc, extra, bins=20):
     return (cx, cy), rad, ring
 
 
+def _ellipsoid_loft(cx, cy, z0, z1, rx, ry, rings=5, seg=12):
+    """Compact rounded pouch volume made from elliptical Z rings."""
+    rows = []
+    for j in range(rings):
+        t = j / (rings - 1)
+        # Slightly fuller through the middle, with softly tapered ends.
+        s = 0.86 + 0.14 * math.sin(math.pi * t)
+        z = C.lerp(z0, z1, t)
+        rows.append([Vector((cx + rx * s * math.cos(2 * math.pi * i / seg),
+                             cy + ry * s * math.sin(2 * math.pi * i / seg), z))
+                     for i in range(seg)])
+    return C.loft(rows, closed=True, cap_first=True, cap_last=True, uv_scale=(1.4, 1.0))
+
+
 def build(rig, M):
     leather, brass, thread = [], bmesh.new(), []
     # ---- diagonal chest strap (from the +X shoulder to the -X hip), brass buckle ring on it
@@ -92,12 +106,30 @@ def build(rig, M):
     # ---- hip pouch on the -X side, hung from the belt
     cy, prof = rig.ring_profile(0.95, bins=48)
     r = prof[36][1] + CLEAR + 0.018
-    px, py, pz = -r, cy + 0.012, 0.93
-    pouch = bmesh.new()
-    _box(pouch, Vector((px, py, pz)), Matrix.Identity(3), (0.040, 0.078, 0.085))
-    _box(pouch, Vector((px - 0.003, py, pz + 0.030)), Matrix.Identity(3), (0.046, 0.084, 0.040))  # flap
+    # Pull the pouch slightly forward and outward so the rounded flap reads in
+    # the isometric camera instead of disappearing behind the belt shell.
+    px, py, pz = -r - 0.032, cy - 0.045, 0.89
+    # Low-poly elliptical lofts keep the pouch rounded while exposing a clear
+    # flap. The -X side faces outward and the flap is pulled toward -Y.
+    pouch = _ellipsoid_loft(px, py, pz - 0.043, pz + 0.043, 0.024, 0.042)
+    flap = _ellipsoid_loft(px - 0.003, py - 0.030, pz + 0.018, pz + 0.050, 0.032, 0.047, rings=3)
+    pouch = C.merge([pouch, flap])
     _box(pouch, Vector((px - 0.002, py, 1.07)), Matrix.Identity(3), (0.012, 0.012, 0.05))  # belt loop strap
-    _box(brass, Vector((px - 0.026, py, pz + 0.020)), Matrix.Identity(3), (0.005, 0.012, 0.012))  # clasp
+    attach = C.tube([Vector((px - 0.002, py - 0.004, 1.055)),
+                     Vector((px - 0.006, py - 0.022, pz + 0.048))], 0.004, sides=5)
+    pouch = C.merge([pouch, attach])
+    # Two short stitched seams on the flap, plus a brass loop clearly exposed
+    # on its forward-facing (-Y) surface.
+    thread.append(C.tube([Vector((px - 0.028, py - 0.031, pz + 0.022)),
+                          Vector((px - 0.028, py - 0.031, pz + 0.040))], 0.0012, 4))
+    buckle_y = py - 0.078
+    # A slight +X bias compensates for the oblique camera so the clasp reads
+    # near the flap centre instead of floating screen-left of the pouch.
+    buckle_x = px + 0.020
+    _box(brass, Vector((buckle_x, buckle_y, pz + 0.035)), Matrix.Identity(3), (0.024, 0.006, 0.004))
+    _box(brass, Vector((buckle_x - 0.010, buckle_y, pz + 0.029)), Matrix.Identity(3), (0.004, 0.006, 0.016))
+    _box(brass, Vector((buckle_x + 0.010, buckle_y, pz + 0.029)), Matrix.Identity(3), (0.004, 0.006, 0.016))
+    _box(brass, Vector((buckle_x, buckle_y - 0.004, pz + 0.030)), Matrix.Identity(3), (0.003, 0.009, 0.012))  # prong
     leather.append(pouch)
 
     parts_l = [b for b in leather if len(b.verts)]
