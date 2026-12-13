@@ -92,32 +92,67 @@ def panel(rig, side, z_belt=1.115, z_hem=0.74, cols=11, rows=10):
     return rows_pts
 
 
+def split_panel(grid):
+    """Split a front/back panel into two disconnected leg-following flaps.
+
+    Keep a narrow center opening, wider at the hem. Even the trim tube
+    vertices remain on their assigned side (minimum gap > trim radius).
+    """
+    center = len(grid[0]) // 2
+    if len(grid[0]) < 5 or len(grid[0]) % 2 == 0:
+        raise ValueError("panel grid needs an odd number of columns >= 5")
+    halves = []
+    for sign in (-1, 1):
+        half = []
+        for j, row in enumerate(grid):
+            t = j / (len(grid) - 1)
+            gap = C.lerp(0.008, 0.020, t)
+            cols = row[:center + 1] if sign < 0 else row[center:]
+            pts = [v.copy() for v in cols]
+            inner = pts[-1] if sign < 0 else pts[0]
+            inner.x = sign * gap
+            half.append(pts)
+        halves.append(half)
+    return halves
+
+
 def build_panels(rig, M):
     parts = []
     for side in (-1, 1):
-        grid = panel(rig, side, z_hem=0.76)
-        bm = C.loft(grid, closed=False, uv_scale=(0.8, 1.3), flip=(side > 0))
-        for f in bm.faces:
-            f.material_index = 0
-        hem = C.tube(grid[-1], 0.0045, sides=5)
-        le = C.tube([r[0] for r in grid], 0.0042, sides=5)
-        re = C.tube([r[-1] for r in grid], 0.0042, sides=5)
-        pipe = C.tube(grid[-2], 0.002, sides=4)
-        for t in (hem, le, re):
-            for f in t.faces:
+        for grid in split_panel(panel(rig, side, z_hem=0.76)):
+            bm = C.loft(grid, closed=False, uv_scale=(0.4, 1.3), flip=(side > 0))
+            for f in bm.faces:
                 f.material_index = 0
-        for f in pipe.faces:
-            f.material_index = 1
-        parts += [bm, hem, le, re, pipe]
+            hem = C.tube(grid[-1], 0.0045, sides=5)
+            le = C.tube([r[0] for r in grid], 0.0042, sides=5)
+            re = C.tube([r[-1] for r in grid], 0.0042, sides=5)
+            pipe = C.tube(grid[-2], 0.002, sides=4)
+            for t in (hem, le, re):
+                for f in t.faces:
+                    f.material_index = 0
+            for f in pipe.faces:
+                f.material_index = 1
+            parts += [bm, hem, le, re, pipe]
     bm = C.merge(parts)
     ob = C.make_object("K_TunicPanels", bm, M["charcoal"])
     ob.data.materials.append(M["thread"])
     C.rig_object(ob, rig)
 
+    # Determine anatomical side from the actual armature, not a naming
+    # convention. The mesh is constructed in the rig's world-space frame.
+    thighs = ("thigh_l", "thigh_r")
+    ordered = sorted(thighs, key=lambda name: (
+        rig.arm.matrix_world @ rig.arm.data.bones[name].head_local).x)
+    if not ((rig.arm.matrix_world @ rig.arm.data.bones[ordered[0]].head_local).x < 0
+            < (rig.arm.matrix_world @ rig.arm.data.bones[ordered[1]].head_local).x):
+        raise ValueError("expected thighs on opposite sides of the center plane")
+
     def w(co):
-        t = C.smoothstep(1.10, 0.80, co.z)
-        thigh = "thigh_l" if co.x > 0 else "thigh_r"
-        d = {"pelvis": 1 - 0.45 * t, thigh: 0.45 * t}
-        return d
+        # Belt stays attached to pelvis; lower flap follows only its own leg.
+        # Unlike the previous 45% cap, hem follows thigh rotation fully.
+        t = C.smoothstep(1.10, 0.90, co.z)
+        thigh = ordered[1] if co.x > 0 else ordered[0]
+        return {"pelvis": 1 - t, thigh: t}
+
     C.formula_weights(ob, w)
     return ob
