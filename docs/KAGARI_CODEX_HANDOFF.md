@@ -1,5 +1,7 @@
 # Kagari — local Codex handoff
 
+> **Historical.** Written before V1 was merged to `main`; the branch and tasks below are done or superseded. Current state: `reports/KAGARI_GOAL_IMPLEMENTATION.md` and `AGENTS.md`.
+
 Branch: `feat/kagari-goal-model-v1`. Read AGENTS.md and docs/PHASE_2_PLAN.md. Do not merge main, edit the ASH game repository, install dependencies, or use paid APIs.
 
 ## Implemented, not yet runtime-verified

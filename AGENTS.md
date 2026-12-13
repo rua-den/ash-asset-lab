@@ -3,9 +3,17 @@
 Shared instructions for any coding agent (Codex, Claude Code, others). `CLAUDE.md` points here.
 
 ## Purpose
-Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using the **Blender Python API (bpy)**. No Blender MCP, no paid APIs.
+Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using the **Blender Python API (bpy)**. No paid APIs.
+
+## Blender MCP (official Blender Lab)
+Server: `D:\stu\repo\ash\blender_mcp` (clone of `projects.blender.org/lab/blender_mcp`, outside every repo), registered in `.mcp.json` as `blender` (`uv run blender-mcp`, stdio). Needs Blender 5.1+ with the Blender Lab add-on enabled and its server started (viewport sidebar / add-on preferences).
+- **Use MCP to explore** (look at the live scene, screenshots, try modelling ideas). **Lock results into scripts** (`scripts/`) and validators; the headless pipeline stays the source of truth and the only way to build deliverables.
+- MCP talks to ONE Blender session: lanes/sub-agents must not share it; parallel work uses headless `blender -b`.
+- It executes LLM-generated Python in Blender with no guards: start the add-on server only while working, keep it on localhost, work on copies of `.blend` files.
+- Update the clone only after reading the upstream diff: `git -C D:\stu\repo\ash\blender_mcp pull`.
 
 ## Hard rules
+- **Never commit `output/`** (git-ignored; regenerate with the scripts). Commit only source, docs, small `reports/*_evidence/` files and `input/` with its license.
 - **Never modify, commit to, or push the ASH repo** (`D:\stu\repo\ash\ash-requiem`). Read-only. Copy assets *into* `input/` instead.
 - **No paid APIs.** Local tools only (Blender, Ollama, ComfyUI).
 - **License first:** only use assets with a documented license. ASH policy: unknown/ambiguous license = do not use. Store the license text next to the input (`input/<asset>.LICENSE.txt`) and record it in `docs/ASSET_SOURCES.md`.
@@ -23,7 +31,12 @@ Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using th
 | `scripts/run_pipeline.ps1` | Orchestrates both, wall-clock timing |
 | `scripts/detect_env.ps1` | Hardware/software detection → `reports/env.json` |
 | `input/` | Source assets + license files |
-| `output/<name>/` | `.blend`, `.glb`, `_preview.png`, `_metrics.json`, `_validation.json`, `blender.log` |
+| `scripts/kagari/` | Kagari goal model: `run_all.ps1` (runner) + `kagari_goal_build/render/audit.py`, `kg_*.py` piece builders, `quality_gate.py` + `test_quality_gate.py` |
+| `docs/art/characters/kagari/` | Approved visual goal (`KAGARI_VISUAL_GOAL_V1.md` + `.png`) |
+| `docs/kagari_palette_v1.json` | Single source of truth for Kagari colours (read by the build) |
+| `godot_scratch/` | Throw-away Godot project for runtime GLB checks |
+| `output/<name>/` | **Not in git** (ignored, regenerable): `.blend`, `.glb`, renders, `_metrics.json`, `_validation.json`, `blender.log` |
+| `reports/*_evidence/` | Small, committed evidence (PNG/JSON/short video) that a report links to; copy it here from `output/` by hand |
 | `reports/BENCHMARK.md` | Measured results and known issues |
 | `docs/ASSET_SOURCES.md` | Provenance and licenses |
 
@@ -34,7 +47,7 @@ Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using th
 ```
 Direct: `blender -b --factory-startup -P scripts\blender_pipeline.py -- --input X --out-dir Y --name Z [--resolution 1024] [--no-animations]`
 
-Blender is found via `$env:BLENDER_EXE`, PATH, or `C:\Program Files\Blender Foundation\*`. Tested with Blender 5.3.1 (winget `BlenderFoundation.Blender`).
+Blender is found via `$env:BLENDER_EXE`, PATH, or `C:\Program Files\Blender Foundation\*`. Tested with Blender 5.3.1 (winget `BlenderFoundation.Blender`; `run_all.ps1` defaults to `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`, override with `$env:BLENDER_EXE`).
 
 ## POC-01 (Kagari costume)
 ```powershell
@@ -62,7 +75,11 @@ Results: `reports/POC-01.md`. The ASH repo is `D:\stu\repo\ash\ash-requiem` (sep
 - Hardware: 4 GB VRAM — keep EEVEE previews ≤ 2048 px; Cycles/GPU AI generation needs care.
 
 ## Kagari goal model (scripts/kagari/)
-`run_all.ps1` builds the costume on the real Female base (modular `kg_*.py` piece builders + `kagari_goal_build.py`), exports the GLB and renders 9 views; `kagari_goal_audit.py` does weight/texture/clipping audit + before/after sheet; `godot_scratch/` is a throw-away Godot project for runtime GLB checks. Report: `reports/KAGARI_GOAL_IMPLEMENTATION.md`. Work on branch `feat/kagari-goal-model-v1`; never merge to main or touch `ash-requiem`.
+```powershell
+python -I scripts\kagari\test_quality_gate.py
+.\scripts\kagari\run_all.ps1   # needs output\poc01\kagari_poc01.blend for the before/after sheet (build it with the POC-01 commands above)
+```
+`run_all.ps1` builds the costume on the real Female base (modular `kg_*.py` piece builders + `kagari_goal_build.py`), exports the GLB and renders 9 views; `kagari_goal_audit.py` does weight/texture/clipping audit + before/after sheet; `godot_scratch/` is a throw-away Godot project for runtime GLB checks. Report: `reports/KAGARI_GOAL_IMPLEMENTATION.md`. V1 is merged to `main`. Work on a feature branch off `main`; the owner merges. Never touch `ash-requiem`. Visual target: `docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.{md,png}`; colours live only in `docs/kagari_palette_v1.json` (code reads it, no hard-coded hex). Rebuild (`run_all.ps1`) before editing: `output/` may be older than `main`.
 
 ## Next steps (Phase 2 candidates)
 Batch runner over a folder; LOD/triangle-budget checks; texture-size budget gate; Godot import check (read-only in ASH); ComfyUI texture generation (local) once a ComfyUI path is confirmed (a copy exists at `D:\stu\comfyui-test`, not yet evaluated).

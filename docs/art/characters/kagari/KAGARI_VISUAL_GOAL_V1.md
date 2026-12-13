@@ -3,12 +3,8 @@
 **Status:** APPROVED VISUAL DIRECTION / reference lock for modeling. **Not** a finalized in-game character mesh.
 
 The high-resolution visual concept was produced in the ChatGPT asset-lab conversation
-on 2026-12-13 as `a_detailed_polished_game_concept_goal_character.png`.
-This repository currently does **not** contain the original high-resolution PNG;
-do not confuse the images in `output/poc01` with the visual goal.
-
-Expected eventual binary path:
-`docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png`
+on 2026-12-13 and is stored in this repo as `KAGARI_VISUAL_GOAL_V1.png` (next to this file).
+Do not confuse the images in `output/poc01` with the visual goal.
 
 ## What to model
 

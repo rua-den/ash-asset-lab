@@ -1,6 +1,6 @@
 {
   "schema": "ash.asset-lab.kagari.palette.v1",
-  "status": "prototype",
+  "status": "goal-v1",
   "original_source": "game/characters/data/kagari.tres",
   "colors": {
     "charcoal": "#24252D",
@@ -8,7 +8,8 @@
     "wine_dark": "#60202D",
     "ivory": "#D8CBB1",
     "brass": "#A48756",
-    "leather": "#28262B",
+    "leather": "#33251F",
+    "hair": "#1B1A20",
     "thread": "#C24B4B"
   },
   "material_targets": {
@@ -19,7 +20,7 @@
     "K_Sleeves": "wine",
     "K_ForearmWraps": "ivory",
     "K_Trousers": "charcoal",
-    "K_Boots": "charcoal",
+    "K_Boots": "leather",
     "KagariShroud": "wine"
   },
   "notes": "Artwork prototype; does not alter ASH character lore or combat."

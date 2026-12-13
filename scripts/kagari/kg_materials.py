@@ -7,8 +7,6 @@ import numpy as np
 
 import kg_common as C
 
-HAIR_HEX = "#1B1A20"  # not in the locked palette: "dark almost-black" hair from the design doc
-
 
 def load_palette(path):
     return json.load(open(path, encoding="utf-8"))["colors"]
@@ -119,14 +117,14 @@ def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, n
 def build_materials(palette, tex_dir):
     weave = save_image("kg_cloth_normal", cloth_normal(), tex_dir, "Non-Color")
     grain = save_image("kg_leather_normal", leather_normal(), tex_dir, "Non-Color")
-    hair = save_image("kg_hair_albedo", hair_albedo(HAIR_HEX), tex_dir, "sRGB")
+    hair = save_image("kg_hair_albedo", hair_albedo(palette["hair"]), tex_dir, "sRGB")
     M = {
         "wine": make_material("K_Wine", palette["wine"], 0.86, 0, weave, 0.55),
         "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, weave, 0.55),
         "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.9, 0, weave, 0.55),
         "ivory": make_material("K_Ivory", palette["ivory"], 0.92, 0, weave, 0.45),
         "brass": make_material("K_Brass", palette["brass"], 0.48, 0.65),
-        "leather": make_material("K_Leather", "#33251F", 0.62, 0, grain, 0.18),
+        "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.18),
         "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4),
         "hair": make_material("K_Hair", None, 0.5, 0, None, color_img=hair),
     }
