@@ -145,7 +145,7 @@ def build_materials(palette, tex_dir):
     ln = wn + 0.32 * fn
     ln /= np.linalg.norm(ln, axis=2, keepdims=True) + 1e-9
     layered = save_image("kg_cloth_fold_normal", np.dstack((ln * 0.5 + 0.5, np.ones(ln.shape[:2]))).astype(np.float32), tex_dir, "Non-Color")
-    grain = save_image("kg_leather_normal", leather_normal(), tex_dir, "Non-Color")
+    grain = save_image("kg_leather_normal", leather_normal(strength=0.007), tex_dir, "Non-Color")
     hair = save_image("kg_hair_albedo", hair_albedo(palette["hair"]), tex_dir, "sRGB")
     cape_color = save_image("kg_cape_albedo", cape_albedo(palette["wine"]), tex_dir, "sRGB")
     M = {
@@ -154,7 +154,7 @@ def build_materials(palette, tex_dir):
         "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.9, 0, weave, 0.55),
         "ivory": make_material("K_Ivory", palette["ivory"], 0.92, 0, weave, 0.45),
         "brass": make_material("K_Brass", palette["brass"], 0.48, 0.65),
-        "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.18),
+        "leather": make_material("K_Leather", palette["leather"], 0.62, 0, grain, 0.11),
         "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4),
         "hair": make_material("K_Hair", None, 0.5, 0, None, color_img=hair),
         "wine_cape": make_material("K_WineCape", None, 0.88, 0, layered, 0.65, color_img=cape_color),

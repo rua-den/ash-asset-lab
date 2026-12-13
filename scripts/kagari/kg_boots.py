@@ -109,6 +109,10 @@ def build(rig, M, ratio=0.55):
         boot = mb.copy()
         other_vertices = [v for v in boot.verts if v.co.x * side < 0]
         bmesh.ops.delete(boot, geom=other_vertices, context="VERTS")
+        # Capture the lowest shell outline before freeing the BVH. This is a
+        # reliable welt path even where the ankle-centered ray misses the
+        # dropped sole at toe and heel angles.
+        shell_points = [v.co.copy() for v in boot.verts]
         shell = BVHTree.FromBMesh(boot)
         boot.free()
         calf, ankle = rig.bone("calf_l" if side > 0 else "calf_r")
@@ -120,6 +124,38 @@ def build(rig, M, ratio=0.55):
         cuff = C.tube(ring(cuff_z, 0.006), 0.005, sides=6, closed=True)
         C.box_uv(cuff, 1.6)
         parts.append(cuff)
+        # Low block heel and a narrow welt make the sole read as a constructed
+        # boot from the isometric camera. Both are attached to the same calf
+        # chain through the final weight transfer below.
+        heel = bmesh.new()
+        bmesh.ops.create_cube(
+            heel, size=1.0,
+            matrix=Matrix.Translation(Vector((ankle.x, ankle.y + 0.085, -0.006))) @
+                   Matrix.Diagonal((0.045, 0.060, 0.026, 1.0)))
+        for f in heel.faces:
+            f.smooth = True
+        parts.append(heel)
+        low_z = min(p.z for p in shell_points)
+        low = [p for p in shell_points if p.z <= low_z + 0.012]
+        # Monotonic-chain hull gives a stable closed sole perimeter; angle
+        # sorting the dense underside vertices can create self-crossing strips.
+        xy = sorted({(round(p.x, 6), round(p.y, 6)): p for p in low}.items())
+        def cross(o, a, b):
+            return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+        lower = []
+        for (x, y), p in xy:
+            while len(lower) >= 2 and cross(lower[-2][0], lower[-1][0], (x, y)) <= 0:
+                lower.pop()
+            lower.append(((x, y), p))
+        upper = []
+        for (x, y), p in reversed(xy):
+            while len(upper) >= 2 and cross(upper[-2][0], upper[-1][0], (x, y)) <= 0:
+                upper.pop()
+            upper.append(((x, y), p))
+        outline = [p for _, p in (lower[:-1] + upper[:-1])]
+        welt = C.tube(outline, 0.0028, sides=5, closed=True)
+        C.box_uv(welt, 1.6)
+        parts.append(welt)
         # lace-up front: crossing rungs over the instep/shin (front arc of the shell = bins around angle 0)
         bins = 24
         for zl in (0.115, 0.150, 0.185, 0.220, 0.255):
