@@ -1,0 +1,10 @@
+{
+  "clips_compared": 45,
+  "target_channels_compared": 8775,
+  "channels_with_different_key_counts": 0,
+  "channels_with_different_interpolation_labels": 3261,
+  "max_clip_duration_delta_seconds": 0.0,
+  "max_translation_or_scale_delta": 8.619063205251179e-07,
+  "max_rotation_delta_radians": 1.8487051033105104e-06,
+  "clips_beyond_0.0001_tolerance": []
+}

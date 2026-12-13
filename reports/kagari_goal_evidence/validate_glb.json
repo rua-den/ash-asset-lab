@@ -1,0 +1,55 @@
+{
+  "valid": true,
+  "errors": [],
+  "bytes": 11118280,
+  "meshes": 16,
+  "primitives": 25,
+  "triangles": 30317,
+  "vertices": 20696,
+  "nodes": 82,
+  "materials": 11,
+  "skins": 1,
+  "joints": 65,
+  "animations": 45,
+  "extensions_used": [
+    "KHR_materials_specular"
+  ],
+  "textures": [
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 35958
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 588910
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 312737
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 512,
+      "bytes": 142982
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 3940537
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1319410
+    }
+  ]
+}

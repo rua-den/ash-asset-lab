@@ -1,0 +1,1625 @@
+{
+  "weights": {
+    "K_Belt": {
+      "verts": 709,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "K_Boots": {
+      "verts": 1178,
+      "unweighted": 0,
+      "max_influences": 3
+    },
+    "K_Cape": {
+      "verts": 1448,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "K_Gloves": {
+      "verts": 227,
+      "unweighted": 0,
+      "max_influences": 4
+    },
+    "K_Hair": {
+      "verts": 1654,
+      "unweighted": 0,
+      "max_influences": 1
+    },
+    "K_Hardware": {
+      "verts": 72,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "K_Hood": {
+      "verts": 1820,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "K_LeatherRig": {
+      "verts": 184,
+      "unweighted": 0,
+      "max_influences": 4
+    },
+    "K_Mantle": {
+      "verts": 1744,
+      "unweighted": 0,
+      "max_influences": 3
+    },
+    "K_Outfit": {
+      "verts": 1142,
+      "unweighted": 0,
+      "max_influences": 4
+    },
+    "K_Seams": {
+      "verts": 80,
+      "unweighted": 0,
+      "max_influences": 4
+    },
+    "K_TunicPanels": {
+      "verts": 618,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "K_Wraps": {
+      "verts": 1260,
+      "unweighted": 0,
+      "max_influences": 2
+    },
+    "Eyebrows": {
+      "verts": 432,
+      "unweighted": 0,
+      "max_influences": 1
+    }
+  },
+  "images": [
+    {
+      "name": "kg_cloth_normal",
+      "size": [
+        512,
+        512
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "kg_hair_albedo",
+      "size": [
+        256,
+        512
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "kg_leather_normal",
+      "size": [
+        512,
+        512
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "T_Eye_Brown",
+      "size": [
+        256,
+        256
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "T_Eye_Normal.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "has_data": false
+    },
+    {
+      "name": "T_Hair_2_BaseColor",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "T_Hair_2_Normal",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "has_data": false
+    },
+    {
+      "name": "T_Superhero_Female_Dark_BaseColor",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "T_Superhero_Female_Normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "has_data": true
+    },
+    {
+      "name": "T_Superhero_Female_Roughness",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "has_data": false
+    }
+  ],
+  "materials": 13,
+  "clipping_pct_verts_inside_body_max_over_12_samples": {
+    "A_TPose_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 9.73,
+      "K_Mantle": 3.38,
+      "K_Outfit": 0.35,
+      "K_TunicPanels": 1.46
+    },
+    "Crouch_Fwd_Loop_Armature.001": {
+      "K_Cape": 0.9,
+      "K_Hood": 10.22,
+      "K_Mantle": 5.62,
+      "K_Outfit": 1.31,
+      "K_TunicPanels": 32.04
+    },
+    "Crouch_Idle_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 9.95,
+      "K_Mantle": 3.27,
+      "K_Outfit": 1.49,
+      "K_TunicPanels": 29.61
+    },
+    "Dance_Loop_Armature.001": {
+      "K_Cape": 2.28,
+      "K_Hood": 8.13,
+      "K_Mantle": 2.29,
+      "K_Outfit": 1.23,
+      "K_TunicPanels": 2.27
+    },
+    "Death01_Armature.001": {
+      "K_Cape": 4.28,
+      "K_Hood": 9.62,
+      "K_Mantle": 4.01,
+      "K_Outfit": 1.4,
+      "K_TunicPanels": 20.71
+    },
+    "Driving_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 7.75,
+      "K_Mantle": 2.12,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 29.45
+    },
+    "Fixing_Kneeling_Armature.001": {
+      "K_Cape": 1.52,
+      "K_Hood": 9.95,
+      "K_Mantle": 2.92,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 12.78
+    },
+    "Hit_Chest_Armature.001": {
+      "K_Cape": 4.49,
+      "K_Hood": 8.08,
+      "K_Mantle": 2.81,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 2.43
+    },
+    "Hit_Head_Armature.001": {
+      "K_Cape": 3.11,
+      "K_Hood": 8.02,
+      "K_Mantle": 2.69,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 2.43
+    },
+    "Idle_Loop_Armature.001": {
+      "K_Cape": 3.04,
+      "K_Hood": 8.19,
+      "K_Mantle": 2.69,
+      "K_Outfit": 0.61,
+      "K_TunicPanels": 2.43
+    },
+    "Idle_Talking_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 9.23,
+      "K_Mantle": 3.73,
+      "K_Outfit": 0.79,
+      "K_TunicPanels": 2.43
+    },
+    "Idle_Torch_Loop_Armature.001": {
+      "K_Cape": 3.04,
+      "K_Hood": 8.96,
+      "K_Mantle": 3.61,
+      "K_Outfit": 0.7,
+      "K_TunicPanels": 2.43
+    },
+    "Interact_Armature.001": {
+      "K_Cape": 3.25,
+      "K_Hood": 7.97,
+      "K_Mantle": 3.21,
+      "K_Outfit": 0.88,
+      "K_TunicPanels": 2.43
+    },
+    "Jog_Fwd_Loop_Armature.001": {
+      "K_Cape": 3.59,
+      "K_Hood": 9.01,
+      "K_Mantle": 3.04,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 21.68
+    },
+    "Jump_Land_Armature.001": {
+      "K_Cape": 2.9,
+      "K_Hood": 9.84,
+      "K_Mantle": 6.59,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 24.76
+    },
+    "Jump_Loop_Armature.001": {
+      "K_Cape": 2.56,
+      "K_Hood": 9.29,
+      "K_Mantle": 4.24,
+      "K_Outfit": 0.61,
+      "K_TunicPanels": 3.56
+    },
+    "Jump_Start_Armature.001": {
+      "K_Cape": 4.7,
+      "K_Hood": 9.62,
+      "K_Mantle": 4.36,
+      "K_Outfit": 0.96,
+      "K_TunicPanels": 14.08
+    },
+    "PickUp_Table_Armature.001": {
+      "K_Cape": 3.87,
+      "K_Hood": 8.85,
+      "K_Mantle": 3.33,
+      "K_Outfit": 0.79,
+      "K_TunicPanels": 2.91
+    },
+    "Pistol_Aim_Down_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 8.74,
+      "K_Mantle": 4.07,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 5.02
+    },
+    "Pistol_Aim_Neutral_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 7.86,
+      "K_Mantle": 3.15,
+      "K_Outfit": 0.96,
+      "K_TunicPanels": 2.59
+    },
+    "Pistol_Aim_Up_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 10.66,
+      "K_Mantle": 2.64,
+      "K_Outfit": 0.7,
+      "K_TunicPanels": 0.81
+    },
+    "Pistol_Idle_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 8.52,
+      "K_Mantle": 3.21,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 2.75
+    },
+    "Pistol_Reload_Armature.001": {
+      "K_Cape": 2.49,
+      "K_Hood": 9.56,
+      "K_Mantle": 4.53,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 2.75
+    },
+    "Pistol_Shoot_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 8.08,
+      "K_Mantle": 3.56,
+      "K_Outfit": 1.31,
+      "K_TunicPanels": 2.59
+    },
+    "Punch_Cross_Armature.001": {
+      "K_Cape": 2.07,
+      "K_Hood": 10.27,
+      "K_Mantle": 4.24,
+      "K_Outfit": 0.96,
+      "K_TunicPanels": 4.05
+    },
+    "Punch_Jab_Armature.001": {
+      "K_Cape": 2.28,
+      "K_Hood": 10.88,
+      "K_Mantle": 5.79,
+      "K_Outfit": 0.79,
+      "K_TunicPanels": 4.05
+    },
+    "Push_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 10.93,
+      "K_Mantle": 3.44,
+      "K_Outfit": 1.31,
+      "K_TunicPanels": 33.01
+    },
+    "Roll_Armature.001": {
+      "K_Cape": 2.42,
+      "K_Hood": 10.0,
+      "K_Mantle": 4.82,
+      "K_Outfit": 1.58,
+      "K_TunicPanels": 27.83
+    },
+    "Roll_RM_Armature.001": {
+      "K_Cape": 2.42,
+      "K_Hood": 10.0,
+      "K_Mantle": 4.82,
+      "K_Outfit": 1.58,
+      "K_TunicPanels": 27.83
+    },
+    "Sitting_Enter_Armature.001": {
+      "K_Cape": 2.0,
+      "K_Hood": 8.24,
+      "K_Mantle": 2.47,
+      "K_Outfit": 1.23,
+      "K_TunicPanels": 28.96
+    },
+    "Sitting_Exit_Armature.001": {
+      "K_Cape": 1.59,
+      "K_Hood": 9.78,
+      "K_Mantle": 3.73,
+      "K_Outfit": 1.66,
+      "K_TunicPanels": 30.1
+    },
+    "Sitting_Idle_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 7.86,
+      "K_Mantle": 1.61,
+      "K_Outfit": 1.23,
+      "K_TunicPanels": 27.99
+    },
+    "Sitting_Talking_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 10.22,
+      "K_Mantle": 4.07,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 28.48
+    },
+    "Spell_Simple_Enter_Armature.001": {
+      "K_Cape": 3.8,
+      "K_Hood": 9.29,
+      "K_Mantle": 4.13,
+      "K_Outfit": 0.7,
+      "K_TunicPanels": 2.75
+    },
+    "Spell_Simple_Exit_Armature.001": {
+      "K_Cape": 3.8,
+      "K_Hood": 9.23,
+      "K_Mantle": 4.24,
+      "K_Outfit": 0.7,
+      "K_TunicPanels": 2.75
+    },
+    "Spell_Simple_Idle_Loop_Armature.001": {
+      "K_Cape": 3.66,
+      "K_Hood": 9.34,
+      "K_Mantle": 2.98,
+      "K_Outfit": 0.61,
+      "K_TunicPanels": 2.75
+    },
+    "Spell_Simple_Shoot_Armature.001": {
+      "K_Cape": 3.45,
+      "K_Hood": 9.29,
+      "K_Mantle": 2.92,
+      "K_Outfit": 0.61,
+      "K_TunicPanels": 2.43
+    },
+    "Sprint_Loop_Armature.001": {
+      "K_Cape": 2.56,
+      "K_Hood": 9.67,
+      "K_Mantle": 2.87,
+      "K_Outfit": 1.31,
+      "K_TunicPanels": 37.22
+    },
+    "Swim_Fwd_Loop_Armature.001": {
+      "K_Cape": 0.0,
+      "K_Hood": 12.03,
+      "K_Mantle": 4.13,
+      "K_Outfit": 2.01,
+      "K_TunicPanels": 21.04
+    },
+    "Swim_Idle_Loop_Armature.001": {
+      "K_Cape": 0.07,
+      "K_Hood": 9.56,
+      "K_Mantle": 5.96,
+      "K_Outfit": 0.44,
+      "K_TunicPanels": 2.27
+    },
+    "Sword_Attack_Armature.001": {
+      "K_Cape": 2.62,
+      "K_Hood": 9.51,
+      "K_Mantle": 5.68,
+      "K_Outfit": 0.88,
+      "K_TunicPanels": 14.4
+    },
+    "Sword_Attack_RM_Armature.001": {
+      "K_Cape": 2.62,
+      "K_Hood": 9.51,
+      "K_Mantle": 5.68,
+      "K_Outfit": 0.88,
+      "K_TunicPanels": 14.4
+    },
+    "Sword_Idle_Armature.001": {
+      "K_Cape": 2.69,
+      "K_Hood": 8.96,
+      "K_Mantle": 3.04,
+      "K_Outfit": 0.53,
+      "K_TunicPanels": 4.21
+    },
+    "Walk_Formal_Loop_Armature.001": {
+      "K_Cape": 2.97,
+      "K_Hood": 7.75,
+      "K_Mantle": 2.75,
+      "K_Outfit": 1.05,
+      "K_TunicPanels": 12.62
+    },
+    "Walk_Loop_Armature.001": {
+      "K_Cape": 2.42,
+      "K_Hood": 8.3,
+      "K_Mantle": 2.47,
+      "K_Outfit": 1.14,
+      "K_TunicPanels": 10.68
+    }
+  },
+  "clipping_sample_counts": {
+    "A_TPose_Armature.001": 12,
+    "Crouch_Fwd_Loop_Armature.001": 12,
+    "Crouch_Idle_Loop_Armature.001": 12,
+    "Dance_Loop_Armature.001": 12,
+    "Death01_Armature.001": 12,
+    "Driving_Loop_Armature.001": 12,
+    "Fixing_Kneeling_Armature.001": 12,
+    "Hit_Chest_Armature.001": 9,
+    "Hit_Head_Armature.001": 11,
+    "Idle_Loop_Armature.001": 12,
+    "Idle_Talking_Loop_Armature.001": 12,
+    "Idle_Torch_Loop_Armature.001": 12,
+    "Interact_Armature.001": 12,
+    "Jog_Fwd_Loop_Armature.001": 12,
+    "Jump_Land_Armature.001": 12,
+    "Jump_Loop_Armature.001": 12,
+    "Jump_Start_Armature.001": 12,
+    "PickUp_Table_Armature.001": 12,
+    "Pistol_Aim_Down_Armature.001": 5,
+    "Pistol_Aim_Neutral_Armature.001": 5,
+    "Pistol_Aim_Up_Armature.001": 5,
+    "Pistol_Idle_Loop_Armature.001": 12,
+    "Pistol_Reload_Armature.001": 12,
+    "Pistol_Shoot_Armature.001": 12,
+    "Punch_Cross_Armature.001": 12,
+    "Punch_Jab_Armature.001": 12,
+    "Push_Loop_Armature.001": 12,
+    "Roll_Armature.001": 12,
+    "Roll_RM_Armature.001": 12,
+    "Sitting_Enter_Armature.001": 12,
+    "Sitting_Exit_Armature.001": 12,
+    "Sitting_Idle_Loop_Armature.001": 12,
+    "Sitting_Talking_Loop_Armature.001": 12,
+    "Spell_Simple_Enter_Armature.001": 12,
+    "Spell_Simple_Exit_Armature.001": 11,
+    "Spell_Simple_Idle_Loop_Armature.001": 12,
+    "Spell_Simple_Shoot_Armature.001": 12,
+    "Sprint_Loop_Armature.001": 12,
+    "Swim_Fwd_Loop_Armature.001": 12,
+    "Swim_Idle_Loop_Armature.001": 12,
+    "Sword_Attack_Armature.001": 12,
+    "Sword_Attack_RM_Armature.001": 12,
+    "Sword_Idle_Armature.001": 12,
+    "Walk_Formal_Loop_Armature.001": 12,
+    "Walk_Loop_Armature.001": 12
+  },
+  "clipping_sample_frames": {
+    "A_TPose_Armature.001": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50,
+      56,
+      61
+    ],
+    "Crouch_Fwd_Loop_Armature.001": [
+      1,
+      5,
+      10,
+      14,
+      18,
+      23,
+      27,
+      32,
+      36,
+      40,
+      45,
+      49
+    ],
+    "Crouch_Idle_Loop_Armature.001": [
+      1,
+      7,
+      14,
+      20,
+      26,
+      33,
+      39,
+      46,
+      52,
+      58,
+      65,
+      71
+    ],
+    "Dance_Loop_Armature.001": [
+      1,
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      21,
+      23,
+      25
+    ],
+    "Death01_Armature.001": [
+      1,
+      6,
+      11,
+      17,
+      22,
+      27,
+      32,
+      37,
+      42,
+      48,
+      53,
+      58
+    ],
+    "Driving_Loop_Armature.001": [
+      1,
+      5,
+      8,
+      12,
+      16,
+      19,
+      23,
+      26,
+      30,
+      34,
+      37,
+      41
+    ],
+    "Fixing_Kneeling_Armature.001": [
+      1,
+      12,
+      24,
+      35,
+      46,
+      57,
+      69,
+      80,
+      91,
+      102,
+      114,
+      125
+    ],
+    "Hit_Chest_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "Hit_Head_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "Idle_Loop_Armature.001": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50,
+      56,
+      61
+    ],
+    "Idle_Talking_Loop_Armature.001": [
+      1,
+      7,
+      14,
+      20,
+      26,
+      33,
+      39,
+      46,
+      52,
+      58,
+      65,
+      71
+    ],
+    "Idle_Torch_Loop_Armature.001": [
+      1,
+      4,
+      6,
+      9,
+      12,
+      15,
+      17,
+      20,
+      23,
+      26,
+      28,
+      31
+    ],
+    "Interact_Armature.001": [
+      1,
+      5,
+      10,
+      14,
+      18,
+      23,
+      27,
+      32,
+      36,
+      40,
+      45,
+      49
+    ],
+    "Jog_Fwd_Loop_Armature.001": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "Jump_Land_Armature.001": [
+      1,
+      4,
+      6,
+      9,
+      12,
+      15,
+      17,
+      20,
+      23,
+      26,
+      28,
+      31
+    ],
+    "Jump_Loop_Armature.001": [
+      1,
+      6,
+      12,
+      17,
+      23,
+      28,
+      34,
+      39,
+      45,
+      50,
+      56,
+      61
+    ],
+    "Jump_Start_Armature.001": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33
+    ],
+    "PickUp_Table_Armature.001": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "Pistol_Aim_Down_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "Pistol_Aim_Neutral_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "Pistol_Aim_Up_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "Pistol_Idle_Loop_Armature.001": [
+      1,
+      5,
+      8,
+      12,
+      16,
+      19,
+      23,
+      26,
+      30,
+      34,
+      37,
+      41
+    ],
+    "Pistol_Reload_Armature.001": [
+      1,
+      5,
+      8,
+      12,
+      16,
+      19,
+      23,
+      26,
+      30,
+      34,
+      37,
+      41
+    ],
+    "Pistol_Shoot_Armature.001": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16
+    ],
+    "Punch_Cross_Armature.001": [
+      1,
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      21,
+      23,
+      25
+    ],
+    "Punch_Jab_Armature.001": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "Push_Loop_Armature.001": [
+      1,
+      7,
+      13,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      53,
+      59,
+      65
+    ],
+    "Roll_Armature.001": [
+      1,
+      4,
+      7,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      30,
+      33,
+      36
+    ],
+    "Roll_RM_Armature.001": [
+      1,
+      4,
+      7,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      30,
+      33,
+      36
+    ],
+    "Sitting_Enter_Armature.001": [
+      1,
+      4,
+      7,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      26,
+      29,
+      32
+    ],
+    "Sitting_Exit_Armature.001": [
+      1,
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      21,
+      23,
+      25
+    ],
+    "Sitting_Idle_Loop_Armature.001": [
+      1,
+      5,
+      8,
+      12,
+      16,
+      19,
+      23,
+      26,
+      30,
+      34,
+      37,
+      41
+    ],
+    "Sitting_Talking_Loop_Armature.001": [
+      1,
+      7,
+      14,
+      20,
+      26,
+      33,
+      39,
+      46,
+      52,
+      58,
+      65,
+      71
+    ],
+    "Spell_Simple_Enter_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "Spell_Simple_Exit_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "Spell_Simple_Idle_Loop_Armature.001": [
+      1,
+      6,
+      10,
+      15,
+      19,
+      24,
+      28,
+      33,
+      37,
+      42,
+      46,
+      51
+    ],
+    "Spell_Simple_Shoot_Armature.001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "Sprint_Loop_Armature.001": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      16,
+      17
+    ],
+    "Swim_Fwd_Loop_Armature.001": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33
+    ],
+    "Swim_Idle_Loop_Armature.001": [
+      1,
+      8,
+      16,
+      23,
+      30,
+      37,
+      45,
+      52,
+      59,
+      66,
+      74,
+      81
+    ],
+    "Sword_Attack_Armature.001": [
+      1,
+      4,
+      8,
+      11,
+      14,
+      17,
+      21,
+      24,
+      27,
+      30,
+      34,
+      37
+    ],
+    "Sword_Attack_RM_Armature.001": [
+      1,
+      4,
+      8,
+      11,
+      14,
+      17,
+      21,
+      24,
+      27,
+      30,
+      34,
+      37
+    ],
+    "Sword_Idle_Armature.001": [
+      1,
+      5,
+      8,
+      12,
+      16,
+      19,
+      23,
+      26,
+      30,
+      34,
+      37,
+      41
+    ],
+    "Walk_Formal_Loop_Armature.001": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33
+    ],
+    "Walk_Loop_Armature.001": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33
+    ]
+  },
+  "clipping_worst_frames": {
+    "A_TPose_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 1,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Crouch_Fwd_Loop_Armature.001": {
+      "K_Cape": 32,
+      "K_Hood": 18,
+      "K_Mantle": 23,
+      "K_Outfit": 5,
+      "K_TunicPanels": 10
+    },
+    "Crouch_Idle_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 14,
+      "K_Outfit": 20,
+      "K_TunicPanels": 14
+    },
+    "Dance_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 23,
+      "K_Mantle": 18,
+      "K_Outfit": 12,
+      "K_TunicPanels": 3
+    },
+    "Death01_Armature.001": {
+      "K_Cape": 6,
+      "K_Hood": 22,
+      "K_Mantle": 27,
+      "K_Outfit": 22,
+      "K_TunicPanels": 22
+    },
+    "Driving_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 5,
+      "K_Mantle": 12,
+      "K_Outfit": 12,
+      "K_TunicPanels": 1
+    },
+    "Fixing_Kneeling_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 69,
+      "K_Mantle": 80,
+      "K_Outfit": 12,
+      "K_TunicPanels": 12
+    },
+    "Hit_Chest_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 4,
+      "K_Mantle": 1,
+      "K_Outfit": 4,
+      "K_TunicPanels": 4
+    },
+    "Hit_Head_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 6,
+      "K_Mantle": 1,
+      "K_Outfit": 4,
+      "K_TunicPanels": 1
+    },
+    "Idle_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 12,
+      "K_Mantle": 1,
+      "K_Outfit": 12,
+      "K_TunicPanels": 1
+    },
+    "Idle_Talking_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 65,
+      "K_Mantle": 52,
+      "K_Outfit": 14,
+      "K_TunicPanels": 1
+    },
+    "Idle_Torch_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 20,
+      "K_Mantle": 1,
+      "K_Outfit": 12,
+      "K_TunicPanels": 1
+    },
+    "Interact_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 10,
+      "K_Mantle": 27,
+      "K_Outfit": 36,
+      "K_TunicPanels": 1
+    },
+    "Jog_Fwd_Loop_Armature.001": {
+      "K_Cape": 17,
+      "K_Hood": 5,
+      "K_Mantle": 11,
+      "K_Outfit": 5,
+      "K_TunicPanels": 9
+    },
+    "Jump_Land_Armature.001": {
+      "K_Cape": 31,
+      "K_Hood": 4,
+      "K_Mantle": 4,
+      "K_Outfit": 12,
+      "K_TunicPanels": 9
+    },
+    "Jump_Loop_Armature.001": {
+      "K_Cape": 12,
+      "K_Hood": 6,
+      "K_Mantle": 34,
+      "K_Outfit": 12,
+      "K_TunicPanels": 6
+    },
+    "Jump_Start_Armature.001": {
+      "K_Cape": 4,
+      "K_Hood": 7,
+      "K_Mantle": 10,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "PickUp_Table_Armature.001": {
+      "K_Cape": 16,
+      "K_Hood": 10,
+      "K_Mantle": 10,
+      "K_Outfit": 14,
+      "K_TunicPanels": 19
+    },
+    "Pistol_Aim_Down_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 1,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Pistol_Aim_Neutral_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 1,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Pistol_Aim_Up_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 1,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Pistol_Idle_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 12,
+      "K_Mantle": 5,
+      "K_Outfit": 8,
+      "K_TunicPanels": 12
+    },
+    "Pistol_Reload_Armature.001": {
+      "K_Cape": 12,
+      "K_Hood": 8,
+      "K_Mantle": 12,
+      "K_Outfit": 16,
+      "K_TunicPanels": 8
+    },
+    "Pistol_Shoot_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 2,
+      "K_Mantle": 2,
+      "K_Outfit": 8,
+      "K_TunicPanels": 1
+    },
+    "Punch_Cross_Armature.001": {
+      "K_Cape": 16,
+      "K_Hood": 21,
+      "K_Mantle": 1,
+      "K_Outfit": 3,
+      "K_TunicPanels": 1
+    },
+    "Punch_Jab_Armature.001": {
+      "K_Cape": 12,
+      "K_Hood": 12,
+      "K_Mantle": 14,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Push_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 18,
+      "K_Mantle": 24,
+      "K_Outfit": 36,
+      "K_TunicPanels": 53
+    },
+    "Roll_Armature.001": {
+      "K_Cape": 30,
+      "K_Hood": 7,
+      "K_Mantle": 14,
+      "K_Outfit": 20,
+      "K_TunicPanels": 14
+    },
+    "Roll_RM_Armature.001": {
+      "K_Cape": 30,
+      "K_Hood": 7,
+      "K_Mantle": 14,
+      "K_Outfit": 20,
+      "K_TunicPanels": 14
+    },
+    "Sitting_Enter_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 9,
+      "K_Mantle": 1,
+      "K_Outfit": 24,
+      "K_TunicPanels": 24
+    },
+    "Sitting_Exit_Armature.001": {
+      "K_Cape": 25,
+      "K_Hood": 8,
+      "K_Mantle": 10,
+      "K_Outfit": 5,
+      "K_TunicPanels": 10
+    },
+    "Sitting_Idle_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 37,
+      "K_Mantle": 23,
+      "K_Outfit": 5,
+      "K_TunicPanels": 19
+    },
+    "Sitting_Talking_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 65,
+      "K_Mantle": 39,
+      "K_Outfit": 7,
+      "K_TunicPanels": 1
+    },
+    "Spell_Simple_Enter_Armature.001": {
+      "K_Cape": 4,
+      "K_Hood": 6,
+      "K_Mantle": 8,
+      "K_Outfit": 4,
+      "K_TunicPanels": 8
+    },
+    "Spell_Simple_Exit_Armature.001": {
+      "K_Cape": 9,
+      "K_Hood": 8,
+      "K_Mantle": 6,
+      "K_Outfit": 9,
+      "K_TunicPanels": 1
+    },
+    "Spell_Simple_Idle_Loop_Armature.001": {
+      "K_Cape": 46,
+      "K_Hood": 15,
+      "K_Mantle": 37,
+      "K_Outfit": 10,
+      "K_TunicPanels": 1
+    },
+    "Spell_Simple_Shoot_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 10,
+      "K_Mantle": 9,
+      "K_Outfit": 1,
+      "K_TunicPanels": 3
+    },
+    "Sprint_Loop_Armature.001": {
+      "K_Cape": 14,
+      "K_Hood": 10,
+      "K_Mantle": 8,
+      "K_Outfit": 11,
+      "K_TunicPanels": 11
+    },
+    "Swim_Fwd_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 13,
+      "K_Mantle": 21,
+      "K_Outfit": 27,
+      "K_TunicPanels": 24
+    },
+    "Swim_Idle_Loop_Armature.001": {
+      "K_Cape": 37,
+      "K_Hood": 52,
+      "K_Mantle": 16,
+      "K_Outfit": 8,
+      "K_TunicPanels": 1
+    },
+    "Sword_Attack_Armature.001": {
+      "K_Cape": 37,
+      "K_Hood": 4,
+      "K_Mantle": 4,
+      "K_Outfit": 14,
+      "K_TunicPanels": 11
+    },
+    "Sword_Attack_RM_Armature.001": {
+      "K_Cape": 37,
+      "K_Hood": 4,
+      "K_Mantle": 4,
+      "K_Outfit": 14,
+      "K_TunicPanels": 11
+    },
+    "Sword_Idle_Armature.001": {
+      "K_Cape": 16,
+      "K_Hood": 41,
+      "K_Mantle": 12,
+      "K_Outfit": 1,
+      "K_TunicPanels": 1
+    },
+    "Walk_Formal_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 24,
+      "K_Mantle": 13,
+      "K_Outfit": 10,
+      "K_TunicPanels": 13
+    },
+    "Walk_Loop_Armature.001": {
+      "K_Cape": 1,
+      "K_Hood": 1,
+      "K_Mantle": 21,
+      "K_Outfit": 18,
+      "K_TunicPanels": 13
+    }
+  },
+  "clipping_tolerance_m": 0.003,
+  "clipping_max_nearest_distance_m": 0.12,
+  "clipping_worst_clip_pct": {
+    "K_Cape": 4.7,
+    "K_Hood": 12.03,
+    "K_Mantle": 6.59,
+    "K_Outfit": 2.01,
+    "K_TunicPanels": 37.22
+  },
+  "clipping_clips_over_2pct": [
+    "A_TPose_Armature.001:K_Hood=9.73",
+    "A_TPose_Armature.001:K_Mantle=3.38",
+    "Crouch_Fwd_Loop_Armature.001:K_Hood=10.22",
+    "Crouch_Fwd_Loop_Armature.001:K_Mantle=5.62",
+    "Crouch_Fwd_Loop_Armature.001:K_TunicPanels=32.04",
+    "Crouch_Idle_Loop_Armature.001:K_Hood=9.95",
+    "Crouch_Idle_Loop_Armature.001:K_Mantle=3.27",
+    "Crouch_Idle_Loop_Armature.001:K_TunicPanels=29.61",
+    "Dance_Loop_Armature.001:K_Cape=2.28",
+    "Dance_Loop_Armature.001:K_Hood=8.13",
+    "Dance_Loop_Armature.001:K_Mantle=2.29",
+    "Dance_Loop_Armature.001:K_TunicPanels=2.27",
+    "Death01_Armature.001:K_Cape=4.28",
+    "Death01_Armature.001:K_Hood=9.62",
+    "Death01_Armature.001:K_Mantle=4.01",
+    "Death01_Armature.001:K_TunicPanels=20.71",
+    "Driving_Loop_Armature.001:K_Hood=7.75",
+    "Driving_Loop_Armature.001:K_Mantle=2.12",
+    "Driving_Loop_Armature.001:K_TunicPanels=29.45",
+    "Fixing_Kneeling_Armature.001:K_Hood=9.95",
+    "Fixing_Kneeling_Armature.001:K_Mantle=2.92",
+    "Fixing_Kneeling_Armature.001:K_TunicPanels=12.78",
+    "Hit_Chest_Armature.001:K_Cape=4.49",
+    "Hit_Chest_Armature.001:K_Hood=8.08",
+    "Hit_Chest_Armature.001:K_Mantle=2.81",
+    "Hit_Chest_Armature.001:K_TunicPanels=2.43",
+    "Hit_Head_Armature.001:K_Cape=3.11",
+    "Hit_Head_Armature.001:K_Hood=8.02",
+    "Hit_Head_Armature.001:K_Mantle=2.69",
+    "Hit_Head_Armature.001:K_TunicPanels=2.43",
+    "Idle_Loop_Armature.001:K_Cape=3.04",
+    "Idle_Loop_Armature.001:K_Hood=8.19",
+    "Idle_Loop_Armature.001:K_Mantle=2.69",
+    "Idle_Loop_Armature.001:K_TunicPanels=2.43",
+    "Idle_Talking_Loop_Armature.001:K_Hood=9.23",
+    "Idle_Talking_Loop_Armature.001:K_Mantle=3.73",
+    "Idle_Talking_Loop_Armature.001:K_TunicPanels=2.43",
+    "Idle_Torch_Loop_Armature.001:K_Cape=3.04",
+    "Idle_Torch_Loop_Armature.001:K_Hood=8.96",
+    "Idle_Torch_Loop_Armature.001:K_Mantle=3.61",
+    "Idle_Torch_Loop_Armature.001:K_TunicPanels=2.43",
+    "Interact_Armature.001:K_Cape=3.25",
+    "Interact_Armature.001:K_Hood=7.97",
+    "Interact_Armature.001:K_Mantle=3.21",
+    "Interact_Armature.001:K_TunicPanels=2.43",
+    "Jog_Fwd_Loop_Armature.001:K_Cape=3.59",
+    "Jog_Fwd_Loop_Armature.001:K_Hood=9.01",
+    "Jog_Fwd_Loop_Armature.001:K_Mantle=3.04",
+    "Jog_Fwd_Loop_Armature.001:K_TunicPanels=21.68",
+    "Jump_Land_Armature.001:K_Cape=2.9",
+    "Jump_Land_Armature.001:K_Hood=9.84",
+    "Jump_Land_Armature.001:K_Mantle=6.59",
+    "Jump_Land_Armature.001:K_TunicPanels=24.76",
+    "Jump_Loop_Armature.001:K_Cape=2.56",
+    "Jump_Loop_Armature.001:K_Hood=9.29",
+    "Jump_Loop_Armature.001:K_Mantle=4.24",
+    "Jump_Loop_Armature.001:K_TunicPanels=3.56",
+    "Jump_Start_Armature.001:K_Cape=4.7",
+    "Jump_Start_Armature.001:K_Hood=9.62",
+    "Jump_Start_Armature.001:K_Mantle=4.36",
+    "Jump_Start_Armature.001:K_TunicPanels=14.08",
+    "PickUp_Table_Armature.001:K_Cape=3.87",
+    "PickUp_Table_Armature.001:K_Hood=8.85",
+    "PickUp_Table_Armature.001:K_Mantle=3.33",
+    "PickUp_Table_Armature.001:K_TunicPanels=2.91",
+    "Pistol_Aim_Down_Armature.001:K_Hood=8.74",
+    "Pistol_Aim_Down_Armature.001:K_Mantle=4.07",
+    "Pistol_Aim_Down_Armature.001:K_TunicPanels=5.02",
+    "Pistol_Aim_Neutral_Armature.001:K_Hood=7.86",
+    "Pistol_Aim_Neutral_Armature.001:K_Mantle=3.15",
+    "Pistol_Aim_Neutral_Armature.001:K_TunicPanels=2.59",
+    "Pistol_Aim_Up_Armature.001:K_Hood=10.66",
+    "Pistol_Aim_Up_Armature.001:K_Mantle=2.64",
+    "Pistol_Idle_Loop_Armature.001:K_Hood=8.52",
+    "Pistol_Idle_Loop_Armature.001:K_Mantle=3.21",
+    "Pistol_Idle_Loop_Armature.001:K_TunicPanels=2.75",
+    "Pistol_Reload_Armature.001:K_Cape=2.49",
+    "Pistol_Reload_Armature.001:K_Hood=9.56",
+    "Pistol_Reload_Armature.001:K_Mantle=4.53",
+    "Pistol_Reload_Armature.001:K_TunicPanels=2.75",
+    "Pistol_Shoot_Armature.001:K_Hood=8.08",
+    "Pistol_Shoot_Armature.001:K_Mantle=3.56",
+    "Pistol_Shoot_Armature.001:K_TunicPanels=2.59",
+    "Punch_Cross_Armature.001:K_Cape=2.07",
+    "Punch_Cross_Armature.001:K_Hood=10.27",
+    "Punch_Cross_Armature.001:K_Mantle=4.24",
+    "Punch_Cross_Armature.001:K_TunicPanels=4.05",
+    "Punch_Jab_Armature.001:K_Cape=2.28",
+    "Punch_Jab_Armature.001:K_Hood=10.88",
+    "Punch_Jab_Armature.001:K_Mantle=5.79",
+    "Punch_Jab_Armature.001:K_TunicPanels=4.05",
+    "Push_Loop_Armature.001:K_Hood=10.93",
+    "Push_Loop_Armature.001:K_Mantle=3.44",
+    "Push_Loop_Armature.001:K_TunicPanels=33.01",
+    "Roll_Armature.001:K_Cape=2.42",
+    "Roll_Armature.001:K_Hood=10.0",
+    "Roll_Armature.001:K_Mantle=4.82",
+    "Roll_Armature.001:K_TunicPanels=27.83",
+    "Roll_RM_Armature.001:K_Cape=2.42",
+    "Roll_RM_Armature.001:K_Hood=10.0",
+    "Roll_RM_Armature.001:K_Mantle=4.82",
+    "Roll_RM_Armature.001:K_TunicPanels=27.83",
+    "Sitting_Enter_Armature.001:K_Hood=8.24",
+    "Sitting_Enter_Armature.001:K_Mantle=2.47",
+    "Sitting_Enter_Armature.001:K_TunicPanels=28.96",
+    "Sitting_Exit_Armature.001:K_Hood=9.78",
+    "Sitting_Exit_Armature.001:K_Mantle=3.73",
+    "Sitting_Exit_Armature.001:K_TunicPanels=30.1",
+    "Sitting_Idle_Loop_Armature.001:K_Hood=7.86",
+    "Sitting_Idle_Loop_Armature.001:K_TunicPanels=27.99",
+    "Sitting_Talking_Loop_Armature.001:K_Hood=10.22",
+    "Sitting_Talking_Loop_Armature.001:K_Mantle=4.07",
+    "Sitting_Talking_Loop_Armature.001:K_TunicPanels=28.48",
+    "Spell_Simple_Enter_Armature.001:K_Cape=3.8",
+    "Spell_Simple_Enter_Armature.001:K_Hood=9.29",
+    "Spell_Simple_Enter_Armature.001:K_Mantle=4.13",
+    "Spell_Simple_Enter_Armature.001:K_TunicPanels=2.75",
+    "Spell_Simple_Exit_Armature.001:K_Cape=3.8",
+    "Spell_Simple_Exit_Armature.001:K_Hood=9.23",
+    "Spell_Simple_Exit_Armature.001:K_Mantle=4.24",
+    "Spell_Simple_Exit_Armature.001:K_TunicPanels=2.75",
+    "Spell_Simple_Idle_Loop_Armature.001:K_Cape=3.66",
+    "Spell_Simple_Idle_Loop_Armature.001:K_Hood=9.34",
+    "Spell_Simple_Idle_Loop_Armature.001:K_Mantle=2.98",
+    "Spell_Simple_Idle_Loop_Armature.001:K_TunicPanels=2.75",
+    "Spell_Simple_Shoot_Armature.001:K_Cape=3.45",
+    "Spell_Simple_Shoot_Armature.001:K_Hood=9.29",
+    "Spell_Simple_Shoot_Armature.001:K_Mantle=2.92",
+    "Spell_Simple_Shoot_Armature.001:K_TunicPanels=2.43",
+    "Sprint_Loop_Armature.001:K_Cape=2.56",
+    "Sprint_Loop_Armature.001:K_Hood=9.67",
+    "Sprint_Loop_Armature.001:K_Mantle=2.87",
+    "Sprint_Loop_Armature.001:K_TunicPanels=37.22",
+    "Swim_Fwd_Loop_Armature.001:K_Hood=12.03",
+    "Swim_Fwd_Loop_Armature.001:K_Mantle=4.13",
+    "Swim_Fwd_Loop_Armature.001:K_Outfit=2.01",
+    "Swim_Fwd_Loop_Armature.001:K_TunicPanels=21.04",
+    "Swim_Idle_Loop_Armature.001:K_Hood=9.56",
+    "Swim_Idle_Loop_Armature.001:K_Mantle=5.96",
+    "Swim_Idle_Loop_Armature.001:K_TunicPanels=2.27",
+    "Sword_Attack_Armature.001:K_Cape=2.62",
+    "Sword_Attack_Armature.001:K_Hood=9.51",
+    "Sword_Attack_Armature.001:K_Mantle=5.68",
+    "Sword_Attack_Armature.001:K_TunicPanels=14.4",
+    "Sword_Attack_RM_Armature.001:K_Cape=2.62",
+    "Sword_Attack_RM_Armature.001:K_Hood=9.51",
+    "Sword_Attack_RM_Armature.001:K_Mantle=5.68",
+    "Sword_Attack_RM_Armature.001:K_TunicPanels=14.4",
+    "Sword_Idle_Armature.001:K_Cape=2.69",
+    "Sword_Idle_Armature.001:K_Hood=8.96",
+    "Sword_Idle_Armature.001:K_Mantle=3.04",
+    "Sword_Idle_Armature.001:K_TunicPanels=4.21",
+    "Walk_Formal_Loop_Armature.001:K_Cape=2.97",
+    "Walk_Formal_Loop_Armature.001:K_Hood=7.75",
+    "Walk_Formal_Loop_Armature.001:K_Mantle=2.75",
+    "Walk_Formal_Loop_Armature.001:K_TunicPanels=12.62",
+    "Walk_Loop_Armature.001:K_Cape=2.42",
+    "Walk_Loop_Armature.001:K_Hood=8.3",
+    "Walk_Loop_Armature.001:K_Mantle=2.47",
+    "Walk_Loop_Armature.001:K_TunicPanels=10.68"
+  ]
+}

@@ -1,67 +1,111 @@
 # Kagari Goal Model V1 — implementation report
 
-Branch `feat/kagari-goal-model-v1`. Blender 5.3.1, Godot 4.7.2, RTX A1000 Laptop (4 GB). Mesh/rig base: Quaternius Superhero Female + UAL1 Standard (CC0, copied read-only from `ash-requiem` into `input/poc01/`; the game repo was not touched).
+Branch `feat/kagari-goal-model-v1` · 2026-12-13 UTC
 
-## Status summary
+The technical candidate gate passed. Godot imported and rendered the same exported GLB in the scratch project. Owner visual approval and ASH gameplay integration remain open.
 
-| Item | Result |
-|---|---|
-| Improved editable model (.blend) | PASS: `output/kagari_goal_v1/kagari_goal_v1.blend` (gitignored, rebuild with `run_all.ps1`) |
-| Headless EEVEE renders (9 views) | PASS |
-| Before/after contact sheet | PASS (`kagari_goal_v1_before_after.png`: top = POC-01, bottom = new, same camera/light rig) |
-| GLB export + structure | PASS (`validate_glb.py`: valid, 0 errors, 11.1 MB) |
-| Skeleton vs ORIGINAL Female (65 joints, hierarchy, rest positions) | PASS (0 missing/extra/parent mismatches, worst position error 1.2e-6 m) |
-| Weights: 0 unweighted, <=4 influences | PASS (0 unweighted in every costume object; max 4 in Blender; no `JOINTS_1` in the GLB) |
-| Animation targeting | PASS (45 clips / 8775 channels, 0 bad targets, no target outside original skeleton) |
-| Godot scratch import | PASS: GLB loads at runtime, 45 clips, 11 materials, renders correctly (`output/kagari_goal_v1/godot/*.png`) |
-| Godot performance | 59.3 FPS avg, p95 16.7 ms, but **vsync-capped at 60**: shows no stutter, not a ceiling measurement |
-| Triangle budget | PASS: 29,475 total (preferred ~30k, hard 40k) |
-| Texture sizes | PASS: largest 2048 (inherited Quaternius skin/hair); new textures 256-512 |
-| Texture references after reopening .blend | **FAIL (inherited)**: 3 of 10 images have no data (`T_Eye_Normal`, `T_Hair_2_Normal`, `T_Superhero_Female_Roughness`): they are referenced by the Quaternius glTF but not shipped in ASH's copy. Costume textures (cloth/leather normal, hair) are packed and intact. |
-| Clipping of costume into body during animation | **FAIL for tunic panels, marginal elsewhere** (see below) |
-| Visual match to the goal board | **PARTIAL** (see "Remaining differences") |
-| `git pull --ff-only origin main` / `git push` | **BLOCKED**: `Permission denied (publickey)` for `git@github.com:rua-den/ash-asset-lab.git`. Remote/credentials were not altered. |
-| V2 package `Kagari_Visual_V2_Assets.zip` | **BLOCKED**: not found on disk; rebuilt on the POC-01/Female base |
-| Khronos glTF-Validator | **BLOCKED**: new dependency, not approved |
+| Revision or binary | Pinned identifier |
+| --- | --- |
+| Rebuilt Phase 2 baseline | `00ee58139d88e5cb65ce81b9e69033bedd9668f6` |
+| Branch tip at handoff | `b6c15edbcaac4e2c79017c62332ddaa8015ed486` |
+| Validated candidate source | `dad1d42bde148fc82c625962348faca1ec3603bb` |
+| Baseline GLB SHA-256 | `676b77c31bb92dd74842b1a50b85cddf806cfba3bb19074fabe870a3cdc1df68` |
+| Candidate GLB SHA-256 | `51a55d8e3510e544dfb512236558d10313b90186970bcd27e80c377c4ac29ec5` |
 
-## What changed (versus POC-01)
+## Technical validation
 
-POC-01 = flat red helmet-like hood, box cape, gold belt, skin-tight body. V2 is rebuilt from scratch as modular scripts in `scripts/kagari/`:
-hair cap + layered bangs + side locks; hood with face opening, rim, brass piping; two layered mantle capelets with brass clasp; long folded cape with scalloped hem; fitted tunic/trousers shell (real body surface offset) + front/back tunic panels; shingled ivory forearm wraps; fingerless gloves; tall brown leather boots with toe box, heel, soles, two straps and brass buckles; leather belt + aged-brass buckle/rivets; diagonal chest strap, two thigh straps per leg, hip pouch; red stitch seams. 6,156 concealed body faces are removed. Materials are PBR with procedural cloth/leather normal maps (palette locked, leather warm brown per goal board).
+| Check | Local result |
+| --- | --- |
+| Regression suite | 9 of 9 passed. The existing-output runner check, malformed GLB check, invalid texture source check and Phase 2 baseline gate each exited with status 1. |
+| Blender | 4.3.2. Built, reopened, exported, audited and rendered nine 512 × 512 EEVEE views at 16 samples. Build 16.02 s, including 12.22 s for export. |
+| GLB | 30,317 triangles, 11,118,280 bytes, 11 materials, 25 primitives, 1 skin. The independent validator accepted the structure and all embedded texture references. |
+| Skeleton and weights | All 65 original joints and parents preserved. Worst rest-position error 1.2e-06 m. Zero unweighted vertices in the costume audit and zero unweighted exported vertices. Blender audit max 4 influences. |
+| UAL | 45 clips and 8,775 target channels. Zero invalid or foreign targets. All 8,775 corresponding baseline and candidate channels had identical target paths and key counts. The exporter used different interpolation labels on 3,261 channels. Across the union of key times and their midpoints, the maximum translation or scale delta was 8.62e-07 and the maximum rotation delta was 1.85e-06 rad. The clip durations matched. |
+| Textures | All 6 images reopened packed and readable. The GLB contains 6 embedded images, up to 2048 × 2048. Godot resolved the skin, eye and hair albedo and the expected skin, cloth and leather normals. |
+| Tunic | 4.91% worst of 45 clips at the standard sampling density. The limit is 5% at a 3 mm tolerance. |
 
-Costume triangles 21,459 (+ 8,016 body/eyes/brows) = 29,475.
+The tunic uses four body-referenced flaps with separate front and back contours. The cloth and trim share skinning anchors, and the front hem opens around the hip crease. The boot strap edges follow cross-sections of the final decimated boot shell. The hood rim and piping follow the opening through its apex and close the visible gap above the bangs. The cloth normal uses a shallower, continuous weave and the tunic and boot trim have UVs.
 
-## Metrics
+The Quaternius inputs retain their CC0 provenance. The build uses fixed skin roughness and metallic values, geometric normals for the missing eye and brow maps, and packs the remaining textures. Blender reports the three absent source files while importing the unchanged upstream glTF. The reopened candidate and exported GLB contain no unresolved image references. [Asset sources](../docs/ASSET_SOURCES.md)
 
-Build 30.9 s total (GLB export 22.3 s, UAL attach 5.1 s, all costume steps < 0.2 s each); renders 0.4-1.8 s per view. 12 glTF materials, 6 textures in the GLB (2x2048, 2x512, 256x256, 256x512). Skeleton hash unchanged in Blender (`6e53bebe...`).
+## Matched clipping audit
 
-## Clipping audit (`kagari_goal_audit.py`)
+`00ee581` was rebuilt in a separate worktree. I audited the baseline, handoff and candidate with up to 12 unique integer frames per clip. The rebuilt baseline and candidate have identical frame lists across all 45 clips (514 clip/frame pairs each). Cells show the measured peak and its scene frame for each revision.
 
-Share of vertices inside the body (6 samples per clip, 45 clips, tolerance 3 mm), worst clip:
-Cape 4.5 %, Mantle 6.1 %, Hood 12.0 % (≈9.7 % already in the T-pose: the hood skirt overlaps the shoulder/neck surface by design; hidden under the mantle), Outfit 1.9 %, **Tunic panels up to 32 %** (crouch, sit, roll, run, jog: skirt panels have no cloth sim and pass through the thighs). Idle/sword/walk are 2-14 %. This is a real defect: needs leg-driven panel weights or a split skirt. The cape stays acceptable (< 5 %) but flat-shaded checks in Roll show it trailing correctly.
+| Clip | Rebuilt baseline | Handoff | Candidate |
+| --- | ---: | ---: | ---: |
+| `Idle_Loop` | 2.43% @ 1 | 1.99% @ 1 | 0.58% @ 1 |
+| `Crouch_Idle_Loop` | 29.61% @ 14 | 22.66% @ 33 | 0.82% @ 14 |
+| `Crouch_Fwd_Loop` | 32.04% @ 10 | 23.48% @ 10 | 1.87% @ 10 |
+| `Jog_Fwd_Loop` | 21.68% @ 9 | 8.64% @ 15 | 1.05% @ 23 |
+| `Sprint_Loop` | 37.22% @ 11 | 13.20% @ 11 | 0.70% @ 1 |
+| `Roll` | 27.83% @ 14 | 29.44% @ 14 | 0.93% @ 1 |
+| `Roll_RM` | 27.83% @ 14 | 29.44% @ 14 | 0.93% @ 1 |
+| `Sitting_Enter` | 28.96% @ 24 | 16.94% @ 21 | 4.79% @ 12 |
+| `Sitting_Exit` | 30.10% @ 10 | 28.27% @ 8 | 4.79% @ 18 |
+| `Sitting_Idle_Loop` | 27.99% @ 19 | 13.32% @ 1 | 0.00% @ 1 |
+| `Sword_Attack` | 14.40% @ 11 | 7.01% @ 11 | 0.93% @ 14 |
+| `Swim_Fwd_Loop` | 21.04% @ 24 | 7.59% @ 27 | 4.91% @ 27 |
 
-## Remaining differences vs the goal board
+The candidate's other costume maxima in this audit were cape 4.70%, mantle 6.59%, hood 11.20% and fitted outfit 2.01%. The hood's hidden lower cowl overlaps the neck and shoulder layers. The nearest-normal proxy estimates penetration and can count contact with another limb. I also reviewed the silhouette and visible garment intersections across the Blender and Godot captures.
 
-1. **Face/head**: unchanged Quaternius face (strong brows, no mature anime face, no scar). Largest gap.
-2. **Hair**: thin spiky bob; the goal has full volume with swept bangs and jaw-length locks. Mostly hidden by hood.
-3. Hood and mantle are smooth stylised shells, no worn-velvet detail or fold sculpting; no emblem on cape (the emblem on the board is not canon-locked, intentionally omitted).
-4. Feet: boot toes are still blobby; the boot silhouette is not yet the board's sculpted heel/lace boot.
-5. Tunic is a plain shell: no stitched panelling/knee guards as on the board.
-6. Tunic panels clip in leg-heavy animations; no cloth simulation on the cape.
-7. Skin/eyes unchanged except roughness.
-8. Visible "weave" normal map on cloth is procedural, uniform.
+The supplemental audit evaluated every integer frame in 11 clips (400 clip/frame pairs), including the root-motion roll. The only dense sample above 5% was `Sitting_Enter` at frame 10, which measured 5.14%. That contact remains open.
 
-## Iterations
+| Dense clip | Frames | Peak |
+| --- | ---: | ---: |
+| `Sitting_Enter` | 32 | 5.14% @ 10 |
+| `Swim_Fwd_Loop` | 33 | 4.91% @ 27 |
+| `Sitting_Exit` | 25 | 4.79% @ 18 |
+| `Crouch_Fwd_Loop` | 49 | 2.34% @ 15 |
+| `Roll_RM` | 36 | 1.75% @ 22 |
+| `Roll` | 36 | 1.75% @ 22 |
+| `Crouch_Idle_Loop` | 71 | 1.17% @ 16 |
+| `Jog_Fwd_Loop` | 23 | 1.05% @ 12 |
+| `Sword_Attack` | 37 | 0.93% @ 12 |
+| `Sprint_Loop` | 17 | 0.93% @ 12 |
+| `Sitting_Idle_Loop` | 41 | 0.00% @ 1 |
 
-R1: fabric normal too coarse, hood crown hole, angular panels → fixed. R2: cape hole at back, boots shapeless, hair sparse → fixed partly. R3-R4: cape/panel conflict (folds went inward), hood arch polygonal → outward-only folds, denser rings. R5-R6 (after seeing the goal board): added chest strap, thigh straps, pouch, gloves, taller boots, longer side locks, brass trim; found floating buckles (wrong radius) and flat pink cloth → fixed anchor to ring, darker lighting rig and warm leather.
+![Rebuilt baseline above candidate, front, three-quarter, side, back, attack and roll](kagari_goal_evidence/blender-comparison.png)
+
+![Baseline and candidate hood detail](kagari_goal_evidence/blender-hood.png)
+
+## Godot runtime
+
+Godot 4.7.2 ran with the OpenGL Compatibility renderer on Mesa llvmpipe at 960 × 600. Both runs set Mesa `vblank_mode=0`, used Godot’s `--disable-vsync` flag and ran with no engine FPS cap. Each run sampled 216 rendered frame intervals after warming up idle, jog and crouch. The hardware uses software rendering. ASH performance on the target RTX A1000 and integration in the game remain unmeasured.
+
+| GLB | p50 | p95 | Mean FPS |
+| --- | ---: | ---: | ---: |
+| Rebuilt baseline | 15.14 ms | 25.67 ms | 57.68 |
+| Candidate | 16.05 ms | 24.75 ms | 57.58 |
+
+The scratch project verified 65 joints, all 45 clips and 11 runtime materials. The gameplay capture uses an orthographic camera. The playback video covers idle, jog, crouch, roll and attack at that gameplay scale.
+
+![Godot pose and gameplay captures from the candidate GLB](kagari_goal_evidence/godot-poses.png)
+
+[Gameplay playback video](kagari_goal_evidence/godot-gameplay.mp4) · [Candidate gate JSON](kagari_goal_evidence/quality_gate.json) · [Candidate clipping JSON](kagari_goal_evidence/candidate_audit.json) · [Baseline clipping JSON](kagari_goal_evidence/baseline_audit.json) · [Godot measurements](kagari_goal_evidence/godot.json)
+
+## Remaining visual differences
+
+- The Quaternius face has stronger brows, a different eye and jaw silhouette, and the inherited skin shading. The bangs are shorter and the hood hides most of the side locks in the three-quarter view.
+- The hood and mantle have simpler folds than the board. The cape hangs in broad folds, has no cloth simulation, and trails under Kagari during the roll. The back is plain.
+- The fitted tunic has fewer seams and closures than the concept. The flaps open farther at the sides in the action poses. The forearm wraps use broad bands with less layering and wear.
+- The boot straps now sit flush. The boot toes, heel shape and lacing still differ from the board's reinforced lace-up boots. The fabric and leather shading remain more uniform than the painted reference.
+
+[Approved concept board](../docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png)
 
 ## Reproduce
 
-```powershell
-.\scripts\kagari\run_all.ps1                         # build + GLB + 9 views (new and POC-01 'before')
-python -I scripts\validate_glb.py output\kagari_goal_v1\kagari_goal_v1.glb
-python -I scripts\validate_rig.py output\kagari_goal_v1\kagari_goal_v1.glb --original input\poc01\female\Superhero_Female_FullBody.gltf
-& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P scripts\kagari\kagari_goal_audit.py -- --blend output\kagari_goal_v1\kagari_goal_v1.blend --out-dir output\kagari_goal_v1 --before-dir output\kagari_goal_v1\before
-Godot_..._console.exe --path godot_scratch -- --glb=<abs>\kagari_goal_v1.glb --out=<abs>\godot\
+From the repository root on Linux, substitute fresh output directories and the rebuilt baseline render directory.
+
+```bash
+python -I scripts/kagari/test_quality_gate.py
+KAGARI_RENDER_RES=512 KAGARI_RENDER_SAMPLES=16 \
+  scripts/kagari/run_all.sh /absolute/new-candidate-dir /absolute/baseline-renders
+vblank_mode=0 godot --path godot_scratch --rendering-method gl_compatibility --resolution 960x600 \
+  --disable-vsync --audio-driver Dummy -- \
+  --glb=/absolute/new-candidate-dir/kagari_goal_v1.glb --out=/absolute/new-godot-dir --video-frames
+ffmpeg -framerate 24 -i /absolute/new-godot-dir/video/%05d.png \
+  -c:v libx264 -pix_fmt yuv420p /absolute/godot-gameplay.mp4
 ```
-(`before/` needs `output\poc01\kagari_poc01.blend`, made by `scripts\poc01_costume.py`.)
+
+I ran the Bash entry point with local Blender and Godot. The PowerShell entry point was updated alongside the Bash runner. This run covers the Linux entry point. The Blender and GLB binaries are regenerated locally.

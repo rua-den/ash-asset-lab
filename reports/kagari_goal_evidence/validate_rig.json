@@ -1,0 +1,320 @@
+{
+  "skeleton": {
+    "original_joints": 65,
+    "exported_joints": 65,
+    "missing": [],
+    "extra": [],
+    "parent_mismatch": [],
+    "position_drift_over_tol": [],
+    "worst_position_error_m": 1.2e-06,
+    "tolerance_m": 0.001
+  },
+  "primitives": [
+    {
+      "node": "Eyebrows",
+      "skinned": true,
+      "vertices": 432,
+      "max_joint_index": 6,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "Eyes",
+      "skinned": true,
+      "vertices": 556,
+      "max_joint_index": 6,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Belt",
+      "skinned": true,
+      "vertices": 599,
+      "max_joint_index": 2,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Belt",
+      "skinned": true,
+      "vertices": 336,
+      "max_joint_index": 2,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Boots",
+      "skinned": true,
+      "vertices": 2118,
+      "max_joint_index": 63,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Boots",
+      "skinned": true,
+      "vertices": 96,
+      "max_joint_index": 61,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Cape",
+      "skinned": true,
+      "vertices": 884,
+      "max_joint_index": 4,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Cape",
+      "skinned": true,
+      "vertices": 470,
+      "max_joint_index": 4,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Cape",
+      "skinned": true,
+      "vertices": 112,
+      "max_joint_index": 1,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Gloves",
+      "skinned": true,
+      "vertices": 281,
+      "max_joint_index": 53,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Hair",
+      "skinned": true,
+      "vertices": 1709,
+      "max_joint_index": 6,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Hardware",
+      "skinned": true,
+      "vertices": 216,
+      "max_joint_index": 61,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Hood",
+      "skinned": true,
+      "vertices": 2236,
+      "max_joint_index": 6,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Hood",
+      "skinned": true,
+      "vertices": 144,
+      "max_joint_index": 6,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_LeatherRig",
+      "skinned": true,
+      "vertices": 240,
+      "max_joint_index": 61,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Mantle",
+      "skinned": true,
+      "vertices": 790,
+      "max_joint_index": 31,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Mantle",
+      "skinned": true,
+      "vertices": 790,
+      "max_joint_index": 31,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Mantle",
+      "skinned": true,
+      "vertices": 184,
+      "max_joint_index": 31,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Mantle",
+      "skinned": true,
+      "vertices": 48,
+      "max_joint_index": 31,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Outfit",
+      "skinned": true,
+      "vertices": 1557,
+      "max_joint_index": 61,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Seams",
+      "skinned": true,
+      "vertices": 96,
+      "max_joint_index": 31,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_TunicPanels",
+      "skinned": true,
+      "vertices": 1344,
+      "max_joint_index": 60,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_TunicPanels",
+      "skinned": true,
+      "vertices": 184,
+      "max_joint_index": 60,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "K_Wraps",
+      "skinned": true,
+      "vertices": 1260,
+      "max_joint_index": 34,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    },
+    {
+      "node": "Superhero_Female",
+      "skinned": true,
+      "vertices": 4014,
+      "max_joint_index": 54,
+      "joints_in_skin": 65,
+      "influences_out_of_range": 0,
+      "unweighted": 0,
+      "worst_weight_sum_error": 0.0,
+      "verts_sum_off_by_over_0_01": 0
+    }
+  ],
+  "skinned_primitives": 25,
+  "rigid_primitives": [],
+  "animations": {
+    "clips": 45,
+    "channels": 8775,
+    "bad_targets": 0,
+    "targets_not_in_original_skeleton": [],
+    "clip_names_sample": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop"
+    ]
+  },
+  "materials": [
+    "MI_Hair_2",
+    "MI_Eyes",
+    "K_Leather",
+    "K_Brass",
+    "K_Wine",
+    "K_WineDark",
+    "K_Hair",
+    "K_Charcoal",
+    "K_Thread",
+    "K_Ivory",
+    "MI_Superhero_Female"
+  ],
+  "valid": true,
+  "errors": []
+}
