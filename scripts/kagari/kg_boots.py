@@ -120,6 +120,16 @@ def build(rig, M, ratio=0.55):
         cuff = C.tube(ring(cuff_z, 0.006), 0.005, sides=6, closed=True)
         C.box_uv(cuff, 1.6)
         parts.append(cuff)
+        # lace-up front: crossing rungs over the instep/shin (front arc of the shell = bins around angle 0)
+        bins = 24
+        for zl in (0.115, 0.150, 0.185, 0.220, 0.255):
+            rr = ring(zl, 0.0045)
+            arc = [rr[k % bins] for k in range(-3, 4)]
+            parts.append(C.tube(arc, 0.0034, sides=5))
+        for zl in (0.1325, 0.1675, 0.2025, 0.2375):
+            a, b = ring(zl - 0.0175, 0.0045), ring(zl + 0.0175, 0.0045)
+            for sgn in (1, -1):
+                parts.append(C.tube([a[(sgn * 2) % bins], ring(zl, 0.0052)[0], b[(-sgn * 2) % bins]], 0.0028, sides=4))
         for zs in (0.30, 0.415):
             rows = [ring(zs - 0.017, 0.006), ring(zs + 0.017, 0.006)]
             parts.append(C.loft(rows, closed=True, uv_scale=(1, 1)))

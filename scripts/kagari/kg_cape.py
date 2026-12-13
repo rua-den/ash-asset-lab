@@ -23,6 +23,53 @@ def point(u, t):
     return C.Vector((u * half * (1 + 0.03 * math.sin(3 * math.pi * u + 1.2 * t)), y, zz))
 
 
+# Emblem from the goal board: a slim sigil cross (long vertical blade, crossbar, short lower bar, diamond
+# finial and a base point). Each bar is a small grid sampled ON the cloth so it follows the folds.
+T0, T1, HALF_U = 0.27, 0.56, 0.30      # cape (v) range and horizontal scale of the emblem box
+EMBLEM_BARS = [  # (x0, x1, s0, s1) in a unit box, x in [-1,1], s in [0,1] top->bottom
+    (-0.07, 0.07, 0.02, 0.92),
+    (-0.52, 0.52, 0.24, 0.33),
+    (-0.30, 0.30, 0.56, 0.62),
+]
+EMBLEM_TRIS = [  # polygons in (x, s): top diamond finial, bottom point, bar end caps
+    [(0.0, 0.00), (0.17, 0.09), (0.0, 0.18), (-0.17, 0.09)],
+    [(-0.13, 0.86), (0.13, 0.86), (0.0, 1.00)],
+    [(-0.52, 0.22), (-0.62, 0.285), (-0.52, 0.35)],
+    [(0.52, 0.22), (0.62, 0.285), (0.52, 0.35)],
+]
+
+
+def _on_cloth(x, sv, lift=0.0042):
+    u, t = x * HALF_U, C.lerp(T0, T1, sv)
+    p = point(u, t)
+    n = (point(u + 1e-3, t) - point(u - 1e-3, t)).cross(point(u, t + 1e-3) - point(u, t - 1e-3))
+    if n.y < 0:
+        n = -n
+    return p + n.normalized() * lift
+
+
+def build_emblem():
+    bms = []
+    for x0, x1, s0, s1 in EMBLEM_BARS:
+        nx, ns = 3, max(3, int(abs(s1 - s0) * (T1 - T0) / 0.02 * 6))
+        rows = [[_on_cloth(C.lerp(x0, x1, i / (nx - 1)), C.lerp(s0, s1, j / (ns - 1))) for i in range(nx)]
+                for j in range(ns)]
+        bms.append(C.loft(rows, closed=False, uv_scale=(1, 1), flip=True))
+    for poly in EMBLEM_TRIS:
+        bm = C.bmesh.new()
+        bm.loops.layers.uv.new("UVMap")
+        try:
+            bm.faces.new([bm.verts.new(_on_cloth(x, sv, 0.0052)) for x, sv in poly][::-1])
+        except ValueError:
+            pass
+        bms.append(bm)
+    for bm in bms:
+        for f in bm.faces:
+            f.material_index = 2
+            f.smooth = False
+    return bms
+
+
 def build(rig, M, cols=26, rows=34):
     grid = [[point(-1 + 2 * i / (cols - 1), j / (rows - 1)) for i in range(cols)] for j in range(rows)]
     bm = C.loft(grid, closed=False, uv_scale=(1.7, 3.3), flip=False)
@@ -35,7 +82,7 @@ def build(rig, M, cols=26, rows=34):
         f.material_index = 1
     for f in pipe.faces:
         f.material_index = 2
-    bm = C.merge([bm, roll, pipe])
+    bm = C.merge([bm, roll, pipe] + build_emblem())
     ob = C.make_object("K_Cape", bm, M["wine"])
     ob.data.materials.append(M["wine_dark"])
     ob.data.materials.append(M["brass"])

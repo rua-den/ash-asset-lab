@@ -26,7 +26,7 @@ def skull_point(rig, az, el, lift):
 def el_low(az):
     """Hairline elevation (radians) as a function of azimuth: low at the nape, high at the forehead."""
     a = abs((az + math.pi) % (2 * math.pi) - math.pi)  # 0 front .. pi back
-    tab = [(0.0, 37), (0.6, 35), (1.2, 17), (1.7, 9), (2.3, -12), (3.15, -34)]
+    tab = [(0.0, 31), (0.6, 30), (1.2, 17), (1.7, 9), (2.3, -12), (3.15, -34)]
     deg = C.table(tab, a)[0]
     signed = (az + math.pi) % (2 * math.pi) - math.pi
     if signed > 0 and a < 1.3:  # swept part: hairline sits a bit lower on one side
@@ -81,13 +81,13 @@ def build(rig, mat):
     rnd = random.Random(7)
     parts = [cap(rig)]
     # --- swept bangs: two overlapping layers form a soft curtain across the forehead (sweep to +X)
-    for layer, (nb, w0, l0, l1, off) in enumerate(((15, 0.036, 0.010, 0.014, 0.0), (14, 0.027, 0.016, 0.022, 0.5))):
+    for layer, (nb, w0, l0, l1, off) in enumerate(((17, 0.040, 0.010, 0.014, 0.0), (16, 0.030, 0.016, 0.024, 0.5))):
         for i in range(nb):
             t = (i + off) / (nb - 1)
             az0 = C.lerp(-0.85, 1.0, t) + rnd.uniform(-0.03, 0.03)
             sweep = 0.30 + 0.38 * t + rnd.uniform(-0.05, 0.08)
             e0 = el_low(az0) + math.radians(8)
-            e1 = math.radians(22 + 4 * math.sin(i * 1.7 + layer) + rnd.uniform(-2, 3.5) + (3 if t < 0.2 else 0))
+            e1 = math.radians(11 + 4 * math.sin(i * 1.7 + layer) + rnd.uniform(-2, 3.5) + (4 if t < 0.2 else 0) + (3 if t > 0.85 else 0))
             s = strand(rig, az0, az0 + sweep, e0, e1, w0 + 0.005 * rnd.random(),
                        lift0=l0, lift1=l1 + 0.003 * rnd.random(), n=9)
             if s:
@@ -96,7 +96,7 @@ def build(rig, mat):
     for sgn in (-1, 1):
         for k, (az, ln, wd) in enumerate(((1.08, -32, 0.034), (1.27, -42, 0.032), (1.46, -30, 0.030), (1.66, -18, 0.028))):
             s = strand(rig, sgn * az, sgn * (az + 0.14), math.radians(38 - 5 * k), math.radians(ln), wd,
-                       lift0=0.012, lift1=0.021, n=10, curve=(1.0, 1.0))
+                       lift0=0.012, lift1=0.027, n=10, curve=(1.0, 1.0))
             if s:
                 parts.append(s)
     # --- crown volume flicks (back half only; the hood sits close to the brow)
