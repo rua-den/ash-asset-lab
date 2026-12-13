@@ -17,6 +17,46 @@ def _offset(co):
     return 0.0135 + 0.0045 * C.smoothstep(0.11, 0.02, co.z)
 
 
+def _round_toe(bm, y_tip_pad=0.004, y_start=-0.025, n=3.2, bins=0.014):
+    """Replace the base foot's toe bumps with a smooth, rounded toe box: every vertex of a forefoot slice
+    is re-placed on a superellipse whose radii are the (smoothed) slice extents, tapering to a round tip."""
+    for side in (1, -1):
+        vs = [v for v in bm.verts if (v.co.x > 0) == (side > 0) and v.co.y < y_start + 0.02 and v.co.z < 0.13]
+        if not vs:
+            continue
+        ys = sorted(v.co.y for v in vs)
+        y_tip = ys[int(len(ys) * 0.08)] - y_tip_pad  # ignore the few spikes of the base toes
+        for v in vs:
+            v.co.y = max(v.co.y, y_tip)
+        slices = {}
+        for v in vs:
+            slices.setdefault(int((v.co.y - y_tip) / bins), []).append(v)
+        keys = sorted(slices)
+        ext = {}
+        for k in keys:
+            xs = [v.co.x for v in slices[k]]
+            zs = [v.co.z for v in slices[k]]
+            ext[k] = ((max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2, (max(xs) - min(xs)) / 2, (max(zs) - min(zs)) / 2)
+
+        def smooth(k):
+            nb = [ext[j] for j in (k - 1, k, k + 1) if j in ext]
+            return [sum(e[i] for e in nb) / len(nb) for i in range(4)]
+        for k in keys:
+            cx, cz, w, h = smooth(k)
+            for v in slices[k]:
+                t = C.clamp((v.co.y - y_tip) / (y_start - y_tip))
+                taper = max(math.sqrt(max(1 - (1 - t) ** 2, 0.0)), 0.18)
+                wt, ht = w * taper, h * (0.35 + 0.65 * taper)
+                blend = C.smoothstep(y_start + 0.02, y_start - 0.02, v.co.y)
+                dx, dz = (v.co.x - cx) / max(w, 1e-4), (v.co.z - cz) / max(h, 1e-4)
+                d = (abs(dx) ** n + abs(dz) ** n) ** (1 / n)
+                if d < 1e-6:
+                    continue
+                tx, tz = cx + dx / d * wt, cz + dz / d * ht
+                v.co.x += (tx - v.co.x) * blend
+                v.co.z += (tz - v.co.z) * blend
+
+
 def _strap_ring(shell, center, z, clearance, bins=24):
     """Cast inward onto the final boot shell at the height of each trim edge."""
     ring = []
@@ -32,35 +72,18 @@ def _strap_ring(shell, center, z, clearance, bins=24):
 
 def build(rig, M, ratio=0.55):
     bm = O.body_shell(rig, GROUPS, _offset, z=(-0.03, TOP), smooth=4, min_member=0.5)
+    _round_toe(bm)
     bm.normal_update()
-    # --- sole slab: extrude the flat underside downward
-    bot = [f for f in bm.faces if f.normal.z < -0.55 and all(v.co.z < 0.055 for v in f.verts)]
-    ret = bmesh.ops.extrude_face_region(bm, geom=bot)
-    newv = [e for e in ret["geom"] if isinstance(e, bmesh.types.BMVert)]
-    for v in newv:
-        v.co.z -= 0.026
-    # chunky heel: the rear part of the sole sits lower
+    # --- sole: lower the underside smoothly (no extrusion => no jagged toe edge); heel sits lower still
     for sgn in (1, -1):
-        vs = [v for v in newv if (v.co.x > 0) == (sgn > 0)]
-        if vs:
-            cy0 = sum(v.co.y for v in vs) / len(vs)
-            for v in vs:
-                if v.co.y > cy0 + 0.02:
-                    v.co.z -= 0.014
-    # flare the sole edge slightly outwards (about each foot's centroid)
-    for sgn in (1, -1):
-        vs = [v for v in newv if (v.co.x > 0) == (sgn > 0)]
-        if vs:
-            cx = sum(v.co.x for v in vs) / len(vs)
-            cy = sum(v.co.y for v in vs) / len(vs)
-            for v in vs:
-                d = Vector((v.co.x - cx, v.co.y - cy, 0))
-                if d.length > 1e-6:
-                    v.co += d.normalized() * 0.005
-    # round the toe box: heavy smoothing of the forefoot erases the toe bumps of the base foot
-    toe = [v for v in bm.verts if v.co.y < -0.075 and v.co.z < 0.115]
-    for _ in range(6):
-        bmesh.ops.smooth_vert(bm, verts=toe, factor=0.7, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        vs = [v for v in bm.verts if (v.co.x > 0) == (sgn > 0) and v.co.z < 0.07]
+        if not vs:
+            continue
+        cy0 = sum(v.co.y for v in vs) / len(vs)
+        for v in vs:
+            drop = 0.024 * C.smoothstep(0.035, -0.015, v.co.z)
+            drop += 0.012 * C.smoothstep(cy0 + 0.01, cy0 + 0.07, v.co.y) * C.smoothstep(0.035, -0.015, v.co.z)
+            v.co.z -= drop
     # toe spring
     for v in bm.verts:
         if v.co.z < 0.06 and v.co.y < -0.10:
@@ -98,12 +121,12 @@ def build(rig, M, ratio=0.55):
         C.box_uv(cuff, 1.6)
         parts.append(cuff)
         for zs in (0.30, 0.415):
-            rows = [ring(zs - 0.011, 0.004), ring(zs + 0.011, 0.004)]
+            rows = [ring(zs - 0.017, 0.006), ring(zs + 0.017, 0.006)]
             parts.append(C.loft(rows, closed=True, uv_scale=(1, 1)))
             out = max(ring(zs, 0.004), key=lambda p: p.x * side)
             bmesh.ops.create_cube(brass, size=1.0,
-                                  matrix=Matrix.Translation(out + Vector((side * 0.004, 0, 0))) @
-                                  Matrix.Diagonal((0.008, 0.016, 0.022, 1.0)))
+                                  matrix=Matrix.Translation(out + Vector((side * 0.006, 0, 0))) @
+                                  Matrix.Diagonal((0.010, 0.026, 0.034, 1.0)))
     for p in parts:
         for f in p.faces:
             f.material_index = 0
