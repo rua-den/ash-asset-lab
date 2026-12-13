@@ -19,22 +19,26 @@ Constraints kept by the gate: 65-joint skeleton + 45 clips unchanged, <=40k tris
 
 ## State (feat/kagari-polish)
 
-Done on top of V1 (all gate-verified, ~31.4k tris):
-- Boots: rounded toe box (superellipse), smooth sole, chunkier straps/buckles, lace-up front.
-- Cape: raised brass sigil on the back that follows the folds.
-- Hair: hairline/bangs reach the brow, denser fringe, fuller side locks.
+Done on top of V1, in local commits (full-run gate verified):
+- Face `b7dfca6`: topology-preserving head displacement, UV face albedo for lips/freckles, softer brow treatment, and an opt-in scar flag. The supplied head mesh, weights, 65-joint skeleton and 45 clips remain unchanged.
+- Hood, mantle and cape `b57a3be`: added a second fold octave, layered cloth normals, and a continuous cape hem wear gradient while preserving the rim piping, brass button and back sigil.
+- Hip pouch and outfit seams `906f72b`: replaced the box pouch with a rounded lofted body/flap, belt attachment and brass clasp; added separate skinned tunic/trouser seam geometry.
+- Boots `be69a75`: added separated block heels and sole welts, with calmer leather normal response; existing rounded toes, laces and hardware remain.
+- Materials `bea235b`: added modest per-material roughness variation and sparse wear patches.
+
+Latest full run: build `errors=[]`, `technical_candidate_pass=true`, 31,890 triangles, 4.906542% worst tunic clipping, 65 joints and 45 clips unchanged. `visual_approved`, `runtime_approved` and `gold_master_approved` remain false.
 
 ## Gap to goal, by piece (largest visual win first)
 
 | Piece | Goal | Now | Next step |
 | --- | --- | --- | --- |
-| Face | Semi-real adult face, soft brows, scar on cheek, freckles | Quaternius face: heavy brows, plastic skin | Edit the existing head (see "Face plan"), do not rebuild it |
-| Hood/mantle | Thick folded wool, brass edge, button | Smooth, few folds | Add fold displacement + cloth normal detail; keep rim piping |
-| Cape | Heavy folds, worn hem, glowing sigil | Broad folds, plain hem | Hem wear/gradient in texture, extra fold octave |
-| Tunic/trousers | Seams, panels, knee pads | Few seams | More stitched seams/panels (kg_outfit.py), knee/shin guards |
-| Hip pouch | Rounded flap pouch + brass buckle | Plain boxes | Rebuild in kg_straps.py as a rounded lofted pouch with flap and strap |
-| Boots | Heavy lace-up boots, block heel, welt | Laces done; no distinct heel/welt | Heel block + sole welt, calmer leather normal |
-| Materials | Painted wear, edge highlights | Uniform | Per-material roughness variation, vertex-colour/texture wear |
+| Face | Semi-real adult face, soft brows and freckles; no canonical scar | Existing head is softer and more readable, but remains stylized/angular versus the realistic adult goal; the optional scar flag remains off by default | Further visual likeness would require owner review of the supplied head topology |
+| Hood/mantle | Thick folded wool, brass edge, button | Added fold octave and cloth normals; still simpler and cleaner than the painted goal | Owner review of fold scale and silhouette |
+| Cape | Heavy folds, worn hem, glowing sigil | Sigil and continuous hem wear are present; folds and wear remain subtle at rendered scale | Stronger painted wear or cloth treatment only if later approved |
+| Tunic/trousers | Seams, panels, knee pads | Separate stitched tunic/trouser seams added; no guards were added because clipping was already near the 5% limit | Keep guards out unless a measured clipping-safe design is approved |
+| Hip pouch | Rounded flap pouch + brass buckle | Rounded lofted pouch, strap and clasp are present but partly hidden behind the sword hand/belt framing in the detail view | Reframe or adjust only with another measured iteration |
+| Boots | Heavy lace-up boots, block heel, welt | Laces, separated block heels and sole welts are present; proportions remain simpler than the goal | Owner review of boot silhouette |
+| Materials | Painted wear, edge highlights | Roughness variation and sparse wear patches are present; cloth texture/wear remains subtle at rendered scale | Stronger wear would need visual review |
 
 Known open item: `Sitting_Enter` hood/tunic contact peaks around 5.1% at frame 10 (see report).
 

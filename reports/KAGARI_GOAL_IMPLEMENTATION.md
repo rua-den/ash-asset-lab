@@ -86,10 +86,13 @@ The scratch project verified 65 joints, all 45 clips and 11 runtime materials. T
 
 ## Remaining visual differences
 
-- The Quaternius face has stronger brows, a different eye and jaw silhouette, and the inherited skin shading. The bangs are shorter and the hood hides most of the side locks in the three-quarter view.
-- The hood and mantle have simpler folds than the board. The cape hangs in broad folds, has no cloth simulation, and trails under Kagari during the roll. The back is plain.
-- The fitted tunic has fewer seams and closures than the concept. The flaps open farther at the sides in the action poses. The forearm wraps use broad bands with less layering and wear.
-- The boot straps now sit flush. The boot toes, heel shape and lacing still differ from the board's reinforced lace-up boots. The fabric and leather shading remain more uniform than the painted reference.
+- The supplied Quaternius head now has softer scripted proportions, lighter brow treatment, lips and freckles, but its topology remains stylized/angular compared with the realistic adult face in the goal.
+- Hood, mantle and cape folds, sigil and hem wear are present, but the cape, hood and mantle remain simpler and cleaner than the painted goal. Cloth texture and wear are subtle at rendered scale.
+- Tunic and trouser seams were added as separate skinned geometry. The side flaps, wraps and closures still have fewer painted layers than the concept; knee/shin guards were not added because the measured tunic clipping is already near the 5% limit.
+- The hip pouch is now a rounded lofted pouch with flap, strap and brass clasp, but it is partly hidden behind the sword hand and belt framing in the detail view.
+- Boots now have separate block heels, sole welts and calmer leather response, but their proportions and finish remain simpler than the painted reinforced lace-up reference.
+
+The latest full run has empty build errors and `technical_candidate_pass=true` at 31,890 triangles and 4.906542% worst tunic clipping. The 65-joint skeleton and 45 UAL clips are unchanged. Visual owner approval, runtime approval and Gold Master approval remain open.
 
 [Approved concept board](../docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png)
 
