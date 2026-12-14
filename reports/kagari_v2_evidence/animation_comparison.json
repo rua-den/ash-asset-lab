@@ -1,0 +1,12 @@
+{
+  "baseline_sha256": "5b795b62f0fe777faab111522f9934dcaa0b45511b6fc2d909206bab4bd5edd2",
+  "refinement_sha256": "fb0d4d901ceb27d4a52f211f1f4746235b4baedb841f21efc7e7e7766a9b2bc4",
+  "baseline_clips": 45,
+  "refined_clips": 45,
+  "baseline_channels": 8775,
+  "refinement_channels": 8775,
+  "removed_clips": [],
+  "added_clips": [],
+  "changed_channels_by_clip": {},
+  "all_exported_samples_byte_equal": true
+}

@@ -1,83 +1,76 @@
-"""Hood: parametric loft around the measured head with a semi-elliptical face opening, a cowl that
-drapes over neck and shoulders, a back tail, folds, a rolled rim and thin red piping."""
+"""Fitted medieval hood with a cut-back temple opening and a sewn neckline."""
+
 import math
 
 import bmesh
 
 import kg_common as C
 
-# z, centre-y, rx, ry_front, ry_back   (head: width +-0.088, front y -0.09, back y +0.11, top 1.767)
-TAB = [(1.425, 0.046, 0.128, 0.116, 0.137),
-       (1.47, 0.036, 0.116, 0.103, 0.127),
-       (1.52, 0.027, 0.109, 0.100, 0.127),
-       (1.57, 0.020, 0.110, 0.101, 0.135),
-       (1.62, 0.016, 0.112, 0.108, 0.136),
-       (1.66, 0.014, 0.113, 0.117, 0.134),
-       (1.70, 0.012, 0.113, 0.124, 0.128),
-       (1.738, 0.012, 0.106, 0.123, 0.116),
-       (1.76, 0.023, 0.092, 0.104, 0.104),
-       (1.78, 0.034, 0.071, 0.071, 0.080),
-       (1.794, 0.051, 0.039, 0.037, 0.055),
-       (1.802, 0.070, 0.0, 0.0, 0.0)]
-OPEN_BOTTOM, OPEN_TOP = 1.487, 1.748
-ZS = sorted({z for z, *_ in TAB} | {round(1.442 + 0.014 * k, 4) for k in range(25)}
-            | {OPEN_BOTTOM, OPEN_TOP})
+# Height, centre depth, width, brow radius and rear radius measured near the skull.
+CUT = (
+    (1.433, .047, .120, .126, .117), (1.465, .043, .113, .113, .114),
+    (1.497, .037, .100, .101, .119), (1.53, .031, .088, .093, .123),
+    (1.562, .024, .100, .100, .132), (1.594, .019, .105, .103, .132),
+    (1.625, .016, .106, .107, .128), (1.657, .014, .107, .113, .122),
+    (1.686, .012, .104, .114, .120), (1.707, .011, .101, .114, .116),
+    (1.728, .012, .095, .108, .108), (1.744, .017, .089, .097, .100),
+    (1.755, .026, .082, .087, .092), (1.768, .035, .067, .069, .076),
+    (1.78, .045, .045, .047, .058), (1.79, .063, .020, .020, .035),
+    (1.796, .071, .0, .0, .0),
+)
+OPENING = (
+    (1.433, .0), (1.465, .24), (1.497, .67), (1.53, .99),
+    (1.562, 1.20), (1.594, 1.38), (1.625, 1.49), (1.657, 1.51),
+    (1.686, 1.42), (1.707, 1.28), (1.728, 1.06), (1.744, .78),
+    (1.755, .42), (1.768, .0), (1.796, .0),
+)
 
 
-def alpha(z):
-    """Half-angle of the face opening at height z (semi-ellipse, 0 above the brim / below the chin)."""
-    if not OPEN_BOTTOM < z < OPEN_TOP:
-        return 0.0
-    progress = (z - OPEN_BOTTOM) / (OPEN_TOP - OPEN_BOTTOM)
-    return 2.53 * math.sqrt(progress * (1 - progress))
+def _ring(row, sections):
+    z, center, width, fore, rear = row
+    gap = C.table(OPENING, z)[0]
+    points = []
+    for i in range(sections):
+        t = i / (sections - 1)
+        asymmetry = .073 * math.sin(math.pi * (z - 1.465) / .303) if gap else 0
+        angle = C.lerp(gap - asymmetry, 2 * math.pi - gap - asymmetry, t)
+        c, s = math.cos(angle), math.sin(angle)
+        neck = C.smoothstep(1.65, 1.475, z)
+        crown = C.smoothstep(1.73, 1.79, z)
+        fold = (0.005 * math.sin(5 * angle + 17 * z)
+                + 0.003 * math.sin(9 * angle - 26 * z)) * neck
+        rim_pull = 0.009 * math.exp(-((z - 1.683) / .049) ** 2)
+        rim_pull *= math.exp(-((min(t, 1 - t)) / .17) ** 2) if gap else 0
+        radius = C.lerp(rear, fore, (1 + c) / 2)
+        brow_cover = C.smoothstep(1.725, 1.754, z) * C.smoothstep(1.79, 1.773, z) * max(0, c)
+        points.append(C.Vector(((width + fold) * s + .003 * crown,
+                                center - (radius + fold) * c + rim_pull - .009 * brow_cover,
+                                z - .034 * neck * max(0, -c) + .004 * s * neck + .006 * brow_cover)))
+    return points
 
 
-def ring(z, N):
-    """One arc of the hood at height z; includes both opening edges."""
-    yc, rx, ryf, ryb = C.table(TAB, z)
-    a0 = alpha(z)
-    pts = []
-    for i in range(N):
-        az = a0 + (2 * math.pi - 2 * a0) * i / (N - 1)
-        c, s = math.cos(az), math.sin(az)
-        ry = C.lerp(ryb, ryf, 0.5 + 0.5 * c)
-        bw = max(0.0, -c) ** 2  # back weight
-        # folds: stronger on the low cowl and at the back
-        wf = C.smoothstep(1.70, 1.48, z)
-        f = 1 + wf * (0.047 * math.sin(5 * az + 15 * z) + 0.026 * math.sin(9 * az - 20 * z))
-        x = rx * s * f
-        y = yc - ry * c * f
-        zz = z + 0.006 * s * C.smoothstep(1.43, 1.60, z) * C.smoothstep(1.79, 1.69, z)
-        if z < 1.55:  # back tail drapes lower over the shoulder blades
-            zz = z - 0.07 * bw * (1.55 - z) / 0.18
-        pts.append(C.Vector((x, y, zz)))
-    return pts
-
-
-def build(rig, M, N=40):
-    rows = [ring(z, N) for z in ZS]
-    bm = C.loft(rows, closed=False, uv_scale=(2.5, 1.5))
-    # close the crown with a small cap by welding the last (tiny) ring
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    # Follow both edges to the shared endpoints. Bridging the last interior
-    # row with a straight rim segment left a triangular gap over the brow.
-    bottom = rows[ZS.index(OPEN_BOTTOM)][0]
-    top = rows[ZS.index(OPEN_TOP)][0]
-    opening_rows = [row for z, row in zip(ZS, rows) if OPEN_BOTTOM < z < OPEN_TOP]
-    arch = [bottom] + [row[0] for row in opening_rows] + [top] + [row[-1] for row in reversed(opening_rows)]
-    rim = C.tube(arch, 0.0019, sides=5, closed=True)
-    C.box_uv(rim, 3.3)
-    ob = C.make_object("K_Hood", bm, M["wine"])
+def build(rig, M, sections=39):
+    rows = [_ring(row, sections) for row in CUT]
+    outer = C.loft(rows, uv_scale=(2.4, 1.5))
+    bmesh.ops.remove_doubles(outer, verts=outer.verts, dist=1e-5)
+    ob = C.make_object("K_Hood", outer, M["wine"])
     ob.data.materials.append(M["wine_dark"])
-    C.thin_shell(ob, 0.003)
-    # The rolled edge is a separate edit-mode island with the existing lining material.
-    bm = bmesh.new()
-    bm.from_mesh(ob.data)
-    for face in rim.faces:
-        face.material_index = 1
-    combined = C.merge([bm, rim])
+    C.thin_shell(ob, .0026)
+
+    opening = [row for item, row in zip(CUT, rows) if C.table(OPENING, item[0])[0]]
+    arch = [rows[0][0]] + [row[0] for row in opening] + [rows[13][0]]
+    arch += [row[-1] for row in reversed(opening)] + [rows[0][-1]]
+    seam = C.tube(arch, .00165, sides=4, closed=False)
+    crown = C.tube([row[sections // 2] for row in rows[4:-1]], .00125, sides=4)
+    for part in (seam, crown):
+        C.box_uv(part, 3.1)
+        for face in part.faces:
+            face.material_index = 1
+    shell = bmesh.new()
+    shell.from_mesh(ob.data)
+    combined = C.merge([shell, seam, crown])
     combined.to_mesh(ob.data)
     combined.free()
     C.rig_object(ob, rig)
-    C.formula_weights(ob, lambda co: C.blend_chain(co.z, [(1.36, "spine_03"), (1.47, "neck_01"), (1.58, "Head")]))
+    C.formula_weights(ob, lambda co: C.blend_chain(co.z, [(1.394, "spine_03"), (1.478, "neck_01"), (1.58, "Head")]))
     return ob

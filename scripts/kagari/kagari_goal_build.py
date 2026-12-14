@@ -54,6 +54,13 @@ paths = {k: os.path.join(OUT, f"{a.name}{v}") for k, v in {"blend": ".blend", "g
                                                            "metrics": "_build_metrics.json"}.items()}
 metrics = {"blender": bpy.app.version_string, "steps": {}, "errors": [], "pieces": {}}
 
+# Keep face, fingers, pouch and clasps intact. Reduce redundant rings in broad garments.
+RUNTIME_RATIOS = {
+    "K_Cape": .64, "K_Mantle": .70, "K_MantleLap": .80, "K_Hood": .79,
+    "K_Wraps": .71, "K_Belt": .74, "K_Boots": .77, "K_TrouserDetail": .83,
+    "K_Tailoring": .88,
+}
+
 
 def step(name, fn):
     t0 = time.perf_counter()
@@ -112,7 +119,7 @@ def main():
         body, bpy.data.objects["Eyes"], brows, texture_dir))
     step("decimate_brows", lambda: C.decimate(brows, 0.4))
     want = set(filter(None, a.only.split(",")))
-    if "tailoring" in want:
+    if {"tailoring", "leg_panels"} & want:
         want.add("outfit")
     made = {}
     builders = [("hair", lambda: kg_hair.build(rig, M["hair"])),
@@ -121,6 +128,7 @@ def main():
                 ("cape", lambda: kg_cape.build(rig, M)),
                 ("outfit", lambda: kg_outfit.build_outfit(rig, M)),
                 ("tailoring", lambda: kg_outfit.build_tailoring(rig, M, made["outfit"])),
+                ("leg_panels", lambda: kg_outfit.build_leg_panels(rig, M, made["outfit"])),
                 ("panels", lambda: kg_outfit.build_panels(rig, M)),
                 ("wraps", lambda: kg_wraps.build(rig, M)),
                 ("boots", lambda: kg_boots.build(rig, M)),
@@ -131,16 +139,28 @@ def main():
         if want and name not in want:
             continue
         made[name] = step(name, fn)
+    fitted = [body, proxy, brows, bpy.data.objects["Eyes"]]
+    fitted.extend(ob for ob in bpy.context.scene.objects if ob.name.startswith("K_"))
+    step("fit_silhouette", lambda: kg_shape.refine(fitted))
+    step("checkpoint_pieces", lambda: bpy.ops.wm.save_as_mainfile(
+        filepath=os.path.join(OUT, "checkpoints", f"{a.name}_01_pieces.blend"), copy=True))
+    if not a.no_export:
+        for name, ratio in RUNTIME_RATIOS.items():
+            ob = bpy.data.objects.get(name)
+            if ob is not None:
+                def reduce(ob=ob, ratio=ratio):
+                    before = C.tri_count(ob)
+                    C.decimate(ob, ratio)
+                    names = {group.index: group.name for group in ob.vertex_groups}
+                    weights = [{names[g.group]: g.weight for g in v.groups} for v in ob.data.vertices]
+                    C.write_weights(ob, weights)
+                    return {"before": before, "after": C.tri_count(ob)}
+                metrics.setdefault("optimization", {})[name] = step(f"optimize_{name}", reduce)
     for name, ob in made.items():
         if ob is None:
             continue
         obs = ob if isinstance(ob, list) else [ob]
         metrics["pieces"][name] = {"triangles": sum(C.tri_count(o) for o in obs), "objects": [o.name for o in obs]}
-
-    fitted = [body, proxy] + [ob for ob in bpy.context.scene.objects if ob.name.startswith("K_")]
-    step("fit_silhouette", lambda: kg_shape.refine(fitted))
-    step("checkpoint_pieces", lambda: bpy.ops.wm.save_as_mainfile(
-        filepath=os.path.join(OUT, "checkpoints", f"{a.name}_01_pieces.blend"), copy=True))
     metrics["concealed_faces_removed"] = step("remove_concealed_body", lambda: remove_concealed_body(body))
     metrics["skeleton_after"] = L.skeleton_fingerprint(arm)
     metrics["skeleton_unchanged_in_blender"] = metrics["skeleton_after"] == metrics["skeleton_before"]

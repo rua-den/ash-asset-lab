@@ -2,9 +2,10 @@
 fixed cameras, so before/after images are directly comparable.
 
 blender -b --factory-startup -P scripts/kagari/kagari_goal_render.py -- --blend X.blend --out-dir DIR --prefix after \
-    [--views front,side,back,threeq,face,detail,iso,sword,roll] [--res 1024]
+    [--views reference,front,side,back,threeq,face,detail,iso,sword,roll] [--res 1024]
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -15,9 +16,11 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 
 import bpy  # noqa: E402
+from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 import kg_anim as A  # noqa: E402
+import kg_reference_pose as R  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--blend", required=True)
@@ -102,6 +105,11 @@ FULL_T = Vector((0, 0.02, 0.92))
 HEAD_T = Vector((0, 0.01, 1.60))
 DET_T = Vector((0.04, 0.02, 1.18))
 CAMS = {  # name -> (pose clip, frame offset, camera setup)
+    "reference": ("reference", lambda: aim(on_sphere(FULL_T, 4.3, 0, 0), FULL_T, ortho=2.08)),
+    "hand": ("reference", lambda: aim(on_sphere(Vector((0.24, 0.0, 1.01)), 1.0, 24, 10),
+                                   Vector((0.24, 0.0, 1.01)), lens=64)),
+    "pouch": ("reference", lambda: aim(on_sphere(Vector((0, 0.02, 1.045)), 1.25, -37, 1),
+                                   Vector((0, 0.02, 1.045)), lens=76)),
     "front": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 0, 0), FULL_T, ortho=2.08)),
     "side": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 90, 0), FULL_T, ortho=2.08)),
     "right": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, -90, 0), FULL_T, ortho=2.08)),
@@ -125,6 +133,9 @@ CAMS = {  # name -> (pose clip, frame offset, camera setup)
 
 
 def pose_for(kind):
+    if kind == "reference":
+        R.set_pose(arm, a.idle)
+        return
     if kind in ("idle", "neutral"):
         s, _e = A.clip_range(arm, a.idle)
         A.pose(arm, a.idle, s)
@@ -150,6 +161,24 @@ for v in a.views.split(","):
     kind, setup = CAMS[v]
     pose_for(kind)
     setup()
+    sc.render.film_transparent = v == "reference"
+    if v == "reference":
+        bpy.context.view_layer.update()
+        landmarks = {}
+        names = dict(chin="Head", waist="spine_01", hip="pelvis")
+        for side in ("l", "r"):
+            names.update({f"{k}_{side}": f"{b}_{side}" for k, b in (
+                ("shoulder", "upperarm"), ("elbow", "lowerarm"), ("wrist", "hand"),
+                ("thigh", "thigh"), ("knee", "calf"), ("ankle", "foot"), ("foot", "ball"))})
+        for name, bone in names.items():
+            point = arm.matrix_world @ arm.pose.bones[bone].head
+            if name == "chin":
+                point.z += 0.014
+            ndc = world_to_camera_view(sc, cam, point)
+            landmarks[name] = [ndc.x * a.res, (1 - ndc.y) * a.res]
+        landmarks["stance_m"] = abs(arm.pose.bones["foot_l"].head.x - arm.pose.bones["foot_r"].head.x)
+        with open(os.path.join(OUT, f"{a.prefix}_projected_landmarks.json"), "w", encoding="utf-8") as file:
+            json.dump(landmarks, file, indent=2)
     path = os.path.join(OUT, f"{a.prefix}_{v}.png")
     t0 = time.perf_counter()
     sc.render.filepath = path

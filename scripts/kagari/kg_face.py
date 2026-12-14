@@ -2,6 +2,7 @@
 
 import math
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 import numpy as np
@@ -71,7 +72,15 @@ def _lighten_skin(material, texture_dir):
 
 
 def refine(body, eyes, brows, texture_dir):
-    """Rebalance the gaze, eye opening and baked skin color for Kagari."""
+    """Rebuild the orbital, alar, cheek and jaw planes on the licensed skin mesh."""
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    # Refine the facial patch without touching the UV boundary or the hand islands.
+    edges = [edge for edge in bm.edges if not edge.is_boundary and all(
+        v.co.y < -0.045 and 1.53 < v.co.z < 1.697 and abs(v.co.x) < 0.068 for v in edge.verts)]
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    bm.to_mesh(body.data)
+    bm.free()
     for vertex in body.data.vertices:
         co = vertex.co
         if co.y < -0.043 and 1.640 < co.z < 1.679:
@@ -80,9 +89,14 @@ def refine(body, eyes, brows, texture_dir):
             x = abs(co.x)
             bridge = math.exp(-((x / 0.013) ** 2 + ((co.z - 1.633) / 0.026) ** 2))
             cheek = math.exp(-(((x - 0.052) / 0.024) ** 2 + ((co.z - 1.608) / 0.023) ** 2))
+            orbit = math.exp(-(((x - 0.037) / 0.023) ** 2 + ((co.z - 1.673) / 0.010) ** 2))
+            alar = math.exp(-(((x - 0.012) / 0.007) ** 2 + ((co.z - 1.613) / 0.006) ** 2))
+            mouth = math.exp(-((x / 0.021) ** 2 + ((co.z - 1.575) / 0.010) ** 2))
+            chin = math.exp(-((x / 0.019) ** 2 + ((co.z - 1.546) / 0.011) ** 2))
             jaw = C.smoothstep(1.61, 1.553, co.z) * C.smoothstep(1.508, 1.545, co.z)
-            co.y -= 0.0028 * bridge + 0.0022 * cheek
-            co.x *= 1 - 0.036 * jaw
+            co.y -= 0.0042 * bridge + 0.0045 * cheek + 0.0021 * orbit + 0.0025 * alar + 0.0028 * chin
+            co.y += 0.0016 * mouth
+            co.x *= 1 - 0.043 * jaw
     body.data.update()
     for vertex in brows.data.vertices:
         co = vertex.co

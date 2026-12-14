@@ -293,6 +293,8 @@ def decimate(ob, ratio):
     md.ratio = ratio
     md.use_collapse_triangulate = True
     with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob]):
+        if ob.modifiers[0] != md:
+            bpy.ops.object.modifier_move_to_index(modifier=md.name, index=0)
         bpy.ops.object.modifier_apply(modifier=md.name)
 
 

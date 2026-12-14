@@ -1,0 +1,177 @@
+{
+  "source": "docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png, front crop [326,28,531,503]",
+  "method": "Manual GOAL trace and anatomical landmarks. Blender alpha bounds and projected rig proxies. Equal visible crown-to-sole height. Chin proxy is the Head origin plus a fixed offset.",
+  "measurements": {
+    "GOAL": {
+      "visible_bounds_px": [
+        14,
+        10,
+        202,
+        470
+      ],
+      "landmarks_px": {
+        "crown": [
+          112,
+          10
+        ],
+        "chin": [
+          111,
+          72
+        ],
+        "shoulder_r": [
+          73,
+          99
+        ],
+        "shoulder_l": [
+          149,
+          101
+        ],
+        "elbow_r": [
+          54,
+          158
+        ],
+        "elbow_l": [
+          169,
+          156
+        ],
+        "wrist_r": [
+          42,
+          219
+        ],
+        "wrist_l": [
+          180,
+          219
+        ],
+        "waist": [
+          111,
+          178
+        ],
+        "hip": [
+          109,
+          221
+        ],
+        "thigh_r": [
+          84,
+          224
+        ],
+        "thigh_l": [
+          137,
+          224
+        ],
+        "knee_r": [
+          76,
+          324
+        ],
+        "knee_l": [
+          140,
+          324
+        ],
+        "ankle_r": [
+          57,
+          442
+        ],
+        "ankle_l": [
+          146,
+          442
+        ],
+        "foot_r": [
+          54,
+          456
+        ],
+        "foot_l": [
+          149,
+          457
+        ]
+      },
+      "head_crown_to_chin_percent": 13.478260869565217,
+      "foot_center_separation_percent": 20.652173913043477,
+      "ankle_separation_percent": 19.347826086956523
+    },
+    "CURRENT AFTER": {
+      "visible_bounds_px": [
+        259,
+        66,
+        494,
+        708
+      ],
+      "landmarks_px": {
+        "chin": [
+          362.4347105026245,
+          153.42636489868164
+        ],
+        "waist": [
+          368.24606132507324,
+          333.6459083557129
+        ],
+        "hip": [
+          369.8813667297363,
+          377.91595554351807
+        ],
+        "shoulder_l": [
+          421.4492664337158,
+          204.85897254943848
+        ],
+        "elbow_l": [
+          453.49760246276855,
+          281.3582935333252
+        ],
+        "wrist_l": [
+          468.54906272888184,
+          363.7819938659668
+        ],
+        "thigh_l": [
+          408.8196392059326,
+          373.7090263366699
+        ],
+        "knee_l": [
+          415.01271629333496,
+          504.86894702911377
+        ],
+        "ankle_l": [
+          415.0615425109863,
+          667.8241069316864
+        ],
+        "foot_l": [
+          418.71868324279785,
+          687.6976552009583
+        ],
+        "shoulder_r": [
+          319.5578556060791,
+          202.76545524597168
+        ],
+        "elbow_r": [
+          301.94979667663574,
+          275.77929496765137
+        ],
+        "wrist_r": [
+          279.3278160095215,
+          357.3119716644287
+        ],
+        "thigh_r": [
+          332.1048774719238,
+          373.8569526672363
+        ],
+        "knee_r": [
+          323.5641059875488,
+          512.3895664215088
+        ],
+        "ankle_r": [
+          320.9384574890137,
+          670.4740259647369
+        ],
+        "foot_r": [
+          317.289608001709,
+          690.6206204891205
+        ],
+        "stance_m": 0.26600000262260437,
+        "crown": [
+          376.5,
+          66
+        ]
+      },
+      "head_crown_to_chin_percent": 13.617813847146673,
+      "foot_center_separation_percent": 15.798921377116645,
+      "ankle_separation_percent": 14.660916670089199
+    }
+  }
+}

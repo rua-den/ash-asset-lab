@@ -22,6 +22,26 @@ def build(rig, M):
     parts = [b2]
     for sign in (-1, 1):
         center, _ = rig.bone("hand_l" if sign > 0 else "hand_r")
+        guard = []
+        for j in range(8):
+            t = j / 7
+            row = []
+            for k in range(7):
+                u = k / 6
+                x = center.x + sign * C.lerp(.009, .062, t)
+                y = center.y + C.lerp(-.025, .022, u) * (.80 + .20 * math.sin(math.pi * t))
+                p, _ = rig.ray(Vector((x, y, center.z + .14)), Vector((0, 0, -1)), .17)
+                if p is None:
+                    p = Vector((x, y, center.z + .012))
+                row.append(p + Vector((0, 0, .006 + .0018 * math.sin(math.pi*t)*math.sin(math.pi*u))))
+            guard.append(row)
+        knuckle_guard = C.loft(guard, uv_scale=(.65,.65), flip=sign < 0)
+        edging = C.tube(guard[-1], .00135, sides=5)
+        C.box_uv(edging, 5)
+        for part in (knuckle_guard, edging):
+            for face in part.faces:
+                face.material_index = 2
+            parts.append(part)
         center.x -= sign * 0.005
         rows = []
         for dx in (-0.008, 0.007):
@@ -44,6 +64,7 @@ def build(rig, M):
     joined.to_mesh(ob.data)
     joined.free()
     ob.data.materials.append(M["brass"])
+    ob.data.materials.append(M["bodice_side"])
     C.rig_object(ob, rig)
     C.transfer_weights(ob, rig)
     return ob

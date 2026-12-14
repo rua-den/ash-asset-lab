@@ -1,0 +1,364 @@
+{
+  "GODOT_INFO": {
+    "clips": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop",
+      "Fixing_Kneeling",
+      "Hit_Chest",
+      "Hit_Head",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Idle_Torch_Loop",
+      "Interact",
+      "Jog_Fwd_Loop",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "PickUp_Table",
+      "Pistol_Aim_Down",
+      "Pistol_Aim_Neutral",
+      "Pistol_Aim_Up",
+      "Pistol_Idle_Loop",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Push_Loop",
+      "Roll",
+      "Roll_RM",
+      "Sitting_Enter",
+      "Sitting_Exit",
+      "Sitting_Idle_Loop",
+      "Sitting_Talking_Loop",
+      "Spell_Simple_Enter",
+      "Spell_Simple_Exit",
+      "Spell_Simple_Idle_Loop",
+      "Spell_Simple_Shoot",
+      "Sprint_Loop",
+      "Swim_Fwd_Loop",
+      "Swim_Idle_Loop",
+      "Sword_Attack",
+      "Sword_Attack_RM",
+      "Sword_Idle",
+      "Walk_Formal_Loop",
+      "Walk_Loop"
+    ],
+    "glb_sha256": "fb0d4d901ceb27d4a52f211f1f4746235b4baedb841f21efc7e7e7766a9b2bc4",
+    "joints": 65,
+    "materials": {
+      "K_Bodice": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_BodiceCenter": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_BodiceSide": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_BootLeather": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_BootPanel": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_BootSole": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Brass": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Charcoal": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Hair": {
+        "albedo": [
+          256,
+          512
+        ],
+        "metallic": [],
+        "normal": [],
+        "roughness": []
+      },
+      "K_Ivory": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Leather": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_LinenEdge": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Thread": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_Wine": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "K_WineDark": {
+        "albedo": [
+          512,
+          512
+        ],
+        "metallic": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "roughness": [
+          512,
+          512
+        ]
+      },
+      "MI_Eyes": {
+        "albedo": [
+          256,
+          256
+        ],
+        "metallic": [],
+        "normal": [],
+        "roughness": []
+      },
+      "MI_Hair_2": {
+        "albedo": [],
+        "metallic": [],
+        "normal": [],
+        "roughness": []
+      },
+      "MI_Superhero_Female": {
+        "albedo": [
+          2048,
+          2048
+        ],
+        "metallic": [],
+        "normal": [
+          2048,
+          2048
+        ],
+        "roughness": []
+      }
+    }
+  },
+  "GODOT_RESULT": {
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "avg_fps": 41.0071118861961,
+    "avg_ms": 24.3860138888889,
+    "benchmark_clips": [
+      "Idle_Loop",
+      "Jog_Fwd_Loop",
+      "Crouch_Fwd_Loop"
+    ],
+    "frames_sampled": 216,
+    "godot": "4.7.2-stable (official)",
+    "p50_ms": 22.164,
+    "p95_ms": 33.119,
+    "renderer": "gl_compatibility",
+    "video_frames": 0,
+    "viewport": [
+      960,
+      600
+    ],
+    "vsync": 0
+  }
+}

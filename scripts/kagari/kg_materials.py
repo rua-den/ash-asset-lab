@@ -1,6 +1,8 @@
 """Palette -> PBR materials, procedural textures (numpy, no external dependencies)."""
 import json
+import math
 import os
+from pathlib import Path
 
 import bpy
 import numpy as np
@@ -33,25 +35,6 @@ def _normal_from_height(h, strength):
     return np.dstack((rgb, np.ones_like(h))).astype(np.float32)
 
 
-def cloth_normal(n=512, threads=64, strength=0.0018):
-    y, x = np.mgrid[0:n, 0:n] / n
-    u, v = np.pi * threads * x, np.pi * threads * y
-    # Smoothly alternate the raised warp and weft at thread crossings.
-    # Keep the slopes shallow enough for filtered gameplay-scale normals.
-    weave = 0.5 + 0.5 * np.cos(u) * np.cos(v)
-    warp = np.cos(u) ** 4
-    weft = np.cos(v) ** 4
-    height = 0.7 * (weave * warp + (1 - weave) * weft)
-    height += 0.3 * _periodic_noise(n, 42, 1)
-    return _normal_from_height(height, strength)
-
-
-def leather_normal(n=512, strength=0.012):
-    h = 0.6 * _periodic_noise(n, 60, 3) + 0.4 * _periodic_noise(n, 22, 4)
-    h = np.abs(h - 0.5) * 2  # cell-like creases
-    return _normal_from_height(h, strength)
-
-
 def hair_albedo(hex_base, w=256, h=512):
     """Strand-streaked hair colour; streaks run along V (root -> tip)."""
     # work in sRGB values so the saved PNG round-trips
@@ -62,24 +45,6 @@ def hair_albedo(hex_base, w=256, h=512):
     tip = np.linspace(1.0, 0.8, h)[:, None]
     rgb = np.clip(srgb[None, None, :] * (k * tip)[:, :, None], 0, 1)
     return np.dstack((rgb, np.ones((h, w)))).astype(np.float32)
-
-
-def baked_color(hex_color, seed, n=512, wear=0.22):
-    srgb = np.array([int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-    broad = _periodic_noise(n, 18, seed)
-    grain = _periodic_noise(n, 95, seed + 1, aniso=(0.8, 1.3))
-    variation = 1 + wear * (1.25 * broad + 0.75 * grain - 1)
-    rgb = np.clip(srgb * variation[..., None], 0, 1)
-    return np.dstack((rgb, np.ones((n, n)))).astype(np.float32)
-
-
-def baked_roughness(low, high, seed, n=512):
-    """Export a glTF-compatible green roughness channel with zero metallic blue."""
-    surface = 0.65 * _periodic_noise(n, 31, seed) + 0.35 * _periodic_noise(n, 115, seed + 1)
-    rgba = np.zeros((n, n, 4), dtype=np.float32)
-    rgba[..., 1] = low + (high - low) * surface
-    rgba[..., 3] = 1
-    return rgba
 
 
 def save_image(name, arr, out_dir, colorspace):
@@ -103,7 +68,7 @@ def _principled(m):
 
 
 def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, normal_strength=0.6,
-                  color_img=None, rough_img=None):
+                  color_img=None, rough_img=None, use_packed_metal=False):
     m = bpy.data.materials.new(name)
     b = _principled(m)
     nt = m.node_tree
@@ -133,34 +98,109 @@ def make_material(name, hex_color=None, rough=0.8, metal=0.0, normal_img=None, n
         channels = nt.nodes.new("ShaderNodeSeparateColor")
         nt.links.new(t.outputs["Color"], channels.inputs["Color"])
         nt.links.new(channels.outputs["Green"], b.inputs["Roughness"])
+        if use_packed_metal:
+            nt.links.new(channels.outputs["Blue"], b.inputs["Metallic"])
     return m
 
 
+SCAN_PATH = Path(__file__).resolve().parents[2] / "input" / "kagari_v2_pbr"
+
+
+def scan(name, color_map=False):
+    image = bpy.data.images.load(str(SCAN_PATH / (name + ".png")))
+    image.colorspace_settings.name = "sRGB" if color_map else "Non-Color"
+    width, height = image.size
+    pixels = np.empty((height, width, 4), dtype=np.float32)
+    image.pixels.foreach_get(pixels.ravel())
+    bpy.data.images.remove(image)
+    return pixels[..., :3]
+
+
+def rgba(rgb):
+    return np.dstack((np.clip(rgb, 0, 1), np.ones(rgb.shape[:2]))).astype(np.float32)
+
+
+def swatch(scan_rgb, target, wear, stitch=None):
+    srgb = np.array([int(target[i:i+2], 16) / 255 for i in (1, 3, 5)])
+    luminance = scan_rgb @ np.array((.2126, .7152, .0722))
+    relief = np.clip(luminance / max(.08, np.median(luminance)), .32, 1.75)
+    dye = srgb * (1 + (relief[..., None] - 1) * wear)
+    if stitch is not None:
+        edge, thread = stitch
+        dye = dye + (1 - dye) * (.023 * edge[..., None] + .095 * thread[..., None])
+    return rgba(dye)
+
+
+def pack_orm(rough, low, high, metal=None):
+    result = np.zeros((*rough.shape, 4), dtype=np.float32)
+    result[..., 0] = 1
+    result[..., 1] = low + (high - low) * rough
+    if metal is not None:
+        result[..., 2] = metal
+    result[..., 3] = 1
+    return result
+
+
 def build_materials(palette, tex_dir):
-    weave = save_image("kg_cloth_normal", cloth_normal(), tex_dir, "Non-Color")
-    grain = save_image("kg_leather_normal", leather_normal(), tex_dir, "Non-Color")
-    hair = save_image("kg_hair_albedo", hair_albedo(palette.get("hair", "#292322")), tex_dir, "sRGB")
-    fabric_rough = save_image("kg_fabric_roughness", baked_roughness(0.76, 0.92, 2), tex_dir, "Non-Color")
-    leather_rough = save_image("kg_leather_roughness", baked_roughness(0.49, 0.69, 5), tex_dir, "Non-Color")
-    wine = save_image("kg_wine_albedo", baked_color(palette["wine"], 11), tex_dir, "sRGB")
-    linen = save_image("kg_linen_albedo", baked_color(palette["ivory"], 16, wear=0.28), tex_dir, "sRGB")
-    boot = save_image("kg_boot_albedo", baked_color(palette.get("boot", "#302722"), 21), tex_dir, "sRGB")
-    M = {
-        "wine": make_material("K_Wine", palette["wine"], 0.85, 0, weave, 0.46, wine, fabric_rough),
-        "wine_dark": make_material("K_WineDark", palette["wine_dark"], 0.9, 0, weave, 0.55),
-        "charcoal": make_material("K_Charcoal", palette["charcoal"], 0.66, 0, grain, 0.18,
-                                  rough_img=leather_rough),
-        "bodice": make_material("K_Bodice", "#2B2628", 0.61, 0, grain, 0.24, rough_img=leather_rough),
-        "boot": make_material("K_BootLeather", "#302722", 0.59, 0, grain, 0.20, boot, leather_rough),
-        "sole": make_material("K_BootSole", "#29201C", 0.73, 0, grain, 0.24),
-        "ivory": make_material("K_Ivory", palette["ivory"], 0.88, 0, weave, 0.62, linen, fabric_rough),
-        "brass": make_material("K_Brass", palette["brass"], 0.50, 0.68),
-        "leather": make_material("K_Leather", palette["leather"], 0.61, 0, grain, 0.22,
-                                 rough_img=leather_rough),
-        "thread": make_material("K_Thread", palette["thread"], 0.8, 0, weave, 0.4),
-        "hair": make_material("K_Hair", None, 0.5, 0, None, color_img=hair),
+    leather = scan("leather_Color", True)
+    cape = scan("cape_Color", True)
+    linen = scan("linen_Color", True)
+    metal = scan("metal_Color", True)
+    grain = scan("leather_NormalGL")
+    fabric_luma = cape @ np.array((.22, .70, .08))
+    linen_luma = linen @ np.array((.22, .70, .08))
+    y, x = np.mgrid[0:grain.shape[0], 0:grain.shape[1]] / grain.shape[0]
+    edge_dist = np.minimum(np.abs(x - .055), np.abs(x - .945))
+    edge = np.exp(-(edge_dist / .027)**2)
+    thread = np.exp(-(edge_dist / .0048)**2) * np.clip(.5 + 1.0 * np.cos(y * math.tau * 36), 0, 1)
+    thread_relief = _normal_from_height(thread, .00055)[..., :3] * 2 - 1
+    tangent = grain * 2 - 1
+    tangent[..., :2] += .44 * thread_relief[..., :2]
+    tangent /= np.maximum(np.linalg.norm(tangent, axis=-1, keepdims=True), .001)
+    normals = {
+        "cape": save_image("kg_v2_woven_normal", _normal_from_height(fabric_luma, .0024), tex_dir, "Non-Color"),
+        "linen": save_image("kg_v2_linen_normal", _normal_from_height(linen_luma, .0019), tex_dir, "Non-Color"),
+        "leather": save_image("kg_v2_grain_normal", rgba(grain), tex_dir, "Non-Color"),
+        "sewn": save_image("kg_v2_sewn_leather_normal", rgba(.5 + tangent * .5), tex_dir, "Non-Color"),
+        "metal": save_image("kg_v2_brass_normal", rgba(scan("metal_NormalGL")), tex_dir, "Non-Color"),
     }
-    return M
+    orm = {
+        "cape": pack_orm(scan("cape_Roughness")[..., 0], .73, .96),
+        "linen": pack_orm(scan("linen_Roughness")[..., 0], .72, .98),
+        "leather": pack_orm(scan("leather_Roughness")[..., 0], .42, .84),
+        "metal": pack_orm(scan("metal_Roughness")[..., 0], .33, .81,
+                          .27 + .58 * scan("metal_Metalness")[..., 0]),
+    }
+    for name, pixels in orm.items():
+        orm[name] = save_image("kg_v2_" + name + "_orm", pixels, tex_dir, "Non-Color")
+    # Base colours are baked from the same scan families as the normal and roughness inputs.
+    families = (
+        ("wine", "K_Wine", cape, palette["wine"], "cape", "cape", .87),
+        ("wine_dark", "K_WineDark", cape, palette["wine_dark"], "cape", "cape", .66),
+        ("charcoal", "K_Charcoal", leather, "#252326", "leather", "leather", .52),
+        ("bodice", "K_Bodice", leather, "#382D2A", "sewn", "leather", .66),
+        ("bodice_side", "K_BodiceSide", leather, "#2C2626", "sewn", "leather", .73),
+        ("bodice_center", "K_BodiceCenter", leather, "#393029", "sewn", "leather", .64),
+        ("boot", "K_BootLeather", leather, "#362C27", "leather", "leather", .74),
+        ("boot_panel", "K_BootPanel", leather, "#3D3029", "sewn", "leather", .77),
+        ("sole", "K_BootSole", leather, "#241C19", "leather", "leather", .52),
+        ("ivory", "K_Ivory", linen, palette["ivory"], "linen", "linen", .82),
+        ("linen_edge", "K_LinenEdge", linen, "#AB987F", "linen", "linen", .76),
+        ("brass", "K_Brass", metal, palette["brass"], "metal", "metal", .86),
+        ("leather", "K_Leather", leather, palette["leather"], "sewn", "leather", .84),
+        ("thread", "K_Thread", cape, palette["thread"], "cape", "cape", .59),
+    )
+    materials = {}
+    for key, name, original, dye, normal, surface, variation in families:
+        image = save_image("kg_v2_" + key + "_color",
+                           swatch(original, dye, variation, (edge, thread) if normal == "sewn" else None), tex_dir, "sRGB")
+        materials[key] = make_material(name, dye, normal_img=normals[normal],
+                                       normal_strength=.68 if surface != "metal" else .48,
+                                       color_img=image, rough_img=orm[surface],
+                                       use_packed_metal=surface == "metal")
+    hair = save_image("kg_hair_albedo", hair_albedo(palette.get("hair", "#292322")), tex_dir, "sRGB")
+    materials["hair"] = make_material("K_Hair", rough=.56, color_img=hair)
+    return materials
 
 
 def retune_skin_and_brows():

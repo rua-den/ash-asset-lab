@@ -56,7 +56,14 @@ TORSO_ARMS_LEGS = {"spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r
 
 
 def build_outfit(rig, M, ratio=0.42):
-    bm = body_shell(rig, TORSO_ARMS_LEGS, 0.0105, z=(0.36, 1.535), absx=0.625)
+    def clearance(co):
+        knee = C.smoothstep(.485,.535,co.z) * C.smoothstep(.69,.58,co.z)
+        hip = C.smoothstep(.80,.91,co.z) * C.smoothstep(1.06,.94,co.z)
+        front = C.smoothstep(.052,-.072,co.y)
+        ripple = .0028 * knee * math.sin(111*co.z + 20*abs(co.x))
+        ripple += .0025 * hip * math.sin(108*co.z - 25*abs(co.x))
+        return .011 + ripple * front
+    bm = body_shell(rig, TORSO_ARMS_LEGS, clearance, z=(0.36, 1.535), absx=0.625, smooth=2)
     ob = C.make_object("K_Outfit", bm, M["charcoal"])
     C.decimate(ob, ratio)
     b2 = bmesh.new()
@@ -69,56 +76,123 @@ def build_outfit(rig, M, ratio=0.42):
     return ob
 
 
+def build_leg_panels(rig, M, outfit):
+    panels = []
+    for sign in (-1, 1):
+        leg = bmesh.new()
+        leg.from_mesh(outfit.data)
+        bmesh.ops.delete(leg, geom=[v for v in leg.verts if sign * v.co.x < 0], context="VERTS")
+        shell = BVHTree.FromBMesh(leg)
+        leg.free()
+
+        def point(height, angle, lift):
+            forward = C.Vector((math.sin(angle), -math.cos(angle), 0))
+            center = Vector((.1114*sign, .037, height))
+            p, _, _, _ = shell.ray_cast(center + forward * .16, -forward, .17)
+            if p is None:
+                raise ValueError(f"Trouser construction misses the shell at z={height:.3f}")
+            return p + forward * lift
+
+        for angle, end in ((1.49 * sign, .897), (-1.19 * sign, .78)):
+            seam = C.tube([point(C.lerp(.505,end,i/19),angle + .06 * math.sin(i*.31),.0017)
+                           for i in range(20)], .00105, sides=4)
+            C.box_uv(seam, 5.0)
+            for f in seam.faces:
+                f.material_index = 1
+            panels.append(seam)
+        grid = []
+        for j in range(13):
+            t = j/12
+            width = .38 + .54 * math.sin(math.pi*t)**.8
+            row = []
+            for i in range(11):
+                u = i/10
+                angle = C.lerp(-width,width,u)
+                z = C.lerp(.495,.649,t) + .015*(2*u-1)**2
+                lift = .0028 + .0028 * math.sin(math.pi * t) * (1 + .56 * math.sin(20*t+6*u))
+                row.append(point(z,angle,lift))
+            grid.append(row)
+        panels.append(C.loft(grid,uv_scale=(1,.85)))
+        seam = C.tube(grid[1] + [row[-1] for row in grid[2:-1]], .00115,sides=4)
+        C.box_uv(seam,4)
+        for f in seam.faces:
+            f.material_index = 1
+        panels.append(seam)
+    ob = C.make_object("K_TrouserDetail", C.merge(panels), M["bodice_side"])
+    ob.data.materials.append(M["leather"])
+    C.rig_object(ob, rig)
+    C.transfer_weights(ob, rig)
+    return ob
+
+
 def build_tailoring(rig, M, outfit):
-    """Lay shaped leather panels and welt seams over the fitted suit."""
+    """Cut an overlapping front pattern from fitted shell samples."""
     bm = bmesh.new()
     bm.from_mesh(outfit.data)
     shell = BVHTree.FromBMesh(bm)
     bm.free()
 
-    def surface(x, z, lift=0.003):
-        p, _, _, _ = shell.ray_cast(Vector((x, -0.50, z)), Vector((0, 1, 0)), 0.9)
-        if p is None:
-            raise ValueError(f"Tailoring misses the suit at {x:.3f}, {z:.3f}")
-        return p + Vector((0, -lift, 0))
+    def surface(x, z, gap):
+        point, _, _, _ = shell.ray_cast(Vector((x, -.50, z)), Vector((0, 1, 0)), .9)
+        if point is None:
+            raise ValueError(f"Garment pattern misses the fitted shell at {x:.3f}, {z:.3f}")
+        return point + Vector((0, -gap, 0))
 
-    panels, welts = [], []
-    for side in (-1, 1):
-        grid = []
+    parts = []
+
+    def panel(grid, slot):
+        mesh = C.loft(grid, uv_scale=(1, 1), flip=grid[0][-1].x < grid[0][0].x)
+        for face in mesh.faces:
+            face.material_index = slot
+        parts.append(mesh)
+
+    def seam(path, radius=.00125):
+        mesh = C.tube(path, radius, sides=4)
+        C.box_uv(mesh, 6.0)
+        for face in mesh.faces:
+            face.material_index = 3
+        parts.append(mesh)
+
+    center = []
+    for j in range(15):
+        t = j / 14
+        z = C.lerp(1.105, 1.421, t)
+        half = C.table(((0,.025),(.40,.024),(.65,.015),(1,.030)),t)[0]
+        center.append([surface(C.lerp(-half,half,i/6), z, .006)
+                       for i in range(7)])
+    panel(center, 2)
+    seam([surface(.002, C.lerp(1.115,1.421,i/19), .007) for i in range(20)], .00105)
+
+    for sign in (-1, 1):
+        chest, side, waist = [], [], []
         for j in range(12):
             t = j / 11
-            z = C.lerp(1.115, 1.405, t)
-            outer = C.table(((0, 0.092), (0.33, 0.097), (0.70, 0.123), (1, 0.114)), t)[0]
-            row = []
-            for i in range(7):
-                u = i / 6
-                x = side * C.lerp(0.008, outer, u)
-                edge = 4 * u * (1 - u)
-                fold = 0.0014 * (1 + math.sin(39 * t + 6 * u)) * (1 - t) ** 3
-                row.append(surface(x, z, 0.003 + edge * (0.0028 + fold)))
-            grid.append(row)
-        panels.append(C.loft(grid, uv_scale=(0.65, 1.5), flip=side < 0))
-        for path in ([row[0] for row in grid], [row[-1] for row in grid]):
-            welts.append(C.tube(path, 0.00125, sides=4))
-        knee = []
-        for j in range(9):
-            t = j / 8
-            z = C.lerp(0.505, 0.628, t)
-            half = 0.019 + 0.028 * (1 - (2 * t - 1) ** 2)
-            knee.append([surface(side * 0.1114 + C.lerp(-half, half, i / 7), z, 0.0035)
-                         for i in range(8)])
-        panels.append(C.loft(knee, uv_scale=(0.4, 0.55)))
-        welts.append(C.tube(knee[-2], 0.0011, sides=4))
-    for sign, low in ((1, 1.175), (-1, 1.205)):
-        points = [surface(sign * C.lerp(-0.096, 0.097, i / 15),
-                          C.lerp(low, 1.376, i / 15), 0.0074) for i in range(16)]
-        welts.append(C.tube(points, 0.00145, sides=5))
-    for part in welts:
-        C.box_uv(part, 4.0)
-        for face in part.faces:
-            face.material_index = 1
-    ob = C.make_object("K_Tailoring", C.merge(panels + welts), M["bodice"])
-    ob.data.materials.append(M["leather"])
+            for grid, low, high in ((chest, .38, 1), (side, 0, 1), (waist, 0, .40)):
+                height = C.lerp(low, high, t)
+                inner = C.table(((0,.021),(.39,.030),(.66,.019),(1,.026)), height)[0]
+                division = C.table(((0,.081),(.39,.072),(.65,.089),(1,.091)), height)[0]
+                outside = C.table(((0,.109),(.36,.101),(.65,.118),(1,.112)), height)[0]
+                start, stop = (division - .003, outside) if grid is side else (inner, division + .002)
+                row = []
+                for k in range(8):
+                    u = k / 7
+                    x = sign * C.lerp(start, stop, u)
+                    z = C.lerp(1.104, 1.417, height)
+                    z += .031 * u * math.sin(math.pi * height) * (.55 if sign < 0 else 1)
+                    ease = .0024 * (1 + math.sin(47 * height + 7 * u)) * (1 - height) ** 4
+                    gap = (.0065 if grid is chest else .0048) + 4 * u * (1 - u) * ease
+                    row.append(surface(x, z, gap))
+                grid.append(row)
+        panel(chest, 0)
+        panel(side, 1)
+        panel(waist, 2)
+        seam(chest[0])
+        seam([row[0] for row in chest])
+        seam([row[0] for row in side])
+        seam(waist[0], .0017)
+    ob = C.make_object("K_Tailoring", C.merge(parts), M["bodice"])
+    for key in ("bodice_side", "bodice_center", "leather"):
+        ob.data.materials.append(M[key])
     C.rig_object(ob, rig)
     C.transfer_weights(ob, rig)
     return ob

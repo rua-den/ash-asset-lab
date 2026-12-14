@@ -48,7 +48,9 @@ def _shaft_ring(rig, shell, side, z, extra=0):
         p, _, _, _ = shell.ray_cast(origin, -radial, 0.167)
         if p is None:
             raise ValueError(f"Boot shaft misses calf at {z:.3f}, {a:.2f}")
-        crease = 0.0023 * math.sin(5 * a + 83 * z) * C.smoothstep(0.24, 0.13, z)
+        pinch = C.smoothstep(.29,.16,z)
+        crease = pinch * (.0041 * math.sin(104*z + 2.4*math.sin(a) + .8*side)
+                          + .0013 * math.sin(7*a + 73*z))
         trouser_ease = 0.008 * C.smoothstep(0.32, 0.44, z)
         row.append(p + radial * (0.010 + extra + crease + trouser_ease))
     return row
@@ -69,8 +71,26 @@ def build(rig, M):
         leg.free()
         last = [_last_ring(side, row) for row in UPPER]
         calf = [_shaft_ring(rig, shell, side, z) for z in (
-            0.149, 0.173, 0.190, 0.213, 0.242, 0.281, 0.326, 0.369, 0.410, 0.450, 0.493)]
+            .146,.159,.176,.190,.206,.223,.249,.281,.326,.369,.410,.450,.493)]
         parts.append(C.loft(last + calf, closed=True, cap_first=True, uv_scale=(2.5, 2.5)))
+        toecap = []
+        for j, ring in enumerate(last[1:5]):
+            row = []
+            for k in range(-7,8):
+                a = k * math.tau / COUNT
+                p = ring[k % COUNT].copy()
+                p.y -= .0031 * max(.18, math.cos(a))
+                p.z += .0021 + .0016 * math.sin(j * math.pi/3)
+                row.append(p)
+            toecap.append(row)
+        parts.append(_slot(C.loft(toecap, uv_scale=(1.1,.65)),3))
+        boot_seam = C.tube(toecap[-1], .0013, sides=4)
+        C.box_uv(boot_seam, 5)
+        parts.append(_slot(boot_seam, 1))
+        panel = []
+        for row in calf[3:]:
+            panel.append([p + Vector((.0011 * side,-.0032,0)) for p in row[-4:] + row[:5]])
+        parts.append(_slot(C.loft(panel, uv_scale=(.75,1.6)),3))
         # Broad continuous toe and heel on the ground-facing sole.
         sole = [_last_ring(side, row) for row in (
             (-0.015, -0.148, 0.145, 0.063, 0.048),
@@ -108,6 +128,7 @@ def build(rig, M):
     ob = C.make_object("K_Boots", C.merge(parts), M["boot"])
     ob.data.materials.append(M["sole"])
     ob.data.materials.append(M["brass"])
+    ob.data.materials.append(M["boot_panel"])
     C.rig_object(ob, rig)
 
     def weight(co):

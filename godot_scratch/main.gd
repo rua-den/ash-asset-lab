@@ -10,6 +10,11 @@ const EXPECTED_MATERIALS := {
 	"K_Wine": ["albedo", "normal", "roughness"], "K_WineDark": ["normal"], "MI_Eyes": ["albedo"],
 	"MI_Hair_2": [], "MI_Superhero_Female": ["albedo", "normal"],
 }
+const V2_SCAN_MATERIALS := [
+	"K_Bodice", "K_BodiceSide", "K_BodiceCenter", "K_BootLeather", "K_BootPanel",
+	"K_BootSole", "K_Charcoal", "K_Ivory", "K_Leather", "K_LinenEdge", "K_Thread",
+	"K_Wine", "K_WineDark",
+]
 const WARMUP_FRAMES := 24
 const MEASURE_FRAMES := 72
 const BENCHMARK_CLIPS := ["Idle_Loop", "Jog_Fwd_Loop", "Crouch_Fwd_Loop"]
@@ -34,6 +39,7 @@ var out := ""
 var glb := ""
 var make_video := false
 var video_frames := 0
+var scan_profile := false
 
 
 func _ready() -> void:
@@ -44,6 +50,8 @@ func _ready() -> void:
 			out = arg.substr(6)
 		elif arg == "--video-frames":
 			make_video = true
+		elif arg == "--profile=v2":
+			scan_profile = true
 	if out.is_empty() or DirAccess.make_dir_recursive_absolute(out) != OK:
 		_fail("provide a writable --out directory")
 		return
@@ -83,14 +91,19 @@ func _ready() -> void:
 
 	var materials := {}
 	_collect_materials(root, materials)
-	if materials.size() != EXPECTED_MATERIALS.size():
+	var expected := EXPECTED_MATERIALS.duplicate()
+	if scan_profile:
+		for name in V2_SCAN_MATERIALS:
+			expected[name] = ["albedo", "normal", "roughness"]
+		expected["K_Brass"] = ["albedo", "normal", "roughness", "metallic"]
+	if materials.size() != expected.size():
 		_fail("unexpected material count: %s" % materials.size())
 		return
-	for material in EXPECTED_MATERIALS:
+	for material in expected:
 		if not materials.has(material):
 			_fail("material missing: %s" % material)
 			return
-		for slot in EXPECTED_MATERIALS[material]:
+		for slot in expected[material]:
 			if materials[material][slot].is_empty():
 				_fail("texture missing: %s/%s" % [material, slot])
 				return
@@ -135,6 +148,7 @@ func _collect_materials(node: Node, materials: Dictionary) -> void:
 					"albedo": _texture_size(material.albedo_texture),
 					"normal": _texture_size(material.normal_texture),
 					"roughness": _texture_size(material.roughness_texture),
+					"metallic": _texture_size(material.metallic_texture),
 				}
 	for child in node.get_children():
 		_collect_materials(child, materials)

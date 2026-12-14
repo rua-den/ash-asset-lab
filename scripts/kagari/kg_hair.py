@@ -3,7 +3,6 @@ the body mesh. Short dark hair with swept bangs, side locks and crown volume. Ri
 import math
 import random
 
-import bmesh
 from mathutils import Vector
 
 import kg_common as C
@@ -43,7 +42,7 @@ def cap(rig, cols=44, rows=11):
             lo, hi = el_low(az), math.radians(84)
             t = j / (rows - 1)
             el = C.lerp(lo, hi, t ** 0.9)
-            lift = 0.007 + 0.008 * C.smoothstep(0.1, 0.9, t) + 0.0015 * math.sin(az * 5 + t * 3)
+            lift = 0.005 + 0.002 * C.smoothstep(0.1, 0.9, t) + 0.001 * math.sin(az * 5 + t * 3)
             p, _ = skull_point(rig, az, el, lift)
             if p is None:  # should not happen; fall back to the previous valid point
                 p = row[-1] if row else HC
@@ -79,24 +78,26 @@ def strand(rig, az0, az1, el0, el1, width, lift0=0.010, lift1=0.016, n=9, bow=1.
 def build(rig, mat):
     rnd = random.Random(7)
     parts = [cap(rig)]
-    # --- swept bangs: two overlapping layers form a soft curtain across the forehead (sweep to +X)
-    for layer, (nb, w0, l0, l1, off) in enumerate(((14, 0.022, 0.008, 0.011, 0.0), (15, 0.013, 0.011, 0.015, 0.5))):
-        for i in range(nb):
-            t = (i + off) / (nb - 1)
-            az0 = C.lerp(-0.90, 0.72, t) + rnd.uniform(-0.03, 0.03)
-            sweep = 0.12 + 0.27 * t + rnd.uniform(-0.04, 0.06)
-            e0 = el_low(az0) + math.radians(8)
-            e1 = math.radians(12 + 8 * math.sin(i * 1.7 + layer) + rnd.uniform(-3, 4) + (8 if t < 0.25 else 0))
-            s = strand(rig, az0, az0 + sweep, e0, e1, w0 + 0.005 * rnd.random(),
-                       lift0=l0, lift1=l1 + 0.003 * rnd.random(), n=9)
-            if s:
-                parts.append(s)
+    # Long parent clumps sit over the scalp and split near the hairline.
+    for i, (start, end, tip) in enumerate((
+        (-.94, -.68, .03), (-.71, -.56, .18), (-.52, -.32, .15),
+        (-.31, -.10, .14), (-.11, .18, .17), (.12, .41, .24),
+        (.31, .63, .17), (.56, .88, .09), (.77, 1.06, -.03),
+    )):
+        for layer, width, lift in ((0, .027, .008), (1, .012, .011), (2, .009, .012)):
+            shift = (-.028, .042, -.056)[layer]
+            result = strand(rig, start + shift, end + shift, el_low(start) + .29,
+                            tip + rnd.uniform(-.075, .075), width,
+                            lift0=lift, lift1=lift + .002, n=9, depth=.0022,
+                            curve=(.84, 1.15 + .2 * layer))
+            if result is not None:
+                parts.append(result)
     # --- side locks framing the face down to the jaw (choppy bob, goal board)
     for sgn in (-1, 1):
         for k, (az, ln, wd) in enumerate(((0.91, -34, 0.030), (1.07, -43, 0.030), (1.22, -39, 0.028),
                                          (1.38, -33, 0.026), (1.54, -27, 0.025))):
             s = strand(rig, sgn * az, sgn * (az + 0.09), math.radians(38 - 5 * k), math.radians(ln), wd,
-                       lift0=0.012, lift1=0.022, n=10, curve=(1.0, 1.0))
+                       lift0=0.009, lift1=0.016, n=10, curve=(1.0, 1.0))
             if s:
                 parts.append(s)
     # --- crown volume flicks (back half only; the hood sits close to the brow)
