@@ -1,0 +1,217 @@
+{
+  "blender": "4.3.2",
+  "input_sha256": {
+    "tripo_convert_e7fe64b5-5787-435e-96db-c3b51b0bf863.fbx": "ab767a7a078c11b909873da5be63e68e0f8fb8bfdd8010549868474297efcbd9",
+    "Normal.jpg": "b1170b5ac12feb601555a0db9a6681d18bae780216c8aae5562470bdaeb6abe6",
+    "female_warrior_3d_model_metallic.jpg": "56ea355905488d56aa14096d540b0d5fa25cacf563589db7d0f16b305b976bcb",
+    "female_warrior_3d_model_roughness.jpg": "eabe7ac646850e0527382a10adb5b13898a3863951064f686b046cb49518f099",
+    "tripo_image_e7fe64b5-5787-435e-96db-c3b51b0bf863_0_0.jpg": "ef827e1fb3337c451ee9e302edf91fac92cde52f207e8cdf750025e64e0e4c72"
+  },
+  "mesh": "tripo_node_e7fe64b5",
+  "vertices": 17038,
+  "faces_by_corner_count": {
+    "3": 43,
+    "4": 16986
+  },
+  "triangles": 34015,
+  "uv_layers": [
+    "Retopo_Untitled_NewUVMap"
+  ],
+  "custom_normals": true,
+  "zero_area_faces": 0,
+  "boundary_edges": 83,
+  "nonmanifold_edges_including_boundaries": 84,
+  "inconsistently_wound_manifold_edges": 0,
+  "bounds_world": [
+    [
+      -0.030052078887820244,
+      -0.01734369434416294,
+      4.920146512432666e-10
+    ],
+    [
+      0.03035634569823742,
+      0.018762217834591866,
+      0.15000000596046448
+    ]
+  ],
+  "matrix_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      4.371138828673793e-08,
+      0.0
+    ],
+    [
+      0.0,
+      -4.371138828673793e-08,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "components": [
+    {
+      "vertices": 16949,
+      "bounds_local": [
+        [
+          -0.030052078887820244,
+          -0.01734369993209839,
+          0.0
+        ],
+        [
+          0.03035634569823742,
+          0.018762215971946716,
+          0.15000000596046448
+        ]
+      ]
+    },
+    {
+      "vertices": 35,
+      "bounds_local": [
+        [
+          -0.010393311269581318,
+          0.001860319753177464,
+          0.07387062162160873
+        ],
+        [
+          -0.009846922941505909,
+          0.0021056835539638996,
+          0.07414835691452026
+        ]
+      ]
+    },
+    {
+      "vertices": 29,
+      "bounds_local": [
+        [
+          0.006348791532218456,
+          -0.0015385581646114588,
+          0.12727700173854828
+        ],
+        [
+          0.0069226594641804695,
+          -0.0007772321114316583,
+          0.12801401317119598
+        ]
+      ]
+    },
+    {
+      "vertices": 18,
+      "bounds_local": [
+        [
+          -0.021157732233405113,
+          -0.003566259518265724,
+          0.09138482064008713
+        ],
+        [
+          -0.020904045552015305,
+          -0.00330188125371933,
+          0.09173112362623215
+        ]
+      ]
+    },
+    {
+      "vertices": 7,
+      "bounds_local": [
+        [
+          -0.02086707204580307,
+          -0.003279266878962517,
+          0.09142199903726578
+        ],
+        [
+          -0.020794546231627464,
+          -0.0032130833715200424,
+          0.09153721481561661
+        ]
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_mat_e7fe64b5",
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Principled BSDF",
+          "Metallic"
+        ]
+      ],
+      "images": [
+        {
+          "filename": "tripo_image_e7fe64b5-5787-435e-96db-c3b51b0bf863_0_0.jpg",
+          "size": [
+            4096,
+            4096
+          ],
+          "color_space": "sRGB"
+        },
+        {
+          "filename": "Normal.jpg",
+          "size": [
+            4096,
+            4096
+          ],
+          "color_space": "Non-Color"
+        },
+        {
+          "filename": "female_warrior_3d_model_roughness.jpg",
+          "size": [
+            4096,
+            4096
+          ],
+          "color_space": "Non-Color"
+        },
+        {
+          "filename": "female_warrior_3d_model_metallic.jpg",
+          "size": [
+            4096,
+            4096
+          ],
+          "color_space": "Non-Color"
+        }
+      ]
+    }
+  ]
+}

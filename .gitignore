@@ -12,3 +12,7 @@ output/kagari_goal_v1/before/
 output/kagari_goal_v1/review/
 output/kagari_goal_v1/textures/
 output/kagari_goal_v1/checkpoints/
+
+# Kagari Hybrid regenerated texture plates and Godot frame sequences
+output/kagari_hybrid_v1/textures/
+output/kagari_hybrid_v1/godot/video/

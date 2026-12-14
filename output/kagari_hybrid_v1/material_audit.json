@@ -1,0 +1,113 @@
+{
+  "materials": [
+    {
+      "name": "Kagari black swept hair",
+      "images": [
+        {
+          "name": "hair_strands",
+          "size": [
+            256,
+            512
+          ],
+          "packed": true,
+          "color_space": "sRGB",
+          "linked": true
+        }
+      ]
+    },
+    {
+      "name": "Kagari charcoal neck binding",
+      "images": []
+    },
+    {
+      "name": "Kagari woven cloth leather brass atlas",
+      "images": [
+        {
+          "name": "base_color.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "sRGB",
+          "linked": true
+        },
+        {
+          "name": "normal.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "Non-Color",
+          "linked": true
+        },
+        {
+          "name": "roughness.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "Non-Color",
+          "linked": true
+        },
+        {
+          "name": "metallic.png",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "Non-Color",
+          "linked": true
+        }
+      ]
+    },
+    {
+      "name": "MI_Eyes",
+      "images": [
+        {
+          "name": "T_Eye_Brown",
+          "size": [
+            256,
+            256
+          ],
+          "packed": true,
+          "color_space": "sRGB",
+          "linked": true
+        }
+      ]
+    },
+    {
+      "name": "MI_Hair_2",
+      "images": []
+    },
+    {
+      "name": "MI_Superhero_Female",
+      "images": [
+        {
+          "name": "T_Superhero_Female_Dark_BaseColor",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "sRGB",
+          "linked": true
+        },
+        {
+          "name": "T_Superhero_Female_Normal",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "color_space": "Non-Color",
+          "linked": true
+        }
+      ]
+    }
+  ],
+  "atlas_normal": "Imported tangent convention retained. XY amplitude reduced, no green inversion."
+}

@@ -1,0 +1,241 @@
+{
+  "before": {
+    "bones": 65,
+    "sha256": "6e53bebe07e22df6bc5a948899d693b013091a355fe128c87f8deebb40ed244d"
+  },
+  "after": {
+    "bones": 65,
+    "sha256": "6e53bebe07e22df6bc5a948899d693b013091a355fe128c87f8deebb40ed244d"
+  },
+  "weights": [
+    {
+      "object": "Kagari Tripo tailored outfit hood and boots",
+      "vertices": 9195,
+      "vertex_groups": 22,
+      "groups_used": 22,
+      "unweighted_vertices": 0,
+      "max_influences": 4,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari separated Tripo drape",
+      "vertices": 7090,
+      "vertex_groups": 22,
+      "groups_used": 2,
+      "unweighted_vertices": 0,
+      "max_influences": 2,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari fitted face and neck",
+      "vertices": 1748,
+      "vertex_groups": 22,
+      "groups_used": 2,
+      "unweighted_vertices": 0,
+      "max_influences": 2,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari paired eyeballs",
+      "vertices": 556,
+      "vertex_groups": 22,
+      "groups_used": 1,
+      "unweighted_vertices": 0,
+      "max_influences": 1,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari eyebrows",
+      "vertices": 385,
+      "vertex_groups": 22,
+      "groups_used": 1,
+      "unweighted_vertices": 0,
+      "max_influences": 1,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari swept bangs and jaw layers",
+      "vertices": 994,
+      "vertex_groups": 22,
+      "groups_used": 1,
+      "unweighted_vertices": 0,
+      "max_influences": 1,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari inner neck wrap",
+      "vertices": 168,
+      "vertex_groups": 22,
+      "groups_used": 2,
+      "unweighted_vertices": 0,
+      "max_influences": 2,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    },
+    {
+      "object": "Kagari anatomical hands",
+      "vertices": 1483,
+      "vertex_groups": 65,
+      "groups_used": 44,
+      "unweighted_vertices": 0,
+      "max_influences": 4,
+      "verts_over_4_influences": 0,
+      "verts_weight_sum_off_by_>0.01": 0,
+      "worst_weight_sum_error": 0.0,
+      "armature_modifier": [
+        "Armature"
+      ]
+    }
+  ],
+  "triangles": 39858,
+  "parts": {
+    "Kagari Tripo tailored outfit hood and boots": {
+      "triangles": 17688,
+      "vertices": 9195,
+      "uv_layers": 1,
+      "materials": [
+        "Kagari woven cloth leather brass atlas"
+      ]
+    },
+    "Kagari separated Tripo drape": {
+      "triangles": 13702,
+      "vertices": 7090,
+      "uv_layers": 1,
+      "materials": [
+        "Kagari woven cloth leather brass atlas"
+      ]
+    },
+    "Kagari fitted face and neck": {
+      "triangles": 3190,
+      "vertices": 1748,
+      "uv_layers": 5,
+      "materials": [
+        "MI_Superhero_Female"
+      ]
+    },
+    "Kagari paired eyeballs": {
+      "triangles": 768,
+      "vertices": 556,
+      "uv_layers": 4,
+      "materials": [
+        "MI_Eyes"
+      ]
+    },
+    "Kagari eyebrows": {
+      "triangles": 503,
+      "vertices": 385,
+      "uv_layers": 4,
+      "materials": [
+        "MI_Hair_2"
+      ]
+    },
+    "Kagari swept bangs and jaw layers": {
+      "triangles": 1618,
+      "vertices": 994,
+      "uv_layers": 1,
+      "materials": [
+        "Kagari black swept hair"
+      ]
+    },
+    "Kagari inner neck wrap": {
+      "triangles": 280,
+      "vertices": 168,
+      "uv_layers": 1,
+      "materials": [
+        "Kagari charcoal neck binding"
+      ]
+    },
+    "Kagari anatomical hands": {
+      "triangles": 2109,
+      "vertices": 1483,
+      "uv_layers": 5,
+      "materials": [
+        "MI_Superhero_Female"
+      ]
+    }
+  },
+  "source_microfragment_vertices_removed": 89,
+  "clips": [
+    "A_TPose",
+    "Crouch_Fwd_Loop",
+    "Crouch_Idle_Loop",
+    "Dance_Loop",
+    "Death01",
+    "Driving_Loop",
+    "Fixing_Kneeling",
+    "Hit_Chest",
+    "Hit_Head",
+    "Idle_Loop",
+    "Idle_Talking_Loop",
+    "Idle_Torch_Loop",
+    "Interact",
+    "Jog_Fwd_Loop",
+    "Jump_Land",
+    "Jump_Loop",
+    "Jump_Start",
+    "PickUp_Table",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up",
+    "Pistol_Idle_Loop",
+    "Pistol_Reload",
+    "Pistol_Shoot",
+    "Punch_Cross",
+    "Punch_Jab",
+    "Push_Loop",
+    "Roll",
+    "Roll_RM",
+    "Sitting_Enter",
+    "Sitting_Exit",
+    "Sitting_Idle_Loop",
+    "Sitting_Talking_Loop",
+    "Spell_Simple_Enter",
+    "Spell_Simple_Exit",
+    "Spell_Simple_Idle_Loop",
+    "Spell_Simple_Shoot",
+    "Sprint_Loop",
+    "Swim_Fwd_Loop",
+    "Swim_Idle_Loop",
+    "Sword_Attack",
+    "Sword_Attack_RM",
+    "Sword_Idle",
+    "Walk_Formal_Loop",
+    "Walk_Loop"
+  ],
+  "new_hood_border_segments": 229,
+  "donor_hands_weighted_vertices": 1483
+}

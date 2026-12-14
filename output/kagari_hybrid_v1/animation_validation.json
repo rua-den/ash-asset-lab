@@ -1,0 +1,13 @@
+{
+  "compared_clips": 45,
+  "unmatched_clips": [],
+  "channels": 8775,
+  "channel_or_key_count_mismatches": 0,
+  "max_rotation_error_rad": 4.2146848510894035e-08,
+  "max_translation_or_scale_error": 0,
+  "max_key_time_delta_seconds": 0,
+  "full_hand_rest_transform_max_component_delta": {
+    "hand_r": 0.0,
+    "hand_l": 0.0
+  }
+}

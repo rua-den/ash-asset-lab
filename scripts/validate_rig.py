@@ -174,6 +174,8 @@ def main():
     # 3. animations
     anims = j.get("animations", [])
     bad_target, unknown_joint = 0, set()
+    allow_morphs = "--allow-morph-weights" in sys.argv
+    morph_channels = []
     for an in anims:
         for ch in an["channels"]:
             t = ch["target"].get("node")
@@ -181,11 +183,27 @@ def main():
                 bad_target += 1
             else:
                 nm = nodes[t].get("name")
-                if nm not in old:
+                if ch["target"].get("path") == "weights" and allow_morphs:
+                    mesh_index = nodes[t].get("mesh")
+                    primitives = j["meshes"][mesh_index]["primitives"] if mesh_index is not None else []
+                    targets = {len(primitive.get("targets", ())) for primitive in primitives}
+                    sampler = an["samplers"][ch["sampler"]]
+                    key_count = j["accessors"][sampler["input"]]["count"]
+                    output = j["accessors"][sampler["output"]]
+                    stride = 3 if sampler.get("interpolation") == "CUBICSPLINE" else 1
+                    if len(targets) != 1 or 0 in targets or output["type"] != "SCALAR" or (
+                            output["count"] != key_count * stride * next(iter(targets))):
+                        bad_target += 1
+                    else:
+                        morph_channels.append({"clip": an.get("name"), "mesh_node": nm,
+                                               "key_count": key_count, "target_count": next(iter(targets))})
+                elif nm not in old:
                     unknown_joint.add(nm)
     rep["animations"] = {"clips": len(anims), "channels": sum(len(a["channels"]) for a in anims),
                          "bad_targets": bad_target, "targets_not_in_original_skeleton": sorted(unknown_joint)[:10],
                          "clip_names_sample": [a.get("name") for a in anims[:6]]}
+    if allow_morphs:
+        rep["animations"]["validated_morph_channels"] = morph_channels
     if bad_target or unknown_joint:
         errors.append("animation channels with invalid or non-original joint targets")
     rep["materials"] = [m.get("name") for m in j.get("materials", [])]
@@ -197,4 +215,5 @@ def main():
     sys.exit(1 if errors else 0)
 
 
-main()
+if __name__ == "__main__":
+    main()

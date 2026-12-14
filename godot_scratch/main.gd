@@ -32,6 +32,13 @@ var out := ""
 var glb := ""
 var make_video := false
 var video_frames := 0
+var hybrid := false
+var active_shots := SHOTS.duplicate()
+var video_clips := VIDEO_CLIPS.duplicate()
+var clip_checks := {}
+var hand_pose_samples := {}
+var roll_fold_samples := []
+var head_rest_height_m := 0.0
 
 
 func _ready() -> void:
@@ -42,6 +49,15 @@ func _ready() -> void:
 			out = arg.substr(6)
 		elif arg == "--video-frames":
 			make_video = true
+		elif arg == "--hybrid":
+			hybrid = true
+	if hybrid:
+		active_shots.merge({
+			"walk": ["Walk_Loop", 0.38], "cast": ["Spell_Simple_Shoot", 0.50],
+			"hit": ["Hit_Chest", 0.40],
+		})
+		video_clips = ["Idle_Loop", "Walk_Loop", "Sprint_Loop", "Sword_Attack", "Roll",
+			"Spell_Simple_Shoot", "Hit_Chest"]
 	if out.is_empty() or DirAccess.make_dir_recursive_absolute(out) != OK:
 		_fail("provide a writable --out directory")
 		return
@@ -74,21 +90,39 @@ func _ready() -> void:
 	if clips.size() != EXPECTED_CLIPS:
 		_fail("expected %s clips, got %s" % [EXPECTED_CLIPS, clips.size()])
 		return
-	for shot in SHOTS.values():
+	for shot in active_shots.values():
 		if not clips.has(shot[0]):
 			_fail("required clip missing: %s" % shot[0])
 			return
 
 	var materials := {}
 	_collect_materials(root, materials)
-	if materials.size() != EXPECTED_MATERIALS.size():
+	var expected_materials := EXPECTED_MATERIALS
+	if hybrid:
+		var head := skeleton.find_bone("Head")
+		if head < 0:
+			_fail("Head rest landmark missing")
+			return
+		head_rest_height_m = (skeleton.global_transform * skeleton.get_bone_global_rest(head)).origin.y
+		if head_rest_height_m < 1.45 or head_rest_height_m > 1.70:
+			_fail("forward/up or metre scale differs from the source skeleton")
+			return
+		expected_materials = {
+			"Kagari woven cloth leather brass atlas": ["albedo", "normal", "roughness", "metallic"],
+			"Kagari black swept hair": ["albedo"], "Kagari charcoal neck binding": [],
+			"MI_Eyes": ["albedo"],
+			"MI_Hair_2": [], "MI_Superhero_Female": ["albedo", "normal"],
+		}
+		if not _validate_pose_samples(skeleton, _find_morph_mesh(root)):
+			return
+	if materials.size() != expected_materials.size():
 		_fail("unexpected material count: %s" % materials.size())
 		return
-	for material in EXPECTED_MATERIALS:
+	for material in expected_materials:
 		if not materials.has(material):
 			_fail("material missing: %s" % material)
 			return
-		for slot in EXPECTED_MATERIALS[material]:
+		for slot in expected_materials[material]:
 			if materials[material][slot].is_empty():
 				_fail("texture missing: %s/%s" % [material, slot])
 				return
@@ -99,6 +133,8 @@ func _ready() -> void:
 	print("GODOT_INFO ", JSON.stringify({
 		"clips": clips.keys(), "joints": skeleton.get_bone_count(), "materials": materials,
 		"glb_sha256": FileAccess.get_sha256(glb),
+		"playback_checks": clip_checks, "hand_r_samples": hand_pose_samples,
+		"roll_cape_morph_weights": roll_fold_samples, "head_rest_height_m": head_rest_height_m,
 	}))
 	_setup_scene()
 	Engine.max_fps = 0
@@ -130,6 +166,7 @@ func _collect_materials(node: Node, materials: Dictionary) -> void:
 			var material: Material = node.mesh.surface_get_material(index)
 			if material is BaseMaterial3D:
 				materials[material.resource_name] = {
+					"metallic": _texture_size(material.metallic_texture),
 					"albedo": _texture_size(material.albedo_texture),
 					"normal": _texture_size(material.normal_texture),
 					"roughness": _texture_size(material.roughness_texture),
@@ -140,6 +177,59 @@ func _collect_materials(node: Node, materials: Dictionary) -> void:
 
 func _texture_size(texture: Texture2D) -> Array:
 	return [texture.get_width(), texture.get_height()] if texture else []
+
+
+func _find_morph_mesh(node: Node) -> MeshInstance3D:
+	if node is MeshInstance3D and node.get_blend_shape_count() > 0:
+		return node
+	for child in node.get_children():
+		var found := _find_morph_mesh(child)
+		if found != null:
+			return found
+	return null
+
+
+func _validate_pose_samples(skeleton: Skeleton3D, morph_mesh: MeshInstance3D) -> bool:
+	if morph_mesh == null:
+		_fail("roll cape morph mesh missing")
+		return false
+	var right_hand := skeleton.find_bone("hand_r")
+	if right_hand < 0:
+		_fail("hand_r is missing")
+		return false
+	for key in video_clips:
+		var prior: Array[Transform3D] = []
+		var changes := 0
+		var hand_points := []
+		for percent in [0.0, 0.23, 0.51, 0.76, 0.94]:
+			_pose(key, percent)
+			if key == "Roll":
+				roll_fold_samples.append(morph_mesh.get_blend_shape_value(0))
+			var pose: Array[Transform3D] = []
+			for index in skeleton.get_bone_count():
+				var transform := skeleton.get_bone_global_pose(index)
+				if not transform.is_finite():
+					_fail("non-finite bone in %s" % key)
+					return false
+				pose.append(transform)
+				if not prior.is_empty() and not transform.is_equal_approx(prior[index]):
+					changes += 1
+			prior = pose
+			var hand := pose[right_hand]
+			var p := hand.origin
+			hand_points.append({
+				"fraction": percent, "origin": [p.x, p.y, p.z],
+				"basis": [str(hand.basis.x), str(hand.basis.y), str(hand.basis.z)],
+			})
+		if changes == 0:
+			_fail("no bone motion sampled in %s" % key)
+			return false
+		clip_checks[key] = changes
+		hand_pose_samples[key] = hand_points
+	if roll_fold_samples.max() < 0.8 or absf(roll_fold_samples[0]) > 0.02:
+		_fail("roll cape morph did not animate as exported")
+		return false
+	return true
 
 
 func _setup_scene() -> void:
@@ -182,10 +272,14 @@ func _measure_and_capture() -> void:
 			var now := Time.get_ticks_usec()
 			times.append((now - start) / 1000.0)
 			start = now
-	for shot in SHOTS:
-		var spec: Array = SHOTS[shot]
+	for shot in active_shots:
+		var spec: Array = active_shots[shot]
 		if shot == "gameplay":
 			_gameplay_camera()
+		elif hybrid:
+			camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+			camera.position = Vector3(1.35, 1.27, 2.45)
+			camera.look_at(Vector3(0, 0.9, 0))
 		_pose(spec[0], spec[1])
 		if not await _save_frame("godot_%s.png" % shot):
 			_fail("screenshot failed: %s" % shot)
@@ -223,7 +317,7 @@ func _gameplay_camera() -> void:
 func _capture_video_frames() -> bool:
 	if DirAccess.dir_exists_absolute(out.path_join("video")) or DirAccess.make_dir_absolute(out.path_join("video")) != OK:
 		return false
-	for key in VIDEO_CLIPS:
+	for key in video_clips:
 		var duration := anim.get_animation(clips[key]).length
 		var count := maxi(2, ceili(duration * VIDEO_FPS))
 		for frame in count:

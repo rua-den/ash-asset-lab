@@ -1,0 +1,472 @@
+{
+  "method": "Blender evaluated surface BVH overlap, excluding cape shoulder seam (idle z >= 1.14 m). Counts contact candidates including tangency, self intersections excluded.",
+  "cape_triangles_checked": 12099,
+  "body_edge_metric": "Change relative to idle frame 1, ignoring edges shorter than 2 mm.",
+  "clips": {
+    "Idle_Loop": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 87,
+        "body_edge_stretch_p99": 1.0,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4275
+      },
+      {
+        "frame": 8,
+        "cape_triangles_touching_body": 74,
+        "body_edge_stretch_p99": 1.0264191301789827,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4236
+      },
+      {
+        "frame": 16,
+        "cape_triangles_touching_body": 62,
+        "body_edge_stretch_p99": 1.056756919537979,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4199
+      },
+      {
+        "frame": 24,
+        "cape_triangles_touching_body": 79,
+        "body_edge_stretch_p99": 1.028678313396955,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4241
+      },
+      {
+        "frame": 31,
+        "cape_triangles_touching_body": 86,
+        "body_edge_stretch_p99": 1.007201913345303,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4275
+      },
+      {
+        "frame": 38,
+        "cape_triangles_touching_body": 73,
+        "body_edge_stretch_p99": 1.0239918655860125,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4239
+      },
+      {
+        "frame": 46,
+        "cape_triangles_touching_body": 61,
+        "body_edge_stretch_p99": 1.056546465409732,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4199
+      },
+      {
+        "frame": 54,
+        "cape_triangles_touching_body": 80,
+        "body_edge_stretch_p99": 1.0305870693850203,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4238
+      },
+      {
+        "frame": 61,
+        "cape_triangles_touching_body": 86,
+        "body_edge_stretch_p99": 1.0053010277179995,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4276
+      }
+    ],
+    "Walk_Loop": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 70,
+        "body_edge_stretch_p99": 1.3820412270721736,
+        "body_edges_over_double_length": 55,
+        "ground_min_m": 0.4214
+      },
+      {
+        "frame": 5,
+        "cape_triangles_touching_body": 64,
+        "body_edge_stretch_p99": 1.3241562162655094,
+        "body_edges_over_double_length": 31,
+        "ground_min_m": 0.4307
+      },
+      {
+        "frame": 9,
+        "cape_triangles_touching_body": 16,
+        "body_edge_stretch_p99": 1.3266493675696907,
+        "body_edges_over_double_length": 7,
+        "ground_min_m": 0.4678
+      },
+      {
+        "frame": 13,
+        "cape_triangles_touching_body": 54,
+        "body_edge_stretch_p99": 1.388275026991456,
+        "body_edges_over_double_length": 9,
+        "ground_min_m": 0.4529
+      },
+      {
+        "frame": 17,
+        "cape_triangles_touching_body": 47,
+        "body_edge_stretch_p99": 1.449768232973037,
+        "body_edges_over_double_length": 25,
+        "ground_min_m": 0.4131
+      },
+      {
+        "frame": 21,
+        "cape_triangles_touching_body": 42,
+        "body_edge_stretch_p99": 1.437001645906432,
+        "body_edges_over_double_length": 22,
+        "ground_min_m": 0.4229
+      },
+      {
+        "frame": 25,
+        "cape_triangles_touching_body": 53,
+        "body_edge_stretch_p99": 1.2451171870516236,
+        "body_edges_over_double_length": 5,
+        "ground_min_m": 0.4677
+      },
+      {
+        "frame": 29,
+        "cape_triangles_touching_body": 32,
+        "body_edge_stretch_p99": 1.252315988314617,
+        "body_edges_over_double_length": 19,
+        "ground_min_m": 0.4606
+      },
+      {
+        "frame": 33,
+        "cape_triangles_touching_body": 70,
+        "body_edge_stretch_p99": 1.3820412270721736,
+        "body_edges_over_double_length": 55,
+        "ground_min_m": 0.4214
+      }
+    ],
+    "Sprint_Loop": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 24,
+        "body_edge_stretch_p99": 2.4813358292874237,
+        "body_edges_over_double_length": 326,
+        "ground_min_m": 0.4584
+      },
+      {
+        "frame": 3,
+        "cape_triangles_touching_body": 17,
+        "body_edge_stretch_p99": 1.8491498015062091,
+        "body_edges_over_double_length": 135,
+        "ground_min_m": 0.4063
+      },
+      {
+        "frame": 5,
+        "cape_triangles_touching_body": 23,
+        "body_edge_stretch_p99": 1.8897387262194778,
+        "body_edges_over_double_length": 140,
+        "ground_min_m": 0.5298
+      },
+      {
+        "frame": 7,
+        "cape_triangles_touching_body": 11,
+        "body_edge_stretch_p99": 2.1961832866370403,
+        "body_edges_over_double_length": 251,
+        "ground_min_m": 0.5612
+      },
+      {
+        "frame": 9,
+        "cape_triangles_touching_body": 12,
+        "body_edge_stretch_p99": 2.3161486156382085,
+        "body_edges_over_double_length": 282,
+        "ground_min_m": 0.5007
+      },
+      {
+        "frame": 11,
+        "cape_triangles_touching_body": 19,
+        "body_edge_stretch_p99": 1.8933170775372588,
+        "body_edges_over_double_length": 126,
+        "ground_min_m": 0.4238
+      },
+      {
+        "frame": 13,
+        "cape_triangles_touching_body": 27,
+        "body_edge_stretch_p99": 1.864595855883791,
+        "body_edges_over_double_length": 133,
+        "ground_min_m": 0.5117
+      },
+      {
+        "frame": 15,
+        "cape_triangles_touching_body": 25,
+        "body_edge_stretch_p99": 2.2938009439707905,
+        "body_edges_over_double_length": 290,
+        "ground_min_m": 0.5233
+      },
+      {
+        "frame": 17,
+        "cape_triangles_touching_body": 24,
+        "body_edge_stretch_p99": 2.4739072461276934,
+        "body_edges_over_double_length": 322,
+        "ground_min_m": 0.4584
+      }
+    ],
+    "Sword_Attack": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 161,
+        "body_edge_stretch_p99": 2.060483277305837,
+        "body_edges_over_double_length": 198,
+        "ground_min_m": 0.2451
+      },
+      {
+        "frame": 6,
+        "cape_triangles_touching_body": 184,
+        "body_edge_stretch_p99": 3.595878233246985,
+        "body_edges_over_double_length": 535,
+        "ground_min_m": 0.2692
+      },
+      {
+        "frame": 10,
+        "cape_triangles_touching_body": 59,
+        "body_edge_stretch_p99": 3.558102024350609,
+        "body_edges_over_double_length": 567,
+        "ground_min_m": 0.2225
+      },
+      {
+        "frame": 14,
+        "cape_triangles_touching_body": 35,
+        "body_edge_stretch_p99": 4.458722036122913,
+        "body_edges_over_double_length": 780,
+        "ground_min_m": 0.0827
+      },
+      {
+        "frame": 19,
+        "cape_triangles_touching_body": 58,
+        "body_edge_stretch_p99": 4.404982175282228,
+        "body_edges_over_double_length": 772,
+        "ground_min_m": 0.0956
+      },
+      {
+        "frame": 24,
+        "cape_triangles_touching_body": 156,
+        "body_edge_stretch_p99": 3.549002072698086,
+        "body_edges_over_double_length": 488,
+        "ground_min_m": 0.2828
+      },
+      {
+        "frame": 28,
+        "cape_triangles_touching_body": 11,
+        "body_edge_stretch_p99": 2.0165418930359453,
+        "body_edges_over_double_length": 185,
+        "ground_min_m": 0.2885
+      },
+      {
+        "frame": 32,
+        "cape_triangles_touching_body": 165,
+        "body_edge_stretch_p99": 2.1557125460228246,
+        "body_edges_over_double_length": 214,
+        "ground_min_m": 0.2526
+      },
+      {
+        "frame": 37,
+        "cape_triangles_touching_body": 161,
+        "body_edge_stretch_p99": 2.0654855021742504,
+        "body_edges_over_double_length": 198,
+        "ground_min_m": 0.2451
+      }
+    ],
+    "Roll": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 42,
+        "body_edge_stretch_p99": 1.5736204775357794,
+        "body_edges_over_double_length": 44,
+        "ground_min_m": 0.0924
+      },
+      {
+        "frame": 5,
+        "cape_triangles_touching_body": 0,
+        "body_edge_stretch_p99": 4.245339142583492,
+        "body_edges_over_double_length": 631,
+        "ground_min_m": 1.0627
+      },
+      {
+        "frame": 10,
+        "cape_triangles_touching_body": 0,
+        "body_edge_stretch_p99": 3.58756370773575,
+        "body_edges_over_double_length": 522,
+        "ground_min_m": 0.8913
+      },
+      {
+        "frame": 14,
+        "cape_triangles_touching_body": 0,
+        "body_edge_stretch_p99": 2.699958275881718,
+        "body_edges_over_double_length": 456,
+        "ground_min_m": 0.1242
+      },
+      {
+        "frame": 18,
+        "cape_triangles_touching_body": 0,
+        "body_edge_stretch_p99": 2.725000219730718,
+        "body_edges_over_double_length": 493,
+        "ground_min_m": -0.1947
+      },
+      {
+        "frame": 23,
+        "cape_triangles_touching_body": 163,
+        "body_edge_stretch_p99": 1.9912390674214357,
+        "body_edges_over_double_length": 178,
+        "ground_min_m": 0.6233
+      },
+      {
+        "frame": 27,
+        "cape_triangles_touching_body": 241,
+        "body_edge_stretch_p99": 1.3535736457149203,
+        "body_edges_over_double_length": 27,
+        "ground_min_m": 0.7753
+      },
+      {
+        "frame": 32,
+        "cape_triangles_touching_body": 128,
+        "body_edge_stretch_p99": 1.2209647654577191,
+        "body_edges_over_double_length": 6,
+        "ground_min_m": 0.571
+      },
+      {
+        "frame": 36,
+        "cape_triangles_touching_body": 64,
+        "body_edge_stretch_p99": 1.119156517134634,
+        "body_edges_over_double_length": 6,
+        "ground_min_m": 0.4253
+      }
+    ],
+    "Spell_Simple_Shoot": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 62,
+        "body_edge_stretch_p99": 2.8664899918395395,
+        "body_edges_over_double_length": 316,
+        "ground_min_m": 0.4257
+      },
+      {
+        "frame": 2,
+        "cape_triangles_touching_body": 69,
+        "body_edge_stretch_p99": 2.8172682653703163,
+        "body_edges_over_double_length": 303,
+        "ground_min_m": 0.4247
+      },
+      {
+        "frame": 4,
+        "cape_triangles_touching_body": 71,
+        "body_edge_stretch_p99": 2.9162078215425096,
+        "body_edges_over_double_length": 308,
+        "ground_min_m": 0.4218
+      },
+      {
+        "frame": 6,
+        "cape_triangles_touching_body": 78,
+        "body_edge_stretch_p99": 2.931095785485366,
+        "body_edges_over_double_length": 315,
+        "ground_min_m": 0.4221
+      },
+      {
+        "frame": 7,
+        "cape_triangles_touching_body": 78,
+        "body_edge_stretch_p99": 2.905798001495988,
+        "body_edges_over_double_length": 312,
+        "ground_min_m": 0.4226
+      },
+      {
+        "frame": 8,
+        "cape_triangles_touching_body": 78,
+        "body_edge_stretch_p99": 2.845293088044284,
+        "body_edges_over_double_length": 303,
+        "ground_min_m": 0.4232
+      },
+      {
+        "frame": 10,
+        "cape_triangles_touching_body": 69,
+        "body_edge_stretch_p99": 2.809449445823373,
+        "body_edges_over_double_length": 305,
+        "ground_min_m": 0.4246
+      },
+      {
+        "frame": 12,
+        "cape_triangles_touching_body": 62,
+        "body_edge_stretch_p99": 2.8513532410447278,
+        "body_edges_over_double_length": 313,
+        "ground_min_m": 0.4255
+      },
+      {
+        "frame": 13,
+        "cape_triangles_touching_body": 62,
+        "body_edge_stretch_p99": 2.8664899918395395,
+        "body_edges_over_double_length": 316,
+        "ground_min_m": 0.4257
+      }
+    ],
+    "Hit_Chest": [
+      {
+        "frame": 1,
+        "cape_triangles_touching_body": 91,
+        "body_edge_stretch_p99": 1.1442173415632848,
+        "body_edges_over_double_length": 2,
+        "ground_min_m": 0.3665
+      },
+      {
+        "frame": 2,
+        "cape_triangles_touching_body": 61,
+        "body_edge_stretch_p99": 1.1475357790922995,
+        "body_edges_over_double_length": 6,
+        "ground_min_m": 0.3699
+      },
+      {
+        "frame": 3,
+        "cape_triangles_touching_body": 30,
+        "body_edge_stretch_p99": 1.161821291716825,
+        "body_edges_over_double_length": 10,
+        "ground_min_m": 0.3781
+      },
+      {
+        "frame": 4,
+        "cape_triangles_touching_body": 20,
+        "body_edge_stretch_p99": 1.1531342010702696,
+        "body_edges_over_double_length": 9,
+        "ground_min_m": 0.39
+      },
+      {
+        "frame": 5,
+        "cape_triangles_touching_body": 31,
+        "body_edge_stretch_p99": 1.115936543605246,
+        "body_edges_over_double_length": 6,
+        "ground_min_m": 0.4043
+      },
+      {
+        "frame": 6,
+        "cape_triangles_touching_body": 52,
+        "body_edge_stretch_p99": 1.073145412396892,
+        "body_edges_over_double_length": 2,
+        "ground_min_m": 0.4161
+      },
+      {
+        "frame": 7,
+        "cape_triangles_touching_body": 65,
+        "body_edge_stretch_p99": 1.035930184187308,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4216
+      },
+      {
+        "frame": 8,
+        "cape_triangles_touching_body": 86,
+        "body_edge_stretch_p99": 1.0140436418806509,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4258
+      },
+      {
+        "frame": 9,
+        "cape_triangles_touching_body": 91,
+        "body_edge_stretch_p99": 1.0137545179659346,
+        "body_edges_over_double_length": 0,
+        "ground_min_m": 0.4275
+      }
+    ]
+  },
+  "images_packed_on_reopen": {
+    "base_color.png": true,
+    "hair_strands": true,
+    "metallic.png": true,
+    "normal.png": true,
+    "roughness.png": true,
+    "T_Eye_Brown": true,
+    "T_Superhero_Female_Dark_BaseColor": true,
+    "T_Superhero_Female_Normal": true
+  }
+}

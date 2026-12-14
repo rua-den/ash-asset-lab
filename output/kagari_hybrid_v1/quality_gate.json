@@ -1,0 +1,12 @@
+{
+  "technical_candidate_pass": true,
+  "technical_blockers": [],
+  "triangles": 39858,
+  "preferred_triangle_range_met": false,
+  "production_approved": false,
+  "visual_approval": "pending project owner review",
+  "pose_clearance": "open, inspect sampled cape contacts and dynamic evidence",
+  "weapon_alignment": "hand bone transforms audited, production socket/weapon mesh absent",
+  "target_hardware_validation": "pending",
+  "commercial_use_eligibility": "unverified"
+}
