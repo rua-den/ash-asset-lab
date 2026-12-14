@@ -40,6 +40,8 @@ var glb := ""
 var make_video := false
 var video_frames := 0
 var scan_profile := false
+var face_profile := false
+var shots := SHOTS.duplicate()
 
 
 func _ready() -> void:
@@ -50,8 +52,12 @@ func _ready() -> void:
 			out = arg.substr(6)
 		elif arg == "--video-frames":
 			make_video = true
-		elif arg == "--profile=v2":
+		elif arg in ["--profile=v2", "--profile=v3"]:
 			scan_profile = true
+			face_profile = arg == "--profile=v3"
+	if face_profile:
+		shots.merge({"skill": ["Spell_Simple_Shoot", .44],
+			"hit": ["Hit_Head", .52], "death": ["Death01", .72]})
 	if out.is_empty() or DirAccess.make_dir_recursive_absolute(out) != OK:
 		_fail("provide a writable --out directory")
 		return
@@ -84,7 +90,7 @@ func _ready() -> void:
 	if clips.size() != EXPECTED_CLIPS:
 		_fail("expected %s clips, got %s" % [EXPECTED_CLIPS, clips.size()])
 		return
-	for shot in SHOTS.values():
+	for shot in shots.values():
 		if not clips.has(shot[0]):
 			_fail("required clip missing: %s" % shot[0])
 			return
@@ -96,6 +102,14 @@ func _ready() -> void:
 		for name in V2_SCAN_MATERIALS:
 			expected[name] = ["albedo", "normal", "roughness"]
 		expected["K_Brass"] = ["albedo", "normal", "roughness", "metallic"]
+	if face_profile:
+		expected.erase("K_Hair")
+		expected.erase("MI_Eyes")
+		expected.erase("MI_Hair_2")
+		expected["K_HairV3"] = ["albedo"]
+		expected["K_FaceV3"] = ["albedo", "normal", "roughness"]
+		expected["K_EyesV3"] = ["albedo"]
+		expected["K_BrowsV3"] = []
 	if materials.size() != expected.size():
 		_fail("unexpected material count: %s" % materials.size())
 		return
@@ -198,8 +212,8 @@ func _measure_and_capture() -> void:
 			var now := Time.get_ticks_usec()
 			times.append((now - start) / 1000.0)
 			start = now
-	for shot in SHOTS:
-		var spec: Array = SHOTS[shot]
+	for shot in shots:
+		var spec: Array = shots[shot]
 		if shot == "gameplay":
 			_gameplay_camera()
 		_pose(spec[0], spec[1])
