@@ -2,12 +2,9 @@
 
 Open `godot_scratch/project.godot` in Godot 4.7.2 and press F5 with no custom run arguments. The scene is a local inspection sandbox, not ASH REQUIEM combat.
 
-The viewer loads the first existing GLB in:
-- `output/kagari_v2/kagari_v2.glb`
-- `output/kagari_v2/kagari_goal_v1.glb`
-- `output/kagari_goal_v1/kagari_goal_v1.glb`
+The viewer auto-loads only `output/kagari_v2/kagari_v2.glb`. It never auto-loads the historical Goal V1 path. Open GLB also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
 
-Prefer the original verified V2 delivery (SHA-256 in the movement handoff). If it is stored elsewhere, select it via Open GLB. The viewer identifies the known original/rebuild checksums and clearly labels other files as unverified, including older models. No GLB is tracked in Git. If no local file exists, run ` .\\scripts\\kagari\\run_all.ps1` from the repository root with Blender installed, or copy the original V2 delivery to the first path. Preserve the original delivery separately before rebuilding.
+Prefer the original verified delivery. If it is stored elsewhere, select it via Open GLB or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. No GLB is tracked in Git.
 
 ## Controls
 - WASD or arrow keys: walk around the stage; Shift: sprint.

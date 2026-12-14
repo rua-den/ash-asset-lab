@@ -2,6 +2,10 @@ extends Node3D
 ## Local-only interactive asset viewer. Does not edit source meshes or the game.
 const ORIGINAL_SHA := "fb0d4d901ceb27d4a52f211f1f4746235b4baedb841f21efc7e7e7766a9b2bc4"
 const REBUILD_SHA := "c18967b22448582d8ae4e778b65d90d69e00cbf5c58c3e7b30d390ea782dceb2"
+const V2_MATERIALS := ["K_Bodice", "K_BodiceCenter", "K_BodiceSide", "K_BootLeather",
+	"K_BootPanel", "K_BootSole", "K_Brass", "K_Charcoal", "K_Hair", "K_Ivory",
+	"K_Leather", "K_LinenEdge", "K_Thread", "K_Wine", "K_WineDark",
+	"MI_Eyes", "MI_Hair_2", "MI_Superhero_Female"]
 const QUICK := {
 	"Idle": "Idle_Loop", "Walk": "Walk_Loop", "Run": "Jog_Fwd_Loop",
 	"Sprint": "Sprint_Loop", "Jump": "Jump_Start", "Roll": "Roll",
@@ -42,13 +46,14 @@ func _ready() -> void:
 	_build_stage()
 	_build_ui()
 	var root := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
-	for relative in ["output/kagari_v2/kagari_v2.glb", "output/kagari_v2/kagari_goal_v1.glb", "output/kagari_goal_v1/kagari_goal_v1.glb"]:
-		var path := root.path_join(relative).simplify_path()
-		if FileAccess.file_exists(path):
-			_load_asset(path)
+	var path := root.path_join("output/kagari_v2/kagari_v2.glb").simplify_path()
+	if FileAccess.file_exists(path):
+		_load_asset(path)
+		if model != null:
 			return
-	status.text = "No local V2 GLB found. Open GLB or build V2 from the repo root."
-	motion.text = "PowerShell: .\\scripts\\kagari\\run_all.ps1"
+	else:
+		status.text = "Frozen V2 GLB not found. Old Goal V1 is not loaded."
+	motion.text = "Open original V2 GLB, or run .\\scripts\\kagari\\build_kagari_v2.ps1"
 
 func _build_stage() -> void:
 	actor = Node3D.new()
@@ -198,9 +203,16 @@ func _load_asset(path: String) -> void:
 		var key := String(clip).get_slice("_Armature", 0)
 		if not next_clips.has(key):
 			next_clips[key] = String(clip)
-	if not next_clips.has("Idle_Loop"):
+	var next_materials: Dictionary = {}
+	var next_triangles := _mesh_stats(candidate, next_materials)
+	var checksum := FileAccess.get_sha256(path)
+	var missing: Array[String] = []
+	for material_name in V2_MATERIALS:
+		if not next_materials.has(material_name):
+			missing.append(material_name)
+	if skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != 39643 or next_materials.size() != 18 or not missing.is_empty():
+		status.text = "Rejected: not frozen V2. Found %d tris / %d mats / %d bones / %d clips. Expected 39643 / 18 / 65 / 45." % [next_triangles, next_materials.size(), skeleton.get_bone_count(), next_clips.size()]
 		candidate.free()
-		status.text = "No UAL Idle_Loop clip. Select the rigged V2 GLB."
 		return
 	if model != null:
 		actor.remove_child(model)
@@ -217,18 +229,14 @@ func _load_asset(path: String) -> void:
 	choices.clear()
 	for key in clip_names:
 		choices.add_item(key)
-	materials.clear()
-	triangles = 0
-	_count_meshes(model)
-	var checksum := FileAccess.get_sha256(path)
+	materials = next_materials
+	triangles = next_triangles
 	if checksum == ORIGINAL_SHA:
 		source_note = "Original verified V2"
 	elif checksum == REBUILD_SHA:
 		source_note = "Verified V2 rebuild"
-	elif bone_count == 65 and clips.size() == 45 and materials.has("K_BodiceSide") and materials.has("K_LinenEdge"):
-		source_note = "V2-compatible layout; checksum unverified"
 	else:
-		source_note = "Unverified asset (not locked V2)"
+		source_note = "V2 contract matched; checksum unverified"
 	status.text = source_note + "\n" + path.get_file()
 	_set_controls(true)
 	_reset_actor()
@@ -242,15 +250,17 @@ func _find(node: Node, kind: String) -> Node:
 			return found
 	return null
 
-func _count_meshes(node: Node) -> void:
+func _mesh_stats(node: Node, found_materials: Dictionary) -> int:
+	var count: int = 0
 	if node is MeshInstance3D and node.mesh != null:
-		triangles += int(node.mesh.get_faces().size() / 3.0)
+		count += int(node.mesh.get_faces().size() / 3.0)
 		for index in node.mesh.get_surface_count():
 			var mat: Material = node.mesh.surface_get_material(index)
 			if mat != null:
-				materials[mat.resource_name if not mat.resource_name.is_empty() else str(mat.get_instance_id())] = true
+				found_materials[mat.resource_name if not mat.resource_name.is_empty() else str(mat.get_instance_id())] = true
 	for child in node.get_children():
-		_count_meshes(child)
+		count += _mesh_stats(child, found_materials)
+	return count
 
 func _reset_actor() -> void:
 	actor.position = Vector3.ZERO
