@@ -27,12 +27,14 @@ import kg_belt  # noqa: E402
 import kg_boots  # noqa: E402
 import kg_cape  # noqa: E402
 import kg_common as C  # noqa: E402
+import kg_face  # noqa: E402
 import kg_hair  # noqa: E402
 import kg_gloves  # noqa: E402
 import kg_hood  # noqa: E402
 import kg_mantle  # noqa: E402
 import kg_materials as KM  # noqa: E402
 import kg_outfit  # noqa: E402
+import kg_shape  # noqa: E402
 import kg_straps  # noqa: E402
 import kg_wraps  # noqa: E402
 import labcommon as L  # noqa: E402
@@ -40,7 +42,7 @@ import labcommon as L  # noqa: E402
 p = argparse.ArgumentParser()
 p.add_argument("--female", required=True)
 p.add_argument("--ual", required=True)
-p.add_argument("--palette", default="docs/kagari_palette_v1.json")
+p.add_argument("--palette", default="docs/kagari_palette_refinement.json")
 p.add_argument("--out-dir", required=True)
 p.add_argument("--name", default="kagari_goal_v1")
 p.add_argument("--only", default="", help="comma list of pieces to build (debug), default all")
@@ -70,7 +72,12 @@ def remove_concealed_body(body):
     neck, hands and wrists, and everything above the neck base."""
     bm = bmesh.new()
     bm.from_mesh(body.data)
-    kill = [f for f in bm.faces if all(v.co.z < 1.462 and abs(v.co.x) < 0.600 for v in f.verts)]
+    def covered(vertex):
+        x = abs(vertex.co.x)
+        shirt_line = 1.462 + 0.028 * C.smoothstep(0.085, 0.13, x)
+        return x < 0.600 and vertex.co.z < shirt_line
+
+    kill = [f for f in bm.faces if all(covered(v) for v in f.verts)]
     bmesh.ops.delete(bm, geom=kill, context="FACES")
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
     n = len(kill)
@@ -89,7 +96,8 @@ def main():
     metrics["base_triangles"] = C.tri_count(body)
 
     palette = KM.load_palette(a.palette)
-    M = KM.build_materials(palette, os.path.join(OUT, "textures"))
+    texture_dir = os.path.join(OUT, "textures")
+    M = KM.build_materials(palette, texture_dir)
     KM.retune_skin_and_brows()
     rig = C.Rig(arm, body)
 
@@ -100,20 +108,25 @@ def main():
     bpy.context.scene.collection.objects.link(proxy)
 
     brows = bpy.data.objects["Eyebrows"]
+    metrics["eye_depth"] = step("refine_face", lambda: kg_face.refine(
+        body, bpy.data.objects["Eyes"], brows, texture_dir))
     step("decimate_brows", lambda: C.decimate(brows, 0.4))
     want = set(filter(None, a.only.split(",")))
+    if "tailoring" in want:
+        want.add("outfit")
+    made = {}
     builders = [("hair", lambda: kg_hair.build(rig, M["hair"])),
                 ("hood", lambda: kg_hood.build(rig, M)),
                 ("mantle", lambda: kg_mantle.build(rig, M)),
                 ("cape", lambda: kg_cape.build(rig, M)),
                 ("outfit", lambda: kg_outfit.build_outfit(rig, M)),
+                ("tailoring", lambda: kg_outfit.build_tailoring(rig, M, made["outfit"])),
                 ("panels", lambda: kg_outfit.build_panels(rig, M)),
                 ("wraps", lambda: kg_wraps.build(rig, M)),
                 ("boots", lambda: kg_boots.build(rig, M)),
                 ("belt", lambda: kg_belt.build(rig, M)),
-                ("straps", lambda: kg_straps.build(rig, M)),
+                ("straps", lambda: kg_straps.build(rig, M, made.get("outfit"))),
                 ("gloves", lambda: kg_gloves.build(rig, M))]
-    made = {}
     for name, fn in builders:
         if want and name not in want:
             continue
@@ -124,6 +137,8 @@ def main():
         obs = ob if isinstance(ob, list) else [ob]
         metrics["pieces"][name] = {"triangles": sum(C.tri_count(o) for o in obs), "objects": [o.name for o in obs]}
 
+    fitted = [body, proxy] + [ob for ob in bpy.context.scene.objects if ob.name.startswith("K_")]
+    step("fit_silhouette", lambda: kg_shape.refine(fitted))
     step("checkpoint_pieces", lambda: bpy.ops.wm.save_as_mainfile(
         filepath=os.path.join(OUT, "checkpoints", f"{a.name}_01_pieces.blend"), copy=True))
     metrics["concealed_faces_removed"] = step("remove_concealed_body", lambda: remove_concealed_body(body))

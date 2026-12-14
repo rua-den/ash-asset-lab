@@ -71,9 +71,8 @@ def strand(rig, az0, az1, el0, el1, width, lift0=0.010, lift1=0.016, n=9, bow=1.
         t = (b - a).normalized()
         wv = t.cross(nrm).normalized()
         s = k / (len(pts) - 1)
-        w = width * (1 - 0.82 * s ** 1.4) * bow
-        rows.append([p - wv * w / 2, p + nrm * depth + (p - p), p + wv * w / 2])
-        rows[-1][1] = p + nrm * depth
+        w = width * (1 - 0.96 * s ** 1.6) * bow
+        rows.append([p - wv * w / 2, p + nrm * depth * (1 - s ** 2), p + wv * w / 2])
     return C.loft(rows, closed=False, uv_scale=(1.0, 1.0))
 
 
@@ -81,22 +80,23 @@ def build(rig, mat):
     rnd = random.Random(7)
     parts = [cap(rig)]
     # --- swept bangs: two overlapping layers form a soft curtain across the forehead (sweep to +X)
-    for layer, (nb, w0, l0, l1, off) in enumerate(((15, 0.036, 0.010, 0.014, 0.0), (14, 0.027, 0.016, 0.022, 0.5))):
+    for layer, (nb, w0, l0, l1, off) in enumerate(((14, 0.022, 0.008, 0.011, 0.0), (15, 0.013, 0.011, 0.015, 0.5))):
         for i in range(nb):
             t = (i + off) / (nb - 1)
-            az0 = C.lerp(-0.85, 1.0, t) + rnd.uniform(-0.03, 0.03)
-            sweep = 0.30 + 0.38 * t + rnd.uniform(-0.05, 0.08)
+            az0 = C.lerp(-0.90, 0.72, t) + rnd.uniform(-0.03, 0.03)
+            sweep = 0.12 + 0.27 * t + rnd.uniform(-0.04, 0.06)
             e0 = el_low(az0) + math.radians(8)
-            e1 = math.radians(22 + 4 * math.sin(i * 1.7 + layer) + rnd.uniform(-2, 3.5) + (3 if t < 0.2 else 0))
+            e1 = math.radians(12 + 8 * math.sin(i * 1.7 + layer) + rnd.uniform(-3, 4) + (8 if t < 0.25 else 0))
             s = strand(rig, az0, az0 + sweep, e0, e1, w0 + 0.005 * rnd.random(),
                        lift0=l0, lift1=l1 + 0.003 * rnd.random(), n=9)
             if s:
                 parts.append(s)
     # --- side locks framing the face down to the jaw (choppy bob, goal board)
     for sgn in (-1, 1):
-        for k, (az, ln, wd) in enumerate(((1.08, -32, 0.034), (1.27, -42, 0.032), (1.46, -30, 0.030), (1.66, -18, 0.028))):
-            s = strand(rig, sgn * az, sgn * (az + 0.14), math.radians(38 - 5 * k), math.radians(ln), wd,
-                       lift0=0.012, lift1=0.021, n=10, curve=(1.0, 1.0))
+        for k, (az, ln, wd) in enumerate(((0.91, -34, 0.030), (1.07, -43, 0.030), (1.22, -39, 0.028),
+                                         (1.38, -33, 0.026), (1.54, -27, 0.025))):
+            s = strand(rig, sgn * az, sgn * (az + 0.09), math.radians(38 - 5 * k), math.radians(ln), wd,
+                       lift0=0.012, lift1=0.022, n=10, curve=(1.0, 1.0))
             if s:
                 parts.append(s)
     # --- crown volume flicks (back half only; the hood sits close to the brow)

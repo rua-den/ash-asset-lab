@@ -78,7 +78,10 @@ dense_names = set(filter(None, opt.get("--dense-clips", "").split(",")))
 if dense_names - tracks.keys():
     raise ValueError(f"unknown dense clips: {sorted(dense_names - tracks.keys())}")
 dense_tunic = {}
-check = [o for o in costume if o.name in ("K_Cape", "K_Mantle", "K_Hood", "K_Outfit", "K_TunicPanels")]
+check = [o for o in costume if o.name != "K_Hair"]
+hood = bpy.data.objects.get("K_Hood")
+hair = bpy.data.objects.get("K_Hair")
+cloth_contact = {}
 for name, tr in tracks.items():
     tr.mute = False
     strip = tr.strips[0]
@@ -92,6 +95,7 @@ for name, tr in tracks.items():
         dense_tunic[name] = {}
         frames = range(f0, f1 + 1)
     worst_frames[name] = {}
+    contact = {"face_pairs": 0, "frame": f0}
     for f in frames:
         bpy.context.scene.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
@@ -116,13 +120,20 @@ for name, tr in tracks.items():
                 res[o.name] = frac
                 worst_frames[name][o.name] = f
         bm.free()
+        if hood and hair and f in regular_frames:
+            # Their rest and pose meshes share the armature's local coordinate system.
+            overlap = BVHTree.FromObject(hood, dg).overlap(BVHTree.FromObject(hair, dg))
+            if len(overlap) > contact["face_pairs"]:
+                contact = {"face_pairs": len(overlap), "frame": f}
     tr.mute = True
     clip[name] = {k: v * 100 for k, v in res.items()}
+    cloth_contact[name] = contact
 rep["clipping_pct_verts_inside_body_max_over_12_samples"] = clip
 rep["clipping_sample_counts"] = sample_counts
 rep["clipping_sample_frames"] = sample_frames
 rep["clipping_worst_frames"] = worst_frames
 rep["dense_tunic_clipping_pct_by_frame"] = dense_tunic
+rep["hood_hair_contact"] = cloth_contact
 rep["clipping_tolerance_m"] = 0.003
 rep["clipping_max_nearest_distance_m"] = 0.12
 agg = {}
@@ -133,23 +144,25 @@ rep["clipping_worst_clip_pct"] = agg
 rep["clipping_clips_over_2pct"] = sorted([f"{n}:{o}={v}" for n, c in clip.items() for o, v in c.items() if v > 2.0])
 
 # ---- contact sheet (before row on top, after row below) via numpy
-def load(path):
+def load(path, size):
     img = bpy.data.images.load(path)
-    a = np.array(img.pixels[:], dtype=np.float32).reshape(img.size[1], img.size[0], 4)
+    if tuple(img.size) != (size, size):
+        img.scale(size, size)
+    a = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)
     bpy.data.images.remove(img)
     return a
 
 views = ["front", "threeq", "side", "back", "sword", "roll"]
 cell = 512
 rows = []
-for d, pre in ((os.path.abspath(opt["--before-dir"]) if opt.get("--before-dir") else None, opt.get("--before-prefix", "before")), (OUT, "kagari_goal_v1")):
+sources = ((os.path.abspath(opt["--before-dir"]) if opt.get("--before-dir") else None,
+            opt.get("--before-prefix", "before")), (OUT, "kagari_goal_v1"))
+for d, pre in sources if opt.get("--skip-sheet") != "true" else ():
     if not d:
         continue
     cells = []
     for v in views:
-        a = load(os.path.join(d, f"{pre}_{v}.png"))
-        s = a.shape[0] // cell
-        cells.append(a[::s, ::s][:cell, :cell])
+        cells.append(load(os.path.join(d, f"{pre}_{v}.png"), cell))
     rows.append(np.concatenate(cells, axis=1))
 if rows:
     sheet = np.concatenate(rows[::-1], axis=0)  # Blender pixel rows run bottom-up: reverse so BEFORE ends up on top

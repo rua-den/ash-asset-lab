@@ -1,0 +1,15 @@
+{
+  "schema": "ash.asset-lab.kagari.palette.v1",
+  "status": "refinement",
+  "colors": {
+    "wine": "#68282F",
+    "wine_dark": "#36191E",
+    "charcoal": "#242326",
+    "leather": "#49332B",
+    "boot": "#302722",
+    "brass": "#92704A",
+    "ivory": "#C5B39D",
+    "hair": "#292322",
+    "thread": "#654145"
+  }
+}

@@ -1,5 +1,5 @@
-"""Boots: leather shell cut from the real calf/foot with a toe box, toe spring, a real sole slab,
-a rolled cuff, an ankle strap and a small aged-brass buckle on each boot."""
+"""Closed low-poly boot lasts with layered sole, heel, toe cap and skinned shaft."""
+
 import math
 
 import bmesh
@@ -7,113 +7,120 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 import kg_common as C
-import kg_outfit as O
 
-GROUPS = {"calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r"}
-TOP = 0.50
-
-
-def _offset(co):
-    return 0.0135 + 0.0045 * C.smoothstep(0.11, 0.02, co.z)
-
-
-def _strap_ring(shell, center, z, clearance, bins=24):
-    """Cast inward onto the final boot shell at the height of each trim edge."""
-    ring = []
-    for k in range(bins):
-        angle = k / bins * 2 * math.pi
-        radial = Vector((math.sin(angle), -math.cos(angle), 0))
-        location, _, _, _ = shell.ray_cast(Vector((*center, z)) + radial * 0.16, -radial, 0.16)
-        if location is None:
-            raise ValueError(f"boot trim lacks shell reference at z={z:.3f}, angle={angle:.2f}")
-        ring.append(location + clearance * radial)
-    return ring
+COUNT = 24
+UPPER = (
+    # z, front y, back y, half width at the ball, half width at the heel
+    (0.012, -0.148, 0.141, 0.062, 0.046),
+    (0.025, -0.155, 0.140, 0.063, 0.046),
+    (0.046, -0.141, 0.138, 0.061, 0.046),
+    (0.063, -0.106, 0.135, 0.054, 0.045),
+    (0.083, -0.036, 0.132, 0.046, 0.044),
+    (0.103, 0.005, 0.132, 0.041, 0.043),
+    (0.126, 0.027, 0.132, 0.039, 0.043),
+)
 
 
-def build(rig, M, ratio=0.55):
-    bm = O.body_shell(rig, GROUPS, _offset, z=(-0.03, TOP), smooth=4, min_member=0.5)
-    bm.normal_update()
-    # --- sole slab: extrude the flat underside downward
-    bot = [f for f in bm.faces if f.normal.z < -0.55 and all(v.co.z < 0.055 for v in f.verts)]
-    ret = bmesh.ops.extrude_face_region(bm, geom=bot)
-    newv = [e for e in ret["geom"] if isinstance(e, bmesh.types.BMVert)]
-    for v in newv:
-        v.co.z -= 0.026
-    # chunky heel: the rear part of the sole sits lower
-    for sgn in (1, -1):
-        vs = [v for v in newv if (v.co.x > 0) == (sgn > 0)]
-        if vs:
-            cy0 = sum(v.co.y for v in vs) / len(vs)
-            for v in vs:
-                if v.co.y > cy0 + 0.02:
-                    v.co.z -= 0.014
-    # flare the sole edge slightly outwards (about each foot's centroid)
-    for sgn in (1, -1):
-        vs = [v for v in newv if (v.co.x > 0) == (sgn > 0)]
-        if vs:
-            cx = sum(v.co.x for v in vs) / len(vs)
-            cy = sum(v.co.y for v in vs) / len(vs)
-            for v in vs:
-                d = Vector((v.co.x - cx, v.co.y - cy, 0))
-                if d.length > 1e-6:
-                    v.co += d.normalized() * 0.005
-    # round the toe box: heavy smoothing of the forefoot erases the toe bumps of the base foot
-    toe = [v for v in bm.verts if v.co.y < -0.075 and v.co.z < 0.115]
-    for _ in range(6):
-        bmesh.ops.smooth_vert(bm, verts=toe, factor=0.7, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    # toe spring
-    for v in bm.verts:
-        if v.co.z < 0.06 and v.co.y < -0.10:
-            v.co.z += 0.014 * C.smoothstep(-0.10, -0.20, v.co.y)
-    bm.normal_update()
-    ob = C.make_object("K_Boots", bm, M["leather"])
-    C.decimate(ob, ratio)
-    b2 = bmesh.new()
-    b2.from_mesh(ob.data)
-    C.box_uv(b2, 1.6)
-    b2.to_mesh(ob.data)
-    b2.free()
-    C.rig_object(ob, rig)
-    C.transfer_weights(ob, rig)
+def _last_ring(side, profile):
+    z, front, back, toe, heel = profile
+    mid = (front + back) / 2
+    depth = (back - front) / 2
+    row = []
+    for i in range(COUNT):
+        a = 2 * math.pi * i / COUNT
+        c, s = math.cos(a), math.sin(a)
+        y = mid - depth * math.copysign(abs(c) ** 0.84, c)
+        w = C.lerp(heel, toe, C.smoothstep(0.09, -0.06, y))
+        x = side * (0.112 + 0.013 * C.smoothstep(0.08, -0.115, y)) + w * math.copysign(abs(s) ** 0.76, s)
+        toe_spring = 0.009 * C.smoothstep(-0.079, -0.153, y)
+        row.append(Vector((x, y, z + toe_spring)))
+    return row
 
-    # --- rolled cuff + ankle strap + brass buckle (merged into the same object, material slots)
-    mb = bmesh.new()
-    mb.from_mesh(ob.data)
-    cuff_z = TOP - 0.012
+
+def _shaft_ring(rig, shell, side, z, extra=0):
+    calf, ankle = rig.bone("calf_l" if side > 0 else "calf_r")
+    center = ankle.lerp(calf, (z - ankle.z) / (calf.z - ankle.z))
+    row = []
+    for i in range(COUNT):
+        a = 2 * math.pi * i / COUNT
+        radial = Vector((math.sin(a), -math.cos(a), 0))
+        origin = Vector((center.x, center.y, z)) + radial * 0.16
+        p, _, _, _ = shell.ray_cast(origin, -radial, 0.167)
+        if p is None:
+            raise ValueError(f"Boot shaft misses calf at {z:.3f}, {a:.2f}")
+        crease = 0.0023 * math.sin(5 * a + 83 * z) * C.smoothstep(0.24, 0.13, z)
+        trouser_ease = 0.008 * C.smoothstep(0.32, 0.44, z)
+        row.append(p + radial * (0.010 + extra + crease + trouser_ease))
+    return row
+
+
+def _slot(part, index):
+    for face in part.faces:
+        face.material_index = index
+    return part
+
+
+def build(rig, M):
     parts = []
-    brass = bmesh.new()
-    for side in (1, -1):
-        boot = mb.copy()
-        other_vertices = [v for v in boot.verts if v.co.x * side < 0]
-        bmesh.ops.delete(boot, geom=other_vertices, context="VERTS")
-        shell = BVHTree.FromBMesh(boot)
-        boot.free()
-        calf, ankle = rig.bone("calf_l" if side > 0 else "calf_r")
-
-        def ring(z, clearance):
-            center = ankle.lerp(calf, (z - ankle.z) / (calf.z - ankle.z))
-            return _strap_ring(shell, (center.x, center.y), z, clearance)
-
-        cuff = C.tube(ring(cuff_z, 0.006), 0.005, sides=6, closed=True)
-        C.box_uv(cuff, 1.6)
-        parts.append(cuff)
-        for zs in (0.30, 0.415):
-            rows = [ring(zs - 0.011, 0.004), ring(zs + 0.011, 0.004)]
-            parts.append(C.loft(rows, closed=True, uv_scale=(1, 1)))
-            out = max(ring(zs, 0.004), key=lambda p: p.x * side)
-            bmesh.ops.create_cube(brass, size=1.0,
-                                  matrix=Matrix.Translation(out + Vector((side * 0.004, 0, 0))) @
-                                  Matrix.Diagonal((0.008, 0.016, 0.022, 1.0)))
-    for p in parts:
-        for f in p.faces:
-            f.material_index = 0
-    for f in brass.faces:
-        f.material_index = 1
-        f.smooth = False
-    mb_parts = [mb] + parts + [brass]
-    merged = C.merge(mb_parts)
-    merged.to_mesh(ob.data)
-    merged.free()
+    for side in (-1, 1):
+        leg = rig.bm.copy()
+        bmesh.ops.delete(leg, geom=[v for v in leg.verts if v.co.x * side < 0], context="VERTS")
+        shell = BVHTree.FromBMesh(leg)
+        leg.free()
+        last = [_last_ring(side, row) for row in UPPER]
+        calf = [_shaft_ring(rig, shell, side, z) for z in (
+            0.149, 0.173, 0.190, 0.213, 0.242, 0.281, 0.326, 0.369, 0.410, 0.450, 0.493)]
+        parts.append(C.loft(last + calf, closed=True, cap_first=True, uv_scale=(2.5, 2.5)))
+        # Broad continuous toe and heel on the ground-facing sole.
+        sole = [_last_ring(side, row) for row in (
+            (-0.015, -0.148, 0.145, 0.063, 0.048),
+            (-0.008, -0.157, 0.149, 0.068, 0.051),
+            (0.014, -0.156, 0.148, 0.067, 0.050),
+            (0.022, -0.150, 0.142, 0.063, 0.047))]
+        parts.append(_slot(C.loft(sole, closed=True, cap_first=True, cap_last=True, uv_scale=(2, 0.5)), 1))
+        heel = [_last_ring(side, row) for row in (
+            (-0.032, 0.047, 0.143, 0.041, 0.044),
+            (-0.027, 0.034, 0.148, 0.047, 0.048),
+            (-0.010, 0.024, 0.148, 0.049, 0.050))]
+        parts.append(_slot(C.loft(heel, closed=True, cap_first=True, cap_last=True, uv_scale=(1.6, 0.5)), 1))
+        # Toe breast seam and shaft seam are deliberately separate edit-mode islands.
+        toe = [p + Vector((0, -0.0015, 0.002)) for p in last[2][-6:] + last[2][:7]]
+        spine = [row[COUNT // 2] + Vector((0, 0.001, 0)) for row in calf]
+        for points, radius, closed, material in (
+            (sole[-1], 0.0017, True, 0), (toe, 0.00145, False, 1),
+            (spine, 0.00155, False, 1), (calf[-1], 0.0034, True, 1)
+        ):
+            trim = C.tube(points, radius, sides=5, closed=closed)
+            C.box_uv(trim, 3.0)
+            parts.append(_slot(trim, material))
+        for height in (0.194, 0.453):
+            band = [_shaft_ring(rig, shell, side, height + dz, 0.003) for dz in (-0.010, 0.010)]
+            parts.append(_slot(C.loft(band, closed=True, uv_scale=(2.1, 0.3)), 1))
+            outer = max(_shaft_ring(rig, shell, side, height, 0.006), key=lambda p: p.x * side - 0.4 * p.y)
+            buckle = bmesh.new()
+            for dz, dy, sx, sy, sz in (
+                (-0.008, 0, 0.005, 0.026, 0.004), (0.008, 0, 0.005, 0.026, 0.004),
+                (0, -0.010, 0.005, 0.004, 0.016), (0, 0.010, 0.005, 0.004, 0.016),
+            ):
+                bmesh.ops.create_cube(buckle, size=1.0,
+                    matrix=Matrix.Translation(outer + Vector((0, dy, dz))) @ Matrix.Diagonal((sx, sy, sz, 1)))
+            parts.append(_slot(buckle, 2))
+    ob = C.make_object("K_Boots", C.merge(parts), M["boot"])
+    ob.data.materials.append(M["sole"])
     ob.data.materials.append(M["brass"])
-    C.transfer_weights(ob, rig)
+    C.rig_object(ob, rig)
+
+    def weight(co):
+        side = "_l" if co.x > 0 else "_r"
+        calf = C.smoothstep(0.075, 0.16, co.z)
+        ball = C.smoothstep(-0.040, -0.098, co.y) * (1 - calf)
+        fitted = {"calf" + side: calf, "ball" + side: ball, "foot" + side: 1 - calf - ball}
+        top = C.smoothstep(0.32, 0.455, co.z)
+        if top:
+            fitted = {bone: w * (1 - top) for bone, w in fitted.items()}
+            for bone, w in rig.surface_weights(co).items():
+                fitted[bone] = fitted.get(bone, 0) + w * top
+        return fitted
+
+    C.formula_weights(ob, weight)
     return ob

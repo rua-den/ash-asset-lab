@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 
 import bpy  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 import kg_anim as A  # noqa: E402
 
@@ -26,6 +26,7 @@ ap.add_argument("--prefix", required=True)
 ap.add_argument("--views", default="front,side,back,threeq,face,detail,iso,sword,roll")
 ap.add_argument("--res", type=int, default=1024)
 ap.add_argument("--samples", type=int, default=32)
+ap.add_argument("--engine", choices=("eevee", "cycles"), default="eevee")
 ap.add_argument("--idle", default="Idle_Loop")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 OUT = os.path.abspath(a.out_dir)
@@ -43,7 +44,12 @@ for o in bpy.data.objects:
     if o.name.startswith("_Proxy") or o.name == "Icosphere":
         o.hide_render = True
 engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
-sc.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else "BLENDER_EEVEE_NEXT"
+if a.engine == "cycles":
+    sc.render.engine = "CYCLES"
+    sc.cycles.samples = a.samples
+    sc.cycles.use_denoising = True
+else:
+    sc.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else "BLENDER_EEVEE_NEXT"
 sc.render.resolution_x = sc.render.resolution_y = a.res
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "Standard"
@@ -96,22 +102,44 @@ FULL_T = Vector((0, 0.02, 0.92))
 HEAD_T = Vector((0, 0.01, 1.60))
 DET_T = Vector((0.04, 0.02, 1.18))
 CAMS = {  # name -> (pose clip, frame offset, camera setup)
-    "front": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 0, 2), FULL_T)),
-    "side": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 90, 2), FULL_T)),
-    "back": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 180, 2), FULL_T)),
+    "front": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 0, 0), FULL_T, ortho=2.08)),
+    "side": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 90, 0), FULL_T, ortho=2.08)),
+    "right": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, -90, 0), FULL_T, ortho=2.08)),
+    "back": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 180, 0), FULL_T, ortho=2.08)),
+    "rear_threeq": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 142, 8), FULL_T)),
+    "boots": ("idle", lambda: aim(on_sphere(Vector((0, 0, 0.28)), 1.9, 23, 8),
+                                   Vector((0, 0, 0.28)), lens=88)),
+    "collar": ("idle", lambda: aim(on_sphere(Vector((0, 0, 1.46)), 1.35, 32, 8),
+                                    Vector((0, 0, 1.46)), lens=82)),
     "threeq": ("idle", lambda: aim(on_sphere(FULL_T, 4.3, 38, 8), FULL_T)),
+    "neutral": ("neutral", lambda: aim(on_sphere(FULL_T, 4.3, 24, 4), FULL_T)),
     "face": ("idle", lambda: aim(on_sphere(HEAD_T, 1.05, 24, 4), HEAD_T, lens=85)),
+    "face_front": ("idle", lambda: aim(on_sphere(HEAD_T, 1.05, 0, 0), HEAD_T, lens=85)),
+    "face_profile": ("idle", lambda: aim(on_sphere(HEAD_T, 1.05, 83, 0), HEAD_T, lens=85)),
     "detail": ("idle", lambda: aim(on_sphere(DET_T, 1.9, 32, 10), DET_T, lens=70)),
     "iso": ("idle", lambda: aim(on_sphere(Vector((0, 0.0, 0.9)), 12, 45, 38), Vector((0, 0.0, 0.9)), ortho=4.4)),
+    "combat": ("Sword_Idle", lambda: aim(on_sphere(FULL_T, 4.3, 35, 8), FULL_T)),
     "sword": ("Sword_Attack", lambda: aim(on_sphere(FULL_T, 4.3, 35, 8), FULL_T)),
     "roll": ("Roll", lambda: aim(on_sphere(FULL_T, 4.3, 35, 8), FULL_T)),
 }
 
 
 def pose_for(kind):
-    if kind == "idle":
+    if kind in ("idle", "neutral"):
         s, _e = A.clip_range(arm, a.idle)
         A.pose(arm, a.idle, s)
+        if kind == "neutral":
+            # Freeze a presentation copy of the idle pose, then relax fingers.
+            # The loaded file and all animation channels are left as authored.
+            pose = {bone.name: bone.matrix_basis.copy() for bone in arm.pose.bones}
+            A.pose(arm, None, s)
+            for bone in arm.pose.bones:
+                transform = pose[bone.name]
+                if bone.name.startswith(("thumb_", "index_", "middle_", "ring_", "pinky_")):
+                    loc, rot, scale = transform.decompose()
+                    transform = Matrix.LocRotScale(loc, Quaternion().slerp(rot, 0.47), scale)
+                bone.matrix_basis = transform
+            bpy.context.view_layer.update()
         return
     s, e = A.clip_range(arm, kind)
     A.pose(arm, kind, int(s + (e - s) * (0.38 if kind == "Sword_Attack" else 0.45)))

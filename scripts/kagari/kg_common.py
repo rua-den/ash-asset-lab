@@ -296,6 +296,17 @@ def decimate(ob, ratio):
         bpy.ops.object.modifier_apply(modifier=md.name)
 
 
+def thin_shell(ob, thickness):
+    """Bake a thin lining and finished rim with the material in slot one."""
+    md = ob.modifiers.new("Lining", "SOLIDIFY")
+    md.thickness = thickness
+    md.offset = -1
+    md.material_offset = 1
+    md.material_offset_rim = 1
+    with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob]):
+        bpy.ops.object.modifier_apply(modifier=md.name)
+
+
 def rig_object(ob, rig):
     ob.parent = rig.arm
     md = ob.modifiers.new("Armature", "ARMATURE")

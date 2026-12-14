@@ -3,9 +3,11 @@ extends Node3D
 const EXPECTED_CLIPS := 45
 const EXPECTED_JOINTS := 65
 const EXPECTED_MATERIALS := {
-	"K_Brass": [], "K_Charcoal": ["normal"], "K_Hair": ["albedo"],
-	"K_Ivory": ["normal"], "K_Leather": ["normal"], "K_Thread": ["normal"],
-	"K_Wine": ["normal"], "K_WineDark": ["normal"], "MI_Eyes": ["albedo"],
+	"K_Brass": [], "K_Charcoal": ["normal", "roughness"], "K_Hair": ["albedo"],
+	"K_Bodice": ["normal", "roughness"], "K_BootLeather": ["albedo", "normal", "roughness"],
+	"K_BootSole": ["normal"], "K_Ivory": ["albedo", "normal", "roughness"],
+	"K_Leather": ["normal", "roughness"], "K_Thread": ["normal"],
+	"K_Wine": ["albedo", "normal", "roughness"], "K_WineDark": ["normal"], "MI_Eyes": ["albedo"],
 	"MI_Hair_2": [], "MI_Superhero_Female": ["albedo", "normal"],
 }
 const WARMUP_FRAMES := 24
