@@ -2,9 +2,9 @@
 
 Open `godot_scratch/project.godot` in Godot 4.7.2 and press F5 with no custom run arguments. The scene is a local inspection sandbox, not ASH REQUIEM combat.
 
-The viewer auto-loads only `output/kagari_v2/kagari_v2.glb`. It never auto-loads the historical Goal V1 path. Open GLB also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
+The V2 slot auto-loads only `output/kagari_v2/kagari_v2.glb`; the V1 slot uses its separate historical path below. It never auto-loads the historical Goal V1 path. Open V2 also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
 
-Prefer the original verified delivery. If it is stored elsewhere, select it via Open GLB or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. No GLB is tracked in Git.
+Prefer the original verified delivery. If it is stored elsewhere, select it via Open V2 or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. No GLB is tracked in Git.
 
 ## Controls
 - WASD or arrow keys: walk around the stage; Shift: sprint.
@@ -24,3 +24,9 @@ CLI invocations with `--glb=...` and `--out=...` still enter the original valida
 ## Verification
 
 On Windows, run the viewer with the original V2 file. Confirm the checksum label, 65 bones and 45 clips; test WASD, Shift, Space, R, F, camera presets, all-clip dropdown, pause and speed. Also run the automated V2 harness with its original arguments. Runtime verification of this viewer is pending on a Godot-equipped machine.
+
+## A/B historical comparison
+
+Default Compare displays V1 (left) and V2 (right) at identical orthographic scale, camera direction, lighting and synchronized clip starts. Use V1 only / V2 only for individual inspection. Movement, pause and speed apply to both. FPS is the combined scene, not a per-model benchmark.
+
+Build V1 from exactly commit `378a09947a344c5405485cb4878f6a25956b2af0` with `.\\scripts\\kagari\\build_kagari_v1.ps1`. This creates a detached temporary worktree and leaves current main and V2 untouched. It validates 29,475 triangles, 25 primitives, 65 bones, 45 animations and writes a local receipt. V1 loads only from `output/kagari_v1_378a099/kagari_v1.glb` or Open V1; 31,890-triangle later V1 builds are rejected. The original V1 GLB is not tracked; a historical-source rebuild is not proof of byte-identical delivery. V1 uses 11 distinct material names (12 GLB entries) as recorded at the pinned commit. V2 remains the frozen baseline until the owner decides otherwise.

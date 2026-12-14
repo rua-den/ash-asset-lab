@@ -20,3 +20,5 @@ Kagari V2 is frozen. See [repository storage policy](docs/REPOSITORY_STORAGE.md)
 ## Interactive Asset Viewer
 
 Open `godot_scratch/project.godot` and press F5. Use the local frozen Kagari V2 GLB or Open GLB. If missing, run `.\scripts\kagari\build_kagari_v2.ps1` (does not overwrite an existing delivery). See [viewer controls and setup](docs/ASSET_VIEWER.md). No ASH REQUIEM integration is required.
+
+Historical A/B: build V1 with `.\scripts\kagari\build_kagari_v1.ps1`, then F5 to compare V1 (378a099) and frozen V2. No model source changes.

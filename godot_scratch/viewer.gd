@@ -2,6 +2,9 @@ extends Node3D
 ## Local-only interactive asset viewer. Does not edit source meshes or the game.
 const ORIGINAL_SHA := "fb0d4d901ceb27d4a52f211f1f4746235b4baedb841f21efc7e7e7766a9b2bc4"
 const REBUILD_SHA := "c18967b22448582d8ae4e778b65d90d69e00cbf5c58c3e7b30d390ea782dceb2"
+const V1_REF := "378a09947a344c5405485cb4878f6a25956b2af0"
+const V1_MATERIALS := ["MI_Hair_2", "MI_Eyes", "K_Leather", "K_Brass", "K_Wine",
+	"K_WineDark", "K_Hair", "K_Charcoal", "K_Thread", "K_Ivory", "MI_Superhero_Female"]
 const V2_MATERIALS := ["K_Bodice", "K_BodiceCenter", "K_BodiceSide", "K_BootLeather",
 	"K_BootPanel", "K_BootSole", "K_Brass", "K_Charcoal", "K_Hair", "K_Ivory",
 	"K_Leather", "K_LinenEdge", "K_Thread", "K_Wine", "K_WineDark",
@@ -41,19 +44,23 @@ var landing_time: float = 0.0
 var action_time: float = 0.0
 var active_clip: String = ""
 var source_note: String = ""
+var slots: Dictionary = {}
+var load_slot: int = 2
+# 0 = side-by-side, 1 = historical V1, 2 = frozen V2.
+var view_mode: int = 0
 
 func _ready() -> void:
 	_build_stage()
 	_build_ui()
 	var root := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
-	var path := root.path_join("output/kagari_v2/kagari_v2.glb").simplify_path()
-	if FileAccess.file_exists(path):
-		_load_asset(path)
-		if model != null:
-			return
-	else:
-		status.text = "Frozen V2 GLB not found. Old Goal V1 is not loaded."
-	motion.text = "Open original V2 GLB, or run .\\scripts\\kagari\\build_kagari_v2.ps1"
+	for version in [1, 2]:
+		var relative := "output/kagari_v1_378a099/kagari_v1.glb" if version == 1 else "output/kagari_v2/kagari_v2.glb"
+		var path := root.path_join(relative).simplify_path()
+		if FileAccess.file_exists(path):
+			_load_asset(path, version)
+	_refresh_status()
+	if slots.is_empty():
+		motion.text = "Build V1 and V2 from the repo root, then F5."
 
 func _build_stage() -> void:
 	actor = Node3D.new()
@@ -107,7 +114,7 @@ func _build_ui() -> void:
 	box.add_theme_constant_override("separation", 7)
 	margin.add_child(box)
 	var title := Label.new()
-	title.text = "ASH LAB  |  KAGARI V2"
+	title.text = "ASH LAB  |  KAGARI A/B"
 	title.add_theme_font_size_override("font_size", 20)
 	box.add_child(title)
 	status = Label.new()
@@ -116,8 +123,14 @@ func _build_ui() -> void:
 	box.add_child(status)
 	var load_row := HBoxContainer.new()
 	box.add_child(load_row)
-	_button(load_row, "Open GLB", func(): picker.popup_centered_ratio(0.8))
+	_button(load_row, "Open V1", _open_slot.bind(1))
+	_button(load_row, "Open V2", _open_slot.bind(2))
 	_button(load_row, "Reset", _reset_actor)
+	var compare_row := HBoxContainer.new()
+	box.add_child(compare_row)
+	_button(compare_row, "Compare", _set_mode.bind(0))
+	_button(compare_row, "V1 only", _set_mode.bind(1))
+	_button(compare_row, "V2 only", _set_mode.bind(2))
 	stats = Label.new()
 	box.add_child(stats)
 	choices = OptionButton.new()
@@ -144,8 +157,7 @@ func _build_ui() -> void:
 	speed_slider.step = 0.05
 	speed_slider.value = 1.0
 	speed_slider.value_changed.connect(func(value: float):
-		if player != null:
-			player.speed_scale = 0.0 if paused else value)
+		_set_speed(0.0 if paused else value))
 	box.add_child(speed_slider)
 	var views := HBoxContainer.new()
 	box.add_child(views)
@@ -163,7 +175,7 @@ func _build_ui() -> void:
 	picker.access = FileDialog.ACCESS_FILESYSTEM
 	picker.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	picker.add_filter("*.glb", "glTF binary")
-	picker.file_selected.connect(_load_asset)
+	picker.file_selected.connect(func(path: String): _load_asset(path, load_slot))
 	layer.add_child(picker)
 	_set_controls(false)
 
@@ -181,22 +193,27 @@ func _set_controls(enabled: bool) -> void:
 	for button in clip_buttons:
 		button.disabled = not enabled
 
-func _load_asset(path: String) -> void:
-	# Load into a temporary scene first; a failed import must not discard a working model.
+func _open_slot(version: int) -> void:
+	load_slot = version
+	picker.title = "Select Kagari V%d GLB" % version
+	picker.popup_centered_ratio(0.8)
+
+func _load_asset(path: String, version: int = 2) -> void:
+	# Validate independently; failed imports cannot replace a working slot.
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(path, state) != OK:
-		status.text = "Unable to load GLB: " + path.get_file()
+		_refresh_status("Unable to load V%d: %s" % [version, path.get_file()])
 		return
 	var candidate := doc.generate_scene(state)
 	if candidate == null:
-		status.text = "GLB scene generation failed."
+		_refresh_status("V%d scene generation failed." % version)
 		return
 	var candidate_player := _find(candidate, "AnimationPlayer") as AnimationPlayer
 	var skeleton := _find(candidate, "Skeleton3D") as Skeleton3D
 	if candidate_player == null or skeleton == null:
 		candidate.free()
-		status.text = "GLB has no AnimationPlayer or skeleton."
+		_refresh_status("V%d lacks AnimationPlayer or skeleton." % version)
 		return
 	var next_clips: Dictionary = {}
 	for clip in candidate_player.get_animation_list():
@@ -205,41 +222,84 @@ func _load_asset(path: String) -> void:
 			next_clips[key] = String(clip)
 	var next_materials: Dictionary = {}
 	var next_triangles := _mesh_stats(candidate, next_materials)
-	var checksum := FileAccess.get_sha256(path)
+	var expected_triangles := 29475 if version == 1 else 39643
+	var expected_materials: Array = V1_MATERIALS if version == 1 else V2_MATERIALS
 	var missing: Array[String] = []
-	for material_name in V2_MATERIALS:
+	for material_name in expected_materials:
 		if not next_materials.has(material_name):
 			missing.append(material_name)
-	if skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != 39643 or next_materials.size() != 18 or not missing.is_empty():
-		status.text = "Rejected: not frozen V2. Found %d tris / %d mats / %d bones / %d clips. Expected 39643 / 18 / 65 / 45." % [next_triangles, next_materials.size(), skeleton.get_bone_count(), next_clips.size()]
+	if skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != expected_triangles or next_materials.size() != expected_materials.size() or not missing.is_empty():
 		candidate.free()
+		_refresh_status("Rejected V%d: %d tris / %d mats; expected %d / %d and 65 bones / 45 clips." % [version, next_triangles, next_materials.size(), expected_triangles, expected_materials.size()])
 		return
-	if model != null:
-		actor.remove_child(model)
-		model.queue_free()
-	model = candidate
-	actor.add_child(model)
-	player = candidate_player
-	bone_count = skeleton.get_bone_count()
-	clips = next_clips
+	var checksum := FileAccess.get_sha256(path)
+	var note := "Contract matched; SHA unverified"
+	if version == 2:
+		if checksum == ORIGINAL_SHA:
+			note = "Original verified V2"
+		elif checksum == REBUILD_SHA:
+			note = "Verified V2 rebuild"
+	else:
+		var receipt_path := path.get_basename() + ".provenance.json"
+		if FileAccess.file_exists(receipt_path):
+			var receipt = JSON.parse_string(FileAccess.get_file_as_string(receipt_path))
+			if receipt is Dictionary and receipt.get("source_commit") == V1_REF and str(receipt.get("sha256", "")).to_lower() == checksum.to_lower():
+				note = "Pinned-source rebuild (local receipt)"
+	if slots.has(version):
+		var old_model: Node3D = slots[version]["model"]
+		actor.remove_child(old_model)
+		old_model.queue_free()
+	actor.add_child(candidate)
+	slots[version] = {
+		"model": candidate, "player": candidate_player, "clips": next_clips,
+		"materials": next_materials, "triangles": next_triangles,
+		"bones": skeleton.get_bone_count(), "note": note, "path": path,
+	}
+	_refresh_primary()
+	_refresh_status()
+	_reset_actor()
+
+func _refresh_primary() -> void:
+	var selected := 2 if slots.has(2) else 1
+	var data: Dictionary = slots[selected]
+	model = data["model"]
+	player = data["player"]
+	clips = data["clips"]
+	bone_count = data["bones"]
+	triangles = data["triangles"]
+	materials = data["materials"]
 	clip_names.clear()
 	for key in clips:
+		if slots.has(1) and slots.has(2) and (not slots[1]["clips"].has(key) or not slots[2]["clips"].has(key)):
+			continue
 		clip_names.append(str(key))
 	clip_names.sort()
 	choices.clear()
 	for key in clip_names:
 		choices.add_item(key)
-	materials = next_materials
-	triangles = next_triangles
-	if checksum == ORIGINAL_SHA:
-		source_note = "Original verified V2"
-	elif checksum == REBUILD_SHA:
-		source_note = "Verified V2 rebuild"
-	else:
-		source_note = "V2 contract matched; checksum unverified"
-	status.text = source_note + "\n" + path.get_file()
 	_set_controls(true)
-	_reset_actor()
+
+func _refresh_status(error: String = "") -> void:
+	var lines: PackedStringArray = []
+	for version in [1, 2]:
+		var side := "LEFT V1 / 378a099" if version == 1 else "RIGHT V2 / b3cd801"
+		if slots.has(version):
+			var data: Dictionary = slots[version]
+			lines.append(side + ": " + str(data["note"]))
+		else:
+			lines.append(side + ": not loaded")
+	if not error.is_empty():
+		lines.append(error)
+	status.text = "\n".join(lines)
+
+func _set_mode(mode: int) -> void:
+	view_mode = mode
+	_update_camera()
+
+func _set_speed(value: float) -> void:
+	for data in slots.values():
+		var animation_player: AnimationPlayer = data["player"]
+		animation_player.speed_scale = value
 
 func _find(node: Node, kind: String) -> Node:
 	if node.is_class(kind):
@@ -276,7 +336,7 @@ func _free_move() -> void:
 	paused = false
 	pause_button.text = "Pause"
 	if player != null:
-		player.speed_scale = speed_slider.value
+		_set_speed(speed_slider.value)
 		_play("Idle_Loop", true, true)
 
 func _play(key: String, loop: bool, restart: bool = false) -> bool:
@@ -284,13 +344,19 @@ func _play(key: String, loop: bool, restart: bool = false) -> bool:
 		return false
 	if active_clip == key and not restart and player.is_playing():
 		return true
-	var name_in_player: String = clips[key]
-	var animation := player.get_animation(name_in_player)
-	# Preview-only override; never writes the GLB or changes authored keys.
-	animation.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
-	if restart and active_clip == key:
-		player.stop()
-	player.play(name_in_player, 0.12)
+	for data in slots.values():
+		if not data["clips"].has(key):
+			continue
+		var animation_player: AnimationPlayer = data["player"]
+		var name_in_player: String = data["clips"][key]
+		var animation := animation_player.get_animation(name_in_player)
+		# In-memory playback only. Never export or modify authored keys.
+		animation.loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
+		if restart and active_clip == key:
+			animation_player.stop()
+		animation_player.play(name_in_player, 0.12)
+		# Both players start on the same frame when a comparison clip is selected.
+		animation_player.advance(0.0)
 	active_clip = key
 	var index := clip_names.find(key)
 	if index >= 0:
@@ -308,7 +374,7 @@ func _quick_clip(key: String) -> void:
 	preview = true
 	paused = false
 	pause_button.text = "Pause"
-	player.speed_scale = speed_slider.value
+	_set_speed(speed_slider.value)
 	actor.position.y = 0.0
 	airborne = false
 	vertical_speed = 0.0
@@ -320,7 +386,7 @@ func _toggle_pause() -> void:
 	if player == null:
 		return
 	paused = not paused
-	player.speed_scale = 0.0 if paused else speed_slider.value
+	_set_speed(0.0 if paused else speed_slider.value)
 	pause_button.text = "Resume" if paused else "Pause"
 
 func _set_view(new_distance: float, height: float, angle: float) -> void:
@@ -334,8 +400,25 @@ func _update_camera() -> void:
 	var p := deg_to_rad(pitch)
 	var y := deg_to_rad(yaw)
 	var offset := Vector3(sin(y) * cos(p), sin(p), cos(y) * cos(p)) * distance
+	var compare := view_mode == 0 and slots.has(1) and slots.has(2)
+	var right := Vector3(cos(y), 0.0, -sin(y))
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL if compare else Camera3D.PROJECTION_PERSPECTIVE
+	var aspect := get_viewport().get_visible_rect().size.aspect()
+	var frame_width := 0.0
+	if compare:
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		camera.size = distance * 0.83
+		frame_width = camera.size * aspect
+		# Shift the view right of the control panel; both actors share the same
+		# orthographic viewing direction, scale, lighting and world orientation.
+		target -= right * frame_width * 0.13
 	camera.position = target + offset
 	camera.look_at(target)
+	for version in slots:
+		var node: Node3D = slots[version]["model"]
+		node.visible = view_mode == 0 or view_mode == version
+		var horizontal := frame_width * (-0.17 if version == 1 else 0.17) if compare else 0.0
+		node.position = actor.global_transform.basis.inverse() * (right * horizontal)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -412,5 +495,10 @@ func _physics_process(delta: float) -> void:
 func _process(_delta: float) -> void:
 	_update_camera()
 	if player != null:
-		stats.text = "%d FPS | %d tris | %d mats\n%d bones | %d clips" % [Engine.get_frames_per_second(), triangles, materials.size(), bone_count, clips.size()]
+		var rows: PackedStringArray = ["%d FPS (whole viewer)" % Engine.get_frames_per_second()]
+		for version in [1, 2]:
+			if slots.has(version):
+				var data: Dictionary = slots[version]
+				rows.append("V%d: %d tris | %d mats | %d bones / %d clips" % [version, data["triangles"], data["materials"].size(), data["bones"], data["clips"].size()])
+		stats.text = "\n".join(rows)
 		motion.text = "%s  |  %s%s" % [active_clip, "Clip preview" if preview else "Free move", " (paused)" if paused else ""]
