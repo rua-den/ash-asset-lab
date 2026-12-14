@@ -1,6 +1,10 @@
 # Kagari reconstruction handoff
 
-V2 lives on `feat/kagari-v2-reconstruction`. The preceding refinement at `f7bb82b` is the CURRENT AFTER baseline for V2. Read the [V2 report](../reports/KAGARI_V2_RECONSTRUCTION_REPORT.md) before reviewing the model or taking the next artist pass.
+## Current working asset
+
+The owner rejected V3 candidates A, B and C and asked to resume from the V2 asset shown in the REJECTED column of the V3 review. Use the V2 Blender source and GLB from `b3cd801` as the active working files. The V3 studies are archived in commit `cd8a10b`.
+
+The Asset Lab working baseline is the V2 source at `b3cd80182fd6de63c0d5b4b6ffed68992600f3e2`. The preceding refinement at `f7bb82b` is the CURRENT AFTER comparison. Read the [V2 report](../reports/KAGARI_V2_RECONSTRUCTION_REPORT.md) and the [movement and ASH v0.8 trial handoff](../reports/KAGARI_V2_MOVEMENT_HANDOFF.md). This is a Lab baseline decision, not production skin approval.
 
 ## Rebuild
 

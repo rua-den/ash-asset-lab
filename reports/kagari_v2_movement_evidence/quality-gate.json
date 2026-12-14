@@ -1,0 +1,9 @@
+{
+  "technical_candidate_pass": true,
+  "failures": [],
+  "triangles": 39643,
+  "tunic_worst_pct": 1.7523364485981308,
+  "visual_approved": false,
+  "runtime_approved": false,
+  "gold_master_approved": false
+}

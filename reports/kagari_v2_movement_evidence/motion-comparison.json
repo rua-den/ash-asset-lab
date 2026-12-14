@@ -1,0 +1,13 @@
+{
+  "baseline_sha256": "775dbc6387efb835928ad5460244508d9686e7c3095f4ae084db0aa65eec9e9b",
+  "v2_rebuild_sha256": "c18967b22448582d8ae4e778b65d90d69e00cbf5c58c3e7b30d390ea782dceb2",
+  "baseline_clips": 45,
+  "v2_clips": 45,
+  "baseline_channels": 8775,
+  "v2_channels": 8775,
+  "missing_channels": 0,
+  "added_channels": 0,
+  "changed_channels": 0,
+  "changed_channels_by_clip": {},
+  "max_deltas_for_equal_length_channels": {}
+}
