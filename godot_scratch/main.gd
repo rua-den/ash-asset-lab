@@ -27,6 +27,9 @@ const SHOTS := {
 	"roll": ["Roll", 0.45],
 	"sword": ["Sword_Attack", 0.38],
 	"swim": ["Swim_Fwd_Loop", 0.875],
+	"walk": ["Walk_Loop", 0.38],
+	"cast": ["Spell_Simple_Shoot", 0.50],
+	"hit": ["Hit_Chest", 0.40],
 	"gameplay": ["Idle_Loop", 0.25],
 }
 const VIDEO_FPS := 24
@@ -43,6 +46,11 @@ var scan_profile := false
 
 
 func _ready() -> void:
+	# F5 without CLI parameters launches the interactive local viewer.
+	# Keep the automated validation path for all existing command-line invocations.
+	if OS.get_cmdline_user_args().is_empty():
+		add_child(preload("res://viewer.gd").new())
+		return
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--glb="):
 			glb = arg.substr(6)

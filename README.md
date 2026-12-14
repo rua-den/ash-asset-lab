@@ -16,3 +16,7 @@ Requires Blender (official build; tested 5.3.1 via `winget install BlenderFounda
 ## Storage and frozen baseline
 
 Kagari V2 is frozen. See [repository storage policy](docs/REPOSITORY_STORAGE.md) for the archived historical outputs and rebuild instructions. Generated `output/` is local only.
+
+## Interactive Asset Viewer
+
+Open `godot_scratch/project.godot` and press F5. Use the local frozen Kagari V2 GLB or Open GLB. See [viewer controls and setup](docs/ASSET_VIEWER.md). No ASH REQUIEM integration is required.
