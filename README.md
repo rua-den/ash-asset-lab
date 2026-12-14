@@ -12,3 +12,7 @@ Produces in `output\kagari_test\`: `.blend`, `.glb`, EEVEE `_preview.png`, `_met
 - Asset sources/licenses: [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md)
 
 Requires Blender (official build; tested 5.3.1 via `winget install BlenderFoundation.Blender`) and Python 3 for the validator.
+
+## Storage and frozen baseline
+
+Kagari V2 is frozen. See [repository storage policy](docs/REPOSITORY_STORAGE.md) for the archived historical outputs and rebuild instructions. Generated `output/` is local only.

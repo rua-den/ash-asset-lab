@@ -1,14 +1,12 @@
-# Large, regenerable binaries (reproduce with scripts/, see AGENTS.md)
+# Generated assets and per-run evidence: never commit output trees.
+/output/
 *.blend
 *.blend1
-output/**/*.glb
-# Per-run logs
-output/**/blender.log
 __pycache__/
-scratch/
+/scratch/
 
-# Kagari goal outputs: keep lightweight previews only
-output/kagari_goal_v1/before/
-output/kagari_goal_v1/review/
-output/kagari_goal_v1/textures/
-output/kagari_goal_v1/checkpoints/
+# Local engine/editor caches and Python environments
+.godot/
+.venv/
+venv/
+.pytest_cache/

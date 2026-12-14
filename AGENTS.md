@@ -66,3 +66,6 @@ Results: `reports/POC-01.md`. The ASH repo is `D:\stu\repo\ash\ash-requiem` (sep
 
 ## Next steps (Phase 2 candidates)
 Batch runner over a folder; LOD/triangle-budget checks; texture-size budget gate; Godot import check (read-only in ASH); ComfyUI texture generation (local) once a ComfyUI path is confirmed (a copy exists at `D:\stu\comfyui-test`, not yet evaluated).
+
+## Frozen Kagari V2 and repository storage
+Owner decision: do not modify Kagari V2 appearance or its rig/animation as part of housekeeping. Generated `output/` is ignored and must not be force-added; preserve the original verified external delivery. Keep only curated review evidence in `reports/`. See [storage policy](docs/REPOSITORY_STORAGE.md) for archived output links and baseline revisions. Future male-base work must not change Kagari.

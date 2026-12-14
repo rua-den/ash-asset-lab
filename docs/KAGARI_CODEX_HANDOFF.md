@@ -24,3 +24,6 @@ The Godot scratch project takes `--profile=v2 --glb=/absolute/path/to/kagari_v2.
 Keep the baseline Blender file, V2 authoring source and LOD0 export recoverable. The geometry, PBR maps and edit history live in this Lab repository and its Cloud deliverable folder. Keep ASH game integration read-only and use a separate branch for further Lab work.
 
 The owner still needs to review the model against the provided GOAL. Use the report's extreme-pose frames when tightening accessory clearances, and check the production Forward+ renderer on the target RTX A1000 before any release decision.
+
+## Owner baseline freeze
+Kagari V2 is now the frozen appearance baseline. Do not continue facial, hair, costume or material refinement without explicit owner approval. Preserve the verified source and exact original delivery; follow [repository storage policy](REPOSITORY_STORAGE.md). Existing production integration and performance gates remain open.
