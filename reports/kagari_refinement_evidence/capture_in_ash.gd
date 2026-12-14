@@ -37,7 +37,6 @@ func _save(path: String) -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var output := args[1]
-	var idle_only := "--idle-only" in args
 	DirAccess.make_dir_recursive_absolute(output)
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -94,13 +93,8 @@ func _run() -> void:
 	var separation := camera.global_transform.basis.x * 2.5
 	separation.y = 0
 	motor.global_position += separation
-	await _frames(12 if idle_only else 30)
+	await _frames(30)
 	await _save(output.path_join("ash_gameplay_idle.png"))
-	if idle_only:
-		arena.queue_free()
-		await _frames(2)
-		quit(0)
-		return
 	motor.global_position = starting_position
 	await _frames(30)
 	var e := InputEventKey.new()

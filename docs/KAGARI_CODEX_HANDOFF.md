@@ -1,10 +1,8 @@
-# Kagari handoff
+# Kagari reconstruction handoff
 
-## V3 owner decision
+## Current working asset
 
-The owner rejected the V2 face and explicitly authorized replacing the Quaternius head with newly sculpted geometry or a documented, commercially licensed head. This supersedes any earlier instruction to preserve the existing face mesh. The canonical visual reference is `docs/art/characters/kagari/KAGARI_VISUAL_GOAL_V1.png`. Preserve the 65-joint rig, 45 clips, weapon sockets and approved costume. Retain all three editable V3 candidates for owner selection on `feat/kagari-face-reconstruction-v3`. Face approval is pending.
-
-## V2 baseline
+The owner rejected V3 candidates A, B and C and asked to resume from the V2 asset shown in the REJECTED column of the V3 review. Use the V2 Blender source and GLB from `b3cd801` as the active working files. The V3 studies are archived in commit `cd8a10b`.
 
 V2 lives on `feat/kagari-v2-reconstruction`. The preceding refinement at `f7bb82b` is the CURRENT AFTER baseline for V2. Read the [V2 report](../reports/KAGARI_V2_RECONSTRUCTION_REPORT.md) before reviewing the model or taking the next artist pass.
 
@@ -26,16 +24,3 @@ The Godot scratch project takes `--profile=v2 --glb=/absolute/path/to/kagari_v2.
 Keep the baseline Blender file, V2 authoring source and LOD0 export recoverable. The geometry, PBR maps and edit history live in this Lab repository and its Cloud deliverable folder. Keep ASH game integration read-only and use a separate branch for further Lab work.
 
 The owner still needs to review the model against the provided GOAL. Use the report's extreme-pose frames when tightening accessory clearances, and check the production Forward+ renderer on the target RTX A1000 before any release decision.
-
-## Build and review V3 candidates
-
-Start from the same packed, optimized V2 Blender source used as the reference. The V3 build replaces facial geometry on that scene and reuses its rig, outfit and animations. The source directory can be overridden for compatible MakeHuman OBJ and target bundles. The authoring versions preserve the full-resolution head.
-
-```sh
-blender -b --factory-startup -P scripts/kagari/build_face_v3.py -- \
-  --baseline /absolute/path/to/kagari_v2.blend --out /absolute/path/to/v3
-blender -b --factory-startup -P scripts/kagari/render_face_v3.py -- \
-  --out /absolute/path/to/clay --keys A,B,C --views front,left,right,threeq,rear_threeq
-```
-
-Godot Lab accepts `--profile=v3` for the new eye, hair, brow and skin material contract. See the [V3 report](../reports/KAGARI_FACE_V3_REPORT.md) and [pending face selection record](art/characters/kagari/KAGARI_FACE_LOCK.md).
