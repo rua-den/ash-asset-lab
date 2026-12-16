@@ -3,7 +3,7 @@
 Shared instructions for any coding agent (Codex, Claude Code, others). `CLAUDE.md` points here.
 
 ## Purpose
-Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using the **Blender Python API (bpy)**. No Blender MCP, no paid APIs.
+Local-first, free pipeline that produces 3D game assets for ASH REQUIEM using the **Blender Python API (bpy)**. No paid APIs.
 
 ## Hard rules
 - **Never modify, commit to, or push the ASH repo** (`D:\stu\repo\ash\ash-requiem`). Read-only. Copy assets *into* `input/` instead.
