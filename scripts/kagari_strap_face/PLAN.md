@@ -1,0 +1,7 @@
+# Kagari jump strap and face read
+
+- Scope: Asset Lab only. Exact owner-tested D BLEND ffac7cbd33e5e8715934a3a2b7fd7f1f45ffa7414ce8705280d359becfb88968 and GLB adac77c828622ce2e9db90254c6f7a271f3b958e45db27d6974e0f163422544d. Preserve the 65-joint rig/rest/inverse binds, all 53 animation streams/timing and existing F5 assets. No integration or release implied.
+- Confirmed in Blender: the owner's Jump_Start screenshot is the right upper thigh leather loop; K_LeatherRig vertices 89/90 have opposite leg influences. The edge grows from 43.16 mm to 275.87 mm at frame 9.5 (6.39×). Not a calf or animation defect.
+- Fix only the affected right upper loop and its seam skinning. Verify Jump_Start, Jump_Loop, Jump_Land, Idle and Sprint; check for new trouser contact/clasps at worst poses. Lower loop, hardware, boot welts and motions stay exact unless a tested seam necessity is documented.
+- Use the actual [owner V1.2 Goal](https://github.com/rua-den/ash-asset-lab/tree/ffd2357a81db3c8fe90bd49c62dc85434593a640/docs/art/characters/kagari/reference-v1.2), especially Details/Face Hood Clasp and standing 3/4. Refocus the gaze with lids, dark brown irises, brows and facial planes only. Hair, hood, costume, head identity, scars and animation are not reauthored.
+- Evidence: matched Blender facial angles and exact before/after real Godot clips/crops. Source on this branch, generated proofs and model packages external. No main edits or art approval absent owner review.
