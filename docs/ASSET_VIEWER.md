@@ -4,13 +4,13 @@ Open `godot_scratch/project.godot` in Godot 4.7.2 and press F5 with no custom ru
 
 The V2 slot auto-loads only `output/kagari_v2/kagari_v2.glb`; the V1 slot uses its separate historical path below. It never auto-loads the historical Goal V1 path. Open V2 also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
 
-Prefer the original verified delivery. If it is stored elsewhere, select it via Open V2 or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. No GLB is tracked in Git.
+Prefer the original verified delivery. If it is stored elsewhere, select it via Open V2 or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. The frozen V2 export is not tracked in Git.
 
-## Optional Kagari D preview (local-only)
+## Optional Kagari D preview
 
 The historical viewer's **F5 remains unchanged**. It serves the two frozen V1/V2 slots, not D. For the exact shoulder/leg test candidate:
 
-1. Extract `KAGARI_SHOULDER_LEG.glb` and `motion.json` from the separately delivered Kagari D ZIP directly into your checkout's `output/kagari_d_preview/`. Do not put them in the historical V2 folder. Both files are checked by SHA-256 on launch; missing or different files show setup help.
+1. Pull the Asset Lab checkout. The model parts and manifest are bundled in [`input/kagari_d_preview/`](../input/kagari_d_preview/README.md); no separate ZIP or Blender build is needed. On first launch Godot joins the parts to the exact GLB in ignored `output/kagari_d_preview/`; the viewer checks the GLB and manifest SHA-256 before playback.
 2. From the Asset Lab checkout, double-click **Start-Kagari-D-Preview.cmd**, or run `.\Start-Kagari-D-Preview.cmd` in PowerShell. The launcher recognizes `Godot_v4.7.2-stable_win64_console` or `godot` on PATH (or `GODOT_EXE`). You can also pass the full official executable path:
    ```powershell
    .\Start-Kagari-D-Preview.cmd "C:\Godot\Godot_v4.7.2-stable_win64_console.exe"
@@ -23,7 +23,7 @@ godot --rendering-method gl_compatibility --resolution 1280x720 --audio-driver D
   --path "$PWD/godot_scratch" --script "$PWD/scripts/kagari_d_preview/preview.gd"
 ```
 
-The GLB is **built from Asset Lab source**: the Blender build and graft recipe for exact D is in [Kagari D validation](../scripts/kagari_fit_v4/README.md). The exact historical K inputs and this D GLB are external artifacts, not files Git downloads, and this launcher verifies and uses them rather than rebuilding. The bow and sword are scratch-scene visual props, not objects in the GLB. D is a local-test preview only: bow timing/pose still needs an art pass, shoulder contact is unresolved, and nothing is installed in ASH REQUIEM. The entry was tested graphically on Linux; the Windows launcher and physical Windows behavior were not tested.
+The GLB is **built from Asset Lab source**: the Blender build and graft recipe for exact D is in [Kagari D validation](../scripts/kagari_fit_v4/README.md). The exact historical K inputs needed to regenerate D remain external. The launcher joins the bundled bytes; it does not rebuild the model. The bow and sword are scratch-scene visual props, not objects in the GLB. D is a local-test preview only: bow timing/pose still needs an art pass, shoulder contact is unresolved, and nothing is installed in ASH REQUIEM. The entry was tested graphically on Linux; the Windows launcher and physical Windows behavior were not tested.
 
 
 ## Controls

@@ -2,7 +2,12 @@ extends "../kagari_goal_combat/motion_view.gd"
 ## Optional exact D local test. The default editor F5 project is unchanged.
 const GLB_HASH:="adac77c828622ce2e9db90254c6f7a271f3b958e45db27d6974e0f163422544d"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
-const DROP_PATH:="output/kagari_d_preview"
+const BUNDLED_PATH:="input/kagari_d_preview"
+const CACHE_PATH:="output/kagari_d_preview"
+const GLB_NAME:="KAGARI_SHOULDER_LEG.glb"
+const PART_BYTES:=8280000
+const PART_COUNT:=10
+const GLB_BYTES:=77443520
 const CAMERA_TAGS:=["Proof angle","Front","Profile","Rear 3/4"]
 
 var ui:Control
@@ -51,10 +56,10 @@ func show_problem(why:String):
 	ui.add_child(bg)
 	label(ui,Vector2(100,75),"KAGARI D  /  LOCAL PREVIEW",54,PAPER,true)
 	label(ui,Vector2(103,177),why,29,GOLD)
-	label(ui,Vector2(103,263),"Extract the two exact files from the Kagari D preview ZIP into the repo folder:",26,PAPER)
-	label(ui,Vector2(103,324),DROP_PATH+"/",32,GOLD)
-	label(ui,Vector2(103,384),"KAGARI_SHOULDER_LEG.glb   +   motion.json",25,PAPER)
-	label(ui,Vector2(103,461),"Then close this window and run Start-Kagari-D-Preview.cmd again.",24,MUTED)
+	label(ui,Vector2(103,263),"Restore the packaged preview files from the Asset Lab checkout:",26,PAPER)
+	label(ui,Vector2(103,324),BUNDLED_PATH+"/",32,GOLD)
+	label(ui,Vector2(103,384),"KAGARI_SHOULDER_LEG.part00–09   +   motion.json",25,PAPER)
+	label(ui,Vector2(103,461),"Run Start-Kagari-D-Preview.cmd again after restoring the files.",24,MUTED)
 	label(ui,Vector2(103,518),"The historical F5 viewer and its assets are separate.",23,MUTED)
 
 func place(button:Control,x:int,y:int,w:int,h:int=45):
@@ -231,28 +236,82 @@ func _process(delta:float)->bool:
 	tick_motion(delta)
 	return false
 
+func matches_glb(path:String)->bool:
+	return FileAccess.file_exists(path) and FileAccess.get_sha256(path)==GLB_HASH
+
+func resolve_bundled_glb()->String:
+	var folder:=ProjectSettings.globalize_path("res://../"+CACHE_PATH).simplify_path()
+	var cached:=folder.path_join(GLB_NAME)
+	if matches_glb(cached):return cached
+	if DirAccess.make_dir_recursive_absolute(folder)!=OK:return ""
+	var tmp:=cached+".%d.tmp" % OS.get_process_id()
+	var dest:=FileAccess.open(tmp,FileAccess.WRITE)
+	if dest==null:return ""
+	for i in PART_COUNT:
+		var src:=FileAccess.open(asset_dir.path_join("KAGARI_SHOULDER_LEG.part%02d" % i),FileAccess.READ)
+		var length:=mini(PART_BYTES,GLB_BYTES-i*PART_BYTES)
+		if src==null or src.get_length()!=length:
+			dest.close()
+			DirAccess.remove_absolute(tmp)
+			return ""
+		while src.get_position()<length:
+			var want:=mini(1048576,length-src.get_position())
+			var data:=src.get_buffer(want)
+			if data.size()!=want or not dest.store_buffer(data):
+				dest.close()
+				DirAccess.remove_absolute(tmp)
+				return ""
+		src.close()
+	dest.close()
+	if not matches_glb(tmp):
+		DirAccess.remove_absolute(tmp)
+		return ""
+	if DirAccess.rename_absolute(tmp,cached)!=OK:
+		DirAccess.remove_absolute(tmp)
+	if not matches_glb(cached):return ""
+	return cached
+
 func run():
-	if DisplayServer.get_name().to_lower()=="headless":return fail("Kagari D local preview needs a graphical Godot backend")
-	asset_dir=ProjectSettings.globalize_path("res://../"+DROP_PATH).simplify_path()
+	asset_dir=ProjectSettings.globalize_path("res://../"+BUNDLED_PATH).simplify_path()
+	var explicit_assets:=false
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--asset-dir="):asset_dir=arg.trim_prefix("--asset-dir=")
+		if arg.begins_with("--asset-dir="):
+			asset_dir=arg.trim_prefix("--asset-dir=")
+			explicit_assets=true
 		elif arg.begins_with("--verify="):verify_mode=arg.trim_prefix("--verify=")
 		elif arg.begins_with("--screenshot="):screenshot=arg.trim_prefix("--screenshot=")
+	var receipt:=asset_dir.path_join("motion.json")
+	var glb:=asset_dir.path_join(GLB_NAME) if explicit_assets else ""
+	if not FileAccess.file_exists(receipt):
+		missing_problem="Preview manifest not found."
+	elif FileAccess.get_sha256(receipt)!=MOTION_HASH:
+		missing_problem="The preview manifest checksum does not match."
+	else:
+		if not explicit_assets:glb=resolve_bundled_glb()
+		if glb.is_empty() or not FileAccess.file_exists(glb):
+			missing_problem="Preview model missing, damaged, or cannot be written."
+		elif explicit_assets and not matches_glb(glb):
+			missing_problem="The preview model checksum does not match."
+	if verify_mode=="bundle":
+		if not missing_problem.is_empty():return fail(missing_problem)
+		var document:=GLTFDocument.new()
+		var state:=GLTFState.new()
+		if document.append_from_file(glb,state)!=OK or state.get_animations().size()!=53:
+			return fail("Bundled GLB failed Godot import or expected 53-clip check")
+		print("KAGARI_D_BUNDLE_OK ",GLB_HASH," clips=53")
+		quit()
+		return
+	if DisplayServer.get_name().to_lower()=="headless":return fail("Kagari D local preview needs a graphical Godot backend")
 	make_ui()
 	comp_font=SystemFont.new()
 	comp_font.font_names=PackedStringArray(["Georgia","DejaVu Serif"])
 	text_font=SystemFont.new()
 	text_font.font_names=PackedStringArray(["Segoe UI","DejaVu Sans"])
-	var glb:=asset_dir.path_join("KAGARI_SHOULDER_LEG.glb")
-	var receipt:=asset_dir.path_join("motion.json")
-	if not FileAccess.file_exists(glb) or not FileAccess.file_exists(receipt):
-		show_problem("Preview files not found.")
-	elif FileAccess.get_sha256(glb)!=GLB_HASH or FileAccess.get_sha256(receipt)!=MOTION_HASH:
-		show_problem("The files do not match the exact Kagari D preview.")
-	else:
+	if missing_problem.is_empty():
 		manifest=JSON.parse_string(FileAccess.get_file_as_string(receipt))
 		if manifest.is_empty() or int(manifest.fps)!=30 or not setup_cards(glb):
-			show_problem("Godot could not open the exact preview files.")
+			missing_problem="Godot could not open the exact preview files."
+	if not missing_problem.is_empty():show_problem(missing_problem)
 	if missing_problem!="":
 		if not verify_mode.is_empty():
 			await RenderingServer.frame_post_draw
