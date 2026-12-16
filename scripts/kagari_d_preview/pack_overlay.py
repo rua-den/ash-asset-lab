@@ -24,6 +24,8 @@ def main():
     ap.add_argument("base", type=Path)
     ap.add_argument("candidate", type=Path)
     ap.add_argument("output", type=Path)
+    ap.add_argument("--retain-tail-prefix", type=int, default=0,
+                    help="Keep this many previous overlay bytes; put only the suffix in numbered portrait parts.")
     args = ap.parse_args()
     if sha256(args.base.read_bytes()).hexdigest() != BASE_SHA:
         raise ValueError("Wrong Kagari D baseline")
@@ -37,7 +39,18 @@ def main():
         raise ValueError("Reconstructed candidate hash differs")
     args.output.mkdir(parents=True, exist_ok=True)
     args.output.joinpath("kagari_refinement_header.bin").write_bytes(head)
-    args.output.joinpath("kagari_refinement_tail.bin").write_bytes(tail)
+    cut = args.retain_tail_prefix or len(tail)
+    if not (0 < cut <= len(tail)):
+        raise ValueError("Retained tail length is out of bounds")
+    old_tail = args.output / "kagari_refinement_tail.bin"
+    if args.retain_tail_prefix and old_tail.exists():
+        existing = old_tail.read_bytes()
+        if not existing.startswith(tail[:cut]):
+            raise ValueError("Retained previous tail does not match")
+    old_tail.write_bytes(tail[:cut])
+    chunk_bytes = 5_250_000
+    for i, at in enumerate(range(cut, len(tail), chunk_bytes)):
+        args.output.joinpath(f"kagari_portrait_suffix.part{i:02d}").write_bytes(tail[at:at+chunk_bytes])
     print(f"{sha} {len(base_header)} {len(base_bin)} {len(head)} {len(tail)}")
 
 

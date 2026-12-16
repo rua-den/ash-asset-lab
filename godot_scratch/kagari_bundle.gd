@@ -1,10 +1,12 @@
 extends RefCounted
 ## Verified Kagari viewport face review bytes, shared by the sandbox and motion studio.
-const GLB_HASH:="c2e1ea5b1b2e0e83353824686a61bcf7448557af7e3c3c7bda4969c02f4392c6"
+const GLB_HASH:="5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50"
 const BASE_BIN_START:=2546160
 const BASE_BIN_BYTES:=74897360
-const REFINEMENT_HEADER_BYTES:=2554808
+const REFINEMENT_HEADER_BYTES:=2578864
 const REFINEMENT_TAIL_BYTES:=3977656
+const PORTRAIT_SUFFIX_PART_BYTES:=5250000
+const PORTRAIT_SUFFIX_BYTES:=7973652
 const REFINEMENT_NAME:="KAGARI_VIEWPORT_FACE.glb"
 const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
@@ -51,6 +53,20 @@ static func _stream(src:FileAccess, dest:FileAccess, length:int)->bool:
 		length-=count
 	return true
 
+static func _stream_portrait_suffix(asset_dir:String, dest:FileAccess)->bool:
+	var remaining:=PORTRAIT_SUFFIX_BYTES
+	var part:=0
+	while remaining>0:
+		var count:=mini(PORTRAIT_SUFFIX_PART_BYTES,remaining)
+		var src:=FileAccess.open(asset_dir.path_join("kagari_portrait_suffix.part%02d" % part),FileAccess.READ)
+		if src==null or src.get_length()!=count:return false
+		var ok:=_stream(src,dest,count)
+		src.close()
+		if not ok:return false
+		remaining-=count
+		part+=1
+	return true
+
 static func resolve_bundled_glb(asset_dir:String)->String:
 	var folder:=ProjectSettings.globalize_path("res://../"+CACHE_PATH).simplify_path()
 	var target:=folder.path_join(REFINEMENT_NAME)
@@ -63,7 +79,7 @@ static func resolve_bundled_glb(asset_dir:String)->String:
 	var temp:=target+".%d.tmp" % OS.get_process_id()
 	var dest:=FileAccess.open(temp,FileAccess.WRITE)
 	if dest==null:return ""
-	var ok:=_stream(head,dest,REFINEMENT_HEADER_BYTES) and _stream_base_bin(asset_dir,dest) and _stream(tail,dest,REFINEMENT_TAIL_BYTES)
+	var ok:=_stream(head,dest,REFINEMENT_HEADER_BYTES) and _stream_base_bin(asset_dir,dest) and _stream(tail,dest,REFINEMENT_TAIL_BYTES) and _stream_portrait_suffix(asset_dir,dest)
 	dest.close()
 	if not ok or not matches_glb(temp):
 		DirAccess.remove_absolute(temp)

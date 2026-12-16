@@ -1,0 +1,122 @@
+{
+  "r4_glb_sha256": "c2e1ea5b1b2e0e83353824686a61bcf7448557af7e3c3c7bda4969c02f4392c6",
+  "native_unanimated_export_sha256": "3f04429493bc5144b4a1f3caf0c63d93cd74d6bb1bbd19802459aa64032a7000",
+  "r5_glb_sha256": "5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50",
+  "exact_r4_bin_prefix_bytes": 78875016,
+  "added_bytes": 7973652,
+  "rig_bones": 65,
+  "exact_joint_nodes_skins_animations": 53,
+  "edited_meshes": {
+    "Eyebrows": [
+      {
+        "max_mm": 2.5856,
+        "n": 430
+      }
+    ],
+    "Eyes": [
+      {
+        "max_mm": 0.55,
+        "n": 556
+      }
+    ],
+    "K_Collar": [
+      {
+        "n": 430,
+        "y_min_m": 1.43723,
+        "y_max_m": 1.53909
+      },
+      {
+        "n": 511,
+        "y_min_m": 1.45141,
+        "y_max_m": 1.51139
+      },
+      {
+        "n": 803,
+        "y_min_m": 1.4582,
+        "y_max_m": 1.54346
+      },
+      {
+        "n": 165,
+        "y_min_m": 1.432,
+        "y_max_m": 1.4529
+      },
+      {
+        "n": 1792,
+        "y_min_m": 1.43048,
+        "y_max_m": 1.45752
+      },
+      {
+        "n": 512,
+        "y_min_m": 1.43333,
+        "y_max_m": 1.45467
+      },
+      {
+        "n": 64,
+        "y_min_m": 1.43413,
+        "y_max_m": 1.45387
+      }
+    ],
+    "K_Hair": [
+      {
+        "n": 5004,
+        "y_min_m": 1.52752,
+        "y_max_m": 1.77392
+      }
+    ],
+    "K_Hood": [
+      {
+        "n": 4904,
+        "y_min_m": 1.3909,
+        "y_max_m": 1.80877
+      },
+      {
+        "n": 3343,
+        "y_min_m": 1.426,
+        "y_max_m": 1.81149
+      },
+      {
+        "n": 751,
+        "y_min_m": 1.64353,
+        "y_max_m": 1.66894
+      },
+      {
+        "n": 1670,
+        "y_min_m": 1.44841,
+        "y_max_m": 1.75648
+      }
+    ],
+    "K_Mantle": [
+      {
+        "max_mm": 0.0004,
+        "n": 675
+      },
+      {
+        "max_mm": 0.0002,
+        "n": 825
+      },
+      {
+        "max_mm": 0.0002,
+        "n": 259
+      }
+    ],
+    "K_MantleLap": [
+      {
+        "n": 184,
+        "y_min_m": 1.37512,
+        "y_max_m": 1.47458
+      },
+      {
+        "n": 336,
+        "y_min_m": 1.37278,
+        "y_max_m": 1.47677
+      }
+    ],
+    "Superhero_Female": [
+      {
+        "max_mm": 1.5475,
+        "n": 5892
+      }
+    ]
+  },
+  "untouched_meshes": 14
+}

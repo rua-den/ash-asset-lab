@@ -1,0 +1,20 @@
+{
+  "sha256": "5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50",
+  "blender": "5.0.1",
+  "bones": 65,
+  "clips": 53,
+  "embedded_images": 45,
+  "hair_vertices": 5004,
+  "sampled_poses": 159,
+  "rest_hair_vs_outer_hood_and_eyes": [
+    0,
+    0
+  ],
+  "sample_fractions": [
+    0.0,
+    0.5,
+    0.99
+  ],
+  "poses_with_intersections_clip_fraction_hood_eye_pairs": [],
+  "scope": "Triangle pairs: hair vs outer hood and eyeballs only; no full clip or collar clearance claim."
+}
