@@ -1,5 +1,5 @@
 # Kagari D viewer input
-> **Review branch:** F5 opens the [R10 full-body draft](../../scripts/kagari_r10/README.md). B below refers to main.
+> **Review branch:** F5 opens the [R11 full-body draft](../../scripts/kagari_r11/README.md). B below refers to main.
 
 Kagari B is the sole active GLB. The original numbered names are retained
 for compatibility, but the loader streams only their shared BIN bytes

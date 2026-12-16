@@ -1,0 +1,174 @@
+{
+  "source": "6d8045c5cfb7900d9905ef937200f7a0f6d5eab6deb4003f0764f62355052070",
+  "candidate": "5750b411f96544867e67dd8160956877ec57727d15d8491ee0237bcd9b071577",
+  "triangles": 67580,
+  "material_changes": {
+    "Eyes:0": "KGR_R11_Globe",
+    "K_Hood:1": "KGR_R11_HoodDepth",
+    "K_Hood:3": "KGR_R11_HoodThread"
+  },
+  "streams": {
+    "Eyebrows:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1064,
+      "shift_max_mm": 1.440617217099727,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.7366374651272937,
+      "max_relative_area": 1.273943604667183
+    },
+    "K_Collar:0": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 3300,
+      "shift_max_mm": 16.995765630513606,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.35139242166137125,
+      "max_relative_area": 2.0787014321818167
+    },
+    "K_Collar:1": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1440,
+      "shift_max_mm": 19.137265785335636,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5761179193667997,
+      "max_relative_area": 1.745558032664092
+    },
+    "K_Collar:2": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 794,
+      "shift_max_mm": 1.5394496022075697,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.9751080673968104,
+      "max_relative_area": 1.031634188606107
+    },
+    "K_Collar:3": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1786,
+      "shift_max_mm": 1.5394360504929645,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.9639458956043209,
+      "max_relative_area": 1.0331213082800366
+    },
+    "K_Collar:4": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 724,
+      "shift_max_mm": 1.5394496022075697,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.9647961094369892,
+      "max_relative_area": 1.0379909989810208
+    },
+    "K_Collar:5": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 186,
+      "shift_max_mm": 5.015063051787656,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5538457911902955,
+      "max_relative_area": 1.3584827480517538
+    },
+    "K_Hair:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 9466,
+      "shift_max_mm": 13.359142765448992,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5087773468225993,
+      "max_relative_area": 5.597425345096235
+    },
+    "K_Hood:0": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 5238,
+      "shift_max_mm": 40.462108271288265,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5108756679339724,
+      "max_relative_area": 1.246072048787623
+    },
+    "K_Hood:1": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 3408,
+      "shift_max_mm": 40.469728794178984,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.336902490860797,
+      "max_relative_area": 1.8444476733071722
+    },
+    "K_Hood:2": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 684,
+      "shift_max_mm": 38.69863392650069,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.9280045089192148,
+      "max_relative_area": 1.0979406529999705
+    },
+    "K_Hood:3": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 1560,
+      "shift_max_mm": 40.2940787388205,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.4745316023015787,
+      "max_relative_area": 2.346461905855488
+    },
+    "K_Pouch:0": {
+      "peak_skin_transfer": 0.13561123609542847,
+      "triangles": 104,
+      "shift_max_mm": 39.187261451636246,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.34342337969596276,
+      "max_relative_area": 0.8871717559273471
+    },
+    "K_Pouch:1": {
+      "peak_skin_transfer": 0.13561123609542847,
+      "triangles": 64,
+      "shift_max_mm": 36.40735488669942,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.21395868726099063,
+      "max_relative_area": 0.9776970816510713
+    },
+    "K_Pouch:2": {
+      "peak_skin_transfer": 0.06197631359100342,
+      "triangles": 48,
+      "shift_max_mm": 39.08712618414471,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.6365396777801807,
+      "max_relative_area": 0.8697181528468746
+    },
+    "K_Pouch:3": {
+      "peak_skin_transfer": 0.05863812565803528,
+      "triangles": 32,
+      "shift_max_mm": 36.74574664000036,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5010366629416284,
+      "max_relative_area": 0.9013093148801249
+    },
+    "K_Pouch:4": {
+      "peak_skin_transfer": 0.05932798981666565,
+      "triangles": 49,
+      "shift_max_mm": 38.98007775532212,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.3962761380657563,
+      "max_relative_area": 0.8495764458778443
+    },
+    "Superhero_Female:0": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 10470,
+      "shift_max_mm": 1.6974340175409022,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.5376188603069603,
+      "max_relative_area": 1.1921673052702035
+    }
+  }
+}
