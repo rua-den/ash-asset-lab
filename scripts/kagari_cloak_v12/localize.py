@@ -12,10 +12,12 @@ CLIPS=('Death01','Pistol_Reload','PickUp_Table')
 def run():
     c=bpy.data.objects['K_Cape'];a=c.parent
     rows={}
-    for name in CLIPS:
+    names=CLIPS if '--clips' not in sys.argv else tuple(sys.argv[sys.argv.index('--clips')+1].split(','))
+    for name in names:
         s=a.animation_data.nla_tracks[name].strips[0]
         k=ceil(s.frame_end-s.frame_start)
-        frames=[s.frame_start+i for i in range(k)]+[s.frame_end]
+        step=.5 if '--half' in sys.argv else 1.
+        frames=[s.frame_start+j*step for j in range(ceil((s.frame_end-s.frame_start)/step))]+[s.frame_end]
         rows[name]=[]
         hits=Counter()
         for t in frames:
@@ -29,7 +31,7 @@ def run():
                 if not pairs:continue
                 ids={k for i,_ in pairs for k in m.tri[i]}
                 us=[k%43/21.-1 for k in ids]
-                vs=[k//43/30. for k in ids]
+                vs=[min(1.,k//43/30.) for k in ids]
                 near=[m.coords[k] for k in ids]
                 center=[sum(v[j]for v in near)/len(near)for j in range(3)]
                 hits[n]+=len(pairs)
