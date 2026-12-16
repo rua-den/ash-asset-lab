@@ -1,0 +1,95 @@
+{
+  "source": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "candidate": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "unchanged_skins_and_clips": true,
+  "meshes": {
+    "Eyebrows": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "Eyes": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Belt": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Boots": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_BootWelts": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Cape": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Collar": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Filigree": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Gloves": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Hair": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Hardware": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Hood": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_LeatherRig": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Mantle": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_MantleLap": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Outfit": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Pouch": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Tailoring": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_TrouserDetail": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_TunicPanels": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "K_Wraps": {
+      "rows_changed": 0,
+      "lowest_original_m": null
+    },
+    "Superhero_Female": {
+      "rows_changed": 673,
+      "lowest_original_m": 1.6092288494110107
+    }
+  }
+}

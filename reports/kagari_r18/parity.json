@@ -1,0 +1,92 @@
+{
+  "baseline": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "candidate": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "strict_parity": false,
+  "tables": {
+    "yoke": {
+      "samples": 658,
+      "source": "da9aa47f1cf3db16465381fd5a9d45779719b46e49ff477cd7c5adbf661b4ba1",
+      "candidate": "209c8bd53d45d1960e34957221c798a908dc9b7bfb3989b28a6642cb65c481f9",
+      "changed_fields": [
+        {
+          "path": "/motion/5/hits/16/1/wrap:skin",
+          "before": 365,
+          "after": 368,
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 16
+        },
+        {
+          "path": "/motion/5/hits/17/1/wrap:skin",
+          "before": 423,
+          "after": 418,
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 17
+        },
+        {
+          "path": "/motion/5/hits/18/1/wrap:skin",
+          "before": 633,
+          "after": 621,
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 18
+        },
+        {
+          "path": "/motion/5/hits/19/1/wrap:skin",
+          "before": 785,
+          "after": 779,
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 19
+        },
+        {
+          "path": "/motion/5/hits/20/1/wrap:skin",
+          "before": 703,
+          "after": 713,
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 20
+        },
+        {
+          "path": "/motion/7/hits/7/1/wrap:skin",
+          "before": 417,
+          "after": 410,
+          "clip": "KGR_Slash_Diag_LR_V1",
+          "frame": 8
+        }
+      ]
+    },
+    "trim": {
+      "samples": 658,
+      "source": "ab377e689fd14967a297dca2f73370018703db48487b215e8cd7e79c4835c91b",
+      "candidate": "ab377e689fd14967a297dca2f73370018703db48487b215e8cd7e79c4835c91b",
+      "changed_fields": []
+    },
+    "leather": {
+      "samples": 658,
+      "source": "06fc99c265e695bf1dfc54f03a67e90ec976530636c4f8ff871e2913e131ccba",
+      "candidate": "06fc99c265e695bf1dfc54f03a67e90ec976530636c4f8ff871e2913e131ccba",
+      "changed_fields": []
+    },
+    "reimport": {
+      "samples": 658,
+      "source": "d26f8dd9ae11846c63ac0fd9ddda13ee66e2f5c3c5dadb33e46e5fbd27f73d5b",
+      "candidate": "d26f8dd9ae11846c63ac0fd9ddda13ee66e2f5c3c5dadb33e46e5fbd27f73d5b",
+      "changed_fields": []
+    },
+    "extra": {
+      "samples": 658,
+      "source": "53a1fd77825e771b6c63db0426e93895332fb3fe1f57903a8b6072de52ed5882",
+      "candidate": "53a1fd77825e771b6c63db0426e93895332fb3fe1f57903a8b6072de52ed5882",
+      "changed_fields": []
+    },
+    "sprint": {
+      "samples": 97,
+      "source": "d4f29c3222f4fa2992388f0ace82e68f1c21b4a04a95e75944fd727272448a5c",
+      "candidate": "d4f29c3222f4fa2992388f0ace82e68f1c21b4a04a95e75944fd727272448a5c",
+      "changed_fields": []
+    },
+    "dense": {
+      "samples": 3616,
+      "source": "a17e15519ace148122d4b2c8d23d1da4d2c0e57ba825b66070c6016210c20f71",
+      "candidate": "a17e15519ace148122d4b2c8d23d1da4d2c0e57ba825b66070c6016210c20f71",
+      "changed_fields": []
+    }
+  }
+}

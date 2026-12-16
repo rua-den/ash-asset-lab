@@ -1,0 +1,12 @@
+{
+  "static_artist": "70be7b91cea8ae773245ebe84fa0a23e1f260344df2ff24651f3a9734481d381",
+  "assembled": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "matches": {
+    "KGR_R18_ChestnutIris": "7118a8e1c74f17d9e93d599cbfbd66bc58b98f270617c8aa88864c27c70e2528",
+    "KGR_R18_PortraitRelief": "e633a4ede67c2f762ef4a4285a21209e0c1d00fd83684bcfb4df86eb8515871c",
+    "KGR_R18_PortraitWithHandsColor": "477c734a77dad14da4ee0807e1c02e3ad68ccd60091e8073f500660ddb914f3b"
+  },
+  "affected_rows": 673,
+  "delta_POSITION_max": 0.0,
+  "delta_NORMAL_max": 0.0
+}
