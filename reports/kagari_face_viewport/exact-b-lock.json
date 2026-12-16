@@ -1,15 +1,15 @@
 {
   "base_b": "02390cd3f06907a20a97243500e7b6e765580cf1cd71ec14a29e9275bb462730",
-  "candidate": "aae80ada287013645b4d5d136643244fee8569dc7d0b1717f941facbd60722a1",
-  "native": "bb0d7c36a09a3d0932a5e56eed946a75d7a032461ac9d13b5343955761ee6c9d",
+  "candidate": "c2e1ea5b1b2e0e83353824686a61bcf7448557af7e3c3c7bda4969c02f4392c6",
+  "native": "dfbd314b2348d3f340dee38f841a39c6d1b088ec4aaf19a4b0c5e9c18e356936",
   "b_bin_exact_prefix_bytes": 76319256,
-  "appended_bin_bytes": 2152092,
+  "appended_bin_bytes": 2555760,
   "exact_rig_nodes_animations": true,
   "mesh_deltas": {
     "Eyebrows": {
       "mode": "position+normal",
       "vertices_moved": 430,
-      "max_mm": 6.29
+      "max_mm": 6.41
     },
     "Eyes": {
       "mode": "position+normal",
@@ -19,7 +19,7 @@
     "K_Hair": {
       "mode": "full primitive",
       "vertices_b": 1377,
-      "vertices_e": 2349,
+      "vertices_e": 4419,
       "below_head_vertices_identical": 0,
       "native_duplicate_splits": 0
     },
@@ -29,21 +29,44 @@
       "vertices_e": 5892,
       "below_head_vertices_identical": 2310,
       "native_duplicate_splits": 3
+    },
+    "K_Hood": {
+      "mode": "position+normal, original UV/skin/indices",
+      "parts": {
+        "KGR_Look_WineOuter": {
+          "vertices": 509,
+          "max_component_mm": 56.994
+        },
+        "K_WineDark": {
+          "vertices": 456,
+          "max_component_mm": 56.994
+        },
+        "K_Brass": {
+          "vertices": 146,
+          "max_component_mm": 42.388
+        },
+        "K_Thread": {
+          "vertices": 284,
+          "max_component_mm": 56.951
+        }
+      }
     }
   },
   "materials_changed": [
     "MI_Superhero_Female(baseColorTexture)",
     "MI_Eyes(baseColorTexture, roughnessFactor)",
-    "MI_Hair_2(factors)"
+    "MI_Hair_2(factors)",
+    "K_Hair(roughnessFactor)",
+    "K_Hood(3 isolated tints)"
   ],
   "mi_eyes_roughness": 0.23999999463558197,
   "mi_hair_2": {
     "baseColorFactor": [
-      0.03433980792760849,
-      0.016807375475764275,
-      0.019382361322641373,
+      0.012000000104308128,
+      0.007000000216066837,
+      0.006000000052154064,
       1
     ],
-    "roughnessFactor": 0.75
+    "roughnessFactor": 0.6399999856948853
   }
 }
