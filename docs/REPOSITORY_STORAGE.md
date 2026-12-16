@@ -12,4 +12,6 @@ Historical POC-01, Goal V1 and skeleton test outputs were removed from the activ
 
 Commit only source inputs with documented licenses, reproducible code, concise reports, machine validation JSON and a small curated set of compressed review images under reports/. Keep full-resolution render batches, videos, temporary exports, Blender backups, downloaded archives and engine caches out of Git. Prefer JPEG/WebP review boards where appropriate. Avoid duplicate archives and extracted copies. Before committing new binary sources, verify that the asset is needed and not already in the project.
 
+Owner-approved exception for the Kagari D local preview: track only the byte parts of the single runtime GLB and its manifest under `input/kagari_d_preview/` so the viewer works from the checkout. This does not unignore `output/` or add a Blender file, ZIP, renders, or alternate binaries.
+
 This cleanup does not rewrite history, remove experiment branches, change Git LFS, or change the ASH REQUIEM repository. A smaller checkout does not imply smaller historical clone size.
