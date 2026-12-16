@@ -1,5 +1,17 @@
 extends Node3D
 ## Local-only interactive asset viewer. Does not edit source meshes or the game.
+const Bundle = preload("res://kagari_bundle.gd")
+const D_MODE := 3
+const D_COMPARE := 4
+const D_KEYS := [
+	"KGR_Slash_Diag_LR_V1", "KGR_Slash_Diag_RL_V1", "KGR_Slash_Rising_V1",
+	"KGR_Punch_Lead_V1", "KGR_Punch_Rear_V1", "KGR_Kick_Front_V1",
+	"KGR_Kick_Side_V1", "KGR_Bow_Fire_V1",
+]
+@export var bundled_d_on_start: bool = false
+var key_light: DirectionalLight3D
+var shadow_button: Button
+var fps_tick := 0.0
 const ORIGINAL_SHA := "fb0d4d901ceb27d4a52f211f1f4746235b4baedb841f21efc7e7e7766a9b2bc4"
 const REBUILD_SHA := "c18967b22448582d8ae4e778b65d90d69e00cbf5c58c3e7b30d390ea782dceb2"
 const V1_REF := "378a09947a344c5405485cb4878f6a25956b2af0"
@@ -46,12 +58,23 @@ var active_clip: String = ""
 var source_note: String = ""
 var slots: Dictionary = {}
 var load_slot: int = 2
-# 0 = side-by-side, 1 = historical V1, 2 = frozen V2.
+# 0 = V1/V2, 1 = historical V1, 2 = frozen V2, 3 = Kagari D, 4 = V2/D.
 var view_mode: int = 0
 
 func _ready() -> void:
 	_build_stage()
 	_build_ui()
+	if bundled_d_on_start:
+		view_mode = D_MODE
+		var folder := Bundle.bundled_dir()
+		var glb := Bundle.resolve_bundled_glb(folder) if Bundle.matches_manifest(folder.path_join("motion.json")) else ""
+		if glb.is_empty():
+			_refresh_status("Kagari D package missing or checksum mismatch. Update the checkout.")
+		else:
+			_load_asset(glb, D_MODE)
+		if "--verify-sandbox" in OS.get_cmdline_user_args():
+			_verify_sandbox.call_deferred()
+		return
 	var root := ProjectSettings.globalize_path("res://").path_join("..").simplify_path()
 	for version in [1, 2]:
 		var relative := "output/kagari_v1_378a099/kagari_v1.glb" if version == 1 else "output/kagari_v2/kagari_v2.glb"
@@ -79,9 +102,10 @@ func _build_stage() -> void:
 	world.environment = env
 	add_child(world)
 	var sun := DirectionalLight3D.new()
+	key_light = sun
 	sun.rotation_degrees = Vector3(-48, -35, 0)
 	sun.light_energy = 1.35
-	sun.shadow_enabled = true
+	sun.shadow_enabled = not bundled_d_on_start
 	add_child(sun)
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-20, 140, 0)
@@ -114,7 +138,7 @@ func _build_ui() -> void:
 	box.add_theme_constant_override("separation", 7)
 	margin.add_child(box)
 	var title := Label.new()
-	title.text = "ASH LAB  |  KAGARI A/B"
+	title.text = "ASH LAB  |  KAGARI D" if bundled_d_on_start else "ASH LAB  |  KAGARI A/B"
 	title.add_theme_font_size_override("font_size", 20)
 	box.add_child(title)
 	status = Label.new()
@@ -131,6 +155,12 @@ func _build_ui() -> void:
 	_button(compare_row, "Compare", _set_mode.bind(0))
 	_button(compare_row, "V1 only", _set_mode.bind(1))
 	_button(compare_row, "V2 only", _set_mode.bind(2))
+	if bundled_d_on_start:
+		var d_row := HBoxContainer.new()
+		box.add_child(d_row)
+		_button(d_row, "D only", _set_mode.bind(D_MODE))
+		_button(d_row, "V2 / D", _set_mode.bind(D_COMPARE))
+		_button(d_row, "Motion studio", _open_studio)
 	stats = Label.new()
 	box.add_child(stats)
 	choices = OptionButton.new()
@@ -164,12 +194,16 @@ func _build_ui() -> void:
 	_button(views, "Full", _set_view.bind(3.8, 0.92, 16.0))
 	_button(views, "Face", _set_view.bind(1.05, 1.56, 8.0))
 	_button(views, "Iso", _set_view.bind(5.8, 0.75, 52.0))
+	if bundled_d_on_start:
+		shadow_button = _button(box, "Shadows: Off", _toggle_shadows)
 	motion = Label.new()
 	motion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	motion.custom_minimum_size.x = 280
 	box.add_child(motion)
 	var help := Label.new()
 	help.text = "WASD / arrows: move   Shift: sprint\nSpace: jump   R: roll   F: attack\nLeft drag: orbit   Wheel: zoom"
+	if bundled_d_on_start:
+		help.text += "\n1–8: new D motions (8: bow)"
 	box.add_child(help)
 	picker = FileDialog.new()
 	picker.access = FileDialog.ACCESS_FILESYSTEM
@@ -178,6 +212,13 @@ func _build_ui() -> void:
 	picker.file_selected.connect(func(path: String): _load_asset(path, load_slot))
 	layer.add_child(picker)
 	_set_controls(false)
+
+func _open_studio() -> void:
+	get_tree().change_scene_to_file("res://kagari_motion_studio.tscn")
+
+func _toggle_shadows() -> void:
+	key_light.shadow_enabled = not key_light.shadow_enabled
+	shadow_button.text = "Shadows: On" if key_light.shadow_enabled else "Shadows: Off"
 
 func _button(parent: Control, label: String, callback: Callable) -> Button:
 	var button := Button.new()
@@ -200,6 +241,9 @@ func _open_slot(version: int) -> void:
 
 func _load_asset(path: String, version: int = 2) -> void:
 	# Validate independently; failed imports cannot replace a working slot.
+	if version == D_MODE and not Bundle.matches_glb(path):
+		_refresh_status("Rejected Kagari D: unexpected model checksum.")
+		return
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(path, state) != OK:
@@ -228,13 +272,23 @@ func _load_asset(path: String, version: int = 2) -> void:
 	for material_name in expected_materials:
 		if not next_materials.has(material_name):
 			missing.append(material_name)
-	if skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != expected_triangles or next_materials.size() != expected_materials.size() or not missing.is_empty():
+	if version == D_MODE:
+		var valid := skeleton.get_bone_count() == 65 and next_clips.size() == 53 and next_clips.has("Idle_Loop")
+		for key in D_KEYS:
+			valid = valid and next_clips.has(key)
+		if not valid:
+			candidate.free()
+			_refresh_status("Rejected Kagari D: expected 65 bones and all 53 clips.")
+			return
+	elif skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != expected_triangles or next_materials.size() != expected_materials.size() or not missing.is_empty():
 		candidate.free()
 		_refresh_status("Rejected V%d: %d tris / %d mats; expected %d / %d and 65 bones / 45 clips." % [version, next_triangles, next_materials.size(), expected_triangles, expected_materials.size()])
 		return
 	var checksum := FileAccess.get_sha256(path)
 	var note := "Contract matched; SHA unverified"
-	if version == 2:
+	if version == D_MODE:
+		note = "Verified D · adac77c8"
+	elif version == 2:
 		if checksum == ORIGINAL_SHA:
 			note = "Original verified V2"
 		elif checksum == REBUILD_SHA:
@@ -255,13 +309,28 @@ func _load_asset(path: String, version: int = 2) -> void:
 		"materials": next_materials, "triangles": next_triangles,
 		"bones": skeleton.get_bone_count(), "note": note, "path": path,
 	}
+	if _visible_slots().is_empty() and version != D_MODE:
+		view_mode = version
 	_refresh_primary()
 	_refresh_status()
 	_reset_actor()
 
+func _visible_slots() -> Array[int]:
+	var wanted := [1, 2] if view_mode == 0 else [2, 3] if view_mode == D_COMPARE else [view_mode]
+	var visible: Array[int] = []
+	for version in wanted:
+		if slots.has(version):
+			visible.append(version)
+	return visible
+
 func _refresh_primary() -> void:
-	var selected := 2 if slots.has(2) else 1
-	var data: Dictionary = slots[selected]
+	var visible := _visible_slots()
+	if visible.is_empty():
+		return
+	for version in slots:
+		var mixer: AnimationPlayer = slots[version]["player"]
+		mixer.active = version in visible
+	var data: Dictionary = slots[visible.back()]
 	model = data["model"]
 	player = data["player"]
 	clips = data["clips"]
@@ -270,7 +339,7 @@ func _refresh_primary() -> void:
 	materials = data["materials"]
 	clip_names.clear()
 	for key in clips:
-		if slots.has(1) and slots.has(2) and (not slots[1]["clips"].has(key) or not slots[2]["clips"].has(key)):
+		if visible.size() == 2 and not slots[visible.front()]["clips"].has(key):
 			continue
 		clip_names.append(str(key))
 	clip_names.sort()
@@ -281,11 +350,10 @@ func _refresh_primary() -> void:
 
 func _refresh_status(error: String = "") -> void:
 	var lines: PackedStringArray = []
-	for version in [1, 2]:
-		var side := "LEFT V1 / 378a099" if version == 1 else "RIGHT V2 / b3cd801"
+	for version in ([1, 2, 3] if bundled_d_on_start else [1, 2]):
+		var side: String = ["V1 / 378a099", "V2 / b3cd801", "Kagari D"][version - 1]
 		if slots.has(version):
-			var data: Dictionary = slots[version]
-			lines.append(side + ": " + str(data["note"]))
+			lines.append(side + ": " + str(slots[version]["note"]))
 		else:
 			lines.append(side + ": not loaded")
 	if not error.is_empty():
@@ -293,7 +361,18 @@ func _refresh_status(error: String = "") -> void:
 	status.text = "\n".join(lines)
 
 func _set_mode(mode: int) -> void:
+	if mode == D_COMPARE and (not slots.has(2) or not slots.has(3)):
+		_refresh_status("Use Open V2 to add the old model to the comparison.")
+		return
+	var before := view_mode
 	view_mode = mode
+	if _visible_slots().is_empty():
+		view_mode = before
+		_refresh_status("This view needs a model. Open V1 or V2 first.")
+		return
+	_refresh_primary()
+	_refresh_status()
+	_reset_actor()
 	_update_camera()
 
 func _set_speed(value: float) -> void:
@@ -344,7 +423,8 @@ func _play(key: String, loop: bool, restart: bool = false) -> bool:
 		return false
 	if active_clip == key and not restart and player.is_playing():
 		return true
-	for data in slots.values():
+	for version in _visible_slots():
+		var data: Dictionary = slots[version]
 		if not data["clips"].has(key):
 			continue
 		var animation_player: AnimationPlayer = data["player"]
@@ -400,7 +480,8 @@ func _update_camera() -> void:
 	var p := deg_to_rad(pitch)
 	var y := deg_to_rad(yaw)
 	var offset := Vector3(sin(y) * cos(p), sin(p), cos(y) * cos(p)) * distance
-	var compare := view_mode == 0 and slots.has(1) and slots.has(2)
+	var visible := _visible_slots()
+	var compare := visible.size() == 2
 	var right := Vector3(cos(y), 0.0, -sin(y))
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL if compare else Camera3D.PROJECTION_PERSPECTIVE
 	var aspect := get_viewport().get_visible_rect().size.aspect()
@@ -416,8 +497,8 @@ func _update_camera() -> void:
 	camera.look_at(target)
 	for version in slots:
 		var node: Node3D = slots[version]["model"]
-		node.visible = view_mode == 0 or view_mode == version
-		var horizontal := frame_width * (-0.17 if version == 1 else 0.17) if compare else 0.0
+		node.visible = version in visible
+		var horizontal := frame_width * (-0.17 if version == visible.front() else 0.17) if compare else 0.0
 		node.position = actor.global_transform.basis.inverse() * (right * horizontal)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -438,6 +519,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_start_action("Roll")
 		elif event.physical_keycode == KEY_F:
 			_start_action("Sword_Attack")
+		elif bundled_d_on_start and view_mode == D_MODE and event.physical_keycode in range(KEY_1, KEY_8 + 1):
+			_quick_clip(D_KEYS[event.physical_keycode - KEY_1])
 
 func _start_jump() -> void:
 	if airborne or action_time > 0.0 or paused:
@@ -492,13 +575,79 @@ func _physics_process(delta: float) -> void:
 		return
 	_play("Sprint_Loop" if sprint and moving else "Jog_Fwd_Loop" if moving else "Idle_Loop", true)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_update_camera()
-	if player != null:
+	fps_tick += delta
+	if player != null and fps_tick >= 0.25:
+		fps_tick = 0.0
 		var rows: PackedStringArray = ["%d FPS (whole viewer)" % Engine.get_frames_per_second()]
-		for version in [1, 2]:
-			if slots.has(version):
-				var data: Dictionary = slots[version]
-				rows.append("V%d: %d tris | %d mats | %d bones / %d clips" % [version, data["triangles"], data["materials"].size(), data["bones"], data["clips"].size()])
+		for version in _visible_slots():
+			var data: Dictionary = slots[version]
+			var tag := "D" if version == D_MODE else "V%d" % version
+			rows.append("%s: %d tris | %d mats | %d bones / %d clips" % [tag, data["triangles"], data["materials"].size(), data["bones"], data["clips"].size()])
 		stats.text = "\n".join(rows)
 		motion.text = "%s  |  %s%s" % [active_clip, "Clip preview" if preview else "Free move", " (paused)" if paused else ""]
+
+func _verify_sandbox() -> void:
+	var passed := slots.size() == 1 and slots.has(D_MODE) and clips.size() == 53 and active_clip == "Idle_Loop"
+	for key in D_KEYS:
+		_quick_clip(key)
+		passed = passed and active_clip == key and player.is_playing()
+	_toggle_pause()
+	passed = passed and paused and is_zero_approx(player.speed_scale)
+	_toggle_pause()
+	speed_slider.value = 0.65
+	passed = passed and is_equal_approx(player.speed_scale, 0.65)
+	_set_view(1.05, 1.56, 8.0)
+	passed = passed and is_equal_approx(distance, 1.05)
+	_reset_actor()
+	_start_jump()
+	passed = passed and airborne and active_clip == "Jump_Start"
+	_reset_actor()
+	_start_action("Roll")
+	passed = passed and active_clip == "Roll"
+	_reset_actor()
+	_start_action("Sword_Attack")
+	passed = passed and active_clip == "Sword_Attack"
+	passed = passed and not key_light.shadow_enabled
+	shadow_button.pressed.emit()
+	passed = passed and key_light.shadow_enabled
+	shadow_button.pressed.emit()
+	passed = passed and not key_light.shadow_enabled
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--verify-v2="):
+			_load_asset(arg.trim_prefix("--verify-v2="), 2)
+			passed = passed and slots.has(2) and _visible_slots() == [D_MODE] and not slots.get(2, {}).get("player", player).active
+			_set_mode(D_COMPARE)
+			passed = passed and _visible_slots() == [2, D_MODE] and clip_names.size() == 45
+			_set_mode(D_MODE)
+			passed = passed and clips.size() == 53 and clip_names.size() == 53 and not slots.get(2, {}).get("player", player).active
+			print("KAGARI_D_COMPARE_TEST ", "V2 + D; 45 shared clips" if passed else "FAIL")
+	if not passed:
+		push_error("Kagari D sandbox verification failed")
+		get_tree().quit(1)
+		return
+	print("KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows")
+	if "--bench-sandbox" in OS.get_cmdline_user_args():
+		await _bench_sandbox()
+	get_tree().quit()
+
+func _bench_sandbox() -> void:
+	if DisplayServer.get_name().to_lower() == "headless":
+		push_error("FPS test requires graphical backend")
+		return
+	_set_view(3.8, 0.92, 16.0)
+	_quick_clip("Sprint_Loop")
+	for shadow in [true, false, false, true]:
+		key_light.shadow_enabled = shadow
+		for i in range(12):
+			await RenderingServer.frame_post_draw
+		var durations: Array[float] = []
+		var last := Time.get_ticks_usec()
+		for i in range(36):
+			await RenderingServer.frame_post_draw
+			var now := Time.get_ticks_usec()
+			durations.append(float(now - last) / 1000.)
+			last = now
+		durations.sort()
+		print("KAGARI_D_FRAME_MS ", JSON.stringify({"shadows":shadow, "p50":durations[18], "p95":durations[34], "viewport":str(get_viewport().size)}))

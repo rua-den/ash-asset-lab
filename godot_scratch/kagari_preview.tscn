@@ -1,6 +1,7 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://kagari_preview.gd" id="1"]
+[ext_resource type="Script" path="res://viewer.gd" id="1"]
 
-[node name="KagariPreview" type="Node"]
+[node name="KagariPreview" type="Node3D"]
 script = ExtResource("1")
+bundled_d_on_start = true
