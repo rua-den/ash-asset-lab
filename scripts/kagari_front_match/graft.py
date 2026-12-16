@@ -2,7 +2,7 @@
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
-import argparse,json,sys,struct
+import argparse,hashlib,json,sys,struct
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent/'kagari_cloak_v11')]
 # The two directories both have graft.py. __main__ resolves the sibling here.
@@ -33,6 +33,12 @@ def run(base,native,out):
     payload=bytearray(body)
     released={}
     cache={}
+    def blob(source,im,buf):
+        view=source['bufferViews'][im['bufferView']]
+        a=view.get('byteOffset',0)
+        return buf[a:a+view['byteLength']]
+    seen_images={(im['mimeType'],hashlib.sha256(blob(old,im,body)).digest()):j
+                 for j,im in enumerate(old['images']) if 'bufferView' in im}
     def append_view(data,template):
         payload.extend(b'\0'*(-len(payload)%4))
         offset=len(payload);payload.extend(data)
@@ -49,10 +55,17 @@ def run(base,native,out):
             if 'sampler' in q:q['sampler']=add('samplers',q['sampler'])
         if kind=='images':
             assert q['mimeType'] in ('image/png','image/jpeg') and 'uri' not in q
-            w=src['bufferViews'][q['bufferView']]
-            a=w.get('byteOffset',0)
-            q['bufferView']=append_view(images[a:a+w['byteLength']],{})
+            binary=blob(src,q,images)
+            marker=(q['mimeType'],hashlib.sha256(binary).digest())
+            if marker in seen_images:
+                cache[key]=seen_images[marker]
+                return cache[key]
+            seen_images[marker]=len(d['images'])
+            q['bufferView']=append_view(binary,{})
         table=d.setdefault(kind,[])
+        if kind in ('textures','samplers') and q in table:
+            cache[key]=table.index(q)
+            return cache[key]
         table.append(q)
         cache[key]=len(table)-1
         return len(table)-1

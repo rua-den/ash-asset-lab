@@ -144,7 +144,7 @@ def main():
           'BodiceSide':('K_BodiceSide','202126',.15)}
     mats={'WineOuter':wine(dest),
           'BoundEdging':flat('BoundEdging','K_Brass','997153',.82,.16),
-          'CrossThread':flat('CrossThread','K_Brass','322B31',.92,.11),
+          'CrossThread':flat('CrossThread','K_Brass','5B3C39',.92,.11),
           'TailoringThread':flat('TailoringThread','K_Leather','5E4941',.85,.14)}
     for n,(old,hex,contrast) in opts.items():
         m=clone(n,old);finish(m,hex,.89,.13)
