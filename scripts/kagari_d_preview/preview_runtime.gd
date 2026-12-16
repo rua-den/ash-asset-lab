@@ -1,14 +1,9 @@
 extends "../kagari_goal_combat/motion_view_runtime.gd"
 ## Checkout-ready Kagari D preview: Asset Lab F5 or legacy script CLI.
-const GLB_HASH:="adac77c828622ce2e9db90254c6f7a271f3b958e45db27d6974e0f163422544d"
-const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
-const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
-const BUNDLED_PATH:="input/kagari_d_preview"
-const CACHE_PATH:="output/kagari_d_preview"
-const GLB_NAME:="KAGARI_SHOULDER_LEG.glb"
-const PART_BYTES:=8280000
-const PART_COUNT:=10
-const GLB_BYTES:=77443520
+const Bundle=preload("res://kagari_bundle.gd")
+const GLB_HASH:=Bundle.GLB_HASH
+const MOTION_HASH:=Bundle.MOTION_HASH
+const BUNDLED_PATH:=Bundle.BUNDLED_PATH
 const CAMERA_TAGS:=["Proof angle","Front","Profile","Rear 3/4"]
 
 var ui:Control
@@ -236,48 +231,8 @@ func tick_motion(delta:float):
 func _process(delta:float)->void:
 	tick_motion(delta)
 
-func matches_manifest(path:String)->bool:
-	var hash:=FileAccess.get_sha256(path)
-	# A pre-fix Windows checkout may still have Git's exact CRLF conversion.
-	return hash==MOTION_HASH or hash==MOTION_CRLF_HASH
-
-func matches_glb(path:String)->bool:
-	return FileAccess.file_exists(path) and FileAccess.get_sha256(path)==GLB_HASH
-
-func resolve_bundled_glb()->String:
-	var folder:=ProjectSettings.globalize_path("res://../"+CACHE_PATH).simplify_path()
-	var cached:=folder.path_join(GLB_NAME)
-	if matches_glb(cached):return cached
-	if DirAccess.make_dir_recursive_absolute(folder)!=OK:return ""
-	var tmp:=cached+".%d.tmp" % OS.get_process_id()
-	var dest:=FileAccess.open(tmp,FileAccess.WRITE)
-	if dest==null:return ""
-	for i in PART_COUNT:
-		var src:=FileAccess.open(asset_dir.path_join("KAGARI_SHOULDER_LEG.part%02d" % i),FileAccess.READ)
-		var length:=mini(PART_BYTES,GLB_BYTES-i*PART_BYTES)
-		if src==null or src.get_length()!=length:
-			dest.close()
-			DirAccess.remove_absolute(tmp)
-			return ""
-		while src.get_position()<length:
-			var want:=mini(1048576,length-src.get_position())
-			var data:=src.get_buffer(want)
-			if data.size()!=want or not dest.store_buffer(data):
-				dest.close()
-				DirAccess.remove_absolute(tmp)
-				return ""
-		src.close()
-	dest.close()
-	if not matches_glb(tmp):
-		DirAccess.remove_absolute(tmp)
-		return ""
-	if DirAccess.rename_absolute(tmp,cached)!=OK:
-		DirAccess.remove_absolute(tmp)
-	if not matches_glb(cached):return ""
-	return cached
-
 func run():
-	asset_dir=ProjectSettings.globalize_path("res://../"+BUNDLED_PATH).simplify_path()
+	asset_dir=Bundle.bundled_dir()
 	var explicit_assets:=false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--asset-dir="):
@@ -286,16 +241,16 @@ func run():
 		elif arg.begins_with("--verify="):verify_mode=arg.trim_prefix("--verify=")
 		elif arg.begins_with("--screenshot="):screenshot=arg.trim_prefix("--screenshot=")
 	var receipt:=asset_dir.path_join("motion.json")
-	var glb:=asset_dir.path_join(GLB_NAME) if explicit_assets else ""
+	var glb:=asset_dir.path_join(Bundle.GLB_NAME) if explicit_assets else ""
 	if not FileAccess.file_exists(receipt):
 		missing_problem="Preview manifest not found."
-	elif not matches_manifest(receipt):
+	elif not Bundle.matches_manifest(receipt):
 		missing_problem="The preview manifest checksum does not match."
 	else:
-		if not explicit_assets:glb=resolve_bundled_glb()
+		if not explicit_assets:glb=Bundle.resolve_bundled_glb(asset_dir)
 		if glb.is_empty() or not FileAccess.file_exists(glb):
 			missing_problem="Preview model missing, damaged, or cannot be written."
-		elif explicit_assets and not matches_glb(glb):
+		elif explicit_assets and not Bundle.matches_glb(glb):
 			missing_problem="The preview model checksum does not match."
 	if verify_mode=="bundle":
 		if not missing_problem.is_empty():return fail(missing_problem)
