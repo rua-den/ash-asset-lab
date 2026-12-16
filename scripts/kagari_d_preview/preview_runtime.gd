@@ -1,6 +1,7 @@
 extends "../kagari_goal_combat/motion_view_runtime.gd"
 ## Checkout-ready Kagari D preview: Asset Lab F5 or legacy script CLI.
 const GLB_HASH:="adac77c828622ce2e9db90254c6f7a271f3b958e45db27d6974e0f163422544d"
+const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
 const BUNDLED_PATH:="input/kagari_d_preview"
 const CACHE_PATH:="output/kagari_d_preview"
@@ -235,6 +236,11 @@ func tick_motion(delta:float):
 func _process(delta:float)->void:
 	tick_motion(delta)
 
+func matches_manifest(path:String)->bool:
+	var hash:=FileAccess.get_sha256(path)
+	# A pre-fix Windows checkout may still have Git's exact CRLF conversion.
+	return hash==MOTION_HASH or hash==MOTION_CRLF_HASH
+
 func matches_glb(path:String)->bool:
 	return FileAccess.file_exists(path) and FileAccess.get_sha256(path)==GLB_HASH
 
@@ -283,7 +289,7 @@ func run():
 	var glb:=asset_dir.path_join(GLB_NAME) if explicit_assets else ""
 	if not FileAccess.file_exists(receipt):
 		missing_problem="Preview manifest not found."
-	elif FileAccess.get_sha256(receipt)!=MOTION_HASH:
+	elif not matches_manifest(receipt):
 		missing_problem="The preview manifest checksum does not match."
 	else:
 		if not explicit_assets:glb=resolve_bundled_glb()
