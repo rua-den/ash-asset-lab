@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** [Kagari R12 portrait and leatherwork](scripts/kagari_r12/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
+> **Review branch:** [Kagari R13 wool and curls](scripts/kagari_r13/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
