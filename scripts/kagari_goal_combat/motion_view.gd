@@ -198,6 +198,7 @@ func run():
 	if FileAccess.get_sha256(args[0])!=args[1]:return fail("GLB hash mismatch")
 	var inspect:=args.size()==5 and args[4]=="opposite"
 	var pilot:=args.size()==5 and args[4] in ["pilot","opposite"]
+	var lite:=args.size()==5 and args[4]=="lite"
 	if DisplayServer.get_name().to_lower()=="headless":return fail("Real renderer required")
 	out=args[3]
 	if DirAccess.make_dir_recursive_absolute(out)!=OK:return fail("Cannot create output")
@@ -241,7 +242,7 @@ func run():
 		a.stop()
 		sk.reset_bone_poses()
 		sk.force_update_all_bone_transforms()
-		subject.ground.position.y=-.054 if kind=="retarget" else -.017
+		subject.ground.position.y=float(manifest.get("rig_rebake",{}).get("floor_m",-.054 if kind=="retarget" else -.017))
 		a.play(clip_id,0.)
 		a.advance(0.)
 		sword_root.hide()
@@ -296,15 +297,15 @@ func run():
 			time_mark.text="%04.2fs    /    %04.2fs" % [float(f)/30.,clip.length]
 			meter.size.x=maxf(2.,399.*float(f)/float(f_end))
 			var keep:bool=f in Array(k.beats).map(func(x): return int(x)) or f==int(k.beats[2])+2
-			if not pilot or keep:
+			if (not pilot and (not lite or f%2==0 or f==f_end)) or (pilot and keep):
 				board.render_target_update_mode=SubViewport.UPDATE_ONCE
 				(subject.pane as SubViewport).render_target_update_mode=SubViewport.UPDATE_ONCE
 				await RenderingServer.frame_post_draw
 				var png:=board.get_texture().get_image()
 				if png==null or png.is_empty() or png.get_size()!=BOARD:return fail("No graphical 1080p frame")
-				var padding:=7 if (f==0 or f==f_end) and not pilot else 1
+				var padding:=(4 if lite else 7) if (f==0 or f==f_end) and not pilot else 1
 				for i in range(padding):
-					if png.save_png(out.path_join("frame_%04d.png"%count))!=OK:return fail("Failed frame write")
+					if (png.save_jpg(out.path_join("frame_%04d.jpg"%count),.93) if lite else png.save_png(out.path_join("frame_%04d.png"%count)))!=OK:return fail("Failed frame write")
 					if keep and i==0:
 						end_frames.append({"phase":tag,"frame":f,"encoded_frame":count})
 					count+=1
@@ -317,7 +318,7 @@ func run():
 	file.store_string(JSON.stringify({"exact_glb_sha256":args[1],"fps":VIDEO_FPS,
 		"engine":Engine.get_version_info()["string"],"renderer":RenderingServer.get_current_rendering_method(),
 		"adapter":RenderingServer.get_video_adapter_name(),"display":DisplayServer.get_name(),
-		"actual_rendered_1080p_frames":count,"result":report,"pilot":pilot},"  ")+"\n")
+		"actual_rendered_1080p_frames":count,"result":report,"pilot":pilot,"video_capture_fps":15 if lite else 30,"lite":lite},"  ")+"\n")
 	file.close()
 	print("KGR_GODOT_RENDER_OK ",count," ",args[1])
 	quit()

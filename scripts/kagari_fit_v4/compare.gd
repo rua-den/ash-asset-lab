@@ -64,11 +64,24 @@ func run():
 		return fail("Exact asset hash mismatch")
 	out=args[3]
 	if DirAccess.make_dir_recursive_absolute(out)!=OK:return fail("Cannot create output")
-	var pilot:=args.size()>4 and args[4]=="pilot"
+	var mode:=args[4] if args.size()>4 else "full"
+	var pilot:=mode=="pilot"
+	var proof:=mode in ["proof","smooth"]
+	var smooth:=mode=="smooth"
+	var risk:=mode=="risk"
+	if not mode in ["pilot","proof","smooth","risk","full"]:return fail("mode must be pilot, proof, smooth, or risk (default full)")
 	if not setup_pair(args[0],args[1]):return fail("GLB stage failed")
 	var count_saved:=0
 	var metadata:=[]
-	for m in MOVES:
+	var catalogue=[]
+	catalogue.assign(MOVES)
+	if risk:catalogue=[["KGR_Slash_Diag_LR_V1","DIAGONAL L TO R",[4,10,12]],
+		["KGR_Slash_Diag_RL_V1","DIAGONAL R TO L",[5,6,8]],
+		["KGR_Slash_Rising_V1","RISING SLASH",[13,22,23]],
+		["KGR_Kick_Side_V1","SIDE KICK",[8,20,23]],
+		["KGR_Punch_Rear_V1","REAR PUNCH",[11,13,14]],
+		["KGR_Bow_Fire_V1","BOW",[10,11,12]]]
+	for m in catalogue:
 		var n:String=m[0]
 		if not data[0].clips.has(n) or not data[1].clips.has(n):return fail("Missing "+n)
 		var e:float=data[0].animation.get_animation(data[0].clips[n]).length
@@ -76,27 +89,32 @@ func run():
 		var frames:=int(round(e*30.))
 		var keys:Array=m[2]
 		for angle in ANGLES:
+			if risk and angle[1]=="FRONT":continue
+			if smooth:
+				var lens: String=angle[1]
+				if (m[1]=="FRONT KICK" and lens!="PROFILE") or (m[1]=="SIDE KICK" and lens!="THREE-QUARTER") or (m[1]=="REAR PUNCH" and lens!="PROFILE"):continue
 			if not pilot and m[1]=="REAR PUNCH" and angle[1]=="FRONT":continue
 			var seq:=[]
-			if pilot:
+			if pilot or risk:
 				for k in keys:seq.append(k*2)
 			else:
-				for f in range(frames*2+1):seq.append(f)
+				for f in range(0,frames*2+1,2 if smooth else (4 if proof else 1)):seq.append(f)
+				if seq[-1]<frames*2:seq.append(frames*2)
 			for f in seq:
 				var t:=float(f)/60.
-				var tag_name:=tag(m[1],int(f/2.),keys)
+				var tag_name:="CLOTH RISK POSE" if risk else tag(m[1],int(f/2.),keys)
 				action.text=m[1]+"  /  "+angle[1]
 				foot_note.text=tag_name
-				count.text="%04.2fs  •  0.5×" % t if not pilot else "%04.2fs  •  phase sample" % t
+				count.text="%04.2fs  •  0.5×" % t if not (pilot or risk) else "%04.2fs  •  phase sample" % t
 				var pixels:Image=await render_pair(n,float(angle[0]),t)
 				if pixels==null or pixels.is_empty() or pixels.get_size()!=BOARD:return fail("No 1080p rendered framebuffer")
-				if pixels.save_png(out.path_join("frame_%04d.png"%count_saved))!=OK:return fail("Could not save")
+				if (pixels.save_jpg(out.path_join("frame_%04d.jpg"%count_saved),.93) if proof else pixels.save_png(out.path_join("frame_%04d.png"%count_saved)))!=OK:return fail("Could not save")
 				metadata.append({"n":n,"lens":angle[1],"time":t,"phase":tag_name,"file_index":count_saved})
 				count_saved+=1
 			print("FIT_COMPARE_VIEW ",m[1]," ",angle[1]," ",count_saved)
 	var f:=FileAccess.open(out.path_join("comparison.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify({"frames":metadata,"k_sha":K_SHA,"rebuild_sha":args[2],
-		"floor_m":-.017,"fps":30,"speed":.5,"pilot":pilot,"engine":Engine.get_version_info()["string"],
+		"floor_m":-.017,"fps":15 if smooth else (7.5 if proof else 30),"speed":.5,"mode":mode,"engine":Engine.get_version_info()["string"],
 		"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),
 		"display":DisplayServer.get_name(),"props":false}, "  ")+"\n")
 	f.close()
