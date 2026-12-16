@@ -1,11 +1,11 @@
 extends RefCounted
-## Verified Kagari B baseline bytes, shared by the sandbox and motion studio.
-const GLB_HASH:="02390cd3f06907a20a97243500e7b6e765580cf1cd71ec14a29e9275bb462730"
+## Verified Kagari viewport face review bytes, shared by the sandbox and motion studio.
+const GLB_HASH:="aae80ada287013645b4d5d136643244fee8569dc7d0b1717f941facbd60722a1"
 const BASE_BIN_START:=2546160
 const BASE_BIN_BYTES:=74897360
-const REFINEMENT_HEADER_BYTES:=2547988
-const REFINEMENT_TAIL_BYTES:=1421896
-const REFINEMENT_NAME:="KAGARI_D_REFINEMENT.glb"
+const REFINEMENT_HEADER_BYTES:=2552064
+const REFINEMENT_TAIL_BYTES:=3573988
+const REFINEMENT_NAME:="KAGARI_VIEWPORT_FACE.glb"
 const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
 const BUNDLED_PATH:="input/kagari_d_preview"
@@ -26,7 +26,7 @@ static func matches_glb(path:String)->bool:
 	return FileAccess.file_exists(path) and FileAccess.get_sha256(path)==GLB_HASH
 
 static func _stream_base_bin(asset_dir:String, dest:FileAccess)->bool:
-	# Skip the archived D header. Only write bytes belonging to the B GLB.
+	# Skip the archived D header. Only write bytes belonging to the review GLB.
 	var remaining:=BASE_BIN_BYTES
 	for i in PART_COUNT:
 		var src:=FileAccess.open(asset_dir.path_join("KAGARI_SHOULDER_LEG.part%02d" % i),FileAccess.READ)

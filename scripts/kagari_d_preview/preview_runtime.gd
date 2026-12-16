@@ -242,7 +242,7 @@ func run():
 		elif arg.begins_with("--verify="):verify_mode=arg.trim_prefix("--verify=")
 		elif arg.begins_with("--screenshot="):screenshot=arg.trim_prefix("--screenshot=")
 	var receipt:=asset_dir.path_join("motion.json")
-	var glb:=asset_dir.path_join(Bundle.GLB_NAME) if explicit_assets else ""
+	var glb:=asset_dir.path_join(Bundle.REFINEMENT_NAME) if explicit_assets else ""
 	if not FileAccess.file_exists(receipt):
 		missing_problem="Preview manifest not found."
 	elif not Bundle.matches_manifest(receipt):
@@ -251,7 +251,7 @@ func run():
 		if not explicit_assets:glb=Bundle.resolve_bundled_glb(asset_dir)
 		if glb.is_empty() or not FileAccess.file_exists(glb):
 			missing_problem="Preview model missing, damaged, or cannot be written."
-		elif explicit_assets and not (Bundle.matches_glb(glb) or Bundle.matches_base_glb(glb)):
+		elif explicit_assets and not Bundle.matches_glb(glb):
 			missing_problem="The preview model checksum does not match."
 	if missing_problem.is_empty():running_glb_hash=FileAccess.get_sha256(glb)
 	if verify_mode=="bundle":

@@ -1,0 +1,49 @@
+{
+  "base_b": "02390cd3f06907a20a97243500e7b6e765580cf1cd71ec14a29e9275bb462730",
+  "candidate": "aae80ada287013645b4d5d136643244fee8569dc7d0b1717f941facbd60722a1",
+  "native": "bb0d7c36a09a3d0932a5e56eed946a75d7a032461ac9d13b5343955761ee6c9d",
+  "b_bin_exact_prefix_bytes": 76319256,
+  "appended_bin_bytes": 2152092,
+  "exact_rig_nodes_animations": true,
+  "mesh_deltas": {
+    "Eyebrows": {
+      "mode": "position+normal",
+      "vertices_moved": 430,
+      "max_mm": 6.29
+    },
+    "Eyes": {
+      "mode": "position+normal",
+      "vertices_moved": 556,
+      "max_mm": 0.93
+    },
+    "K_Hair": {
+      "mode": "full primitive",
+      "vertices_b": 1377,
+      "vertices_e": 2349,
+      "below_head_vertices_identical": 0,
+      "native_duplicate_splits": 0
+    },
+    "Superhero_Female": {
+      "mode": "full primitive",
+      "vertices_b": 5889,
+      "vertices_e": 5892,
+      "below_head_vertices_identical": 2310,
+      "native_duplicate_splits": 3
+    }
+  },
+  "materials_changed": [
+    "MI_Superhero_Female(baseColorTexture)",
+    "MI_Eyes(baseColorTexture, roughnessFactor)",
+    "MI_Hair_2(factors)"
+  ],
+  "mi_eyes_roughness": 0.23999999463558197,
+  "mi_hair_2": {
+    "baseColorFactor": [
+      0.03433980792760849,
+      0.016807375475764275,
+      0.019382361322641373,
+      1
+    ],
+    "roughnessFactor": 0.75
+  }
+}
