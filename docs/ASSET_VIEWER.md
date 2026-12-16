@@ -1,27 +1,19 @@
 # Asset Lab interactive viewer
 
-Pull the Asset Lab checkout, open `godot_scratch/project.godot` in Godot 4.7.2, and press **F5**. It opens the **original interactive viewer with Kagari D loaded** at **1920×1080** directly, with no CMD, ZIP or Blender build. For the historical V1/V2 comparison, open `godot_scratch/main.tscn` in the editor and press **F6**. Both are local inspection sandboxes, not ASH REQUIEM combat.
+Open `godot_scratch/project.godot` in Godot 4.7.2 and press **F5**. The
+original viewer opens at **1920×1080** with **Kagari B**, the only active
+baseline. No CMD, ZIP, Blender build or old candidate is required. Use a
+separate game window if the embedded editor panel shrinks the image.
 
-In historical F6, the V2 slot auto-loads only `output/kagari_v2/kagari_v2.glb`; the V1 slot uses its separate historical path below. It never auto-loads the historical Goal V1 path. Open V2 also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
-
-Prefer the original verified delivery. If it is stored elsewhere, select it via Open V2 or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. The frozen V2 export is not tracked in Git.
-
-## Kagari D: default F5 preview
-
-For the exact shoulder/leg test candidate:
-
-1. Pull the Asset Lab checkout. The model parts and manifest are bundled in [`input/kagari_d_preview/`](../input/kagari_d_preview/README.md); no separate ZIP or Blender build is needed. On first launch Godot joins the parts to the exact GLB in ignored `output/kagari_d_preview/`; the viewer checks the GLB and manifest SHA-256 before playback. The active D refinement is built locally from the shipped header and tail plus the frozen D BIN, without Blender or a second large download.
-2. Press **F5** from the Godot editor. If the editor embeds the game in a smaller panel, open it in a separate game window to see the Full HD view at native size. The old CMD remains a compatibility shortcut, not a requirement.
-3. Use the original viewer's movement, camera, speed, pause and clip dropdown. D opens alone, with 53 clips. Use **1–8** for the new motions (8 is Bow), or manually load a frozen V2 with **Open V2** and select **V2 / D** for shared clips side by side. Use **D only** for the smallest rendering workload. **Shadows** start off in D and can be turned back on at the same Full HD window size.
-4. Select **Motion studio** for timeline scrubbing and preview weapon props. That alternate scene retains **1–8** to select, **Space** for pause, **S** for speed, **R** for replay and **C** for camera. F5 starts the interactive viewer again. The legacy CMD also opens the motion studio.
-
-No additional install beyond Godot 4.7.2 or network access is needed. Linux CLI equivalent of F5 from the repo root:
-```bash
-godot --path "$PWD/godot_scratch"
-```
-
-The GLB is **built from Asset Lab source**: the Blender build and graft recipe for exact D is in [Kagari D validation](../scripts/kagari_fit_v4/README.md). The exact historical K inputs needed to regenerate D remain external. The launcher joins the bundled bytes; it does not rebuild the model. The bow and sword are scratch-scene visual props, not objects in the GLB. D is a local-test preview only: bow timing/pose still needs an art pass, shoulder contact is unresolved, and nothing is installed in ASH REQUIEM. The Windows editor path has not been physically tested.
-
+The checked-in [runtime parts](../input/kagari_d_preview/README.md) assemble
+one verified GLB in the local cache. **D only** is the legacy viewer label for
+the single active model. **Shadows** start off. Use **1–8** for the additional
+motion previews (**8** is Bow). **Motion studio** opens the alternate timeline
+with scrubbing and scratch weapon props; **1–8** select, **Space** pauses,
+**S** changes speed, **R** replays and **C** changes camera. F5 returns to the
+interactive viewer. Historical comparison controls require an explicitly
+supplied old asset and are not part of starting a new edit.
+See the [handoff](KAGARI_CODEX_HANDOFF.md) for Blender and Git history.
 
 ## Controls
 - WASD or arrow keys: walk around the stage; Shift: sprint.

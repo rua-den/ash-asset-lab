@@ -1,12 +1,17 @@
 # Repository storage policy
 
-## Frozen baseline
+## Active baseline
+
+Kagari B is the only active starting model. See the [handoff](KAGARI_CODEX_HANDOFF.md).
+The shared runtime parts are not separate candidate exports. Keep authored geometry, materials, rig and clips unchanged for packaging-only changes.
+
+## Historical V2 freeze
 
 Owner decision: freeze Kagari V2 appearance at authored revision `b3cd80182fd6de63c0d5b4b6ffed68992600f3e2` and verified handoff `33ff18048d8cfabbfab3156413f65415c797b81b`. Do not alter Kagari geometry, face, hair, outfit, palette, rig or animations as part of repository cleanup. Preserve all original input assets, licenses, build scripts, validators and the V2 report/evidence. This is not production integration approval.
 
 ## Generated output
 
-All `output/` content is local/generated and ignored. Do not force-add it. Rebuild using the pinned toolchain and commands in [Kagari handoff](KAGARI_CODEX_HANDOFF.md). Keep the exact original verified delivery (.blend, GLB, texture archive and checksums) in the existing external delivery/local archive; do not discard it on the assumption that a rebuild is byte-identical. The repo does not track those original binaries.
+All `output/` content is local/generated and ignored. Do not force-add it. For the active baseline use F5 as documented in the [Kagari handoff](KAGARI_CODEX_HANDOFF.md). Keep the exact original verified delivery (.blend, GLB, texture archive and checksums) in the existing external delivery/local archive; do not discard it on the assumption that a rebuild is byte-identical. The repo does not track those original binaries.
 
 Historical POC-01, Goal V1 and skeleton test outputs were removed from the active tree, not Git history. All 31 original files (19,389,801 bytes) remain available at [pre-cleanup output archive](https://github.com/rua-den/ash-asset-lab/tree/33ff18048d8cfabbfab3156413f65415c797b81b/output). Historical reports mentioning those paths should be read at that revision when reviewing old evidence. For active V2 evidence use [reconstruction](../reports/KAGARI_V2_RECONSTRUCTION_REPORT.md) and [movement handoff](../reports/KAGARI_V2_MOVEMENT_HANDOFF.md).
 

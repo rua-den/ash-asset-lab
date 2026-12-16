@@ -13,12 +13,12 @@ Produces in `output\kagari_test\`: `.blend`, `.glb`, EEVEE `_preview.png`, `_met
 
 Requires Blender (official build; tested 5.3.1 via `winget install BlenderFoundation.Blender`) and Python 3 for the validator.
 
-## Storage and frozen baseline
+## Kagari baseline for Blender and Godot
 
-Kagari V2 is frozen. See [repository storage policy](docs/REPOSITORY_STORAGE.md) for the archived historical outputs and rebuild instructions. Generated `output/` is local only.
-
-## Interactive Asset Viewer
-
-Open `godot_scratch/project.godot` and press F5. Use the local frozen Kagari V2 GLB or Open GLB. If missing, run `.\scripts\kagari\build_kagari_v2.ps1` (does not overwrite an existing delivery). See [viewer controls and setup](docs/ASSET_VIEWER.md). No ASH REQUIEM integration is required.
-
-Historical A/B: build V1 with `.\scripts\kagari\build_kagari_v1.ps1`, then F5 to compare V1 (378a099) and frozen V2. No model source changes.
+**Kagari B (D face + thigh strap refinement) is the sole active baseline.**
+Open `godot_scratch/project.godot` with Godot 4.7.2 and press **F5**. No CMD,
+ZIP, or Blender build is needed. For Blender import, exact hashes, the Goal
+V1.2 reference and older Git checkpoints, use the
+[Kagari handoff](docs/KAGARI_CODEX_HANDOFF.md).
+See [viewer controls](docs/ASSET_VIEWER.md) and the
+[storage policy](docs/REPOSITORY_STORAGE.md).
