@@ -1,0 +1,30 @@
+{
+  "source": "911441bcf7725d4325e159767dd7fa5badb970ab9dce24ad0264183f4ac40b49",
+  "candidate": "d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95",
+  "triangles": 69542,
+  "material_changes": {
+    "Eyes:0": "KGR_R14_Globe",
+    "K_Cape:0": "KGR_R14_MerlotSpearworkB",
+    "Superhero_Female:0": "KGR_R14_HandsAndFace"
+  },
+  "streams": {
+    "Eyebrows:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1064,
+      "shift_max_mm": 1.2844043363907576,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.3084442046019882,
+      "max_relative_area": 1.3873879047983024
+    },
+    "Superhero_Female:0": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 10470,
+      "shift_max_mm": 2.0082276232011953,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.8325728525874513,
+      "max_relative_area": 1.2849686133166645
+    }
+  }
+}
