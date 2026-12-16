@@ -6,6 +6,26 @@ The V2 slot auto-loads only `output/kagari_v2/kagari_v2.glb`; the V1 slot uses i
 
 Prefer the original verified delivery. If it is stored elsewhere, select it via Open V2 or copy it to the dedicated V2 path. If unavailable, run ` .\scripts\kagari\build_kagari_v2.ps1` from the repo root. This builds into a new local directory, validates the GLB/rig and copies only the passing candidate to the viewer path. It refuses to overwrite an existing dedicated V2 GLB. Preserve the original delivery separately. No GLB is tracked in Git.
 
+## Optional Kagari D preview (local-only)
+
+The historical viewer's **F5 remains unchanged**. It serves the two frozen V1/V2 slots, not D. For the exact shoulder/leg test candidate:
+
+1. Extract `KAGARI_SHOULDER_LEG.glb` and `motion.json` from the separately delivered Kagari D ZIP directly into your checkout's `output/kagari_d_preview/`. Do not put them in the historical V2 folder. Both files are checked by SHA-256 on launch; missing or different files show setup help.
+2. From the Asset Lab checkout, double-click **Start-Kagari-D-Preview.cmd**, or run `.\Start-Kagari-D-Preview.cmd` in PowerShell. The launcher recognizes `Godot_v4.7.2-stable_win64_console` or `godot` on PATH (or `GODOT_EXE`). You can also pass the full official executable path:
+   ```powershell
+   .\Start-Kagari-D-Preview.cmd "C:\Godot\Godot_v4.7.2-stable_win64_console.exe"
+   ```
+3. Pick any of the eight clips from the dropdown or press **1–8**. **Space** plays/pauses, **S** switches 1×/0.5×, **R** replays, and **C** cycles camera views. The slider scrubs and pauses. Pick **08 Bow fire** to see the same preview bow, string, arrow and release as the proof scene.
+
+No additional install beyond Godot 4.7.2 or network access is needed once the two files are local. For Linux, use this from the repo root on a graphical desktop:
+```bash
+godot --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy \
+  --path "$PWD/godot_scratch" --script "$PWD/scripts/kagari_d_preview/preview.gd"
+```
+
+The GLB is **built from Asset Lab source**: the Blender build and graft recipe for exact D is in [Kagari D validation](../scripts/kagari_fit_v4/README.md). The exact historical K inputs and this D GLB are external artifacts, not files Git downloads, and this launcher verifies and uses them rather than rebuilding. The bow and sword are scratch-scene visual props, not objects in the GLB. D is a local-test preview only: bow timing/pose still needs an art pass, shoulder contact is unresolved, and nothing is installed in ASH REQUIEM. The entry was tested graphically on Linux; the Windows launcher and physical Windows behavior were not tested.
+
+
 ## Controls
 - WASD or arrow keys: walk around the stage; Shift: sprint.
 - Space: sandbox jump using the existing Jump_Start, Jump_Loop and Jump_Land clips.
