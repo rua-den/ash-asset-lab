@@ -1,0 +1,34 @@
+Astra 6.3 Extra High: three isolated Blender 4.3.2 GUI sessions / Blender MCP 2.6.7 / protocol 2025-11-25
+Model editing: execute_blender_code on MCP, plus viewport inspection. No headless model edits.
+Source hashes in replay order (SHA256):
+db2caa140f95a4b924ef9c5c4331732c1cdda8cea0893bcc6e88782e7b23ecc5  face.py
+5602dfc4602527e3e9705a051aa605bbf7088fe70d8bc570b90ff7dbdaafe168  lower.py
+0b5d987b281973fec5e94c366ead2ca5202dc6005367fd3c73e1b851176edf66  upper.py
+Fresh GUI MCP replay and candidate were compared byte for byte: identical.
+e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d  g9g.glb
+e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d  checkR9final.glb
+Unmodified R7 read-only checks on R9 and R8 supplemental checks:
+R7_FRESH_IMPORT e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d 53 658 {} {'bag:body': 45, 'straps:body': 46, 'bag:gloves': 5, 'metal:body': 13}
+R7_CHANNELS_OK e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d {'K_Cape': 53, 'K_Mantle': 8, 'K_Outfit': 8} nonjoint channels are original weight tracks, not missing bones
+R8_SUPPLEMENT e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d 658 sprint self-contacts 0 hair-linen poses 13 clips ['Swim_Fwd_Loop', 'Sprint_Loop', 'Spell_Simple_Shoot', 'Roll', 'Push_Loop', 'Pistol_Aim_Up']
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}
+Reconstructed by the Godot sandbox; binary compare with tested candidate: identical
+e613dfb6d65d47306a552d328f88998c4e753dd7e47c907e48e19969385caf0d  KAGARI_VIEWPORT_FACE.glb
+Superhero_Female positions moved 2664 max mm 1.4682 Jac min 0.855
+Eyes positions moved 556 max mm 0.4497 Jac min 1.0
+118 eyelash/brow roots host distance mm 0.000128799001686275
+tapered hair 98 clamped 0 rest hair contact tris [0, 0, 0] [0, 0, 0]
+tip width before/after mm percentile [[1.8, 0.36], [4.04, 0.7], [4.25, 1.02]]
+Fitted glove shell 1995 2422 3362
+R9_NATIVE 3ce70f772fe4a72c96489af346033f0726ab80f5621e0cc7d3af6e607d5d6068

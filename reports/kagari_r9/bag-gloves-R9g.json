@@ -1,0 +1,58 @@
+{
+  "Walk_Loop": {
+    "25.0": {
+      "pairs": 23,
+      "bag_faces": 10,
+      "glove_faces": 4,
+      "centroid": [
+        0.179152,
+        -0.072834,
+        0.986923
+      ]
+    },
+    "26.0": {
+      "pairs": 14,
+      "bag_faces": 6,
+      "glove_faces": 7,
+      "centroid": [
+        0.164977,
+        -0.08345,
+        0.993424
+      ]
+    }
+  },
+  "Sitting_Enter": {
+    "16.5": {
+      "pairs": 4,
+      "bag_faces": 2,
+      "glove_faces": 3,
+      "centroid": [
+        0.149646,
+        0.041918,
+        0.78837
+      ]
+    }
+  },
+  "Dance_Loop": {
+    "1.0": {
+      "pairs": 16,
+      "bag_faces": 4,
+      "glove_faces": 8,
+      "centroid": [
+        0.165553,
+        -0.017889,
+        0.999761
+      ]
+    },
+    "24.76": {
+      "pairs": 20,
+      "bag_faces": 8,
+      "glove_faces": 8,
+      "centroid": [
+        0.169048,
+        -0.014336,
+        0.997653
+      ]
+    }
+  }
+}

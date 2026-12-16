@@ -1,0 +1,894 @@
+{
+  "label": "R9g",
+  "result": [
+    {
+      "name": "rest",
+      "ratio": 0,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 58,
+              "palm_core": 15
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 51
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 58,
+              "palm_core": 15
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 51
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Idle_Loop",
+      "ratio": 0.12,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 50,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 61,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 61,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 34,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Walk_Loop",
+      "ratio": 0.35,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 50,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 63,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 44
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 50,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 62,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Jog_Fwd_Loop",
+      "ratio": 0.5,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 61,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 34,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 50,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 62,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Sprint_Loop",
+      "ratio": 0.2,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 61,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 34,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 50,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 61
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 62,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 35,
+              "palm_core": 43
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Jump_Loop",
+      "ratio": 0.43,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 51,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 70,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 14
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 40,
+              "palm_core": 53
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 48,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 74,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 56,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 30,
+              "palm_core": 48
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Roll",
+      "ratio": 0.4,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 19,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "palm_core": 65,
+              "cuff_core": 22
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 53,
+              "palm_core": 9
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 40,
+              "palm_core": 47
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 74,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 62,
+              "palm_core": 16
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 34,
+              "palm_core": 54
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "KGR_Slash_Diag_LR_V1",
+      "ratio": 0.41,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 45,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 74,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 48,
+              "palm_core": 13
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 30,
+              "palm_core": 51
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 31,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 37,
+              "palm_core": 59
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 28,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 54,
+              "palm_core": 47
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "KGR_Bow_Fire_V1",
+      "ratio": 0.52,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 37,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 65,
+              "palm_core": 59
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 47,
+              "palm_core": 13
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 60,
+              "palm_core": 49
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 64,
+              "palm_core": 63
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 54,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 58,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "KGR_Slash_Diag_LR_V1",
+      "ratio": 0.3125,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 57,
+              "palm_core": 15
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 34,
+              "palm_core": 52
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 16,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 37,
+              "palm_core": 62
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 29,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 47,
+              "palm_core": 44
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "KGR_Slash_Diag_LR_V1",
+      "ratio": 0.375,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 46,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 73,
+              "palm_core": 65
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 49,
+              "palm_core": 14
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 33,
+              "palm_core": 50
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 30,
+              "palm_core": 44
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 16,
+              "palm_core": 57
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 31,
+              "palm_core": 16
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 44,
+              "palm_core": 47
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    },
+    {
+      "name": "KGR_Bow_Fire_V1",
+      "ratio": 0.6875,
+      "sides": {
+        "L": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 37,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 66,
+              "palm_core": 59
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 47,
+              "palm_core": 12
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 60,
+              "palm_core": 49
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        },
+        "R": {
+          "dorsal": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 51,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "palm": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 66,
+              "palm_core": 63
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "edge": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 51,
+              "palm_core": 17
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          },
+          "ulnar": {
+            "total_exterior_central_skin_faces": {
+              "cuff_core": 54,
+              "palm_core": 46
+            },
+            "visible_faces": {},
+            "bind_landmarks": []
+          }
+        }
+      }
+    }
+  ],
+  "method": "Source hand skin focused inward from four anatomically fixed directions per hand. Only outward-facing interior wrist/palm bands in bind coordinates; first source-skin intersection must be the sampled face itself, and a glove or wrap ray hit in front means covered. Reported visible face counts are per side/direction, not additive, and a visible face can include intentional edge exposure."
+}
