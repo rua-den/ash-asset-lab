@@ -4,6 +4,7 @@ const Bundle=preload("res://kagari_bundle.gd")
 const GLB_HASH:=Bundle.GLB_HASH
 const MOTION_HASH:=Bundle.MOTION_HASH
 const BUNDLED_PATH:=Bundle.BUNDLED_PATH
+var running_glb_hash:=GLB_HASH
 const CAMERA_TAGS:=["Proof angle","Front","Profile","Rear 3/4"]
 
 var ui:Control
@@ -54,7 +55,7 @@ func show_problem(why:String):
 	label(ui,Vector2(103,177),why,29,GOLD)
 	label(ui,Vector2(103,263),"Restore the packaged preview files from the Asset Lab checkout:",26,PAPER)
 	label(ui,Vector2(103,324),BUNDLED_PATH+"/",32,GOLD)
-	label(ui,Vector2(103,384),"KAGARI_SHOULDER_LEG.part00–09   +   motion.json",25,PAPER)
+	label(ui,Vector2(103,384),"Model parts, refinement header/tail, and motion.json",25,PAPER)
 	label(ui,Vector2(103,461),"Press F5 again in the Asset Lab Godot project after restoring the files.",24,MUTED)
 	label(ui,Vector2(103,518),"The historical V1/V2 viewer remains available as main.tscn.",23,MUTED)
 
@@ -119,7 +120,7 @@ func configure_active(index:int):
 	mode.text=shot[2]
 	detail.text=shot[3]
 	title_index.text=shot[1]+" / 08"
-	ui_hint.text="Bow release: draft timing, not an art sign-off." if spec.kind=="bow" else "Local playback only · SHA-256 adac77c8"
+	ui_hint.text="Bow release: draft timing, not an art sign-off." if spec.kind=="bow" else "Local playback only · SHA-256 "+running_glb_hash.left(8)
 	apply_camera()
 	clock=0.
 	set_frame(0)
@@ -250,15 +251,16 @@ func run():
 		if not explicit_assets:glb=Bundle.resolve_bundled_glb(asset_dir)
 		if glb.is_empty() or not FileAccess.file_exists(glb):
 			missing_problem="Preview model missing, damaged, or cannot be written."
-		elif explicit_assets and not Bundle.matches_glb(glb):
+		elif explicit_assets and not (Bundle.matches_glb(glb) or Bundle.matches_base_glb(glb)):
 			missing_problem="The preview model checksum does not match."
+	if missing_problem.is_empty():running_glb_hash=FileAccess.get_sha256(glb)
 	if verify_mode=="bundle":
 		if not missing_problem.is_empty():return fail(missing_problem)
 		var document:=GLTFDocument.new()
 		var state:=GLTFState.new()
 		if document.append_from_file(glb,state)!=OK or state.get_animations().size()!=53:
 			return fail("Bundled GLB failed Godot import or expected 53-clip check")
-		print("KAGARI_D_BUNDLE_OK ",GLB_HASH," clips=53 default_scene=",get_tree().current_scene!=null)
+		print("KAGARI_D_BUNDLE_OK ",running_glb_hash," clips=53 default_scene=",get_tree().current_scene!=null)
 		quit()
 		return
 	if DisplayServer.get_name().to_lower()=="headless":return fail("Kagari D local preview needs a graphical Godot backend")
@@ -343,6 +345,6 @@ func verify_controls():
 	if not save_screen():return fail("Preview frame not captured")
 	print("KAGARI_D_PREVIEW_CONTROLS_OK ",JSON.stringify({"clips":ORDER.size(),"max_pose_error_m":max_error,
 		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
-		"exact_glb_sha256":GLB_HASH,"exact_manifest_sha256":MOTION_HASH,"scrub_bow":true,"pause":true,
+		"exact_glb_sha256":running_glb_hash,"exact_manifest_sha256":MOTION_HASH,"scrub_bow":true,"pause":true,
 		"normal_and_half_speed":true,"camera":true,"restart":true}))
 	quit()
