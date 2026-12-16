@@ -1,0 +1,61 @@
+{
+  "source": "ecd6334f9c86834e480f7ea7a1f1417d22661a6ef53c4a2440bae45ca4bd9095",
+  "candidate": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "triangles": 69542,
+  "material_changes": {
+    "K_Outfit:0": "KGR_R16_InkedWeft",
+    "K_Tailoring:2": "KGR_R16_GarnetSkein",
+    "K_TunicPanels:1": "KGR_R16_GarnetSkein",
+    "K_Wraps:0": "KGR_R16_InkedWeft",
+    "K_Wraps:3": "KGR_R16_Fold",
+    "K_Wraps:4": "KGR_R16_Linen",
+    "Superhero_Female:0": "KGR_R16_HandsAndFace"
+  },
+  "streams": {
+    "Eyebrows:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1064,
+      "shift_max_mm": 0.7970306810631901,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.7928399223702334,
+      "max_relative_area": 2.7563004346123723
+    },
+    "K_Mantle:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1184,
+      "shift_max_mm": 29.02343296142823,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.8610126026386273,
+      "max_relative_area": 1.3121266845491004
+    },
+    "K_Mantle:1": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1480,
+      "shift_max_mm": 29.023548161692585,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.8952563307633068,
+      "max_relative_area": 1.329170639756593
+    },
+    "K_Mantle:2": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 332,
+      "shift_max_mm": 29.02343296142823,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.8684446301681291,
+      "max_relative_area": 1.3498987131604343
+    },
+    "Superhero_Female:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 10470,
+      "shift_max_mm": 0.5560427571104043,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.9437036811892701,
+      "max_relative_area": 1.0435110326116999
+    }
+  }
+}

@@ -1,12 +1,12 @@
 extends RefCounted
-## Verified Kagari R15 review bytes shared by the sandbox and motion studio.
-const GLB_HASH:="ecd6334f9c86834e480f7ea7a1f1417d22661a6ef53c4a2440bae45ca4bd9095"
+## Verified Kagari R16 review bytes shared by the sandbox and motion studio.
+const GLB_HASH:="cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d"
 const BASE_BIN_START:=2546160
 const BASE_BIN_BYTES:=74897360
-const REFINEMENT_HEADER_BYTES:=2628888
+const REFINEMENT_HEADER_BYTES:=2628904
 const REFINEMENT_TAIL_BYTES:=3977656
 const PORTRAIT_SUFFIX_PART_BYTES:=5250000
-const PORTRAIT_SUFFIX_BYTES:=20742172
+const PORTRAIT_SUFFIX_BYTES:=20756460
 const REFINEMENT_NAME:="KAGARI_VIEWPORT_FACE.glb"
 const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"

@@ -1,0 +1,170 @@
+{
+  "worker": "Astra 6.3 Extra High",
+  "base": "ecd6334f9c86834e480f7ea7a1f1417d22661a6ef53c4a2440bae45ca4bd9095",
+  "candidate": "9f817f97eaffaaa84d10885fcc2f15a8fb095a5436d1e81a9b116a8b3a9d7c3f",
+  "packed_source": "60428f4f4f74af695746616840697251caefe61177afafa2b4be25d16d74602f",
+  "callbacks": {
+    "sculpt_c.py": "380b5128e411a489bf1393d0960b0b096d68b577704d82731dec1f608e95040d",
+    "paint_b.py": "d775f87dee3ce9862f54254a6ba976b7a6af40e37321e45393bebc5d638b3217"
+  },
+  "editor": "Authenticated live GUI Blender 4.3.2 via BlenderMCP 2.6.7, not headless substitution.",
+  "proof": {
+    "PBR-base-front.png": "d7d411e4ba5c4434f152e4d9607255e54af214a1c322952c02be3d91b116222f",
+    "PBR-base-threeq.png": "9a233a9748738e5ea8ec9b70a9025e9880059c2a3777b897e23db1e98c3fe25c",
+    "PBR-C-front.png": "8e62ebb6144a87d8d656be7dd702ff114cf104f7e834ecbfed4e09cf5fa5316a",
+    "PBR-C-threeq.png": "648db6f6cf920e315715416abf9345e36be8d119d7530145608d3ee68a072a9d"
+  },
+  "proof_description": "Reimported exact GLBs, same 56-sample Cycles studio and orthographic 432x576 and 0/-39 yaw; source art V1.2 used for visual review, no source art pixels used in asset.",
+  "scope": {
+    "Superhero_Female": {
+      "position_delta_max_mm": 0.5560427571104043,
+      "tris": 10470,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 30336,
+          "bbox": [
+            [
+              319,
+              619
+            ],
+            [
+              212,
+              506
+            ]
+          ],
+          "encoded_byte_delta": 146
+        },
+        "normal": {
+          "changed_texels": 3085,
+          "bbox": [
+            [
+              337,
+              591
+            ],
+            [
+              292,
+              461
+            ]
+          ],
+          "encoded_byte_delta": -383
+        }
+      }
+    },
+    "Eyes": {
+      "position_delta_max_mm": 0.00024027400458748784,
+      "tris": 768,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    },
+    "Eyebrows": {
+      "position_delta_max_mm": 0.7970306810631901,
+      "tris": 1064,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    },
+    "K_Hair": {
+      "position_delta_max_mm": 0.000240512139048994,
+      "tris": 10168,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    }
+  },
+  "rest_eye_aperture_proxy": {
+    "base": {
+      "0/-1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "0/+1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "-39/-1": {
+        "visible_eye_area_mm2": 168.25,
+        "visible_pupil_height_proxy_mm": 13.0
+      },
+      "-39/+1": {
+        "visible_eye_area_mm2": 181.0,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/-1": {
+        "visible_eye_area_mm2": 181.25,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/+1": {
+        "visible_eye_area_mm2": 168.0,
+        "visible_pupil_height_proxy_mm": 13.0
+      }
+    },
+    "B": {
+      "0/-1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "0/+1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "-39/-1": {
+        "visible_eye_area_mm2": 168.25,
+        "visible_pupil_height_proxy_mm": 13.0
+      },
+      "-39/+1": {
+        "visible_eye_area_mm2": 181.75,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/-1": {
+        "visible_eye_area_mm2": 182.0,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/+1": {
+        "visible_eye_area_mm2": 168.0,
+        "visible_pupil_height_proxy_mm": 13.0
+      }
+    }
+  },
+  "hands": "Both decoded portrait atlas layers byte-identical outside the head UV window [x80:675,y270:648]; leave any hand work to subsequent phase.",
+  "motion": {
+    "trim": "5c49c7abcd844a1b566d74b8cbd2519bdc60995fd7dd386bc66e72a750c2a9c8",
+    "sweep": "7a6d50c254d74a75030144e7b1e635aac13ef3a11eca0378dcaf47cb58a7c5b5",
+    "bones": 65,
+    "source_nla_clips": 53,
+    "samples": 658,
+    "sprint_subsamples": 49,
+    "all_trim_pair_cases_no_regression_vs_exact_g15c": true,
+    "tested_hair_contact_channels": {
+      "hair_linen_triangle_pairs": 0,
+      "hair_hood": 0,
+      "hair_outer_shell": 0,
+      "hair_eye": 0
+    },
+    "scope": "Native rehearsal is geometry only. All 53 clips in packed source; transfer separately validates runtime exact animations. No claim of real Windows test."
+  },
+  "oral_motion": {
+    "identical_per_pose_pairs": true,
+    "original": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+    "C": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+    "rest_native_reimport": "91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34",
+    "swept_pose_count": 658,
+    "exact_fixed_triangles": 1251
+  },
+  "lash_motion": {
+    "original": "fee8adcd3ed8face69e8f2fe45b965c8188396f9be8d2da3a6fc1e2732fff96b",
+    "C": "afb6d744f2299bf680258c454302714258da92d16372baeffe7f3e8b133d2241"
+  }
+}
