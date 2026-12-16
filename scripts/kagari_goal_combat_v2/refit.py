@@ -73,7 +73,7 @@ def robe_run(obj, depth, curtain):
     return {'name':k.name,'depth_input':depth,'max_displacement':max(ds)}
 
 def mantle_template(level):
-    assert level in ('balanced','narrow','shell','notch','setback')
+    assert level in ('balanced','narrow','shell','notch','setback','cutaway')
     def contour(p,_,i):
         x,y,z=p
         side=-1 if x<0 else 1
@@ -110,6 +110,14 @@ def mantle_template(level):
                 p.z+=.044*notch
                 p.y+=.084*notch
                 p.x+=.034*notch
+        if level=='cutaway' and side<0:
+            notch=band(.108,.171,.228,.272,a)*near(y,.024,.122)
+            # Cut toward the neck/saddle, rather than leaving an inflated
+            # edge far above the sleeve. Unchanged back cape seam.
+            u=.89*notch
+            p.x=p.x*(1-u)-.113*u
+            p.z=p.z*(1-u)+(1.438+.016*near(y,.041,.077))*u
+            p.y+=.022*notch
         # The long low diagonal chest point is a distinct front fold,
         # not a globally wider shoulder shell.
         p.z-=.021*front*lower*near(x,.075,.052)
@@ -147,11 +155,12 @@ def clean_morphs(mantle,stage):
     base=sk.key_blocks['Basis'].data
     if stage=='balanced':mult=.56
     if stage=='narrow':mult=.47
-    if stage in ('shell','notch','setback'):mult=.51
+    if stage in ('shell','notch','setback','cutaway'):mult=.51
     # A new swept static cut does most of the work. Reduce lifted fins.
     for h in ('KGR_ShoulderLift_L','KGR_ShoulderLift_R'):
         for v,b in zip(sk.key_blocks[h].data,base):
-            v.co=b.co+mult*(v.co-b.co)
+            m=.34 if stage=='cutaway' and h.endswith('_R') else mult
+            v.co=b.co+m*(v.co-b.co)
     mantle.data.update()
 
 def apply(args):
@@ -211,7 +220,7 @@ def main():
     a=argparse.ArgumentParser()
     a.add_argument('baseline',type=Path)
     a.add_argument('out',type=Path)
-    a.add_argument('--mantle',choices=['balanced','narrow','shell','notch','setback','adaptive'])
+    a.add_argument('--mantle',choices=['balanced','narrow','shell','notch','setback','adaptive','cutaway'])
     a.add_argument('--collar',action='store_true')
     a.add_argument('--belly',type=float)
     a.add_argument('--curtain',choices=['drop','twist'],default='drop')
