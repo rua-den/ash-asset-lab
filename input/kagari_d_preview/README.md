@@ -1,6 +1,6 @@
 # Kagari D viewer input
 
-This folder supplies the exact owner-requested local preview. Numbered parts 00–09 are consecutive original bytes, not a different export. On first launch Godot joins and verifies them, then caches the GLB in ignored `output/kagari_d_preview/`. It is not a replacement for the frozen Kagari V2 input or an ASH REQUIEM integration. Launch from the repository root with `Start-Kagari-D-Preview.cmd`.
+This folder supplies the exact owner-requested local preview. Numbered parts 00–09 are consecutive original bytes, not a different export. On first launch Godot joins and verifies them, then caches the GLB in ignored `output/kagari_d_preview/`. It is not a replacement for the frozen Kagari V2 input or an ASH REQUIEM integration. Open `godot_scratch/project.godot` and press F5.
 
 | File | SHA-256 |
 | --- | --- |
