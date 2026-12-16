@@ -1,4 +1,74 @@
 # Kagari R7 • Goal V1.2 head-to-toe fit
+**Current draft: R7, not final.** [R6 source](https://github.com/rua-den/ash-asset-lab/commit/bc9233797bcdf7542e6fa5cc3593cec49050a503)
+→ three independently authored Blender MCP contributions → one runtime model.
+Open `godot_scratch/project.godot` and press **F5**. No CMD, authoring tools
+or manual downloads. To inspect in Blender after F5, import
+`output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb` (compatibility filename).
+SHA-256: `453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672`.
+
+### Visual comparison: R6 vs actual R7 GLB vs Goal V1.2
+
+[Front face](../../reports/kagari_r7/head.jpg) · [¾ face](../../reports/kagari_r7/head3.jpg)
+· [Front silhouette](../../reports/kagari_r7/front.jpg) · [Back](../../reports/kagari_r7/back.jpg)
+· [Sprint](../../reports/kagari_r7/running.jpg) · [Godot](../../reports/kagari_r7/studio.jpg)
+
+Same 1920×1080 Blender 4.3.2 orthographic viewport and unretouched crop per
+model pair, Standard transform, textured solid Workbench with paint.sl.
+Face: rest front and −39°. Standing: Idle_Loop 12%; sprint: Sprint_Loop 20%.
+Owner artwork differs in perspective, pose and light. Subjective estimates
+from the team, in the rubric order below (not percentages of test cases):
+
+| Candidate | Breakdown | Visual estimate |
+|---|---|---:|
+| R7 face, front | 23 + 22 + 18 + 17 + 9 | 89% |
+| R7 face, ¾ | 22 + 22 + 17 + 17 + 8 | 86% |
+| R7 overall | 18 + 15 + 12 + 8 + 9 + 11 + 10 | 83% |
+
+**Face 87.5%, overall 83%. Neither reaches 97%.** The head has seated
+eyelash roots, reshaped lids, eyebrows, nose, lip corners, cheek planes and
+layered temple locks. Strand groups, inner eyelids, upper-lip shelf and the
+far inner hood remain more angular than the painting. The collar now has
+three folded rolls, a linen throat, overlap, turned shoulder seam, engraved
+clasp and rear tab, but the rolls are too regular and need more organic fall.
+The correct-side satchel, thigh straps, wrist wraps, knee pleats, boot welts,
+woven train and thorn-cross back embroidery are now in one file. The side
+sprint still reads as a narrow curling ribbon rather than the wide sail in
+the design. The stance/fists are from the preserved clips, not the neutral
+art pose. No changes to combat logic, camera controls, bow or clip timings.
+
+### Evidence and tradeoffs
+
+- [Runtime](../../reports/kagari_r7/runtime.txt): Godot **4.8** Linux X11,
+  software OpenGL, 53-clip sandbox and eight Motion Studio actions; the
+  studio header still has its pre-existing static 4.7.2 label. F5 rebuilt
+  exactly the tested bytes. No physical Windows, FPS or animation sign-off.
+- [Lock](../../reports/kagari_r7/rig-lock.json) and [embedded asset check](../../reports/kagari_r7/embedded.json):
+  22 meshes, 65 joints, 53 clips, 13 morph targets. 61,976 triangles vs
+  57,107 (+8.5%, mainly hair, backing and folds); 93,330,376 bytes vs
+  91,330,812 (+2.19%, with new packed surfaces). No FPS inference.
+- [R7 reimport](../../reports/kagari_r7/reimport.json): same 658 pose samples as R6.
+  No sampled hair vs outer hood/eyes or train vs boots, welts, pouch, straps,
+  wraps. Strap/body poses 652→46, hardware/body 658→13, pouch/body 56→45,
+  glove/pouch 4→2. The first integration regressed to 186 pouch/body poses;
+  its laterally offset bag was rejected and the mounting changed. A first
+  train test clipped boots in three poses and was rejected. Residual fitting
+  overlaps include hip flexion and walking. Not an all-garment collision pass.
+- [R6 legacy report](../../reports/kagari_r7/legacy-r6.json) / [R7 legacy report](../../reports/kagari_r7/legacy-r7.json):
+  both FAIL the same joint-only rule. The independent channel check below
+  confirms the 69 original weight channels on the three morph meshes.
+
+### Artist replay
+
+Use a new empty Blender 4.3.2 GUI with the [Blender MCP add-on](https://github.com/ahujasid/mcp-for-blender/tree/4cae3ff6fd797c89a04a954a27f837d7dbcebc78).
+The module [replay.py](replay.py) exposes a convenience function for
+`execute_blender_code`: load the function into the clean session and call
+`replay(absolute_R6_glb, absolute_scripts_kagari_r7_folder, new_native_glb_path)`.
+Apply [face](face.py), [outfit](outfit.py), [yoke and train](yoke.py) once,
+in that order. The reviewed file was made through those three MCP payloads
+and a native static GLB export, not headless model editing. Use the lock
+and checks below; export naming/compression can vary across installations.
+No new third-party asset or external image generator is used.
+
 
 Authoring and test tools for the review branch. This is an Asset Lab draft;
 Kagari B on main and production ASH remain untouched. No release/merge gate.

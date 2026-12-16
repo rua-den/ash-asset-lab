@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** The new face is a [review-only candidate](scripts/kagari_face_viewport/README.md). Main still uses B.
+> **Review branch:** [Kagari R7 head-to-toe fit](scripts/kagari_r7/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 

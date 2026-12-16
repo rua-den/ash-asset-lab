@@ -1,0 +1,181 @@
+{
+  "valid": true,
+  "errors": [],
+  "bytes": 93330376,
+  "meshes": 22,
+  "primitives": 71,
+  "triangles": 61976,
+  "vertices": 56375,
+  "nodes": 88,
+  "materials": 32,
+  "skins": 1,
+  "joints": 65,
+  "animations": 53,
+  "extensions_used": [
+    "KHR_materials_specular"
+  ],
+  "textures": [
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 87144
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 39430
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 96286
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 107299
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 99312
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2002137
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2254792
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 889236
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 410577
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 423849
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 426312
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 16698
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 15177
+    },
+    {
+      "mime": "image/png",
+      "width": 64,
+      "height": 64,
+      "bytes": 9190
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 512,
+      "bytes": 68719
+    },
+    {
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "bytes": 952466
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 413106
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 17030
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 98004
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 92316
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 90736
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 102970
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 106508
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 417271
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 14221
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 3940537
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1724555
+    }
+  ]
+}

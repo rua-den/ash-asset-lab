@@ -1,5 +1,5 @@
 # Kagari D viewer input
-> **Review branch:** F5 here loads the [viewport face candidate](../../scripts/kagari_face_viewport/README.md). The B baseline and instructions below describe main.
+> **Review branch:** F5 opens the [R7 full-body draft](../../scripts/kagari_r7/README.md). B below refers to main.
 
 Kagari B is the sole active GLB. The original numbered names are retained
 for compatibility, but the loader streams only their shared BIN bytes
