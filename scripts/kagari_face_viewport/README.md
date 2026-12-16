@@ -1,6 +1,6 @@
 # Kagari — face framing in a live Blender MCP viewport
 
-> **Current draft:** [R5 portrait checkpoint](R5.md) is the F5 model. The R4 notes below are historical.
+> **Current draft:** [R6 gaze and nape checkpoint](R6.md) is the F5 model. [R5](R5.md) and the R4 notes below are historical.
 Draft Asset Lab review only. **B is still the sole baseline on main.**
 This continues the authoring checkpoint of [#9 at 50a8eaf](https://github.com/rua-den/ash-asset-lab/commit/50a8eafd14a8328e35b33cdf0a678043e79850f8).
 Neither the accepted B package on main nor production ASH REQUIEM is changed.
