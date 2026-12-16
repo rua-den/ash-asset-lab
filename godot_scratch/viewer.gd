@@ -287,7 +287,7 @@ func _load_asset(path: String, version: int = 2) -> void:
 	var checksum := FileAccess.get_sha256(path)
 	var note := "Contract matched; SHA unverified"
 	if version == D_MODE:
-		note = "Verified D · adac77c8"
+		note = "Verified D · " + Bundle.GLB_HASH.left(8)
 	elif version == 2:
 		if checksum == ORIGINAL_SHA:
 			note = "Original verified V2"
