@@ -1,6 +1,6 @@
 # Asset Lab interactive viewer
 
-Pull the Asset Lab checkout, open `godot_scratch/project.godot` in Godot 4.7.2, and press **F5**. It opens the current **Kagari D** preview directly, with no CMD, ZIP or Blender build. For the historical V1/V2 comparison, open `godot_scratch/main.tscn` in the editor and press **F6**. Both are local inspection sandboxes, not ASH REQUIEM combat.
+Pull the Asset Lab checkout, open `godot_scratch/project.godot` in Godot 4.7.2, and press **F5**. It opens the current **Kagari D** preview at **1920×1080** directly, with no CMD, ZIP or Blender build. For the historical V1/V2 comparison, open `godot_scratch/main.tscn` in the editor and press **F6**. Both are local inspection sandboxes, not ASH REQUIEM combat.
 
 The V2 slot auto-loads only `output/kagari_v2/kagari_v2.glb`; the V1 slot uses its separate historical path below. It never auto-loads the historical Goal V1 path. Open V2 also rejects files outside the frozen V2 topology/material contract (39,643 triangles, 18 named materials, 65 bones, 45 clips). Known SHA-256 values identify the original and verified rebuild; a matching contract with a different SHA is explicitly unverified, not visual approval.
 
@@ -11,7 +11,7 @@ Prefer the original verified delivery. If it is stored elsewhere, select it via 
 For the exact shoulder/leg test candidate:
 
 1. Pull the Asset Lab checkout. The model parts and manifest are bundled in [`input/kagari_d_preview/`](../input/kagari_d_preview/README.md); no separate ZIP or Blender build is needed. On first launch Godot joins the parts to the exact GLB in ignored `output/kagari_d_preview/`; the viewer checks the GLB and manifest SHA-256 before playback.
-2. Press **F5** from the Godot editor. The old CMD remains a compatibility shortcut, not a requirement.
+2. Press **F5** from the Godot editor. If the editor embeds the game in a smaller panel, open it in a separate game window to see the Full HD view at native size. The old CMD remains a compatibility shortcut, not a requirement.
 3. Pick any of the eight clips from the dropdown or press **1–8**. **Space** plays/pauses, **S** switches 1×/0.5×, **R** replays, and **C** cycles camera views. The slider scrubs and pauses. Pick **08 Bow fire** to see the same preview bow, string, arrow and release as the proof scene.
 
 No additional install beyond Godot 4.7.2 or network access is needed once the two files are local. For Linux, use this from the repo root on a graphical desktop:

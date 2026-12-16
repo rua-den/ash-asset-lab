@@ -16,7 +16,7 @@ if not defined GODOT_COMMAND (
     popd
     exit /b 1
 )
-"%GODOT_COMMAND%" --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy --path "%CD%\godot_scratch" --script "%CD%\scripts\kagari_d_preview\preview.gd"
+"%GODOT_COMMAND%" --rendering-method gl_compatibility --audio-driver Dummy --path "%CD%\godot_scratch" --script "%CD%\scripts\kagari_d_preview\preview.gd"
 set "GODOT_EXIT=%ERRORLEVEL%"
 if not "%GODOT_EXIT%"=="0" (
     echo Preview stopped with exit code %GODOT_EXIT%. Check the Godot path and version above.
