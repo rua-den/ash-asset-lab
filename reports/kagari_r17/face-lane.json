@@ -1,0 +1,171 @@
+{
+  "worker": "Astra 6.3 Extra High",
+  "base": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "candidate": "3ea9cd5341d7574705955bd939e9200104a2b856058762730c4217a844e00c96",
+  "artistic_geometry_or_rig_edits": false,
+  "scopes": {
+    "Superhero_Female": {
+      "position_delta_max_mm": 0.0005169570193111639,
+      "tris": 10470,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 61620,
+          "bbox": [
+            [
+              358,
+              616
+            ],
+            [
+              197,
+              558
+            ]
+          ],
+          "encoded_byte_delta": 391
+        },
+        "normal": {
+          "changed_texels": 8321,
+          "bbox": [
+            [
+              373,
+              512
+            ],
+            [
+              240,
+              512
+            ]
+          ],
+          "encoded_byte_delta": -1657
+        }
+      }
+    },
+    "Eyes": {
+      "position_delta_max_mm": 0.00024027400458748784,
+      "tris": 768,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    },
+    "Eyebrows": {
+      "position_delta_max_mm": 0.00024027400458748784,
+      "tris": 1064,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    },
+    "K_Hair": {
+      "position_delta_max_mm": 0.000240512139048994,
+      "tris": 10168,
+      "texture_diffs": {
+        "base": {
+          "changed_texels": 0,
+          "bbox": null,
+          "encoded_byte_delta": 0
+        }
+      }
+    }
+  },
+  "extensions": [
+    "KHR_materials_specular"
+  ],
+  "roughness": {
+    "metallic_factor": 0,
+    "encoded_blue": 0,
+    "extrema_green": [
+      170,
+      243
+    ],
+    "factor": 0.8700000047683716,
+    "effective_original": 0.5799999833106995,
+    "effective_non_face": 0.5800000031789144,
+    "effective_matte_peak": 0.8290588280733894,
+    "extent_changed_texels": 4091,
+    "bbox_top_yx_inclusive": [
+      [
+        83,
+        134
+      ],
+      [
+        47,
+        141
+      ]
+    ],
+    "name": "KGR_R17_PortraitMatteRM",
+    "format": "image/png",
+    "bytes": 9440,
+    "sha256": "95c1bd93359787d8b7f9789d6bf092305a293b2e1e9cf65cb687fbe37fcac715"
+  },
+  "editor": "Blender GUI 4.3.2 + BlenderMCP add-on 2.6.7, SDK 1.29.0, real look + execute_blender_code, not headless.",
+  "proof_settings": "Exact GLB fresh reimports; matching Cycles portrait 0deg and -39deg, orthographic 0.442m, 432x576, 56 samples. Comparison art is owner Goal V1.2, not projected on the model.",
+  "reference": "e2d9cf1e223f30049abd7cd5125944d2d232748d0fe9d04cd5c946bc1eadb484",
+  "replay_code": {
+    "complexion_b.py": "e1cf3ca8d69907d54b566092bcaf6cc1c09479afb2ec70d9f9201d4ea088d6e9"
+  },
+  "proof": {
+    "PBR-base-front": "87fdc57232e9da03bbac204226ddaaa3450bff7b6507d299ca7d3e558a1881c0",
+    "PBR-base-threeq": "e7eb920f41f60b4828c9cb6c064d43f793f2fd26a68240969c8379d5191ee1bc",
+    "PBR-B-front": "0e453bebca61978b3e2bbce34d25f429ea859661c2a2aa159ae49427aa542a5a",
+    "PBR-B-threeq": "2b26e2c4d99ecc9706ac6d5aea2b138ff8c8dc344239c515bcdf9f7f701c8394",
+    "MCP-B-front": "0f3b95600f46420238dfebac84c6090430e503246dd91b075a9b31aa0cb8f36a",
+    "MCP-B-threeq": "ce61ffc8131033440fc6a810f19b255f84bcf0160425d46fb5b6acfe6f2536a0"
+  },
+  "packed_blend": "50a4c19ed4c98b4dbeef7eb1206440a4382a1cab0fa1ead939a8fbb9d083b1d3",
+  "regression": {
+    "same_per_pose_pairs_or_proximities_sha": {
+      "oral-motion": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+      "lash-motion": "89ea56867ce72d8272e404ed2ae8f71691249bff2f15b5b1aa0026cda67f2077"
+    },
+    "face_case_count": 658,
+    "rest_native_reimport": {
+      "mode": "same inherited indices and vertex weld groups in exact Blender MCP GLB reimports",
+      "source_pairs": 45,
+      "candidate_pairs": 45,
+      "checked_triangles": 1251,
+      "new_pairs": []
+    },
+    "all_trim_pairs_unchanged": true,
+    "exact_validation": {
+      "R17B.trim.json": "efd80d77f001e6eaa2d5e8092f0041a1371fcff399cf9edc362bd29f710c379f",
+      "R17B.motions.json": "ecf6bf4187d87e8add185902866da2c6fb0a329903ef282fc23cf1e1aa532d88",
+      "R17B_native.oral.json": "91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34",
+      "R17B_native.aperture.json": "6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80"
+    },
+    "aperture": {
+      "0/-1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "0/+1": {
+        "visible_eye_area_mm2": 262.0,
+        "visible_pupil_height_proxy_mm": 12.0
+      },
+      "-39/-1": {
+        "visible_eye_area_mm2": 168.25,
+        "visible_pupil_height_proxy_mm": 13.0
+      },
+      "-39/+1": {
+        "visible_eye_area_mm2": 181.75,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/-1": {
+        "visible_eye_area_mm2": 182.0,
+        "visible_pupil_height_proxy_mm": 12.5
+      },
+      "39/+1": {
+        "visible_eye_area_mm2": 168.0,
+        "visible_pupil_height_proxy_mm": 13.0
+      }
+    },
+    "hair_eye_hood_outerhood_linen_contact_poses": 0,
+    "sprint_morph_samples": 49,
+    "sprint_morph_self_contact_poses": 0,
+    "scope": "Native trial export intentionally static. Source packed workfile 65 bones/53 NLA tracks preserved. Runtime transfer preserves exact action and skin buffers; test that separately."
+  }
+}
