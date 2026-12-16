@@ -46,7 +46,7 @@ def max_delta(a,b):
 
 def run(source,native,path,with_look):
     a,b,sha=read(source);n,nb,nsha=read(native)
-    assert sha==BASE
+    assert sha==BASE and with_look
     g=copy.deepcopy(a);out=bytearray(b)
     old={x['name']:i for i,x in enumerate(a['nodes'])}
     new={x['name']:i for i,x in enumerate(n['nodes'])}
@@ -108,12 +108,17 @@ def run(source,native,path,with_look):
             z=copy.deepcopy(n['meshes'][n['nodes'][new[name]]['mesh']])
             zz=a['meshes'][mine]
             assert z['name']==zz['name'] or name=='K_Cape',(name,z['name'],zz['name'])
-            assert (z.get('extras')==zz.get('extras') and len(z['primitives'])==len(zz['primitives']))
+            assert len(z['primitives'])==len(zz['primitives'])
+            if name in ('K_Mantle','K_Outfit'):
+                target='ShoulderLift' if name=='K_Mantle' else 'SleeveTuck'
+                assert z['extras']['targetNames']==['KGR_'+target+'_L','KGR_'+target+'_R']
+                z['weights']=[0.,0.]
+            else:assert z.get('extras')==zz.get('extras')
             z['name']=zz['name']
             if 'weights' in zz:z['weights']=zz['weights']
             for p,q in zip(z['primitives'],zz['primitives']):
                 assert set(p['attributes'])==set(q['attributes']),name
-                assert len(p.get('targets',[]))==len(q.get('targets',[])),name
+                assert len(p.get('targets',[]))==(2 if name in ('K_Mantle','K_Outfit') else len(q.get('targets',[]))),name
                 p['indices']=import_row('accessors',p['indices'])
                 p['material']=import_row('materials',p['material'])
                 p['attributes']={k:import_row('accessors',i) for k,i in p['attributes'].items()}
@@ -129,9 +134,9 @@ def run(source,native,path,with_look):
         region=set();time={}
         for c in fresh['channels']:
             t=c['target'];name=n['nodes'][t['node']]['name'];path_=t['path']
-            assert (name,path_) not in region and (name in rig or (name,path_)==('K_Cape','weights'))
+            assert (name,path_) not in region and (name in rig or (path_=='weights' and name in ('K_Cape','K_Mantle','K_Outfit')))
             region.add((name,path_));t['node']=old[name]
-        assert len(region)==(65*3+1)
+        assert len(region)==(65*3+3)
         for s in fresh['samplers']:
             assert s.get('interpolation','LINEAR')=='LINEAR'
             source_time=s['input']

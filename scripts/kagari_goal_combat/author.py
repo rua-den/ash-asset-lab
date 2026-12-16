@@ -11,6 +11,7 @@ sys.path[:0]=[str(HERE.parent/'kagari'),str(HERE.parent),str(HERE)]
 import kg_anim as A
 import labcommon as L
 from choreography import MOVES
+import shoulder_clearance as CL
 
 BASE='6011de3e735705ac4ebd76c292a07646e1d3d959c7078c36a676404b4a26f8b6'
 FPS=30
@@ -59,6 +60,13 @@ def set_pose(arm,data):
 def stage(arm,cap,name,f):
     for t in cap.data.shape_keys.animation_data.nla_tracks:t.mute=t.name!=name
     for t in arm.animation_data.nla_tracks:t.mute=t.name!=name
+    for ob in ('K_Mantle','K_Outfit'):
+        shape=bpy.data.objects[ob].data.shape_keys
+        if shape and shape.animation_data:
+            for t in shape.animation_data.nla_tracks:t.mute=t.name!=name
+            if name not in MOVES:
+                for v in shape.key_blocks:
+                    if v.name!='Basis':v.value=0.
     bpy.context.scene.frame_set(math.floor(f),subframe=f-math.floor(f))
     bpy.context.view_layer.update()
 
@@ -170,6 +178,7 @@ def bake(arm,cap,specs,dest):
     sc=bpy.context.scene
     p=arm.pose.bones
     assert sc.render.fps==BLENDER_FPS and abs(sc.render.fps_base-1.)<1e-8
+    shawl,shirt=CL.install()
     old=list(t.name for t in arm.animation_data.nla_tracks)
     shape=cap.data.shape_keys
     morph={b.name:b for b in shape.key_blocks if b.name!='Basis'}
@@ -177,7 +186,7 @@ def bake(arm,cap,specs,dest):
     stage(arm,cap,'Punch_Jab',1)
     guard=channels(arm)
     feet={s:p['foot_'+s].head.copy()+V((0,0,.014)) for s in ('l','r')}
-    feet['r'].z=.075;feet['l'].z=.075
+    feet['r'].z=.0895;feet['l'].z=.0895
     footbasis={s:p['foot_'+s].matrix.to_quaternion() for s in ('l','r')}
     stage(arm,cap,'Sword_Attack',12)
     sword_fingers=channels(arm)
@@ -186,7 +195,7 @@ def bake(arm,cap,specs,dest):
     props={}; receipts={}
     prev={}
     for name,spec in specs.items():
-        samples=[]; ckeys=[]
+        samples=[]; ckeys=[]; shoulder_weights=[]
         for f in range(spec['end']+1):
             data=None;c={k:0. for k in morph};row={}
             if spec['kind']=='retarget':
@@ -206,10 +215,13 @@ def bake(arm,cap,specs,dest):
                 rotate(p['spine_01'],yaw*.39,lean*.38,bank*.38)
                 rotate(p['spine_02'],yaw*.39,lean*.35,bank*.40)
                 rotate(p['Head'],-yaw*.32,-lean*.26,-bank*.26)
+                if spec['kind']=='bow':
+                    hold=max(0.,min(1.,(f-7)/19.,(60-f)/21.))
+                    rotate(p['Head'],45.*hold,3.*hold,-2.*hold)
                 for s in ('l','r'):
                     xx=1 if s=='l' else -1
                     free=spec['kind']=='kick' and spec['side']==s
-                    target=V(a) if free else feet[s]
+                    target=(V(a)+V((0.,0.,.0145))) if free else feet[s]
                     q=footbasis[s]
                     if free:
                         ang=-(b*.84)
@@ -228,7 +240,7 @@ def bake(arm,cap,specs,dest):
                     arm_target(p,'l',non)
                     center=grip(wrist)
                     h=wrist.to_3x3().col[0].normalized()
-                    row.update(grip=to_godot(center),blade_dir=to_godot(h),tip=to_godot(center+h*.855))
+                    row.update(grip=to_godot(center),blade_dir=to_godot(h),tip=to_godot(center+h*.735))
                 elif spec['kind']=='bow':
                     aim=(V(a)-V(b)).normalized()
                     if aim.length<.3:aim=V((1,-.18,.06)).normalized()
@@ -254,11 +266,17 @@ def bake(arm,cap,specs,dest):
                 bpy.context.view_layer.update()
                 data=channels(arm)
                 envelope=math.sin(math.pi*f/spec['end'])**2
-                c['AirLoad']=.12*envelope+.036*abs(yaw)/35*envelope
+                e=.285 if spec['kind']=='kick' else .105
+                if spec['kind']=='bow':e=.335
+                if 'Diag_RL' in name:e=.235
+                c['AirLoad']=.48+e*envelope
                 c['LongLagPos']=max(0,yaw)/36*.11*envelope
                 c['LongLagNeg']=max(0,-yaw)/36*.11*envelope
                 c['V12_UpperGuard']=.25*envelope if spec['kind']=='bow' else .10*envelope
-            samples.append(data);ckeys.append(c);row['frame']=f
+            samples.append(data);ckeys.append(c);shoulder_weights.append(CL.at_pose(arm));row['frame']=f
+            for side in ('l','r'):
+                for m in ('hand','foot'):
+                    row[m+'_'+side]=to_godot(p[m+'_'+side].head)
             row['t']=round(f/FPS,9)
             props.setdefault(name,[]).append(row)
         isolate(arm,cap)
@@ -286,6 +304,16 @@ def bake(arm,cap,specs,dest):
         for fc in L.action_fcurves(action):
             for k in fc.keyframe_points:k.interpolation='LINEAR'
         nla(shape,action,shape.animation_data.action_slot,name)
+        for tag,asset,keys in [('Shoulders',shawl,CL.KEYS),('Sleeves',shirt,CL.SLEEVE)]:
+            act_=bpy.data.actions.new(name+'_'+tag);act_.use_fake_user=True
+            ad_=asset.animation_data_create();ad_.action=act_
+            for f,k in enumerate(shoulder_weights):
+                for src_key,dst_key in zip(CL.KEYS,keys):
+                    node=asset.key_blocks[dst_key];node.value=k[src_key]
+                    node.keyframe_insert(data_path='value',frame=1.+f*BLENDER_FPS/FPS)
+            for fc in L.action_fcurves(act_):
+                for k in fc.keyframe_points:k.interpolation='LINEAR'
+            nla(asset,act_,ad_.action_slot,name)
         receipts[name]={k:v for k,v in spec.items() if k not in ('keys','time')}
         print('KGR_ACTION_BUILT',name,spec['end']+1,flush=True)
     manifest={'fps':FPS,'facing':'Blender -Y / Godot +Z / anatomical left +X',
@@ -296,7 +324,7 @@ def bake(arm,cap,specs,dest):
 
 def prepare_native(arm,cap):
     shape=cap.data.shape_keys
-    for o in (arm,shape):
+    for o in (arm,shape,bpy.data.objects['K_Mantle'].data.shape_keys,bpy.data.objects['K_Outfit'].data.shape_keys):
         ad=o.animation_data
         ad.action=None
         for t in list(ad.nla_tracks):
@@ -347,7 +375,7 @@ def main():
     txt.write('''Kagari model & basic game animations. Asset Lab only.
 Original timeline stays 24fps. New source tracks key at 0.8 Blender frames
 per sample; the export samples the exact same intended timings at 30Hz.
-Mute Idle and select the same KGR_* NLA track on Armature AND K_Cape to edit.
+Mute Idle and select the same KGR_* NLA track on Armature and K_Cape / K_Mantle / K_Outfit keys to edit.
 Motion JSON gives game-view prop staging. Props are separate scratch assets,
 not gameplay or automatically visible in every model action.
 ''')

@@ -19,8 +19,10 @@ def dilation(p,mask,z=0.,y=0.,x=0.):
 def each(obj,func):
     me=bpy.data.objects[obj].data
     mx=0.
+    collar_brass={i for face in me.polygons if me.materials[face.material_index].name=='K_Brass' for i in face.vertices} if obj=='K_Collar' else set()
     for v in me.vertices:
         p=v.co;old=p.copy()
+        if obj=='K_Collar' and v.index in collar_brass:continue
         func(p,v.index)
         mx=max(mx,(p-old).length)
     me.update()
@@ -75,8 +77,8 @@ def collar(p,i):
     x,y,z=p
     # Compress the dominant forward roll; thinning, not deleting the collar.
     front=blend(.047,-.116,y)*band(1.373,1.442,1.505,1.577,z)
-    p.y+=.018*front
-    p.z-=.013*front
+    p.y+=.009*front
+    p.z-=.010*front
     p.x*=1-.065*front
 
 def mantle(p,i):
@@ -85,7 +87,7 @@ def mantle(p,i):
     front=blend(.106,-.077,y)
     hip=blend(1.508,1.330,z)
     p.x*=1-.053*outer*front
-    p.z-=.016*outer*front*hip
+    p.z+=.028*outer*front*hip
     p.y-=.009*front*hip*(1-outer)
     p.z+=.007*front*hip*(1-outer)*exp(-((x+.062)/.061)**2)
 
