@@ -1,16 +1,20 @@
-# Kagari R31 viewer input
+# Kagari R32 viewer input
 
-Open `godot_scratch/project.godot` and press **F5** to load the
-[R31 checkpoint](../../scripts/kagari_r31/README.md). The loader reads
-`kagari_r31.map` in order, combining the updated header, shared D parts,
-refinement tail, portrait suffix and seven R31 parts into one verified
-`output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb`. The map uses byte
-offsets, so preserve every input exactly. Kagari B remains on main.
+Press **F5** in `godot_scratch/project.godot` for the
+[R32 review](../../scripts/kagari_r32/README.md). The checksum-pinned
+`kagari_r32.map` lists file, offset and byte count in output order. The loader
+combines 23,351,670 bytes from existing inputs and 45,050,086 new bytes from
+nine R32 parts. Keep the previous parts and maps intact. R31 remains
+available at [e664a938](https://github.com/rua-den/ash-asset-lab/tree/e664a93855e2c83d1fc35f6c37134441c471bbf5).
+Kagari B remains on main.
 
 | File | SHA-256 |
 | --- | --- |
-| KAGARI_VIEWPORT_FACE.glb (R31) | `8a33c8813ef0c7184da5f61983da4141376d7bcb67ddd04fc59f04e7c89eb0d4` |
-| kagari_r31.map | `55468edfa127462ad5aa93ca085d607438e50032957221a1bc375e72b5fe9ab0` |
+| output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb | `f43ec698aba2c7c1d3239c54af62cac9de5fec453fa4880b41e4f7a893e73fcf` |
+| kagari_r32.map | `d537a8583a977a5ae8db9dadef3464478175f029ae1683da69ef7038aedd3dd5` |
 | motion.json | `70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b` |
 
-The model is a Lab-authored derivative of Quaternius CC0 rig/texture/animation assets ([female](../poc01/female/LICENSE.txt), [UAL](../poc01/ual/LICENSE.txt)) with [documented CC0 material sources](../kagari_v2_pbr/LICENSE.txt). See [source provenance](../../docs/ASSET_SOURCES.md) and the [exact D build and validation record](../../scripts/kagari_fit_v4/README.md). Bow motion remains a draft.
+The Lab model uses Quaternius CC0 assets ([female](../poc01/female/LICENSE.txt),
+[UAL](../poc01/ual/LICENSE.txt)), [CC0 materials](../kagari_v2_pbr/LICENSE.txt)
+and the project's Kagari references. See [source provenance](../../docs/ASSET_SOURCES.md).
+Bow motion remains a draft.

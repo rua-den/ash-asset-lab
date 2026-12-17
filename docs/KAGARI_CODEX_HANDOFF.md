@@ -1,6 +1,6 @@
 # Kagari handoff: single active baseline
 
-> On the review branch, F5 opens [Kagari R31](../scripts/kagari_r31/README.md). The B instructions below describe main.
+> On the review branch, F5 opens [Kagari R32](../scripts/kagari_r32/README.md). The B instructions below describe main.
 
 **Kagari B (D face + right thigh strap refinement)** is the only starting model.
 Its exact runtime GLB SHA-256 is

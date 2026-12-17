@@ -11,3 +11,5 @@ input/kagari_d_preview/kagari_portrait_suffix.part* -text
 # F5 verifies the exact range map and the completed GLB on every platform.
 input/kagari_d_preview/kagari_r31.map -text
 input/kagari_d_preview/kagari_r31.part* -text
+input/kagari_d_preview/kagari_r32.map -text
+input/kagari_d_preview/kagari_r32.part* -text

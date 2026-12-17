@@ -21,9 +21,18 @@ Kagari V2 uses CC0 Leather037, Fabric054 and Metal032 by [ambientCG](https://amb
 
 ### Kagari R31 review
 
-The [R31 viewer inputs](../input/kagari_d_preview/README.md) continue
+The [R31 viewer inputs](../scripts/kagari_r31/README.md) continue
 the Lab's R28-V2, R29 and R30 work on the Quaternius and CC0 surfaces
 documented above. The eyelid and lip patches use the project's existing
 [Goal V1.2 face sheet](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png).
 The two iris charts and their catchlights are procedural. No new third-party
 assets were introduced.
+
+### Kagari R32 review
+
+The [R32 viewer inputs](../input/kagari_d_preview/README.md) derive from
+R31 and the same CC0 sources. The sculpt uses the existing project
+[portrait reference](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png)
+for facial registration and local skin tones. Hair strands, brass rosettes
+and textile detail are procedural. The standing and running reference
+sheets are camera overlays in the local Blender scene only.

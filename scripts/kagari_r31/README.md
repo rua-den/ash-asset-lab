@@ -1,6 +1,6 @@
 # Kagari R31 · Eyes and lips
 
-On `work/kagari-viewport-face-review`, open `godot_scratch/project.godot`
+At [the R31 checkpoint](https://github.com/rua-den/ash-asset-lab/tree/e664a93855e2c83d1fc35f6c37134441c471bbf5), open `godot_scratch/project.godot`
 and press **F5**. Select **Face** to inspect the model. The 1920×1080
 sandbox and Motion Studio both load R31. The **Verified R31** label
 shows the prefix `8a33c881`. Kagari B remains the accepted baseline on main.
