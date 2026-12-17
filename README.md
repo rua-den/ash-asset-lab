@@ -1,4 +1,6 @@
 # ASH Asset Lab — Phase 1
+> **[Kagari R34 Motion v1.0](docs/KAGARI_R34_MOTION.md)** · F5 → **R34 Motion v1.0 / 9 attacks**. Press Esc to return to the original sandbox.
+>
 > **Review branch:** [Kagari R34 cape profiles](scripts/kagari_r34/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.

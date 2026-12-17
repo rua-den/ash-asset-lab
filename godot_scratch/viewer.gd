@@ -162,6 +162,7 @@ func _build_ui() -> void:
 		_button(d_row, "R34 only", _set_mode.bind(D_MODE))
 		_button(d_row, "V2 / R34", _set_mode.bind(D_COMPARE))
 		_button(d_row, "Motion studio", _open_studio)
+		_button(box, "R34 Motion v1.0  /  9 attacks", _open_motion_review)
 	stats = Label.new()
 	box.add_child(stats)
 	choices = OptionButton.new()
@@ -215,6 +216,9 @@ func _build_ui() -> void:
 	picker.file_selected.connect(func(path: String): _load_asset(path, load_slot))
 	layer.add_child(picker)
 	_set_controls(false)
+
+func _open_motion_review() -> void:
+	get_tree().change_scene_to_file("res://r34_motion.tscn")
 
 func _open_studio() -> void:
 	get_tree().change_scene_to_file("res://kagari_motion_studio.tscn")
