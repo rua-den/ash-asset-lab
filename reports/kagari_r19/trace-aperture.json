@@ -1,0 +1,26 @@
+{
+  "0/-1": {
+    "visible_eye_area_mm2": 262.0,
+    "visible_pupil_height_proxy_mm": 12.0
+  },
+  "0/+1": {
+    "visible_eye_area_mm2": 262.0,
+    "visible_pupil_height_proxy_mm": 12.0
+  },
+  "-39/-1": {
+    "visible_eye_area_mm2": 168.25,
+    "visible_pupil_height_proxy_mm": 13.0
+  },
+  "-39/+1": {
+    "visible_eye_area_mm2": 181.75,
+    "visible_pupil_height_proxy_mm": 12.5
+  },
+  "39/-1": {
+    "visible_eye_area_mm2": 182.0,
+    "visible_pupil_height_proxy_mm": 12.5
+  },
+  "39/+1": {
+    "visible_eye_area_mm2": 168.0,
+    "visible_pupil_height_proxy_mm": 13.0
+  }
+}

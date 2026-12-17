@@ -1,0 +1,17 @@
+{
+  "source": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "candidate": "8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e",
+  "triangles": 69542,
+  "material_changes": {},
+  "streams": {
+    "Superhero_Female:0": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 10470,
+      "shift_max_mm": 3.545874493792085,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.49659235807147867,
+      "max_relative_area": 1.2118369309551822
+    }
+  }
+}

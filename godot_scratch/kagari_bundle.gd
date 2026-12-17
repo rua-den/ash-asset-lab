@@ -1,6 +1,6 @@
 extends RefCounted
-## Verified Kagari R18 review bytes shared by the sandbox and motion studio.
-const GLB_HASH:="ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f"
+## Verified Kagari R19 review bytes shared by the sandbox and motion studio.
+const GLB_HASH:="8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e"
 const BASE_BIN_START:=2546160
 const BASE_BIN_BYTES:=74897360
 const REFINEMENT_HEADER_BYTES:=2629156

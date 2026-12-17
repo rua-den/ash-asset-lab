@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** [Kagari R18 chestnut gaze and portrait sculpt](scripts/kagari_r18/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
+> **Review branch:** [Kagari R19 softer cheeks and portrait profile](scripts/kagari_r19/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
