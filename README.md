@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** [Kagari R33 portrait and costume](scripts/kagari_r33/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
+> **Review branch:** [Kagari R34 cape profiles](scripts/kagari_r34/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
@@ -16,8 +16,8 @@ Requires Blender (official build; tested 5.3.1 via `winget install BlenderFounda
 
 ## Kagari baseline for Blender and Godot
 
-On this branch, F5 loads **R33**. For Blender import, the runtime hash and
-Goal V1.2 comparisons, see the [R33 review](scripts/kagari_r33/README.md).
+On this branch, F5 loads **R34**. For Blender import, the runtime hash and
+Goal V1.2 comparisons, see the [R34 review](scripts/kagari_r34/README.md).
 For Kagari B on main and older Git checkpoints, use the
 [Kagari handoff](docs/KAGARI_CODEX_HANDOFF.md).
 See [viewer controls](docs/ASSET_VIEWER.md) and the

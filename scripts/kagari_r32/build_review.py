@@ -151,12 +151,21 @@ def cam(name,ang,alt,ctr,dist,length,hshift=0,vshift=0,ortho=False):
 def portrait(name,a,el,ctr=(0,0,1.596),dist=1.476,hh=1024/3423.72,sx=-11/1024,sy=4/1024):
     return cam(name,a,el,ctr,dist,hh,sx,sy)
 cams={'front':portrait('01  Face   /   0',0,0),'three':portrait('02  Face   /   scar',-37,-7,(0,-.029,1.595),1.446,1024/3340,-.084,-.004),'other':portrait('03  Face   /   reverse',37,-7,(0,-.029,1.595),1.446,1024/3340,.084,-.004),'profile':portrait('04  Face   /   side',-90,0,(0,0,1.595),1.46,1024/3370,0,0)}
+# Calibrate the two full-length profiles against the floor and head.
+# Earlier revisions retain the framing used for their published previews.
+profiles = globals().get('CALIBRATE_PROFILES', False)
 for j,(name,a) in enumerate(zip(('body','quarter','side','back3','back','back3r','sider','quarterr'),(0,-40,-90,-140,180,140,90,40))):
-    cams[name]=cam('%02d  Standing   /   %+d'%(10+j,a),a,0,(0,0,.865),4.6,1.958,0,0,True)
+    side_view = profiles and abs(a)==90
+    shift = .016*(a/90) if side_view else 0
+    height = .851 if side_view else .865
+    cams[name]=cam('%02d  Standing   /   %+d'%(10+j,a),a,0,(0,0,height),4.6,1.958,shift,0,True)
 bodykeys=list(cams)[4:]
 for j,(name,a) in enumerate(zip(bodykeys,(0,-40,-90,-140,180,140,90,40))):
     span=(1.72,2.12,2.43,2.12,1.72,2.12,2.43,2.12)[j]
     sx=(-.047,-.212,-.16,-.187,.047,.212,.16,.187)[j]/span
+    if profiles and abs(a)==90:
+        span = 2.78
+        sx = .008*(a/90)/span
     cams['run_'+name]=cam('%02d  Sprint   /   %+d'%(20+j,a),a,0,(0,.052,.889),4.6,span,sx,0,True)
 
 # Separate inspection pose. All NLA source clips remain muted and intact.
@@ -258,9 +267,12 @@ for f,(key,o) in enumerate(cams.items(),1):
         ix=(f-5)%8
         pair,half=((1,0),(2,0),(3,0),(4,1),(1,1),(4,0),(3,1),(2,1))[ix]
         scale=1 if f<13 else (.96,.81,.725,.81,.96,.81,.725,.81)[ix]
+        if profiles and f in (15,19):
+            # Preserve the original model-to-guide ratio in the wider gate.
+            scale = .725*2.43/2.78
         camera_guide(key,f,('01_Standing' if f<=12 else '02_Running')+'/0'+str(pair)+'_*.png',half,scale)
-scene.camera=cams['front']
-scene.frame_set(1)
+scene.camera=cams['side' if profiles else 'front']
+scene.frame_set(7 if profiles else 1)
 bpy.context.view_layer.update()
 for im in bpy.data.images:
     if im.source=='FILE' and im.users>0 and not im.packed_file and im.type=='IMAGE':
@@ -276,7 +288,7 @@ for screen in bpy.data.screens:
     for a in screen.areas:
         if a.type=='VIEW_3D':
             sp=a.spaces.active
-            sp.overlay.show_overlays=False
+            sp.overlay.show_overlays=profiles
             sp.shading.type='SOLID';sp.shading.color_type='TEXTURE'
             sp.shading.light='STUDIO';sp.shading.show_specular_highlight=False
             sp.shading.show_cavity=False

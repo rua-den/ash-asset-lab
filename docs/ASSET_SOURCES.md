@@ -39,8 +39,17 @@ sheets are camera overlays in the local Blender scene only.
 
 ### Kagari R33 review
 
-The [R33 viewer inputs](../input/kagari_d_preview/README.md) derive from
+The [R33 viewer inputs](../scripts/kagari_r33/README.md) derive from
 [R32](https://github.com/rua-den/ash-asset-lab/commit/fde318cff5d9f6aa20f7391d5c73d457ddf65b01).
 The same project portrait sets the fringe and hood contours. The replacement
 hood colour and normal maps use procedural twill, a centre seam and stitches.
 The review page loads the existing V1 and V1.2 references from this checkout.
+
+### Kagari R34 review
+
+The [R34 viewer inputs](../input/kagari_d_preview/README.md) derive from
+[R33](https://github.com/rua-den/ash-asset-lab/commit/ae625e615fed5716cd6a032d43a12fe3ee9f2dd0).
+Only the long cape was reshaped, using the project's
+[standing](art/characters/kagari/reference-v1.2/01_Standing/03_Profiles.png) and
+[running](art/characters/kagari/reference-v1.2/02_Running/03_Profiles.png)
+studies. The viewer uses the existing textures, skeleton and motion sources.

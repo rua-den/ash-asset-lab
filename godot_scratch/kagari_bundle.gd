@@ -1,7 +1,7 @@
 extends RefCounted
-## The sandbox and Motion Studio share one checksum-pinned R33 review GLB.
-const GLB_HASH:="7ca785b4a5bb7551c536357f4d122838d46ab7b16e2049342a75010b8c56737b"
-const MAP_HASH:="57210d898342d214eb5c89105eeaa1306adef220086485126dab9fd8c3b9ac75"
+## The sandbox and Motion Studio share one checksum-pinned R34 review GLB.
+const GLB_HASH:="3a5d159075b4e5c132186c2f63cd385ca90188100f0863a70b08590fa3542b9f"
+const MAP_HASH:="ee975b49d5c2830aff2bbf866f61f6b2c80d5a7b9b1ea9706388a02c57a367a5"
 const REFINEMENT_NAME:="KAGARI_VIEWPORT_FACE.glb"
 const MOTION_CRLF_HASH:="6093598c87bbd0e9aa43f05b6eafbce74c3db369a24aa80818766010402b52bb"
 const MOTION_HASH:="70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b"
@@ -27,9 +27,9 @@ static func _stream(src:FileAccess, dest:FileAccess, length:int)->bool:
 		length-=count
 	return true
 
-# R33 references unchanged ranges directly in earlier bundled inputs.
+# R34 references unchanged ranges directly in earlier bundled inputs.
 static func _assemble(asset_dir:String, dest:FileAccess)->bool:
-	var recipe:=asset_dir.path_join("kagari_r33.map")
+	var recipe:=asset_dir.path_join("kagari_r34.map")
 	if not FileAccess.file_exists(recipe) or FileAccess.get_sha256(recipe)!=MAP_HASH:
 		return false
 	var sources:Dictionary={}

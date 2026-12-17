@@ -1,0 +1,120 @@
+{
+  "base_commit": "ae625e615fed5716cd6a032d43a12fe3ee9f2dd0",
+  "runtime_sha256": "3a5d159075b4e5c132186c2f63cd385ca90188100f0863a70b08590fa3542b9f",
+  "platform": "Linux",
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "headless": {
+    "cold_cache": "pass",
+    "missing_part_rejected": true,
+    "corrupt_part_rejected": true,
+    "sandbox": "pass",
+    "motion_studio": "pass",
+    "clips": 53,
+    "joints": 65,
+    "finite_pose_samples": 159,
+    "upgrade_from_r33": "pass",
+    "profile_presets_degrees": [
+      -90,
+      90
+    ],
+    "stride_weight_samples_checked": 159
+  },
+  "not_run": [
+    "Windows hardware",
+    "Graphical Godot session",
+    "Full collision sweep of all mesh pairs",
+    "Browser layout verification",
+    "Subframe and transition collision checks",
+    "Integration in the game"
+  ],
+  "offline_comparison": {
+    "views_per_revision": 20,
+    "guides": 18,
+    "controls": "Node.js DOM simulation at 390 and 1440 CSS pixels",
+    "sheet_dimensions": [
+      3072,
+      1024
+    ]
+  },
+  "r33_comparison": {
+    "unchanged_skeletal_and_other_channels": 10351,
+    "cape_channels_preserving_nine_weights_and_adding_one": 53,
+    "added_cape_target": "R34_StrideRoom",
+    "unchanged": [
+      "non-cape meshes",
+      "bone animation",
+      "skins",
+      "indices",
+      "joint indices",
+      "skin weights",
+      "textures",
+      "materials"
+    ],
+    "triangle_count_delta": 0,
+    "vertex_count_delta": 0
+  },
+  "blender": {
+    "version": "5.3.1",
+    "rebuilt_glb_byte_identical": true,
+    "repacked_inputs_byte_identical": true,
+    "reopened_review_cameras": 20,
+    "packed_camera_guides": 18,
+    "initial_camera_frame": 7,
+    "profiles": [
+      7,
+      11,
+      15,
+      19
+    ],
+    "sampling": "All integer frames at 24 fps including both endpoints of each action",
+    "cape_pairs": [
+      "K_Boots",
+      "K_BootWelts",
+      "K_Outfit.001",
+      "K_Gloves"
+    ],
+    "r33_outfit_contacts": [
+      [
+        "PickUp_Table",
+        10
+      ]
+    ],
+    "r34_cape_check": {
+      "clips": 53,
+      "frames": 1927,
+      "contacts": [],
+      "self_test_frames": 195,
+      "sprint_vertex_to_boot_mm": [
+        273.56,
+        246.14,
+        251.6,
+        289.47,
+        203.03,
+        225.1,
+        239.41,
+        230.61,
+        158.44,
+        109.61,
+        183.46,
+        416.0,
+        199.76,
+        199.4,
+        224.24,
+        252.09,
+        273.56
+      ]
+    },
+    "self_test_clips": [
+      "A_TPose",
+      "Idle_Loop",
+      "Walk_Loop",
+      "Jog_Fwd_Loop",
+      "Sprint_Loop"
+    ],
+    "nonadjacent_cape_contact_frames": {
+      "R33": 114,
+      "R34": 0
+    },
+    "distance_method": "Minimum per frame from evaluated cape vertices to boot triangles in Sprint_Loop. Sampled distances do not bound every point of the cape."
+  }
+}

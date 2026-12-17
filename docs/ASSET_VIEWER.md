@@ -1,6 +1,6 @@
 # Asset Lab interactive viewer
 
-> On the review branch, F5 opens [Kagari R33](../scripts/kagari_r33/README.md). The B instructions below describe main.
+> On the review branch, F5 opens [Kagari R34](../scripts/kagari_r34/README.md). The B instructions below describe main.
 
 Open `godot_scratch/project.godot` in Godot 4.7.2 and press **F5**. The
 original viewer opens at **1920×1080** with **Kagari B**, the only active

@@ -44,6 +44,7 @@ var materials: Dictionary = {}
 var triangles: int = 0
 var bone_count: int = 0
 var yaw: float = 25.0
+var profile_view := false
 var pitch: float = 16.0
 var distance: float = 3.8
 var focus_height: float = 0.92
@@ -58,7 +59,7 @@ var active_clip: String = ""
 var source_note: String = ""
 var slots: Dictionary = {}
 var load_slot: int = 2
-# 0 = V1/V2, 1 = historical V1, 2 = frozen V2, 3 = Kagari R33, 4 = V2/R33.
+# 0 = V1/V2, 1 = historical V1, 2 = frozen V2, 3 = Kagari R34, 4 = V2/R34.
 var view_mode: int = 0
 
 func _ready() -> void:
@@ -69,7 +70,7 @@ func _ready() -> void:
 		var folder := Bundle.bundled_dir()
 		var glb := Bundle.resolve_bundled_glb(folder) if Bundle.matches_manifest(folder.path_join("motion.json")) else ""
 		if glb.is_empty():
-			_refresh_status("Kagari R33 package missing or checksum mismatch. Update the checkout.")
+			_refresh_status("Kagari R34 package missing or checksum mismatch. Update the checkout.")
 		else:
 			_load_asset(glb, D_MODE)
 		if "--verify-sandbox" in OS.get_cmdline_user_args():
@@ -138,7 +139,7 @@ func _build_ui() -> void:
 	box.add_theme_constant_override("separation", 7)
 	margin.add_child(box)
 	var title := Label.new()
-	title.text = "ASH LAB  |  KAGARI R33" if bundled_d_on_start else "ASH LAB  |  KAGARI A/B"
+	title.text = "ASH LAB  |  KAGARI R34" if bundled_d_on_start else "ASH LAB  |  KAGARI A/B"
 	title.add_theme_font_size_override("font_size", 20)
 	box.add_child(title)
 	status = Label.new()
@@ -158,8 +159,8 @@ func _build_ui() -> void:
 	if bundled_d_on_start:
 		var d_row := HBoxContainer.new()
 		box.add_child(d_row)
-		_button(d_row, "R33 only", _set_mode.bind(D_MODE))
-		_button(d_row, "V2 / R33", _set_mode.bind(D_COMPARE))
+		_button(d_row, "R34 only", _set_mode.bind(D_MODE))
+		_button(d_row, "V2 / R34", _set_mode.bind(D_COMPARE))
 		_button(d_row, "Motion studio", _open_studio)
 	stats = Label.new()
 	box.add_child(stats)
@@ -195,6 +196,8 @@ func _build_ui() -> void:
 	_button(views, "Face", _set_view.bind(1.05, 1.56, 8.0))
 	_button(views, "Iso", _set_view.bind(5.8, 0.75, 52.0))
 	if bundled_d_on_start:
+		_button(views, "-90°", _show_profile.bind(-90.0))
+		_button(views, "+90°", _show_profile.bind(90.0))
 		shadow_button = _button(box, "Shadows: Off", _toggle_shadows)
 	motion = Label.new()
 	motion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -242,7 +245,7 @@ func _open_slot(version: int) -> void:
 func _load_asset(path: String, version: int = 2) -> void:
 	# Validate independently; failed imports cannot replace a working slot.
 	if version == D_MODE and not Bundle.matches_glb(path):
-		_refresh_status("Rejected Kagari R33: unexpected model checksum.")
+		_refresh_status("Rejected Kagari R34: unexpected model checksum.")
 		return
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -278,7 +281,7 @@ func _load_asset(path: String, version: int = 2) -> void:
 			valid = valid and next_clips.has(key)
 		if not valid:
 			candidate.free()
-			_refresh_status("Rejected Kagari R33: expected 65 bones and all 53 clips.")
+			_refresh_status("Rejected Kagari R34: expected 65 bones and all 53 clips.")
 			return
 	elif skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != expected_triangles or next_materials.size() != expected_materials.size() or not missing.is_empty():
 		candidate.free()
@@ -287,7 +290,7 @@ func _load_asset(path: String, version: int = 2) -> void:
 	var checksum := FileAccess.get_sha256(path)
 	var note := "Contract matched; SHA unverified"
 	if version == D_MODE:
-		note = "Verified R33 · " + Bundle.GLB_HASH.left(8)
+		note = "Verified R34 · " + Bundle.GLB_HASH.left(8)
 	elif version == 2:
 		if checksum == ORIGINAL_SHA:
 			note = "Original verified V2"
@@ -351,7 +354,7 @@ func _refresh_primary() -> void:
 func _refresh_status(error: String = "") -> void:
 	var lines: PackedStringArray = []
 	for version in ([1, 2, 3] if bundled_d_on_start else [1, 2]):
-		var side: String = ["V1 / 378a099", "V2 / b3cd801", "Kagari R33"][version - 1]
+		var side: String = ["V1 / 378a099", "V2 / b3cd801", "Kagari R34"][version - 1]
 		if slots.has(version):
 			lines.append(side + ": " + str(slots[version]["note"]))
 		else:
@@ -469,7 +472,16 @@ func _toggle_pause() -> void:
 	_set_speed(0.0 if paused else speed_slider.value)
 	pause_button.text = "Resume" if paused else "Pause"
 
+func _show_profile(side: float) -> void:
+	profile_view = true
+	yaw = rad_to_deg(actor.rotation.y) + side
+	pitch = 0.0
+	focus_height = 0.86
+	distance = 2.12
+	_update_camera()
+
 func _set_view(new_distance: float, height: float, angle: float) -> void:
+	profile_view = false
 	distance = new_distance
 	focus_height = height
 	pitch = angle
@@ -483,7 +495,7 @@ func _update_camera() -> void:
 	var visible := _visible_slots()
 	var compare := visible.size() == 2
 	var right := Vector3(cos(y), 0.0, -sin(y))
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL if compare else Camera3D.PROJECTION_PERSPECTIVE
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL if compare or profile_view else Camera3D.PROJECTION_PERSPECTIVE
 	var aspect := get_viewport().get_visible_rect().size.aspect()
 	var frame_width := 0.0
 	if compare:
@@ -493,6 +505,10 @@ func _update_camera() -> void:
 		# Shift the view right of the control panel; both actors share the same
 		# orthographic viewing direction, scale, lighting and world orientation.
 		target -= right * frame_width * 0.13
+	elif profile_view:
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		camera.size = distance
+		target -= right * camera.size * aspect * 0.13
 	camera.position = target + offset
 	camera.look_at(target)
 	for version in slots:
@@ -583,7 +599,7 @@ func _process(delta: float) -> void:
 		var rows: PackedStringArray = ["%d FPS (whole viewer)" % Engine.get_frames_per_second()]
 		for version in _visible_slots():
 			var data: Dictionary = slots[version]
-			var tag := "R33" if version == D_MODE else "V%d" % version
+			var tag := "R34" if version == D_MODE else "V%d" % version
 			rows.append("%s: %d tris | %d mats | %d bones / %d clips" % [tag, data["triangles"], data["materials"].size(), data["bones"], data["clips"].size()])
 		stats.text = "\n".join(rows)
 		motion.text = "%s  |  %s%s" % [active_clip, "Clip preview" if preview else "Free move", " (paused)" if paused else ""]
@@ -624,7 +640,7 @@ func _verify_sandbox() -> void:
 			passed = passed and clips.size() == 53 and clip_names.size() == 53 and not slots.get(2, {}).get("player", player).active
 			print("KAGARI_D_COMPARE_TEST ", "V2 + D; 45 shared clips" if passed else "FAIL")
 	if not passed:
-		push_error("Kagari R33 sandbox verification failed")
+		push_error("Kagari R34 sandbox verification failed")
 		get_tree().quit(1)
 		return
 	print("KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows")
