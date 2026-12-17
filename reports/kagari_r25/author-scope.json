@@ -1,0 +1,71 @@
+{
+  "baseline": "cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134",
+  "source_normal_and_hand_unchanged": true,
+  "protected_geometry_normal_uv_weight_sha256": "7ca7782fcf202aeaa167c3ee456b15d169986557598c35fd960fd6b4a507a1d8",
+  "one_material": "KGR_R18_HandsAndFace",
+  "scene": "R25_A",
+  "roi_atlas_xyxy": [
+    143,
+    206,
+    642,
+    684
+  ],
+  "guard_texels": 180168,
+  "off_island_tris_excluded": 80,
+  "source_tissue_fit_samples": 70489,
+  "uv_overlap_guard_texels": 42,
+  "source_scar_protected_core_pixels_exact": 868,
+  "changed_color_pixels": 146599,
+  "other_decoded_RGBA_exact": true,
+  "alpha_all_exact": true,
+  "only_image": "KGR_R25_A_VisibleFaceDelit",
+  "image_sha256": "8e0675d334f715e829b4b981c9808d9f313125127cb92a09fd0308f469c9a25b",
+  "goal_reference_use": "Relative aggregate opponent-chroma differences between clean skin/vermilion only; no reference intensity, pixels, contours or projection.",
+  "reference_skin_log_opp": [
+    0.8098255395889282,
+    -0.36327818036079407
+  ],
+  "relative_reference_lip_hue": [
+    0.8216406106948853,
+    0.190443754196167
+  ],
+  "relative_native_lip_hue": [
+    0.7622694904963054,
+    0.04713630175336825
+  ],
+  "applied_low_relative_chroma_adjustment": [
+    0.011280512837730166,
+    0.027228415964131763
+  ],
+  "fit_low_frequency_native_log_luma": [
+    -1.7553786775510685,
+    -0.042877032942078674,
+    0.1355317657614733,
+    -0.41426500787639264,
+    0.3947087860574334,
+    -0.30509640946984257,
+    0.05559617378985045,
+    0.06714449525812316
+  ],
+  "fit_native_R_G": [
+    0.8131257086235899,
+    -0.12780823542594272,
+    -0.13790745387369152,
+    0.24851709655230206,
+    0.20611110874221156,
+    -0.11193100508903096,
+    0.5740794694926232,
+    -0.6690367552209824
+  ],
+  "fit_native_B_G": [
+    -0.3461769580852917,
+    0.004395482023939707,
+    5.028160644641143e-05,
+    -0.05160326663278056,
+    -0.04750592860273721,
+    -0.009255895627201789,
+    -0.02432708809828229,
+    0.0828132827948807
+  ],
+  "artifact": "live BlenderMCP scratch"
+}

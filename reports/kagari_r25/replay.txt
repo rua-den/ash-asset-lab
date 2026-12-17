@@ -1,0 +1,14 @@
+Exact Blender 4.3.2 GUI + MCP 1.29.0 asset authoring/reproduction.
+Separate empty Blender instance, source R21 verified; deterministic native control and post-author export:
+R25_NATIVE_CONTROL 03b65e33331933ec8d088bfb3a40db0c0228fb10bef618b9fd17c853bcceb8ba
+R25_NATIVE_CANDIDATE cc6f0750183b2e3131168155021e33f5b110a5f9057a12975fd6e61a7357196a
+Packed R25 and both Linux builds: 41cd1612b9e2ce7bacad67f1aa5420a20f3abd0e75d84f28ea557c2355b242cc.
+PROOF_SHA cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134
+STUDIO r25-control-front 0 0.442 432 576 65 0.0
+R25_REVERSE_FRONT r25-control
+STUDIO r25-control-threeq -39 0.442 432 576 65 0.0
+PROOF_SHA 41cd1612b9e2ce7bacad67f1aa5420a20f3abd0e75d84f28ea557c2355b242cc
+STUDIO r25-final-front 0 0.442 432 576 65 0.0
+R25_REVERSE_FRONT r25-final
+STUDIO r25-final-threeq -39 0.442 432 576 65 0.0
+R25_EXACT_POSE_QA {'case': 'g25A', 'region_tris': 1712, 'samples': 659, 'meshes': ('K_Hair', 'K_Hood', 'K_Collar', 'Eyebrows', 'Eyes', 'K_Wraps', 'K_Gloves'), 'new_same_face': 0, 'new_cross_pair_instances': [0, 0, 0, 0, 0, 0, 0], 'new_cross_pose_states': [], 'min_actual_patch_3d_area_mm2': 0.15100833196790178, 'min_patch_normal_dot': 0.9999999999999998, 'max_shared_anchor_separation_mm': 0.0, 'old_aperture_casts': 645822, 'old_aperture_misses': 0, 'new_aperture_casts': 645822, 'new_aperture_misses': 0}
