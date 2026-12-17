@@ -1,30 +1,55 @@
 {
-  "checkpoint": "C02 visual blockout, approved for preview only",
+  "checkpoint": "D5C visual blockout, approved for preview only",
   "goal_commit": "df9b4cfac23608912c153d9b0931f035069b885c",
   "stock_commit": "9c6940ab9c9e0764215c0f347b5ef2933e2796b0",
   "authoring": "Blender 4.3.2 GUI MCP",
   "test_environment": "Godot 4.7.2 Linux GL Compatibility, real 1920x1080 window, software rendering",
   "assets_sha256": {
-    "Kane-R3-Armor-native.glb": "7085ea490027c66e8f900f2ea2427d3e96cf5ed8ac50d0206a422fefa89064ed",
-    "Kane-R3-Face-native.glb": "a3a553c934e38d25fe8e4531909b4966871afa0e3da97de63a7372ee047374cb",
-    "Kane-R3-C02-Checkpoint.blend (editable archival source)": "f156934840dece9cdb0986242123829511fec06c495dd45f65d8985d3d5fc4ad"
+    "Kane-R3-Armor-native.glb": "55282c79b1a9b7be329dbdbef5a26427b7dd871ffd02021cf8cb0af796197a59",
+    "Kane-R3-Face-native.glb": "1766924fdcd45a3cae3c31b0f9d2d00a574bff728b9652d23fb5afc4911549c0",
+    "Kane-R3-D5C-Checkpoint.blend (editable archival source)": "2d16b3d0995b6017bbcd202e655b2edb8d9ea9b76ad4c1d09954aa99f640441f"
   },
   "smoke": {
-    "f5_c02": "Opened at 1920x1080",
-    "original_bones_and_ual_clip_count": [65, 45],
-    "armor_and_face_mesh_nodes": [155, 7],
-    "clip_samples_each": {"Idle": 5, "Jog_Fwd": 5, "Sword_Attack": 5},
+    "original_bones_and_ual_clip_count": [
+      65,
+      45
+    ],
+    "armor_and_face_mesh_nodes": [
+      161,
+      7
+    ],
+    "clip_samples_each": {
+      "Idle": 5,
+      "Jog_Fwd": 5,
+      "Sword_Attack": 5
+    },
     "palm_grip_distance_limit_m": 0.00015,
     "result": "PASS as technical preview",
-    "limitations": "No continuous intersection assertion, face blink, native Windows FPS/VRAM or production test"
+    "limitations": "No continuous intersection assertion, face blink, native Windows FPS/VRAM or production test",
+    "f5_d5c": "Opened at 1920x1080"
   },
   "independent_review": {
     "decision": "GO for a labeled test checkpoint; not final or production approved",
     "named_joints_and_parent_hierarchy": "65 match stock",
     "canonical_gltf_rig_validators": "both layers pass with 0.0001 m tolerance",
-    "maximum_rest_translation_delta_m": 0.000000724,
+    "maximum_rest_translation_delta_m": 7.24e-07,
     "missing_binds": 0,
-    "triangles_before_weapon": 128942,
-    "uncertainty": "Stylized prototype with glossy hair highlights, simplified scarf/greaves and some visible layered overlaps"
-  }
+    "triangles_before_weapon": 91434,
+    "uncertainty": "Work in progress only: portrait scarf seams overlap in some poses, leading knee lip can still gap, hair/scarf/eyes and rear wraps need more polish. No claim of being clipping-free or Windows benchmark.",
+    "estimated_goal_match_visual": {
+      "front_percent": 63,
+      "threequarter_percent": 61,
+      "side_percent": 54,
+      "rear_percent_range": [
+        54,
+        55
+      ],
+      "portrait_percent_range": [
+        55,
+        56
+      ],
+      "approximate_overall_percent": 58
+    }
+  },
+  "previous_preview_commit": "415fda8d8223f5d6da8b9897f52092bbc297fc70"
 }

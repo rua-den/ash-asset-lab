@@ -26,7 +26,7 @@ See [viewer controls](docs/ASSET_VIEWER.md) and the
 ## Kane preview (separate project)
 
 Open [input/kane/preview/project.godot](input/kane/preview/project.godot) in Godot
-4.7.2 and press **F5** for the [R3 C02 working checkpoint](input/kane/r3/README.md).
+4.7.2 and press **F5** for the [R3 D5C working checkpoint](input/kane/r3/README.md).
 No CMD, ZIP, or rebuild is required. Stock BLACKENED PLATE from ASH `9c6940a`
 is unchanged; open `input/kane/preview/kane.tscn` and press **F6** for the original
 or see the [stock setup and source notes](input/kane/README.md).
