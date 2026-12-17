@@ -1,0 +1,38 @@
+{
+  "Kane-R4": {
+    "sha256": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+    "mesh_triangles": {
+      "Kane_Blackened_Plate": 56944,
+      "Kane_Brows": 5356,
+      "Kane_Face": 29844,
+      "Kane_Hair": 29720,
+      "Kane_Strands": 49562,
+      "Kane_Wisps": 9240
+    },
+    "images": 13,
+    "bytes": 20130364,
+    "triangles": 180666,
+    "clips_checked_against_r2": 45,
+    "max_animation_component_change": 0,
+    "bones": 65,
+    "helmet_bind_matches": true
+  },
+  "Kane-Vesper": {
+    "sha256": "68b0eae3c1d8a7e18d261408272d09fcd31b2a97da2ee2fce6c626ae7b5fc8ec",
+    "mesh_triangles": {
+      "Kane_Helmet": 9068
+    },
+    "images": 7,
+    "bytes": 1936596,
+    "triangles": 9068
+  },
+  "Emberblade": {
+    "sha256": "35aee817a8dbf98385398a7825e7bc6066e65a920225614c562848b0e2853a0d",
+    "mesh_triangles": {
+      "Emberblade": 7732
+    },
+    "images": 0,
+    "bytes": 323440,
+    "triangles": 7732
+  }
+}
