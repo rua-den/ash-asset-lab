@@ -58,7 +58,7 @@ var active_clip: String = ""
 var source_note: String = ""
 var slots: Dictionary = {}
 var load_slot: int = 2
-# 0 = V1/V2, 1 = historical V1, 2 = frozen V2, 3 = Kagari D, 4 = V2/D.
+# 0 = V1/V2, 1 = historical V1, 2 = frozen V2, 3 = Kagari R31, 4 = V2/R31.
 var view_mode: int = 0
 
 func _ready() -> void:
@@ -69,7 +69,7 @@ func _ready() -> void:
 		var folder := Bundle.bundled_dir()
 		var glb := Bundle.resolve_bundled_glb(folder) if Bundle.matches_manifest(folder.path_join("motion.json")) else ""
 		if glb.is_empty():
-			_refresh_status("Kagari D package missing or checksum mismatch. Update the checkout.")
+			_refresh_status("Kagari R31 package missing or checksum mismatch. Update the checkout.")
 		else:
 			_load_asset(glb, D_MODE)
 		if "--verify-sandbox" in OS.get_cmdline_user_args():
@@ -138,7 +138,7 @@ func _build_ui() -> void:
 	box.add_theme_constant_override("separation", 7)
 	margin.add_child(box)
 	var title := Label.new()
-	title.text = "ASH LAB  |  KAGARI D" if bundled_d_on_start else "ASH LAB  |  KAGARI A/B"
+	title.text = "ASH LAB  |  KAGARI R31" if bundled_d_on_start else "ASH LAB  |  KAGARI A/B"
 	title.add_theme_font_size_override("font_size", 20)
 	box.add_child(title)
 	status = Label.new()
@@ -158,8 +158,8 @@ func _build_ui() -> void:
 	if bundled_d_on_start:
 		var d_row := HBoxContainer.new()
 		box.add_child(d_row)
-		_button(d_row, "D only", _set_mode.bind(D_MODE))
-		_button(d_row, "V2 / D", _set_mode.bind(D_COMPARE))
+		_button(d_row, "R31 only", _set_mode.bind(D_MODE))
+		_button(d_row, "V2 / R31", _set_mode.bind(D_COMPARE))
 		_button(d_row, "Motion studio", _open_studio)
 	stats = Label.new()
 	box.add_child(stats)
@@ -203,7 +203,7 @@ func _build_ui() -> void:
 	var help := Label.new()
 	help.text = "WASD / arrows: move   Shift: sprint\nSpace: jump   R: roll   F: attack\nLeft drag: orbit   Wheel: zoom"
 	if bundled_d_on_start:
-		help.text += "\n1–8: new D motions (8: bow)"
+		help.text += "\n1–8: motion previews (8: bow)"
 	box.add_child(help)
 	picker = FileDialog.new()
 	picker.access = FileDialog.ACCESS_FILESYSTEM
@@ -242,7 +242,7 @@ func _open_slot(version: int) -> void:
 func _load_asset(path: String, version: int = 2) -> void:
 	# Validate independently; failed imports cannot replace a working slot.
 	if version == D_MODE and not Bundle.matches_glb(path):
-		_refresh_status("Rejected Kagari D: unexpected model checksum.")
+		_refresh_status("Rejected Kagari R31: unexpected model checksum.")
 		return
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -278,7 +278,7 @@ func _load_asset(path: String, version: int = 2) -> void:
 			valid = valid and next_clips.has(key)
 		if not valid:
 			candidate.free()
-			_refresh_status("Rejected Kagari D: expected 65 bones and all 53 clips.")
+			_refresh_status("Rejected Kagari R31: expected 65 bones and all 53 clips.")
 			return
 	elif skeleton.get_bone_count() != 65 or next_clips.size() != 45 or not next_clips.has("Idle_Loop") or next_triangles != expected_triangles or next_materials.size() != expected_materials.size() or not missing.is_empty():
 		candidate.free()
@@ -287,7 +287,7 @@ func _load_asset(path: String, version: int = 2) -> void:
 	var checksum := FileAccess.get_sha256(path)
 	var note := "Contract matched; SHA unverified"
 	if version == D_MODE:
-		note = "Verified D · " + Bundle.GLB_HASH.left(8)
+		note = "Verified R31 · " + Bundle.GLB_HASH.left(8)
 	elif version == 2:
 		if checksum == ORIGINAL_SHA:
 			note = "Original verified V2"
@@ -351,7 +351,7 @@ func _refresh_primary() -> void:
 func _refresh_status(error: String = "") -> void:
 	var lines: PackedStringArray = []
 	for version in ([1, 2, 3] if bundled_d_on_start else [1, 2]):
-		var side: String = ["V1 / 378a099", "V2 / b3cd801", "Kagari D"][version - 1]
+		var side: String = ["V1 / 378a099", "V2 / b3cd801", "Kagari R31"][version - 1]
 		if slots.has(version):
 			lines.append(side + ": " + str(slots[version]["note"]))
 		else:
@@ -583,7 +583,7 @@ func _process(delta: float) -> void:
 		var rows: PackedStringArray = ["%d FPS (whole viewer)" % Engine.get_frames_per_second()]
 		for version in _visible_slots():
 			var data: Dictionary = slots[version]
-			var tag := "D" if version == D_MODE else "V%d" % version
+			var tag := "R31" if version == D_MODE else "V%d" % version
 			rows.append("%s: %d tris | %d mats | %d bones / %d clips" % [tag, data["triangles"], data["materials"].size(), data["bones"], data["clips"].size()])
 		stats.text = "\n".join(rows)
 		motion.text = "%s  |  %s%s" % [active_clip, "Clip preview" if preview else "Free move", " (paused)" if paused else ""]
@@ -624,7 +624,7 @@ func _verify_sandbox() -> void:
 			passed = passed and clips.size() == 53 and clip_names.size() == 53 and not slots.get(2, {}).get("player", player).active
 			print("KAGARI_D_COMPARE_TEST ", "V2 + D; 45 shared clips" if passed else "FAIL")
 	if not passed:
-		push_error("Kagari D sandbox verification failed")
+		push_error("Kagari R31 sandbox verification failed")
 		get_tree().quit(1)
 		return
 	print("KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows")

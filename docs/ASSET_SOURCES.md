@@ -18,3 +18,12 @@ The Kagari build uses constant roughness `0.58` and metallic `0.0` for the skin.
 ### Kagari V2 scanned PBR surfaces
 
 Kagari V2 uses CC0 Leather037, Fabric054 and Metal032 by [ambientCG](https://ambientcg.com/), plus [Rough Linen](https://polyhaven.com/a/rough_linen) by Rico Cilliers and colormass for Poly Haven. The 512 px source maps, original USD attribution records, pinned redistribution links and licensing terms are in [input/kagari_v2_pbr/LICENSE.txt](../input/kagari_v2_pbr/LICENSE.txt). The pipeline derives textile normals from scanned weave and combines scanned channels with mapped garment stitching and edge wear. Kagari's skin, eye textures, mesh and animation provenance remain Quaternius as documented above.
+
+### Kagari R31 review
+
+The [R31 viewer inputs](../input/kagari_d_preview/README.md) continue
+the Lab's R28-V2, R29 and R30 work on the Quaternius and CC0 surfaces
+documented above. The eyelid and lip patches use the project's existing
+[Goal V1.2 face sheet](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png).
+The two iris charts and their catchlights are procedural. No new third-party
+assets were introduced.

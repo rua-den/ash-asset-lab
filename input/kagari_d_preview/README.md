@@ -1,14 +1,16 @@
-# Kagari D viewer input
-> **Review branch:** F5 opens the [R25 front portrait draft](../../scripts/kagari_r25/README.md). B below refers to main.
+# Kagari R31 viewer input
 
-Kagari B is the sole active GLB. The original numbered names are retained
-for compatibility, but the loader streams only their shared BIN bytes
-between B’s header and tail and verifies the finished B file. It does not
-write an original D GLB. Open `godot_scratch/project.godot` and press **F5**.
+Open `godot_scratch/project.godot` and press **F5** to load the
+[R31 checkpoint](../../scripts/kagari_r31/README.md). The loader reads
+`kagari_r31.map` in order, combining the updated header, shared D parts,
+refinement tail, portrait suffix and seven R31 parts into one verified
+`output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb`. The map uses byte
+offsets, so preserve every input exactly. Kagari B remains on main.
 
 | File | SHA-256 |
 | --- | --- |
-| KAGARI_D_REFINEMENT.glb (Kagari B) | `02390cd3f06907a20a97243500e7b6e765580cf1cd71ec14a29e9275bb462730` |
+| KAGARI_VIEWPORT_FACE.glb (R31) | `8a33c8813ef0c7184da5f61983da4141376d7bcb67ddd04fc59f04e7c89eb0d4` |
+| kagari_r31.map | `55468edfa127462ad5aa93ca085d607438e50032957221a1bc375e72b5fe9ab0` |
 | motion.json | `70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b` |
 
 The model is a Lab-authored derivative of Quaternius CC0 rig/texture/animation assets ([female](../poc01/female/LICENSE.txt), [UAL](../poc01/ual/LICENSE.txt)) with [documented CC0 material sources](../kagari_v2_pbr/LICENSE.txt). See [source provenance](../../docs/ASSET_SOURCES.md) and the [exact D build and validation record](../../scripts/kagari_fit_v4/README.md). Bow motion remains a draft.

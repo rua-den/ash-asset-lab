@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** [Kagari R28-V2 visible lower-lash checkpoint](scripts/kagari_r28_v2/README.md). Open `godot_scratch/project.godot` in Godot 4.7.2 and press **F5**. B remains the baseline on main.
+> **Review branch:** [Kagari R31 eyes and lips](scripts/kagari_r31/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
@@ -16,10 +16,9 @@ Requires Blender (official build; tested 5.3.1 via `winget install BlenderFounda
 
 ## Kagari baseline for Blender and Godot
 
-**Kagari B (D face + thigh strap refinement) is the sole active baseline.**
-Open `godot_scratch/project.godot` with Godot 4.7.2 and press **F5**. No CMD,
-ZIP, or Blender build is needed. For Blender import, exact hashes, the Goal
-V1.2 reference and older Git checkpoints, use the
+On this branch, F5 loads **R31**. For Blender import, the runtime hash and
+Goal V1.2 comparisons, see the [R31 review](scripts/kagari_r31/README.md).
+For Kagari B on main and older Git checkpoints, use the
 [Kagari handoff](docs/KAGARI_CODEX_HANDOFF.md).
 See [viewer controls](docs/ASSET_VIEWER.md) and the
 [storage policy](docs/REPOSITORY_STORAGE.md).

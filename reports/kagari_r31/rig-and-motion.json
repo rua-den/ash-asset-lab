@@ -1,0 +1,88 @@
+{
+  "ancestor_commit": "0bf5385d20d4562b3b24ccf317a074b331b989ff",
+  "source_sha256": "590d85781f9c15570963c9d2158ec48eaebe514e48bc6f929c864d6ba6356bab",
+  "sha256": "8a33c8813ef0c7184da5f61983da4141376d7bcb67ddd04fc59f04e7c89eb0d4",
+  "animation_accessors_identical": 10430,
+  "animation_count": 53,
+  "joints": 65,
+  "inverse_binds_identical": true,
+  "all_prior_joint_indices_and_weights_preserved": true,
+  "all_morph_targets_identical": true,
+  "all_triangles_identical": true,
+  "changed_mesh_attributes": {
+    "Eyebrows": "lash positions only",
+    "Eyes": "TEXCOORD_0",
+    "Superhero_Female": "POSITION,NORMAL"
+  },
+  "base_asset": "Kagari-R30.glb",
+  "primitives_checked": 71,
+  "sample_count": 563,
+  "sample_method": "Blender 4.3.2, up to 11 evenly spaced integer frames per imported clip plus rest, triangle pair intersections. Counts do not measure visibility. This is a sampled test, not continuous clearance.",
+  "overlap_results": {
+    "hair vs hood surface": {
+      "R30": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "R31": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "poses_with_higher_count": 0
+    },
+    "hair vs eyes": {
+      "R30": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "R31": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "poses_with_higher_count": 0
+    },
+    "lashes vs eyes": {
+      "R30": {
+        "at_rest": 84,
+        "sampled_poses_with_contacts": 563,
+        "max_pairs_per_pose": 84
+      },
+      "R31": {
+        "at_rest": 102,
+        "sampled_poses_with_contacts": 563,
+        "max_pairs_per_pose": 102
+      },
+      "poses_with_higher_count": 563
+    },
+    "skin vs eyes": {
+      "R30": {
+        "at_rest": 260,
+        "sampled_poses_with_contacts": 563,
+        "max_pairs_per_pose": 283
+      },
+      "R31": {
+        "at_rest": 264,
+        "sampled_poses_with_contacts": 563,
+        "max_pairs_per_pose": 291
+      },
+      "poses_with_higher_count": 365
+    },
+    "cape vs boots": {
+      "R30": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "R31": {
+        "at_rest": 0,
+        "sampled_poses_with_contacts": 0,
+        "max_pairs_per_pose": 0
+      },
+      "poses_with_higher_count": 0
+    }
+  }
+}
