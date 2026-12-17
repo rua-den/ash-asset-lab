@@ -1,0 +1,220 @@
+{
+  "task": "Kane R5 | Dựng lại nhân vật 3D theo sáu ảnh Goal, ưu tiên gương mặt",
+  "instruction": "Astra, dùng yêu cầu này thay toàn bộ prompt Kane-R5-Astra.json cũ. Trực tiếp sửa model, render, tự mở ảnh đối chiếu, sửa tiếp và bàn giao bản Blender cùng bản chơi được trong Godot. Nếu đã làm R5, lưu một bản trước khi sửa tiếp và giữ những phần đã khớp Goal. Trả lời bằng tiếng Việt.",
+  "priority": [
+    "Nhìn cận phải nhận ra Kane qua mắt, chân mày, miệng, mũi, cằm và góc hàm, cả lúc chưa bật texture. Sau đó khớp tóc, cổ, da, khăn, giáp và dáng toàn thân. Khi thiếu thời gian, ưu tiên hoàn thiện đầu ở nhiều góc trước các chi tiết trang trí.",
+    "Goal quyết định tạo hình. A2 là mốc đối chiếu và nguồn rig, chuyển động, điều khiển. Được sculpt lại, thay cả đầu hoặc từng phần, dựng lại tóc, sửa tỉ lệ nhìn thấy, retopology, làm UV mới, chuyển trọng số và dựng lại shape key. Có thể thay toàn bộ phần hình học bị sai. Không áp dụng giới hạn chỉnh hai buffer của A2 cho R5.",
+    "Phải sửa hình học 3D ở vùng sai của mặt và tóc. Nếu một phần đã khớp, giữ lại và dùng ảnh cùng góc để chứng minh. Chỉnh đèn, màu da, texture, camera, làm mịn hoặc tăng số tam giác riêng lẻ đều chưa đủ. Dùng một model duy nhất cho mọi góc và mọi chuyển động."
+  ],
+  "inputs": {
+    "kit": "Nếu nhận ZIP, giải nén trọn gói rồi lấy thư mục chứa JSON này làm gốc. Có thể làm offline bằng các tệp kèm theo. Nếu chỉ nhận JSON, tìm cùng dữ liệu theo tên ở hai commit bên dưới.",
+    "repository": "rua-den/ash-asset-lab",
+    "base_commit": "1ddad407345722e9808e70748aafbe5a0a38100b",
+    "project_in_repo": "input/kane/r4-astra-new/Kane-R4-Godot/Kane-Godot",
+    "project_in_kit": "Baseline/Kane-Godot",
+    "scene": "res://KaneR4/Kane.tscn",
+    "active_asset": "res://KaneR4/Kane-R4-A2.gltf",
+    "source": "Source/Kane-R4.blend là file Blender có mesh, nhóm đỉnh, rig và camera sẵn, được tạo trước A2. Dùng bản sao để sculpt nếu thuận lợi. Nhóm 16 là mặt, 17–20 là tóc và mày. Kiểm tra Art influence, PaintMask và ProfileMask để tách ánh sáng chiếu sẵn. Khi thiếu file .blend, nhập cả gói A2 vào Blender và làm từ mesh đó.",
+    "baseline": "Chạy python -I QA/verify_astra_a2.py tại bản sao project A2. Giữ cả thư mục KaneR4 vì glTF dùng GLB, BIN và các PNG đi kèm. Chỉ mở Kane-R4.glb sẽ bỏ qua phần A2. Nếu dùng nguồn Blender cũ thì đối chiếu lại màu cổ và normal khăn của A2. Có thể thay các phần này bằng bản tốt hơn.",
+    "goal_commit": "df9b4cfac23608912c153d9b0931f035069b885c",
+    "goal_images": {
+      "Portrait": "Kane-R3/PNG/Kane-R3-Portrait.png",
+      "Head-Front": "Kane-R3/PNG/Kane-R3-Head-Front.png",
+      "Head-Side": "Kane-R3/PNG/Kane-R3-Head-Side.png",
+      "Body-Front": "Kane-R3/PNG/Kane-R3-Body-Front.png",
+      "Body-Side": "Kane-R3/PNG/Kane-R3-Body-Side.png",
+      "Body-Back": "Kane-R3/PNG/Kane-R3-Body-Back.png"
+    },
+    "guide": "Kane-R3/Reference.json có điểm mốc, phép chiếu lên mặt phẳng và màu gợi ý. Nếu thiếu tệp này, dùng các mốc dưới đây rồi xác minh lại trên ảnh. Diagnostics/Kane-R4-A2-Compare.html giúp tìm lỗi ánh sáng ở A2. So-Goal.html trong ZIP dùng để chồng ảnh và xem từng góc.",
+    "scope": "Làm trên bản sao riêng, giữ nguyên nguồn và công việc đang dở. Nếu có repo thì đọc AGENTS.md và reports/KANE_R4_ASTRA_A2.md, dùng thư mục output phù hợp. Chỉ làm Kane, giữ giấy phép, dùng công cụ cục bộ sẵn có. Không push, merge hoặc sửa game chính.",
+    "targets": [
+      "Blender 5.0.1 và bpy",
+      "Godot 4.8 với GL Compatibility"
+    ]
+  },
+  "match_reference": {
+    "authority": "Portrait quyết định thần thái, tuổi, nhận diện, nét mắt và màu tổng thể. Head-Front quyết định chiều rộng, vị trí mắt và môi. Head-Side quyết định độ nhô và chiều sâu. Ba ảnh Body quyết định tỉ lệ, kết cấu trang phục và đường bao. Các tranh được vẽ riêng, có sai khác nhỏ. Khi xung đột, ưu tiên ảnh cận cho mặt và dung hòa thành một khối 3D nhất quán.",
+    "identity": "Nam trưởng thành trẻ, ánh mắt hổ phách tập trung, bình tĩnh, mày đen dày hơi hạ ở đầu trong, miệng khép thư giãn. Một lọn bạc bên PHẢI của Kane, tức bên trái ảnh chính diện. Sẹo mảnh cắt qua mày TRÁI và đứt quãng xuống má trái. Trâm khăn và ba lá nhọn trên vai cũng ở bên TRÁI của Kane.",
+    "pixel_coordinates": "Mốc khởi đầu x, y tính từ góc trên trái của ảnh gốc. L và R là phía của Kane. Tự xác nhận lại trước khi đo. Dùng độ cao toàn thân trong tranh để chuẩn hóa tỉ lệ, không ép đổi chiều cao rig.",
+    "Head-Front_1254x1254": {
+      "pupil_R": [
+        506,
+        595
+      ],
+      "pupil_L": [
+        768,
+        595
+      ],
+      "chin": [
+        637,
+        1046
+      ],
+      "mouth": [
+        637,
+        874
+      ],
+      "nose_tip": [
+        637,
+        750
+      ],
+      "mouth_corners_approx": [
+        [
+          536,
+          877
+        ],
+        [
+          740,
+          877
+        ]
+      ]
+    },
+    "Head-Side_1254x1254": {
+      "eye_L": [
+        327,
+        565
+      ],
+      "chin": [
+        278,
+        989
+      ],
+      "mouth": [
+        239,
+        822
+      ],
+      "nose_tip": [
+        176,
+        707
+      ]
+    },
+    "Portrait_1122x1402_approx": {
+      "pupil_R": [
+        416,
+        481
+      ],
+      "pupil_L": [
+        603,
+        460
+      ],
+      "nose_tip": [
+        478,
+        589
+      ],
+      "mouth_corners": [
+        [
+          447,
+          676
+        ],
+        [
+          598,
+          660
+        ]
+      ],
+      "chin": [
+        527,
+        791
+      ]
+    },
+    "Body-Front_1024x1536_rows": {
+      "crown": 22,
+      "eyes": 141,
+      "chin": 226,
+      "shoulder_plate_top": 248,
+      "sword_ruby": 419,
+      "belt_gem": 646,
+      "knee": 1054,
+      "sole": 1499
+    },
+    "camera": [
+      "Dựng sáu camera kiểm tra theo đúng từng ảnh. Dùng chính diện và nghiêng gần trực giao, khớp phối cảnh riêng cho Portrait. Tạo pose đối chiếu tạm cho toàn thân với tay buông, ngón thả lỏng, chân thẳng, bàn chân trên sàn. Dùng cùng pose cho A2 và R5, giữ nguyên clip game.",
+      "Khớp toàn cục bằng hướng đầu, trục giữa, tỉ lệ và khung hình. Khóa camera, pose, ánh sáng, crop và độ phân giải của mỗi bộ trước khi sửa. Không nắn ảnh 2D, kéo riêng từng trục, thay FOV giữa các bản, dán chân dung lên mặt hoặc đánh tráo góc ¾ thành chính diện.",
+      "Ở mỗi góc, đặt Goal, A2, R5 cạnh nhau rồi chồng Goal ở mức 50% lên từng bản. Đo cả các điểm chưa dùng để căn ảnh. Ghi độ lệch trước và sau theo pixel và chia cho khoảng cách hai đồng tử Goal ở ảnh thẳng, chiều cao đầu ở ảnh nghiêng hoặc chiều cao toàn thân ở ảnh Body. Không tính điểm bị che khuất."
+    ]
+  },
+  "modeling_sequence": [
+    {
+      "stage": "01 | Chốt khối đầu bằng vật liệu xám",
+      "actions": [
+        "Tạm ẩn khăn, tóc và giáp trong cảnh kiểm tra. Dựng hộp sọ, trán, cung mày, gò má, thái dương, góc hàm, cằm và tai theo Head-Front lẫn Head-Side. Giữ mặt có bề ngang ở gò má, hàm rõ cạnh nhưng chuyển khối mềm, cằm có bề rộng. So đường nét từ trán qua sống mũi tới môi và cằm.",
+        "Tắt lớp ảnh chiếu và xem lưới. Nếu mắt, môi hoặc đầu mũi đang do texture tạo ảo giác, dựng thể tích thật. Tách lớp sculpt chi tiết với mesh game nếu cần. Giữ vòng cạnh quanh mắt, miệng và phần tiếp giáp hàm để biến dạng tốt."
+      ]
+    },
+    {
+      "stage": "02 | Chỉnh mắt, mày và môi trước khi tô da",
+      "actions": [
+        "Cắt ảnh cận hai mắt và miệng từ cùng một render. So khoảng cách đồng tử, độ mở từng mắt, góc khóe, độ nghiêng mí, khoảng mày–mí và lượng lòng trắng lộ ra. Đặt nhãn cầu đúng độ sâu, dựng bờ mí ôm cầu, mí trên che một phần mống mắt, mí dưới có độ dày và viền ẩm mảnh. Hai mắt cùng nhìn về một điểm tự nhiên. Tránh mắt trợn và lòng trắng quá sáng.",
+        "Dựng mày theo khối xương với lông mọc có hướng, vết sẹo ngắt mày thật. So với Portrait để cân độ căng của mày. Giữ cảm giác tỉnh táo khi nhìn thẳng, tránh vẻ cau có hoặc vô hồn.",
+        "Đối chiếu độ rộng cánh mũi, đầu mũi, lỗ mũi, nhân trung, cung môi trên, độ đầy môi dưới, hai khóe và rãnh môi–cằm. Dựng khe môi có chiều sâu và bóng tiếp xúc mềm. Xem nghiêng để chỉnh phần nhô của môi so với mũi và cằm. Thử Blink, BrowLift và HalfSmile ở 0, 0.5, 1.",
+        "Render lại thẳng, nghiêng, Portrait và ¾ đối diện với chất liệu xám và mắt trung tính. Chồng ảnh và sửa những điểm chưa khớp. Nếu chỉ góc Portrait đẹp thì quay lại sửa khối trước khi làm chi tiết da."
+      ]
+    },
+    {
+      "stage": "03 | Dựng lại phom tóc 360°",
+      "actions": [
+        "Vẽ theo đường bao tóc của ba ảnh đầu, thêm ảnh sau lưng để nối gáy. Dựng chân tóc bám da đầu, ngôi lệch, khối phồng trên đỉnh, sóng tóc lớn cuốn ra hai bên, mái rủ ở trán, tóc mai và các tầng gáy ôm sát cổ. Loại các khối cứng như vỏ mũ, rãnh song song đều và đuôi tóc cụt thành bậc.",
+        "Chia lọn lớn, lọn phụ rồi mới thêm sợi con thưa. Tạo độ xoắn, bề rộng thay đổi và đầu lọn thu nhọn. Lọn bạc phải là một cụm tóc riêng có chân, thân và ngọn cong ôm thái dương. Giữ màu bạc trong ánh sáng phẳng, loại màu cam và vệt trắng do đèn cũ. So cả đường bao lẫn khoảng trống giữa tóc, mắt và tai.",
+        "Giữ đường cong điều khiển hoặc mesh gốc chỉnh được trong Blender. Xuất mesh tối ưu cho game. Kiểm tra UV, màu đỉnh COLOR_0, alpha, bóng, nhấp nháy và tóc xuyên mặt khi chuyển khoảng cách."
+      ]
+    },
+    {
+      "stage": "04 | Làm lại da, mắt và cổ dưới ánh sáng thay đổi",
+      "actions": [
+        "Vẽ lại albedo sạch cho mặt, tai, vùng chân tóc và cổ. Loại vệt sáng trắng cố định ở má, sống mũi, trán, bóng đổ của tóc và đường chiếu ở góc ngược. Giữ da ấm có biến thiên, tàn nhang nhỏ quanh mũi, sắc môi, sẹo lành và vi chi tiết vừa phải. Chỉnh roughness và normal cục bộ, tránh làm mờ cả mặt.",
+        "Kiểm tra đường nối dưới tai, góc hàm, dưới cằm và gáy. Sửa thể tích cổ lẫn màu, pháp tuyến, UV, độ nhám và trọng số để chuyển tiếp liền khi ngẩng cúi. Kiểm tra lại khi ẩn khăn và khi đội mũ.",
+        "Tách lòng trắng, mống mắt hổ phách, đồng tử tối, viền mống mắt và phản xạ giác mạc. Ánh bắt sáng di chuyển theo đèn. Tắt emission ở Kane_Skin, Kane_Eyes, Kane_Glint và Kane_Ash. Giữ ánh than ở đá và kiếm. Xem lại vật liệu đã import vào Godot."
+      ]
+    },
+    {
+      "stage": "05 | Dựng lại khăn, giáp và tỉ lệ toàn thân theo ba góc Body",
+      "actions": [
+        "So đỉnh tóc, cằm, bề ngang vai, độ sâu lồng ngực, eo, đai, khuỷu tay, gối và đế giày khi cùng pose. Sửa khối và tỉ lệ nhìn thấy bằng mesh, giữ trục khớp, rig, điểm cầm kiếm và mặt sàn. Kiểm tra dáng ở kích thước chơi thực tế.",
+        "Khăn đỏ rượu dày, trĩu lệch, có nếp gấp lớn nhỏ đè và luồn qua nhau. Dựng lại các bậc cứng thành nếp có độ nén, bề dày và bóng tiếp xúc. Thêm thớ dệt, sọc chìm, mũi chỉ vàng, viền và trâm có ổ kim loại cùng đá đỏ cam cắt mặt. Kiểm tra khoảng hở với cằm và vai.",
+        "Khớp độ cong từng lớp giáp vai, ba lá bên trái, viền vàng vát cạnh, đinh tán, giáp ngực chữ V và biểu tượng trên ngực lẫn lưng. Thép xanh đen có biến thiên độ nhám và xước nhỏ ở cạnh. Giảm cảm giác nhựa đen và viền sáng gắt.",
+        "Căn lại hai đai da chéo, khóa đá, giáp hông nhiều lớp, hai tà vải đỏ có viền thêu trước và sau, găng có khớp, giáp gối, ống chân và mũi giày. Chỉnh phần sai thấy rõ ở ảnh nghiêng và sau. Kiểm tra xuyên khi chạy, lăn và vung kiếm."
+      ]
+    }
+  ],
+  "iteration": "Sau mỗi lượt, mở ảnh vừa render, nêu ba sai lệch còn lớn nhất hoặc toàn bộ nếu ít hơn. Chọn đúng phần mesh gây lệch, sửa, render lại và kiểm tra cả các góc đã tốt. Lưu bằng chứng trước và sau của ít nhất một vòng sửa tiếp theo nhận xét trên ảnh. Khi cách nắn hiện tại không cải thiện, thay topology hoặc dựng lại vùng đó. Đừng dừng ngay sau lượt xuất đầu tiên hay khi QA kỹ thuật vừa đạt.",
+  "godot_contract": {
+    "textures": "Giữ Base Color mặt và tóc 2048 × 2048 ở surface đầu theo QA/test.gd. Base Color dùng sRGB. Normal tangent space theo glTF và roughness dùng dữ liệu tuyến tính. Nếu đóng gói ORM, R là AO, G là roughness, B là metallic. Tạo độ nhám theo vùng và vi chi tiết da vừa đủ. Kiểm tra texture thực sự được gán sau import.",
+    "skeleton": "Một Skeleton3D, 65 xương, 45 clip. Bảo toàn tên, phân cấp, bind pose, thời lượng, dữ liệu chuyển động, root motion và điểm gắn hand_r. Giữ Model/Armature/Skeleton3D và Model/AnimationPlayer.",
+    "head_nodes": [
+      "Kane_Face",
+      "Kane_Hair",
+      "Kane_Brows",
+      "Kane_Strands",
+      "Kane_Wisps"
+    ],
+    "face_shapes": [
+      "Blink_L",
+      "Blink_R",
+      "BrowLift_L",
+      "BrowLift_R",
+      "HalfSmile"
+    ],
+    "behavior": "Giữ API play_clip, set_helmet, set_expression, blink và đồng bộ lông mày. Nếu thêm phần đầu mới, đưa vào cơ chế ẩn khi đội mũ. Kiểm tra tóc ở gần, quanh mốc 3.2 m và 5.5 m, lúc chuyển sang sân tập và khi chạy.",
+    "performance": "Ưu tiên máy 4 GB VRAM. Ghi số tam giác, số surface và dung lượng texture trước và sau. Tránh tăng mật độ cả đầu chỉ để làm mượt vài lọn tóc. Giữ LOD hoạt động.",
+    "transfer": "Chuyển trọng số, chuẩn hóa rồi kiểm tra biến dạng. Tái tạo năm biểu cảm trên topology mới nếu cần. Kiểm tra mí khép kín, môi cười không rách, đồng bộ mày. Giữ thứ tự bind của mũ Vesper giống mặt, skin chung và hướng vũ khí. Nếu tách thêm mắt hoặc tóc, bổ sung vào HEAD_PARTS để đội mũ ẩn hết.",
+    "export": "Dùng project riêng cho R5. Trỏ Kane.tscn sang Kane-R5.glb, xác nhận đường dẫn model thực tế lúc chạy. Giữ điều khiển và ánh sáng gallery gốc, hệ số đèn 0.15 và ambient 0.56. Không sửa test gốc. Tách cảnh kiểm tra studio khỏi cảnh chạy thật."
+  },
+  "verification": {
+    "visual": "Ngoài sáu góc Goal, xem ¾ ngược, nghiêng ngược, gáy, đầu không tóc, cận mắt và môi, toàn thân có và không có mũ. Chụp thêm bộ Idle_Loop khung 2 ở 30 fps, tắt tự chớp khi chụp đối chứng. Kiểm tra cả bản GLB đã nhập lại để phát hiện mất vật liệu hoặc biến dạng.",
+    "lighting": [
+      "Chỉ màu gốc. Hiển thị trực tiếp albedo và màu đỉnh, bỏ ánh sáng, phản xạ, AO và emission. Không còn mảng lóe ở má, sống mũi hay dải sáng cắt ngang lọn tóc.",
+      "Đổi hướng đèn chính từ trái sang phải trong cảnh kiểm tra riêng. Phản xạ phải di chuyển theo đèn. Vị trí sẹo, lọn bạc và sắc tố da phải ổn định.",
+      "Mở scene mặc định bằng F5 trong Godot 4.8 và chụp ảnh trực tiếp. Không chỉnh gallery.gd, giảm đèn, đổi exposure, dùng bộ lọc làm đẹp hoặc chỉ chọn góc thuận lợi để qua kiểm tra."
+    ],
+    "runtime": "Từ thư mục project R5 vừa giải nén, chạy các lệnh bên dưới. Kiểm tra mốc A2 gồm 65 xương, 45 clip, 2.121 mẫu tư thế, 572 lần đổi mũ. Thử F5, Tab, H, F, B, M, đổi mũ khi tạm dừng, Sprint, Roll, Sword_Attack và vị trí kiếm. Kiểm tra độc lập scene đang chạy đúng R5 vì test gốc vẫn in tên R4.",
+    "commands": [
+      "godot --headless --import",
+      "godot --headless --fixed-fps 60 --script res://QA/test.gd"
+    ],
+    "decision": "Tách kết luận kỹ thuật và độ giống Goal. Ghi số đo từng vùng trước và sau, tuyệt đối không tự quy đổi thành phần trăm giống. Nếu còn lệch rõ, tiếp tục sửa phần có thể xử lý. Nếu vướng giới hạn thực tế, bàn giao bản tốt nhất kèm ảnh đánh dấu phần chưa đạt, ghi rõ bước chưa chạy và lý do. Không dùng ảnh Blender để thay bằng chứng Godot."
+  },
+  "deliverables": [
+    "Kane-R5.blend có mesh thật, UV, rig, vật liệu, nguồn tóc và texture đóng gói. Giữ camera đối chiếu, để ảnh Goal trong collection không render. Mở lại và thử sửa đỉnh.",
+    "Kane-R5.glb tự chứa nhân vật toàn thân, rig, 45 clip, 5 biểu cảm và texture. Kèm project Godot mở F5 chơi được với mũ và kiếm rời.",
+    "Thư mục Proof có ảnh Goal, A2, R5 cùng góc và ảnh chồng 50% cho cả sáu góc, cận mắt và môi, render xám, wireframe, albedo, ảnh đảo hướng đèn, ảnh Godot và đoạn xoay 360° nếu môi trường cho phép. Tách rõ nguồn ảnh và tên phiên bản.",
+    "Bảng sai lệch các mốc và đường bao trước và sau. Ghi vùng mesh đã sửa, phần dựng lại, biến đổi số tam giác và texture, kết quả QA, lỗi còn lại. Trả lời ngắn bằng tiếng Việt kèm đường dẫn.",
+    "Kane-R5-Blender-Godot.zip nằm ngoài project. Giữ giấy phép, loại cache .godot và các đường dẫn tuyệt đối. Giải nén sang thư mục mới và thử lại trước khi giao."
+  ]
+}

@@ -1,0 +1,16 @@
+KANE   /   ASH REQUIEM                              R5 • BỘ ĐẦU VÀO CHO ASTRA
+
+Giải nén cả thư mục. Gửi Astra câu sau cùng các tệp trong gói.
+
+“Đọc Kane-R5-Goal-Astra.json và dùng thay prompt cũ. Làm trực tiếp trên bản sao model. Mở ảnh Goal rồi sửa mắt, môi, hàm và tóc bằng mesh trước. Chồng Goal lên từng góc để tự kiểm tra và sửa tiếp cho đến khi bàn giao được trong Blender và Godot.”
+
+ĐÂY LÀ DỮ LIỆU ĐỂ BẮT ĐẦU R5
+
+• Kane-R3/PNG chứa sáu ảnh Goal. Reference.json lưu mốc và kích thước gốc.
+• Source/Kane-R4.blend chứa mesh chỉnh sửa được của R4, tạo bằng Blender 4.3.2. Lưu riêng khi mở trong Blender 5.0.1. Tìm nhóm 16 cho mặt và 17–20 cho tóc, mày. Nhấn Numpad 0 để thoát góc máy. Thử hạ Art influence trong nhóm Kane R4 | Art direction trên bản sao để kiểm tra lớp màu chiếu.
+• Baseline/Kane-Godot chứa bản đối chiếu A2. Mở project.godot với Godot 4.8. Scene Kane.tscn nạp Kane-R4-A2.gltf có nhiều tệp đi kèm. Giữ nguyên cấu trúc thư mục. File Blender R4 có trước hai thay đổi ở cổ và khăn của A2.
+• Diagnostics/Kane-R4-A2-Compare.html giúp kiểm tra màu và ánh sáng. Ảnh A2-Portrait.png là ảnh dựng bằng Blender Cycles từ glTF A2, khác ảnh chụp trong game.
+
+ĐỐI CHIẾU
+
+Mở So-Goal.html sau khi giải nén. Góc chân dung đã có sẵn ảnh A2 căn sơ bộ theo chiều cao. Ở từng góc, chọn ảnh render A2 hoặc R5 cùng góc, cùng tỉ lệ khung hình với Goal. Kéo thanh trộn để thấy phần lệch. Dữ liệu chọn từ máy chỉ tồn tại trong tab. Dùng render đã khóa camera để đo chính xác. Ảnh chân dung có sẵn chỉ để rà bằng mắt.

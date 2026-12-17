@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "candidate": "0c3aaa8fe54d847cab78da2db627e7f1bc2f101e1df0ad1af7984cb220f47e98",
+  "owner": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+  "same_metadata_except_binary_layout": true,
+  "same_binary_views": 9001,
+  "all_binary_views": 9003,
+  "changed_binary_views": {
+    "Oxblood scarf normals": 68,
+    "KaneFace RGB": 113
+  },
+  "normal_records_changed": 1837,
+  "texture_pixels_changed": 937498,
+  "max_RGB_adjustment": [
+    39,
+    32,
+    29
+  ],
+  "skin_actions": 45,
+  "joints": 65,
+  "morph_count": 5,
+  "protected_payloads_exact": [
+    "position",
+    "indices",
+    "skin",
+    "bind poses",
+    "animation samples",
+    "weights",
+    "joint indices",
+    "UV",
+    "material properties",
+    "morph positions/normals",
+    "COLOR_0"
+  ],
+  "candidate_face_atlas": "30f2ac8299ef1b1bfa3372d21721896738738857845c0e1c278119976d62915b",
+  "qa": {
+    "role": "Astra 6.3 Extra High - Independent QA",
+    "engine": "Godot 4.8-stable.official.6b1d9928d",
+    "os": "Linux / llvmpipe (OpenGL 4.5)",
+    "canonical": "PASS",
+    "samples": 2121,
+    "helmet_switches": 572,
+    "motion_clips": 41,
+    "walk_m": 0.62,
+    "sprint_m": 2.12,
+    "roll_m": 3.15,
+    "jump_m": 0.849,
+    "matched_game_views_1920x1080": 14,
+    "import_hash_parity": true,
+    "scope_verdict": "GO for isolated work checkpoint only; not Goal PASS and no merge",
+    "canonical_log_sha256": "ae4e250bbb92574a77acc2d5447b76a540f766b3cef1f47584a582b67028471b"
+  },
+  "standard_gltf_package": {
+    "asset_hashes": {
+      "Kane-R4-A2.gltf": "9474c2ad50c1f602b86f4c6800a42eb32afe4977537f2d93fef06653bf2be9c6",
+      "Kane-R4-A2_OxbloodNormals.bin": "280ed2e8f252ce176b752f181d646e81f14dd1932a29e5b322ceaf38313dd79a",
+      "Kane-R4-A2_KaneFace.png": "30f2ac8299ef1b1bfa3372d21721896738738857845c0e1c278119976d62915b",
+      "Kane-R4.glb": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68"
+    },
+    "decoded_buffer_view_sha256": "588f5788271bbd1b26f64df762f18a65442c92ef976ca0ff70610f66ee92e650",
+    "views_exact_to_evaluated_A2_GLB": 9003,
+    "cold_godot_canonical": "PASS (2,121 pose samples, 45 clips, 65 joints, 572 helmet switches)",
+    "run": "Godot 4.8 F5; renderer imports standard glTF and binary buffers; no scripts or setup commands required.",
+    "independent_native_qa": "cold clean startup / GO for WIP",
+    "matched_full_hd_RGB_identical": 14,
+    "canonical_log_sha256": "ae4e250bbb92574a77acc2d5447b76a540f766b3cef1f47584a582b67028471b"
+  }
+}

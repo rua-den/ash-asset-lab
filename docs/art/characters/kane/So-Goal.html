@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kane · Đối chiếu Goal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f0e7;background:#11161e;font:15px/1.53 system-ui,sans-serif}
+main{max-width:1410px;padding:28px 4%;margin:auto;display:grid;grid-template-columns:minmax(305px,365px) 1fr;gap:clamp(28px,5vw,80px);align-items:center;min-height:100svh}
+small{font-size:11px;font-weight:700;letter-spacing:2px;color:#e4b777}
+h1{font:500 37px/1.14 Georgia,serif;margin:10px 0 22px}h2{font-size:14px;margin:22px 0 9px}
+p{color:#c1c7d2;margin:9px 0;min-height:3em}nav,.row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button,select,label.load{font:inherit;cursor:pointer;padding:9px 7px;text-align:center;background:#1a222f;color:inherit;border:1px solid #3b4557;border-radius:7px}
+button:hover,label.load:hover{border-color:#cba46d}button[aria-pressed=true]{background:#ebc28b;border-color:#ebc28b;color:#17191f;font-weight:600}
+#slots{margin-bottom:10px}#name{color:#abb6c8;overflow-wrap:anywhere;font-size:13px;display:block;min-height:39px;margin-top:5px}
+input[type=range]{width:100%;margin:14px 0;accent-color:#e7b976} .spread{display:flex;justify-content:space-between;gap:7px}output{color:#edc68e}
+footer{border-top:1px solid #38404c;margin-top:23px;padding-top:14px;color:#abb6c8;font-size:13px}
+article{min-width:0}figure{margin:0 auto;max-width:100%;position:relative;overflow:hidden;box-shadow:0 14px 38px #05080c66;border-radius:8px;background:#242d39}
+img{width:100%;height:100%;position:absolute;object-fit:cover;pointer-events:none;user-select:none}#stack{position:absolute;inset:0;transform-origin:50% 50%}
+#stamp{position:absolute;bottom:14px;left:14px;background:#141923e8;color:#fff;border:1px solid #ffffff30;border-radius:4px;padding:4px 10px;font-size:12px}
+#mix:disabled{opacity:.35}button:disabled{opacity:.45;cursor:default}#magnify{width:100%}
+@media(max-width:780px){main{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:18px 5%}article{order:-1}figure{max-height:55svh}h1{font-size:28px;margin:4px 0 12px}h2{margin-top:14px}#name{min-height:1em}}
+</style>
+<main><section>
+<small>ASH / REQUIEM &nbsp; · &nbsp; KANE</small>
+<h1>Đối chiếu với Goal</h1>
+<nav id="angles" aria-label="Góc nhìn"></nav>
+<p id="tip"></p>
+<h2>Chọn bản để so với Goal</h2>
+<div class="row" id="slots"><button id="A2">A2</button><button id="R5">R5</button></div>
+<div class="row"><button id="choose">Chọn ảnh</button><button id="reset">Đặt lại ảnh</button></div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<span id="name" role="status"></span>
+<div class="spread"><b>Goal</b><output id="amount"></output><b id="key"></b></div>
+<input type="range" min="0" max="100" value="50" id="mix" aria-label="Độ đậm của ảnh render">
+<button id="magnify" aria-pressed="false">Xem gần</button>
+<footer>Chọn ảnh render cùng góc và cùng tỉ lệ khung hình. Kéo hết về trái để xem Goal. Mỗi góc giữ riêng ảnh A2 và R5 cho đến khi đóng tab. Ảnh được mở ngay trên máy.</footer>
+</section><article><figure id="frame"><div id="stack"><img id="goal" alt="Ảnh Goal"><img id="render" alt="Ảnh model" hidden></div><span id="stamp"></span></figure></article></main>
+<script>
+const $=id=>document.getElementById(id);
+const views=[
+['Portrait','Chân dung',1122,1402,'Xem vị trí mày, độ mở mí, đường môi, góc hàm và khoảng trống quanh lọn bạc.',34],
+['Head-Front','Mặt thẳng',1254,1254,'So hai khóe mắt, đồng tử, độ rộng mũi, môi, cằm và hai bên hàm.',56],
+['Head-Side','Mặt nghiêng',1254,1254,'Theo đường nét từ trán qua mũi, môi, cằm đến cổ. Kiểm tra tai và các lớp tóc sau gáy.',55],
+['Body-Front','Thân trước',1024,1536,'Kiểm tra chiều cao đầu, vai, khăn, biểu tượng ngực, eo, đai, gối và bàn chân.',30],
+['Body-Side','Thân nghiêng',1024,1536,'Xem chiều sâu lồng ngực, nếp khăn, lá giáp vai, đai, khuỷu tay và giày.',33],
+['Body-Back','Sau lưng',1024,1536,'So gáy, khăn, phù hiệu lưng, hai đai chéo, tà đỏ và giáp hông.',32]
+];
+const demo={src:'Diagnostics/A2-Portrait.png',label:'A2 · Blender Cycles · Căn sơ bộ theo chiều cao'};
+const db=views.map(()=>({}));db[0].A2=demo;
+let i=0,slot='A2',zoom=false,selection;
+function mix(){
+ const exists=!!db[i][slot],value=exists?+$('mix').value:0;
+ $('mix').disabled=!exists;$('render').style.opacity=value/100;
+ $('amount').textContent=exists?value+'% '+slot:'Chỉ Goal';
+ $('stamp').textContent=views[i][1]+'  /  '+(value===0?'Goal':value===100?slot:'Goal + '+slot);
+}
+function resize(){
+ const v=views[i],fig=$('frame'),width=Math.min(fig.parentElement.clientWidth,innerHeight*(innerWidth<=780?.55:.89)*v[2]/v[3]);
+ fig.style.width=width+'px';fig.style.height=(width*v[3]/v[2])+'px';
+}
+function enlarge(){
+ $('stack').style.transformOrigin='50% '+views[i][5]+'%';$('stack').style.transform=zoom?'scale(1.85)':'none';
+ $('magnify').setAttribute('aria-pressed',String(zoom));$('magnify').textContent=zoom?'Xem toàn ảnh':'Xem gần';
+}
+function draw(){
+ const v=views[i],item=db[i][slot];$('goal').src='Kane-R3/PNG/Kane-R3-'+v[0]+'.png';
+ $('tip').textContent=v[4];$('key').textContent=slot;
+ Array.from($('angles').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ for(let s of ['A2','R5'])$(s).setAttribute('aria-pressed',String(s===slot));
+ $('render').hidden=!item;if(item)$('render').src=item.src;else $('render').removeAttribute('src');
+ $('name').textContent=item?item.label:'Chưa có ảnh '+slot+' · Chọn render '+v[2]+' × '+v[3]+' px hoặc cùng tỉ lệ.';
+ $('choose').textContent='Chọn ảnh '+slot;$('reset').disabled=!item||item===demo;
+ mix();resize();enlarge();
+}
+views.forEach((v,k)=>{let b=document.createElement('button');b.textContent=v[1];b.onclick=()=>{i=k;zoom=false;draw()};$('angles').appendChild(b)});
+for(let s of ['A2','R5'])$(s).onclick=()=>{slot=s;draw()};
+$('choose').onclick=()=>{selection=[i,slot];$('file').click()};
+function release(k,s){let val=db[k][s];if(val&&val!==demo)URL.revokeObjectURL(val.src);delete db[k][s]}
+$('reset').onclick=()=>{release(i,slot);if(i===0&&slot==='A2')db[0].A2=demo;draw()};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const [k,s]=selection||[i,slot];e.target.value='';const src=URL.createObjectURL(file),im=new Image();im.src=src;
+ try{await im.decode();const v=views[k];
+ if(Math.abs(im.width*v[3]/(im.height*v[2])-1)>.004)throw Error('Khác tỉ lệ Goal. Hãy dùng ảnh '+v[2]+' × '+v[3]+' px hoặc cùng tỉ lệ.');
+ release(k,s);db[k][s]={src,label:file.name+' · '+im.width+' × '+im.height+' px'};$('mix').value=50;draw();
+ }catch(err){URL.revokeObjectURL(src);$('name').textContent=err.name==='Error'?err.message:'Không mở được ảnh này.'}
+};
+$('mix').oninput=mix;$('magnify').onclick=()=>{zoom=!zoom;enlarge()};window.onresize=resize;draw();
+</script></html>
