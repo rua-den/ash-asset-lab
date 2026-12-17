@@ -18,3 +18,18 @@ The Kagari build uses constant roughness `0.58` and metallic `0.0` for the skin.
 ### Kagari V2 scanned PBR surfaces
 
 Kagari V2 uses CC0 Leather037, Fabric054 and Metal032 by [ambientCG](https://ambientcg.com/), plus [Rough Linen](https://polyhaven.com/a/rough_linen) by Rico Cilliers and colormass for Poly Haven. The 512 px source maps, original USD attribution records, pinned redistribution links and licensing terms are in [input/kagari_v2_pbr/LICENSE.txt](../input/kagari_v2_pbr/LICENSE.txt). The pipeline derives textile normals from scanned weave and combines scanned channels with mapped garment stitching and edge wear. Kagari's skin, eye textures, mesh and animation provenance remain Quaternius as documented above.
+
+## Kane / BLACKENED PLATE baseline
+
+Copied from [ASH REQUIEM 9c6940a](https://github.com/rua-den/ash-requiem/tree/9c6940ab9c9e0764215c0f347b5ef2933e2796b0), read-only.
+The [source lock](../input/kane/source_lock.json) records source paths and SHA-256 hashes.
+
+| Input | Provenance | License |
+| --- | --- | --- |
+| Quaternius Superhero Male body, eyebrows and supplied skin textures | [Upstream notice](../input/kane/male/PROVENANCE.txt); only glTF texture references adapted as [documented](../input/kane/README.md) | [CC0 1.0](../input/kane/male/LICENSE.txt) |
+| Eye albedo and Universal Animation Library 1 Standard | Reuses [existing eyes](../input/poc01/female/PROVENANCE.txt) and [UAL](../input/poc01/ual/PROVENANCE.txt), both byte-identical to ASH | [Eye license](../input/poc01/female/LICENSE.txt) and [UAL license](../input/poc01/ual/LICENSE.txt), CC0 1.0 |
+| Quaternius Medieval Weapons Claymore, OBJ and MTL only | [Pack provenance](../input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/PROVENANCE.txt); CC0 terms copied locally, not a file included in the original pack | [CC0 1.0](../input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/LICENSE.txt) |
+
+The palette, armor, cloth, shaders and weapon presentation are the owner's ASH
+code/data, not Quaternius content and not re-licensed as CC0. No combat, player
+controller, game state or production integration is included.

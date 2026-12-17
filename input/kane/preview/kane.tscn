@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://kane.gd" id="1"]
+
+[sub_resource type="Environment" id="Studio"]
+background_mode = 1
+background_color = Color(0.07, 0.075, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.86, 0.95, 1)
+ambient_light_energy = 0.7
+
+[node name="KanePreview" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Studio" type="WorldEnvironment" parent="."]
+environment = SubResource("Studio")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -28, 0)
+light_energy = 1.25
+
+[node name="Rim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, 146, 0)
+light_color = Color(0.55, 0.68, 1, 1)
+light_energy = 0.42
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+current = true
+size = 2.4
+
+[node name="Help" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 28.0
+theme_override_font_sizes/font_size = 22
+text = "KANE   /   BLACKENED PLATE     •     ASH  9c6940a"
+
+[node name="Keys" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 1010.0
+theme_override_colors/font_color = Color(0.78, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 20
+text = "Drag: orbit    ·    Wheel: zoom    ·    1 / 2 / 3: front / angle / back    ·    Space: pause    ·    B: blade    ·    H: hide UI"

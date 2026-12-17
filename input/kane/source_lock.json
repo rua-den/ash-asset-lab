@@ -1,0 +1,184 @@
+{
+  "repository": "rua-den/ash-requiem",
+  "commit": "9c6940ab9c9e0764215c0f347b5ef2933e2796b0",
+  "character": "ronin",
+  "display_name": "Kane",
+  "default_skin": "ashcroft_plate",
+  "inputs": [
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/LICENSE.txt",
+      "destination": "input/kane/male/LICENSE.txt",
+      "use": "exact",
+      "source_sha256": "c22d40244fb5eb874158bcf16cfb19197b10ce853831a594306807bb8caf54fd",
+      "sha256": "c22d40244fb5eb874158bcf16cfb19197b10ce853831a594306807bb8caf54fd"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/PROVENANCE.txt",
+      "destination": "input/kane/male/PROVENANCE.txt",
+      "use": "exact",
+      "source_sha256": "83899e93974e20e83cd12917e9dc6dea2cc5d4af311c8afd5f51d5ae27785e15",
+      "sha256": "83899e93974e20e83cd12917e9dc6dea2cc5d4af311c8afd5f51d5ae27785e15"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/Superhero_Male_FullBody.bin",
+      "destination": "input/kane/male/Superhero_Male_FullBody.bin",
+      "use": "exact",
+      "source_sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f",
+      "sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/T_Hair_1_BaseColor.png",
+      "destination": "input/kane/male/T_Hair_1_BaseColor.png",
+      "use": "exact",
+      "source_sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e",
+      "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/T_Superhero_Male_Dark.png",
+      "destination": "input/kane/male/T_Superhero_Male_Dark.png",
+      "use": "exact",
+      "source_sha256": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45",
+      "sha256": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/T_Superhero_Male_Normal.png",
+      "destination": "input/kane/male/T_Superhero_Male_Normal.png",
+      "use": "exact",
+      "source_sha256": "9b25cf9200216eb754b79cf4c63b5380c419780788322f3c57cdd2b3e02679a6",
+      "sha256": "9b25cf9200216eb754b79cf4c63b5380c419780788322f3c57cdd2b3e02679a6"
+    },
+    {
+      "source": "game/weapons/third_party/quaternius_medieval_weapons/Claymore.obj",
+      "destination": "input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/Claymore.obj",
+      "use": "exact",
+      "source_sha256": "5c9c86c87a9808c93b3c40d467f1b6026bc808b07c2dbca772c4613a5704fd4d",
+      "sha256": "5c9c86c87a9808c93b3c40d467f1b6026bc808b07c2dbca772c4613a5704fd4d"
+    },
+    {
+      "source": "game/weapons/third_party/quaternius_medieval_weapons/Claymore.mtl",
+      "destination": "input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/Claymore.mtl",
+      "use": "exact",
+      "source_sha256": "ef11e878ef847919f83cc04d51d0bceb706e257b6890a21c420a0c90fff818ad",
+      "sha256": "ef11e878ef847919f83cc04d51d0bceb706e257b6890a21c420a0c90fff818ad"
+    },
+    {
+      "source": "game/weapons/third_party/quaternius_medieval_weapons/PROVENANCE.txt",
+      "destination": "input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/PROVENANCE.txt",
+      "use": "exact",
+      "source_sha256": "cd4f07acc1fc5325e8ec0e94e493aeb6c33a5bb3d720472befd55506056998bc",
+      "sha256": "cd4f07acc1fc5325e8ec0e94e493aeb6c33a5bb3d720472befd55506056998bc"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/LICENSE.txt",
+      "destination": "input/kane/preview/game/weapons/third_party/quaternius_medieval_weapons/LICENSE.txt",
+      "use": "CC0 notice copied for Claymore",
+      "source_sha256": "c22d40244fb5eb874158bcf16cfb19197b10ce853831a594306807bb8caf54fd",
+      "sha256": "c22d40244fb5eb874158bcf16cfb19197b10ce853831a594306807bb8caf54fd"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/UAL1_Standard.glb",
+      "destination": "input/poc01/ual/UAL1_Standard.glb",
+      "use": "shared",
+      "source_sha256": "d867292451e432b735e2a910c2db6640fbea97b205d85a2e8ffed26da87972cf",
+      "sha256": "d867292451e432b735e2a910c2db6640fbea97b205d85a2e8ffed26da87972cf"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/T_Eye_Brown.png",
+      "destination": "input/poc01/female/T_Eye_Brown.png",
+      "use": "shared",
+      "source_sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025",
+      "sha256": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025"
+    },
+    {
+      "source": "game/characters/models/third_party/quaternius_superhero/Superhero_Male_FullBody.gltf",
+      "destination": "input/kane/male/Superhero_Male_FullBody.gltf",
+      "use": "shared eye URI; omit three unavailable optional maps; remap indices",
+      "source_sha256": "e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4",
+      "sha256": "59c2e496add8948263ecaa4604f5f585924f38122a02e9d319075219f73317c9"
+    },
+    {
+      "source": "game/characters/models/quaternius_armor/armor_kit.gd",
+      "destination": "input/kane/preview/game/characters/models/quaternius_armor/armor_kit.gd",
+      "use": "exact",
+      "source_sha256": "aa25eb03a78e97360a461f05ce4e89414b696d7cfca22cd5ca5b0708e4c0cea1",
+      "sha256": "aa25eb03a78e97360a461f05ce4e89414b696d7cfca22cd5ca5b0708e4c0cea1"
+    },
+    {
+      "source": "game/characters/models/quaternius_armor/armor_cloth.gd",
+      "destination": "input/kane/preview/game/characters/models/quaternius_armor/armor_cloth.gd",
+      "use": "exact",
+      "source_sha256": "b723cd7d8fa930ee790675352acc64efb8ae6b36dff5c9ea5ba2496cced51f42",
+      "sha256": "b723cd7d8fa930ee790675352acc64efb8ae6b36dff5c9ea5ba2496cced51f42"
+    },
+    {
+      "source": "game/characters/models/quaternius_armor/armor_kit.gdshader",
+      "destination": "input/kane/preview/game/characters/models/quaternius_armor/armor_kit.gdshader",
+      "use": "exact",
+      "source_sha256": "435ad188cb27648431b2f6f482687a938ade7cd56147ba7adc6e8033309fbaa1",
+      "sha256": "435ad188cb27648431b2f6f482687a938ade7cd56147ba7adc6e8033309fbaa1"
+    },
+    {
+      "source": "game/characters/models/quaternius_armor/armor_body.gdshader",
+      "destination": "input/kane/preview/game/characters/models/quaternius_armor/armor_body.gdshader",
+      "use": "exact",
+      "source_sha256": "d91a55afde4d5d27b254d569d7ebb317fac672a8d421df63c5b66b1d89bb32cb",
+      "sha256": "d91a55afde4d5d27b254d569d7ebb317fac672a8d421df63c5b66b1d89bb32cb"
+    },
+    {
+      "source": "game/characters/models/skeletal_character.gdshader",
+      "destination": "input/kane/preview/game/characters/models/skeletal_character.gdshader",
+      "use": "exact",
+      "source_sha256": "dae3bf018847d8ded3c91ce265f3305125d5ba7aedcc540f7a595e4167353e76",
+      "sha256": "dae3bf018847d8ded3c91ce265f3305125d5ba7aedcc540f7a595e4167353e76"
+    },
+    {
+      "source": "game/characters/skins/skin_def.gd",
+      "destination": "input/kane/preview/game/characters/skins/skin_def.gd",
+      "use": "exact",
+      "source_sha256": "06b8c7eafdd33561c68dbf3589bf453f26c396235837a3713e6cc57419559ecd",
+      "sha256": "06b8c7eafdd33561c68dbf3589bf453f26c396235837a3713e6cc57419559ecd"
+    },
+    {
+      "source": "game/characters/skins/data/ashcroft_plate.tres",
+      "destination": "input/kane/preview/game/characters/skins/data/ashcroft_plate.tres",
+      "use": "exact",
+      "source_sha256": "c930081e9eb7512b2d798d1f681dee9704a61290b6266d9e74dea2be6a715c77",
+      "sha256": "c930081e9eb7512b2d798d1f681dee9704a61290b6266d9e74dea2be6a715c77"
+    },
+    {
+      "source": "game/weapons/framework/weapon_model.gd",
+      "destination": "input/kane/preview/game/weapons/framework/weapon_model.gd",
+      "use": "exact",
+      "source_sha256": "8bed0c05792d8efe6a972cd3f8717628659ab20d44f27527806203210d981508",
+      "sha256": "8bed0c05792d8efe6a972cd3f8717628659ab20d44f27527806203210d981508"
+    },
+    {
+      "source": "game/vfx/weapons/weapon_steel.gdshader",
+      "destination": "input/kane/preview/game/vfx/weapons/weapon_steel.gdshader",
+      "use": "exact",
+      "source_sha256": "f929a32fb10257a6001b55de906d3198e97b2715a5821699b52f8a8a601d93e4",
+      "sha256": "f929a32fb10257a6001b55de906d3198e97b2715a5821699b52f8a8a601d93e4"
+    },
+    {
+      "source": "game/characters/models/warden_rigged.tscn",
+      "destination": "input/kane/preview/game/characters/models/warden_rigged.tscn",
+      "use": "external male loaded at runtime via GLTFDocument",
+      "source_sha256": "313b3867c2dbf30d52721c4aee1ce5a147722d45ceb705954daad2951aa05e39",
+      "sha256": "56e8455321c27a16825fbabde0947f504b29b761f3a093bd191642664f24e812"
+    },
+    {
+      "source": "game/weapons/katana/katana_rig.gd",
+      "destination": "input/kane/preview/blade_spec.gd",
+      "use": "Kane/SPEC only; no combat rig or Warden tint",
+      "source_sha256": "3f50f2716441d3e9079c6e5615bddb0d68d3b0cb28bf86869fc9dc65f7681f53",
+      "sha256": "8b8b1c0df0f9cc101904c034ef9d8c8c4fb88cb4a9464f03b0f608a6f45ed490"
+    },
+    {
+      "source": "game/characters/models/superhero_character_model.gd",
+      "destination": "input/kane/preview/game/characters/models/superhero_character_model.gd",
+      "use": "Kane-only visual adapter and exact pre-mask channel stripping; no gameplay",
+      "source_sha256": "69ed8d7857be3f6dc9b499488b3de2e299226acd7f79c5bf65a439ec15604a2c",
+      "sha256": "cc92ebf1417e6733e69b566d4697a418fd41230b51c9ffccf2afb83bbd2841a9"
+    }
+  ]
+}

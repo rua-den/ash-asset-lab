@@ -4,3 +4,6 @@ input/kagari_d_preview/KAGARI_SHOULDER_LEG.part* -text
 
 # Append-only revision B payload for the bundled viewer.
 input/kagari_d_preview/kagari_refinement_*.bin -text
+
+# Keep the Kane source lock independent of Windows core.autocrlf.
+input/kane/** -text
