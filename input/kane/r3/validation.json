@@ -1,13 +1,13 @@
 {
-  "checkpoint": "D5B4 visual blockout, approved for preview only",
+  "checkpoint": "F2B4 visual blockout, approved for preview only",
   "goal_commit": "df9b4cfac23608912c153d9b0931f035069b885c",
   "stock_commit": "9c6940ab9c9e0764215c0f347b5ef2933e2796b0",
   "authoring": "Blender 4.3.2 GUI MCP",
   "test_environment": "Godot 4.7.2 Linux GL Compatibility, real 1920x1080 window, software rendering",
   "assets_sha256": {
-    "Kane-R3-Armor-native.glb": "55282c79b1a9b7be329dbdbef5a26427b7dd871ffd02021cf8cb0af796197a59",
+    "Kane-R3-Armor-native.glb": "ddad72200e52251db659b078f9aeb58cae5d0e3daaaf6ec20b6e5b8023f58e54",
     "Kane-R3-Face-native.glb": "01a7c5c6d105f5ad63dcc45e2df96d280556844534ca60f09521cc0268d52612",
-    "Kane-R3-D5B4-Checkpoint.blend (editable archival source)": "63b7d56b2074056c8a9117b73e2af866512260fc131077936876007fccbf5d77"
+    "Kane-R3-F2B4-Checkpoint.blend (editable archival source)": "0cb98cef7fdb5788d00f280b657f24c5249539b6e6233dfb45ddabfd27cc28b6"
   },
   "smoke": {
     "original_bones_and_ual_clip_count": [
@@ -26,7 +26,7 @@
     "palm_grip_distance_limit_m": 0.00015,
     "result": "PASS as technical preview",
     "limitations": "No continuous intersection assertion, face blink, native Windows FPS/VRAM or production test",
-    "f5_d5b4": "Opened at 1920x1080"
+    "f5_f2b4": "Opened at 1920x1080"
   },
   "independent_review": {
     "decision": "GO for a labeled test checkpoint; not final or production approved",
@@ -35,7 +35,7 @@
     "maximum_rest_translation_delta_m": 7.24e-07,
     "missing_binds": 0,
     "triangles_before_weapon": 94666,
-    "uncertainty": "Scarf overlap, knee gap and outfit material/detail are unchanged. Hair is still stylized, with a too-bright and thick silver forelock; no Windows FPS/VRAM claim.",
+    "uncertainty": "Scarf intersections remain and real combat, continuous garment mesh overlap, Windows FPS, skin realism and face deformation are not validated.",
     "same_camera_hair_ab": "B04 better than 03C in front, three-quarter and crown; only RGB pixels of the head/hair can differ; original skin/eyes/brows/scar attributes and texture payloads unchanged",
     "estimated_goal_match_visual_hair_only": {
       "hair_previous_03c_percent": 55,
@@ -45,8 +45,173 @@
         60
       ],
       "whole_body": "not rescored for hairstyle-only change"
+    },
+    "visual_goal_match_ranges_percent": {
+      "front": 64,
+      "threequarter": 62,
+      "side": 55,
+      "rear": 56,
+      "portrait": [
+        58,
+        60
+      ],
+      "overall_approximate": 60
     }
   },
   "previous_preview_commit": "415fda8d8223f5d6da8b9897f52092bbc297fc70",
-  "previous_hair_comparison_commit": "0f08b6aa26bbc7c4502e3a996256757ea3c81b16"
+  "previous_hair_comparison_commit": "0f08b6aa26bbc7c4502e3a996256757ea3c81b16",
+  "previous_wip_commit": "46b3808b5ee2f6fc4487290d76a1f245e716c464",
+  "motion_fit_geometry": {
+    "fixed_pose_fixture_sha256": "66923bea6f5263a8153e2bb8f897a998873bc28cfc280bfd793d89a3be6f9eff",
+    "total_sampled_poses": 150,
+    "named_clips": [
+      "Idle",
+      "Jog_Fwd",
+      "Sword_Attack"
+    ],
+    "comparison": {
+      "tabard_hip_plate_contact_poses_D5_to_F2": [
+        30,
+        9
+      ],
+      "tabard_hip_plate_BVH_pairs_D5_to_F2": [
+        249,
+        142
+      ],
+      "new_tabard_contact_pose_ids": 0,
+      "scarf_metal_contact_poses_D5_to_F2": [
+        142,
+        142
+      ]
+    },
+    "by_clip": {
+      "Idle": {
+        "D5": {
+          "scarf_over_scarf": {
+            "frames": 75,
+            "contact_frames": 73,
+            "median": 51,
+            "max": 452
+          },
+          "tabard_tasset": {
+            "frames": 75,
+            "contact_frames": 19,
+            "median": 0,
+            "max": 44
+          },
+          "knee_greave": {
+            "frames": 75,
+            "contact_frames": 0,
+            "median": 0,
+            "max": 0
+          }
+        },
+        "F2": {
+          "scarf_over_scarf": {
+            "frames": 75,
+            "contact_frames": 73,
+            "median": 51,
+            "max": 452
+          },
+          "tabard_tasset": {
+            "frames": 75,
+            "contact_frames": 1,
+            "median": 0,
+            "max": 37
+          },
+          "knee_greave": {
+            "frames": 75,
+            "contact_frames": 0,
+            "median": 0,
+            "max": 0
+          }
+        }
+      },
+      "Jog_Fwd": {
+        "D5": {
+          "scarf_over_scarf": {
+            "frames": 29,
+            "contact_frames": 27,
+            "median": 72,
+            "max": 626
+          },
+          "tabard_tasset": {
+            "frames": 29,
+            "contact_frames": 7,
+            "median": 0,
+            "max": 32
+          },
+          "knee_greave": {
+            "frames": 29,
+            "contact_frames": 0,
+            "median": 0,
+            "max": 0
+          }
+        },
+        "F2": {
+          "scarf_over_scarf": {
+            "frames": 29,
+            "contact_frames": 27,
+            "median": 72,
+            "max": 626
+          },
+          "tabard_tasset": {
+            "frames": 29,
+            "contact_frames": 5,
+            "median": 0,
+            "max": 10
+          },
+          "knee_greave": {
+            "frames": 29,
+            "contact_frames": 0,
+            "median": 0,
+            "max": 0
+          }
+        }
+      },
+      "Sword_Attack": {
+        "D5": {
+          "scarf_over_scarf": {
+            "frames": 46,
+            "contact_frames": 42,
+            "median": 70.0,
+            "max": 493
+          },
+          "tabard_tasset": {
+            "frames": 46,
+            "contact_frames": 4,
+            "median": 0.0,
+            "max": 28
+          },
+          "knee_greave": {
+            "frames": 46,
+            "contact_frames": 0,
+            "median": 0.0,
+            "max": 0
+          }
+        },
+        "F2": {
+          "scarf_over_scarf": {
+            "frames": 46,
+            "contact_frames": 42,
+            "median": 70.0,
+            "max": 493
+          },
+          "tabard_tasset": {
+            "frames": 46,
+            "contact_frames": 3,
+            "median": 0.0,
+            "max": 28
+          },
+          "knee_greave": {
+            "frames": 46,
+            "contact_frames": 0,
+            "median": 0.0,
+            "max": 0
+          }
+        }
+      }
+    },
+    "limitations": "Triangle-pair intersection counts include invisible seam contact and depend on proxy tessellation. Not a claim of collision-free production play."
+  }
 }
