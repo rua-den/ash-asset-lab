@@ -1,0 +1,67 @@
+{
+  "control": {
+    "patch_self_contacts": 66050,
+    "patch_vs_retained_contacts": 0,
+    "patch_vs_external_by_mesh": {
+      "K_Hair": 0,
+      "K_Hood": 0,
+      "K_Collar": 0,
+      "Eyebrows": 0,
+      "Eyes": 0,
+      "K_Wraps": 580,
+      "K_Gloves": 0
+    },
+    "rest": [
+      45,
+      0,
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "candidate": {
+    "patch_self_contacts": 0,
+    "patch_vs_retained_contacts": 0,
+    "patch_vs_external_by_mesh": {
+      "K_Hair": 0,
+      "K_Hood": 0,
+      "K_Collar": 0,
+      "Eyebrows": 0,
+      "Eyes": 0,
+      "K_Wraps": 410,
+      "K_Gloves": 0
+    },
+    "rest": [
+      0,
+      0,
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "poses_including_rest": 659,
+  "retained_mismatches": [],
+  "candidate_near_self_or_retained": [],
+  "candidate_external_contacts_increased": [
+    [
+      "KGR_Slash_Rising_V1",
+      17,
+      "K_Wraps",
+      18,
+      24
+    ]
+  ],
+  "note": "BVH triangle hit counts, not volume depth or proof of visibility."
+}

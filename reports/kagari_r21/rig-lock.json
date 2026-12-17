@@ -1,0 +1,20 @@
+{
+  "source": "8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e",
+  "native": "a843c962c118ee601aedf2f4d02b6122d630e65951a67e363ce77a816d8a9f6e",
+  "packed": "cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134",
+  "preserved_exterior_triangles": 9182,
+  "replaced_patch_triangles_before": 1288,
+  "native_patch_triangles": 1712,
+  "appended_patch_vertices": 887,
+  "mouth_boundary_edges": 60,
+  "joints": 65,
+  "motions": 53,
+  "original_draw_and_material": true,
+  "twice_minimum_projected_triangle_area_mm2": 0.26636494143694733,
+  "max_patch_boundary_attribute_error": {
+    "normal_degrees": 0.24104704393948287,
+    "uv": 0.0,
+    "weight": 0.0
+  },
+  "replay_locator": "patch-locator.json"
+}

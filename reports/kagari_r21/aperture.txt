@@ -1,0 +1,11 @@
+Astra 6.3 Extra High / N1 native live Blender MCP (before surface export):
+- 658 animated samples and neutral rest; single 60-point projected rim simple.
+- Five angles, 874,826 first-hit rays strictly inside the projected rim.
+- Full face BVH misses: 0. A deep oblique first hit alone was not counted as a hole.
+- Roll frames 12–14 projected frontal orientation of triangle #10423
+  (lower-right chin transition, not the lip gap) narrowly reversed view-space
+  sign, worst signed area -0.00724 mm². Its actual 3D area stays
+  >=0.25385 mm² and Head-relative normal dot to rest >=+0.8787
+  across all samples. No observed inversion.
+- On the exact packed reimport, wrap and roll matched viewport evidence
+  took actual animation samples at two angles, comparing exact R19 and R21.

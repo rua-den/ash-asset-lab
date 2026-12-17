@@ -1,6 +1,6 @@
 # Kagari — face framing in a live Blender MCP viewport
 
-> **Current draft:** [R19 softer cheeks and portrait profile](../kagari_r19/README.md) is the F5 model. [R6](R6.md) and older checkpoints below are historical.
+> **Current draft:** [R21 neutral mouth rebuild](../kagari_r21/README.md) is the F5 model. [R6](R6.md) and older checkpoints below are historical.
 Draft Asset Lab review only. **B is still the sole baseline on main.**
 This continues the authoring checkpoint of [#9 at 50a8eaf](https://github.com/rua-den/ash-asset-lab/commit/50a8eafd14a8328e35b33cdf0a678043e79850f8).
 Neither the accepted B package on main nor production ASH REQUIEM is changed.
