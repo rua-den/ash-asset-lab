@@ -1,0 +1,91 @@
+{
+  "stage-Face": {
+    "source_commit": "f91a632e8779bdfe6067797a36416acbb8359e1e",
+    "stage": "Face",
+    "objects": {
+      "16 • Kane face": {
+        "verts": 15382,
+        "changed_gt_0.1mm": 12138,
+        "max_mm": 11.6841,
+        "rms_mm": 4.3438
+      },
+      "19 • Brow strands": {
+        "verts": 3090,
+        "changed_gt_0.1mm": 2939,
+        "max_mm": 1.926,
+        "rms_mm": 0.855
+      }
+    },
+    "engine": "5.0.1",
+    "blend_sha256": "a451d9b14e83cfda07c71a752d7e6f804b5dad464ef824d52a4406bd28e8ff5a",
+    "bytes": 35473430
+  },
+  "check-baseline": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          76.16,
+          273.52
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 340.85,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 417.54,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6
+  },
+  "check-Face": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.46,
+          293.17
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.13,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 420.42,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  }
+}

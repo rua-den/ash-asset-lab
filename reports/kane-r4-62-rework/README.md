@@ -1,0 +1,13 @@
+# Kane R4 rework — 01 Face
+
+Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
+
+[Goal / original / face sculpt](face-compare.jpg) · [checked values and file hash](face.json)
+
+**Changed:** lengthened the nasal envelope and philtrum, advanced and lowered the lip seam, softened the submalar plane, reset ear bowl and helix, widened the jaw angle without enlarging the whole chin, moved attached lid/brow surfaces, and softened residual cheek highlights. Packed front/profile references add a skin-only colour glaze on skinned surface UVs. No image card replaces geometry. New Blender geometry is real: 12,138 face vertices moved by >0.1 mm.
+
+**Matched views:** on a 512 px neutral-rest registration the side nose tip moved from (76.2, 273.5) to (73.5, 293.2) next to the manually traced Goal (74,289); the front lip proxy moved from y340.9 to 356.1 vs Goal y357. The nose slightly overshoots. The lower chin, upper lip shape, heavy fringe and partly hidden ear still differ. Image registration and illustration ambiguity mean these are local diagnostics, not a likeness score.
+
+**Verification:** cleanly reopened the saved sculpt in official Blender 5.0.1 (cloud, headless via stdio MCP). 31 skinned meshes retain their topology counts and complete per-vertex weights; 65 rest bones/parents, 45 actions/names/ranges, 45 NLA track names, 5 facial morphs. Largest transported expression displacement discrepancy 1.2e−7 m. Owner approval pending.
+
+**Rebuild:** use the exact editable input above, not the Godot GLB. Create `<work>/work` and `<work>/delivery`. Run `blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P scripts/kane_r4_rework/sculpt_face.py -- <absolute-work>`. The script produces `delivery/Kane-R4-Face.blend`; the packed Goal is alongside the model in workspace **04 Compare**. Full Blender output belongs in the external delivery, not generated Git output. Default F5 still uses the original R4 until a separately tested runtime body/face delivery is available.
