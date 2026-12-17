@@ -1,8 +1,8 @@
 # Kane · BLACKENED PLATE
 
-**Stock presentation only. Waiting for the owner's Kane Goal.** Keep the complete
+**Stock presentation. R3 development is separate.** Keep the complete
 Asset Lab checkout. Open `input/kane/preview/project.godot` with Godot 4.7.2,
-allow the initial import, and press **F5**. No ASH checkout, Blender build,
+allow the initial import, then open `kane.tscn` and press **F6** for stock. No ASH checkout, Blender build,
 archive, launcher, external service or path configuration is needed. The existing
 Kagari project and its own F5 entry are independent.
 
@@ -44,3 +44,5 @@ After the initial editor import, from this repository root run
 `godot --headless --path input/kane/preview --script res://smoke.gd`. A healthy
 run prints `KANE_SMOKE: PASS issues=0`. This validates the preview, not a
 Windows GPU benchmark or an aesthetic score.
+
+On this branch **F5** opens the [R3 checkpoint](r3/README.md).

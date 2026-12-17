@@ -23,9 +23,10 @@ V1.2 reference and older Git checkpoints, use the
 See [viewer controls](docs/ASSET_VIEWER.md) and the
 [storage policy](docs/REPOSITORY_STORAGE.md).
 
-## Kane baseline (separate project)
+## Kane preview (separate project)
 
 Open [input/kane/preview/project.godot](input/kane/preview/project.godot) in Godot
-4.7.2 and press **F5**. Keep the full checkout. This is Kane's stock **BLACKENED
-PLATE** from ASH `9c6940a`, before Goal work, not a new Kagari revision.
-See [controls and source notes](input/kane/README.md).
+4.7.2 and press **F5** for the [R3 C02 working checkpoint](input/kane/r3/README.md).
+No CMD, ZIP, or rebuild is required. Stock BLACKENED PLATE from ASH `9c6940a`
+is unchanged; open `input/kane/preview/kane.tscn` and press **F6** for the original
+or see the [stock setup and source notes](input/kane/README.md).

@@ -33,3 +33,12 @@ The [source lock](../input/kane/source_lock.json) records source paths and SHA-2
 The palette, armor, cloth, shaders and weapon presentation are the owner's ASH
 code/data, not Quaternius content and not re-licensed as CC0. No combat, player
 controller, game state or production integration is included.
+
+### Kane R3 C02
+
+The character presentation in [Kane R3 C02](../input/kane/r3/README.md) is original
+project artwork authored in Blender GUI MCP on the above stock rig. Goal
+inputs are the owner's [R3 PNG and alignment reference](art/characters/kane/Kane-R3-Blender/Kane-R3)
+at `df9b4cf`, not an imported mesh or newly downloaded third-party asset.
+The two GLBs in `input/kane/r3/` are the source visual layers for the F5 preview;
+stock underlay textures, blade mesh and motion retain their original CC0 provenance.

@@ -1,0 +1,28 @@
+# Kane R3 C02 · visual work-in-progress
+
+Open Godot 4.7.2 → `input/kane/preview/project.godot` → **F5**. Keep the full
+checkout; no Blender conversion, launcher, ZIP or external service is needed.
+Use **1/2/3** for front/three-quarter/rear, drag to orbit, wheel to zoom.
+**4/5/6** choose Idle, Jog and the raw UAL Sword_Attack sequence. This is a
+studio animation preview, not production combat. The blade keeps its stock idle
+carry basis and follows hand position; don't grade combat blade angles here.
+**Space** pauses, **B** toggles the blade. For the stock studio open
+`input/kane/preview/kane.tscn` and press **F6**.
+
+- Goal: [R3 reference pack at `df9b4cf`](../../../docs/art/characters/kane/Kane-R3-Blender/Kane-R3).
+  Six images and placement notes, not an authored 3D mesh or scan.
+- Kane stock: ASH REQUIEM `9c6940ab9c9e0764215c0f347b5ef2933e2796b0`, skin
+  `ashcroft_plate`, [source lock](../source_lock.json). Shared Quaternius
+  assets retain their original CC0 terms and attribution.
+- Armor C and Face B02 were authored/exported through Blender 4.3.2 GUI MCP.
+  These are the two authored source layers for Godot, not extra versions of a
+  release binary. The [receipt](validation.json) pins both and the editable
+  integrated Blender file that is not tracked.
+- The original 65-bone skeleton, bind transforms, UAL tracks and weapon socket
+  are reused. Any incompatible or missing R3 layer falls back to stock Kane.
+  No ASH production, Kagari, or stock model source is modified.
+
+This is not a final Goal match. Hair highlights/clumping, scarf drape,
+rear silhouettes, clearance on bends, overall mesh budget and real combat
+still need work. A 15-pose grip test and camera captures do not establish
+continuous clipping, blink/shape keys, Windows FPS or production integration.

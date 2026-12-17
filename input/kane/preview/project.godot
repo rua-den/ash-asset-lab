@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="ASH Asset Lab - Kane"
-run/main_scene="res://kane.tscn"
+run/main_scene="res://r3/kane_r3.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

@@ -1,0 +1,30 @@
+{
+  "checkpoint": "C02 visual blockout, approved for preview only",
+  "goal_commit": "df9b4cfac23608912c153d9b0931f035069b885c",
+  "stock_commit": "9c6940ab9c9e0764215c0f347b5ef2933e2796b0",
+  "authoring": "Blender 4.3.2 GUI MCP",
+  "test_environment": "Godot 4.7.2 Linux GL Compatibility, real 1920x1080 window, software rendering",
+  "assets_sha256": {
+    "Kane-R3-Armor-native.glb": "7085ea490027c66e8f900f2ea2427d3e96cf5ed8ac50d0206a422fefa89064ed",
+    "Kane-R3-Face-native.glb": "a3a553c934e38d25fe8e4531909b4966871afa0e3da97de63a7372ee047374cb",
+    "Kane-R3-C02-Checkpoint.blend (editable archival source)": "f156934840dece9cdb0986242123829511fec06c495dd45f65d8985d3d5fc4ad"
+  },
+  "smoke": {
+    "f5_c02": "Opened at 1920x1080",
+    "original_bones_and_ual_clip_count": [65, 45],
+    "armor_and_face_mesh_nodes": [155, 7],
+    "clip_samples_each": {"Idle": 5, "Jog_Fwd": 5, "Sword_Attack": 5},
+    "palm_grip_distance_limit_m": 0.00015,
+    "result": "PASS as technical preview",
+    "limitations": "No continuous intersection assertion, face blink, native Windows FPS/VRAM or production test"
+  },
+  "independent_review": {
+    "decision": "GO for a labeled test checkpoint; not final or production approved",
+    "named_joints_and_parent_hierarchy": "65 match stock",
+    "canonical_gltf_rig_validators": "both layers pass with 0.0001 m tolerance",
+    "maximum_rest_translation_delta_m": 0.000000724,
+    "missing_binds": 0,
+    "triangles_before_weapon": 128942,
+    "uncertainty": "Stylized prototype with glossy hair highlights, simplified scarf/greaves and some visible layered overlaps"
+  }
+}
