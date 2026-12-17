@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "issues": [],
+  "engine": "4.8-stable (official)",
+  "sources": [
+    {
+      "path": "A2-runtime.json",
+      "sha256": "ea82d4c3df4cc13771bac8b25a267ab2ded3c83e83a9548be38b4e41e2fc2353",
+      "model": "res://KaneR4/Kane-R4-A2.gltf"
+    },
+    {
+      "path": "FitG-runtime.json",
+      "sha256": "0d6b80bebaf2fde2c14e5ee251d5402dd4ff4d6b86813b52c94cc20bb286d996",
+      "model": "res://KaneR4/Kane-R5.glb"
+    }
+  ],
+  "bone_count": 65,
+  "clip_count": 45,
+  "sample_count": 180,
+  "bone_world_transform_pairs": 360,
+  "loop_modes": {
+    "0": 26,
+    "1": 19
+  },
+  "max_deltas": {
+    "scene_transform": {
+      "position_delta_m": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "scale_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "rotation_delta_rad": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "basis_component_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    },
+    "local_rest": {
+      "position_delta_m": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "scale_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "rotation_delta_rad": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "basis_component_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    },
+    "inverse_bind": {
+      "position_delta_m": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "scale_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "rotation_delta_rad": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "basis_component_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    },
+    "clip": {
+      "duration_delta_s": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "sample_time_delta_s": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    },
+    "root": {
+      "position_delta_m": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "scale_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "rotation_delta_rad": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "basis_component_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    },
+    "hand_r": {
+      "position_delta_m": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "scale_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "rotation_delta_rad": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      },
+      "basis_component_delta": {
+        "max": 0.0,
+        "where": null,
+        "limit": 2e-06
+      }
+    }
+  },
+  "added_meshes": [],
+  "candidate_head_meshes": [
+    "Armature/Skeleton3D/Kane_Brows",
+    "Armature/Skeleton3D/Kane_Face",
+    "Armature/Skeleton3D/Kane_Hair",
+    "Armature/Skeleton3D/Kane_Strands",
+    "Armature/Skeleton3D/Kane_Wisps"
+  ],
+  "face_probed_weights": [
+    0,
+    0.5,
+    1
+  ]
+}

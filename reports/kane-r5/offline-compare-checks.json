@@ -1,0 +1,15 @@
+{
+  "asset": "e607498f5dfe73eab9b87e10fb7fc8f30b2a055d11ec173cce9bd5c22c74868d",
+  "tabs": 6,
+  "sideBySide": true,
+  "overlayMix": true,
+  "sliderTest": [
+    "50%",
+    "31%"
+  ],
+  "targetSwap": true,
+  "keyboardNav": true,
+  "externalLinks": 0,
+  "embeddedImages18": true,
+  "use": "JavaScript DOM contract harness; Chromium binary is not installed here so this does not certify layout rendering."
+}

@@ -1,0 +1,216 @@
+{
+  "candidate_path": "Kane-R5-08-FitG.glb",
+  "candidate_sha256": "e607498f5dfe73eab9b87e10fb7fc8f30b2a055d11ec173cce9bd5c22c74868d",
+  "note": "Mesh landmarks in tracked artist-plane cameras. Chin and mouth point proxies use geometric lower tip and lip seam; eye apertures are not pupil estimates. Normalized errors are unitless residuals, not likeness percentages.",
+  "source": "Kane-R5 kit, R3 Reference.json adopted at ea6e705bf99059d8a6868e6a5a2b2263b58894bd",
+  "results": {
+    "Head-Front": {
+      "measurement_denominator_px": 262,
+      "normalizer": "artist pupils 768\u2212506",
+      "points": {
+        "mouth": {
+          "Goal_px": [
+            637,
+            874
+          ],
+          "A2_px": [
+            635.837,
+            830.899
+          ],
+          "R5_px": [
+            635.742,
+            866.413
+          ],
+          "residual_A2_px": 43.116,
+          "residual_R5_px": 7.69,
+          "normalized_A2": 0.16456,
+          "normalized_R5": 0.02935,
+          "visible": true
+        },
+        "nose_tip": {
+          "Goal_px": [
+            637,
+            750
+          ],
+          "A2_px": [
+            638.808,
+            688.058
+          ],
+          "R5_px": [
+            643.007,
+            738.937
+          ],
+          "residual_A2_px": 61.969,
+          "residual_R5_px": 12.589,
+          "normalized_A2": 0.23652,
+          "normalized_R5": 0.04805,
+          "visible": true
+        },
+        "chin": {
+          "Goal_px": [
+            637,
+            1046
+          ],
+          "A2_px": [
+            650.797,
+            1036.122
+          ],
+          "R5_px": [
+            620.512,
+            1034.042
+          ],
+          "residual_A2_px": 16.968,
+          "residual_R5_px": 20.368,
+          "normalized_A2": 0.06476,
+          "normalized_R5": 0.07774,
+          "visible": true
+        },
+        "mouth_corner_R": {
+          "Goal_px": [
+            536,
+            877
+          ],
+          "A2_px": [
+            533.296,
+            841.064
+          ],
+          "R5_px": [
+            533.425,
+            863.944
+          ],
+          "residual_A2_px": 36.038,
+          "residual_R5_px": 13.308,
+          "normalized_A2": 0.13755,
+          "normalized_R5": 0.05079,
+          "visible": true
+        },
+        "mouth_corner_L": {
+          "Goal_px": [
+            740,
+            877
+          ],
+          "A2_px": [
+            753.442,
+            840.744
+          ],
+          "R5_px": [
+            753.22,
+            863.547
+          ],
+          "residual_A2_px": 38.668,
+          "residual_R5_px": 18.861,
+          "normalized_A2": 0.14759,
+          "normalized_R5": 0.07199,
+          "visible": true
+        }
+      },
+      "eye_aperture_geometry_not_pupil": {
+        "aperture_R": {
+          "A2": [
+            507.014,
+            571.502
+          ],
+          "R5": [
+            508.265,
+            590.696
+          ]
+        },
+        "aperture_L": {
+          "A2": [
+            791.87,
+            571.69
+          ],
+          "R5": [
+            775.935,
+            591.946
+          ]
+        }
+      }
+    },
+    "Head-Side": {
+      "measurement_denominator_px": 975,
+      "normalizer": "visible dark hair crown 14 to tracked chin 989 (975px, crown threshold rough)",
+      "points": {
+        "mouth": {
+          "Goal_px": [
+            239,
+            822
+          ],
+          "A2_px": [
+            268.125,
+            786.777
+          ],
+          "R5_px": [
+            242.396,
+            820.165
+          ],
+          "residual_A2_px": 45.705,
+          "residual_R5_px": 3.86,
+          "normalized_A2": 0.04688,
+          "normalized_R5": 0.00396,
+          "visible": true
+        },
+        "nose_tip": {
+          "Goal_px": [
+            176,
+            707
+          ],
+          "A2_px": [
+            203.827,
+            652.487
+          ],
+          "R5_px": [
+            183.854,
+            700.32
+          ],
+          "residual_A2_px": 61.205,
+          "residual_R5_px": 10.31,
+          "normalized_A2": 0.06277,
+          "normalized_R5": 0.01057,
+          "visible": true
+        },
+        "chin": {
+          "Goal_px": [
+            278,
+            989
+          ],
+          "A2_px": [
+            385.587,
+            979.714
+          ],
+          "R5_px": [
+            365.136,
+            977.759
+          ],
+          "residual_A2_px": 107.987,
+          "residual_R5_px": 87.858,
+          "normalized_A2": 0.11076,
+          "normalized_R5": 0.09011,
+          "visible": true
+        }
+      },
+      "eye_aperture_geometry_not_pupil": {
+        "aperture_R": {
+          "A2": [
+            382.714,
+            542.909
+          ],
+          "R5": [
+            371.282,
+            560.954
+          ]
+        },
+        "aperture_L": {
+          "A2": [
+            380.901,
+            543.086
+          ],
+          "R5": [
+            368.984,
+            562.129
+          ]
+        }
+      }
+    }
+  }
+}

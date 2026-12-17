@@ -1,0 +1,121 @@
+{
+  "exact_standalone_glb_sha256": "e607498f5dfe73eab9b87e10fb7fc8f30b2a055d11ec173cce9bd5c22c74868d",
+  "owner_r5_input": "ea6e705bf99059d8a6868e6a5a2b2263b58894bd",
+  "preserved_a2_decoder": "588f5788271bbd1b26f64df762f18a65442c92ef976ca0ff70610f66ee92e650",
+  "expected_runtime": "res://KaneR4/Kane-R5.gltf",
+  "reference_a2_copy": "Owner kit docs/art/characters/kane/Baseline/Kane-Godot remains unchanged",
+  "semantics": "Parsed GLTF JSON from exact GLB and equivalent bytes for every bufferView and PNG. Unchanged views refer to shipped R4/A2 same-byte inputs. No script or network required at F5.",
+  "resolved_views": 9007,
+  "resolved_views_sha256": "c7c84901229081fd0b3f6b07332438bbbe8a6078567389c6a93054906e0f8cfb",
+  "changed_geometry_or_morph_views": 65,
+  "changed_chunks": [
+    {
+      "file": "Kane-R5_Geometry01.bin",
+      "views": [
+        0,
+        1,
+        15,
+        16,
+        23,
+        24,
+        29,
+        30,
+        36,
+        37,
+        43,
+        44,
+        49,
+        50,
+        55,
+        61,
+        62,
+        67
+      ]
+    },
+    {
+      "file": "Kane-R5_Geometry02.bin",
+      "views": [
+        68,
+        74,
+        96,
+        97,
+        99,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        114,
+        115
+      ]
+    },
+    {
+      "file": "Kane-R5_Geometry03.bin",
+      "views": [
+        116,
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "file": "Kane-R5_Geometry04.bin",
+      "views": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        130,
+        131,
+        133,
+        134,
+        135,
+        137,
+        139,
+        140,
+        141,
+        146,
+        147,
+        149,
+        150,
+        151,
+        153,
+        155,
+        156
+      ]
+    },
+    {
+      "file": "Kane-R5_Geometry05.bin",
+      "views": [
+        157,
+        163,
+        164
+      ]
+    },
+    {
+      "file": "Kane-R5_Geometry06.bin",
+      "views": [
+        166,
+        170,
+        171,
+        173
+      ]
+    }
+  ],
+  "sha256_files": {
+    "Kane-R5.gltf": "5e79546abfa0e15b26b86ca4c5ce134a061c9d18f1909c49c747718377c755ff",
+    "Kane-R5_Geometry01.bin": "dc582e11b16cb59d9c0b20b5e4fc1159dbe6fe8be07db2243579865d9747306a",
+    "Kane-R5_Geometry02.bin": "b4d908b22383945f8899c6e75900f0b07189778f21a5385f68bce471f062f834",
+    "Kane-R5_Geometry03.bin": "2d6313aaa506ea4653be8bb7a840979c88a2d4093bf09d0a944e5f0b629c5519",
+    "Kane-R5_Geometry04.bin": "30bd3f97294bbc3df6779f7f4b9eba7dcb4422ecb76709586b0e760f362d9d5d",
+    "Kane-R5_Geometry05.bin": "0b5e88ad3f5063a6345dbed8f55d3719dc6ed69e3757cbae6a591a0ab2f0437a",
+    "Kane-R5_Geometry06.bin": "0ed55b6782a83d66e9f469fb014765df053a4388a88bc5343edebefed53bdb7b",
+    "Kane-R5_KaneFace.png": "e75b072d9ee787dbf19a2ce4db76a1f24847cdae949db802050a07029421654e",
+    "Kane-R5_KaneHair.png": "25540d8637eaccf949ad8d3371bdabd72fbaec0b5f37d2bb3d29b7553f8a604b",
+    "Kane-R5_Kane_Oxblood.png": "a5e115f4b199e5324e91fe1361cad03b758b01be46d168dd998969bfcdc9a30e",
+    "Kane-R5_Kane_Wine.png": "922ded90dc55c9da1b9cf728e3f766f258c6a6364ada8e59fd9eee5e56e16896"
+  }
+}
