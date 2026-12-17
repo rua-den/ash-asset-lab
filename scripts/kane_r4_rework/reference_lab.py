@@ -22,7 +22,7 @@ def apply_references():
   cam.location=target+3.5*direct;cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();cd=cam.data;cd.type='ORTHO';cd.ortho_scale=size;cd.show_background_images=True
   im=bpy.data.images['Kane-R3-'+file+'.png']
   bg=cd.background_images[0] if cd.background_images else cd.background_images.new();bg.source='IMAGE';bg.image=im;bg.alpha=.38;bg.display_depth='FRONT';bg.frame_method='FIT';bg.show_background_image=True
-  cam['Source']='Owner-drawn canonical Goal / packed original';cam['Frame aspect']=aspect;cam['Goal height m']=size;cam['Opacity']=.38
+  cam['Source']='Owner-supplied canonical Goal / packed original';cam['Frame aspect']=aspect;cam['Goal height m']=size;cam['Opacity']=.38
   e=bpy.data.objects.get(refname(key))
   if e is None: e=bpy.data.objects.new(refname(key),None);coll.objects.link(e)
   e.empty_display_type='IMAGE';e.data=im;e.empty_display_size=size;e.location=target-.25*direct;e.rotation_euler=cam.rotation_euler;e.color=(1,1,1,.38);e.use_empty_image_alpha=True

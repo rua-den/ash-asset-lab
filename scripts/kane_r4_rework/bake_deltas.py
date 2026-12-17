@@ -5,7 +5,7 @@ obs=sorted((o for o in bpy.context.scene.objects if o.type=='MESH' and any(m.typ
 kw={}
 for o in obs:
  kw[o.name]=base(o)
- for key in ['RW.Front.w','RW.Side.w','RW.Hair.F','RW.Hair.S']:
+ for key in ['RW.Front.w','RW.Side.w','RW.Hair.F','RW.Hair.S','RW.Hair.Back']:
   att=o.data.attributes.get(key)
   if att is not None:
    a=np.empty(len(att.data),dtype='f4');att.data.foreach_get('value',a);kw[o.name+'@'+key]=a

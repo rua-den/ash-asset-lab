@@ -42,3 +42,7 @@ inputs are the owner's [R3 PNG and alignment reference](art/characters/kane/Kane
 at `df9b4cf`, not an imported mesh or newly downloaded third-party asset.
 The two GLBs in `input/kane/r3/` are the source visual layers for the F5 preview;
 stock underlay textures, blade mesh and motion retain their original CC0 provenance.
+
+### Kane R4 / camera-registered rework
+
+This Lab-only derivative starts from the owner's exact R4, commit `f91a632e8779bdfe6067797a36416acbb8359e1e`; see [verification and source hash](../reports/kane-r4-62-rework/README.md). Faces, hair and armor were reshaped on the original owned inputs. The source for front/profile/standing or rear colour and registration is the project's six existing [Kane reference PNGs](art/characters/kane/Kane-R3-Blender/Kane-R3/PNG), including a crop of the original Body-Back image. **No third-party asset or stock model was introduced.** Existing rig/animation and material source notices above and in the original gallery still apply; the project-owned concept/derived artwork is not relicensed as CC0. Four separately inferred angle studies are packed only as optional, labelled private artist guides in the editable handoff; they are not owner originals, not a licensed stock art source and not sampled into the game. The linked runtime sidecars are required by the Lab preview. Editable Blender and full generated batches stay out of the active Git tree.

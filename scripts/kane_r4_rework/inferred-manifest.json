@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "Kane-INFERRED-RightProfile.png",
+    "title": "Right profile",
+    "angle": -90,
+    "sha256": "6fe0d3d0838132ae30bef8f1bd1588fc8d39a099d9de7db024c907d4a9c4f229"
+  },
+  {
+    "filename": "Kane-INFERRED-BackHead.png",
+    "title": "Rear close-up",
+    "angle": 180,
+    "sha256": "9fee936b6d4459bcf5cd5f8e034b3145f72c3155ab25094870ff827d2c76f5fa"
+  },
+  {
+    "filename": "Kane-INFERRED-RearRight135.png",
+    "title": "Silver side rear 3-4",
+    "angle": -135,
+    "sha256": "71303cb1c590226ce241fc02214eca8b6e614cab420a688ebf9389c9d9a147ec"
+  },
+  {
+    "filename": "Kane-INFERRED-RearLeft135.png",
+    "title": "Scar side rear 3-4",
+    "angle": 135,
+    "sha256": "d43e0a65c155bb15f471ec92aa6d1729b95f6a1d20b2829d21263838ed314c03"
+  }
+]

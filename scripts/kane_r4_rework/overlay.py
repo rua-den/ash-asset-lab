@@ -11,7 +11,10 @@ if wire:
   ed=n.new('ShaderNodeWireframe');ed.use_pixel_size=True;ed.inputs['Size'].default_value=.53;ink=n.new('ShaderNodeEmission');ink.inputs['Color'].default_value=(.02,.75,.60,1);ink.inputs['Strength'].default_value=.6
   mix=n.new('ShaderNodeMixShader');link(ed.outputs[0],mix.inputs[0]);link(old,mix.inputs[1]);link(ink.outputs[0],mix.inputs[2]);link(mix.outputs[0],surf)
 for key in sel:
- img,ang,scale,target,aspect=REF[key];cam=bpy.data.objects[camname(key)];bg=cam.data.background_images[0];assert bg.image.name=='Kane-R3-'+img+'.png' and bg.show_background_image
+ if key=='Back detail':
+  aspect=1.;cam=bpy.data.objects['RW Goal detail | Back from Body-Back'];bg=cam.data.background_images[0];assert bg.image.name=='OWNER DETAIL | crop of Body-Back'
+ else:
+  img,ang,scale,target,aspect=REF[key];cam=bpy.data.objects[camname(key)];bg=cam.data.background_images[0];assert bg.image.name=='Kane-R3-'+img+'.png' and bg.show_background_image
  if key.startswith('Body'):
   from pose_lab import custom_neutral
   arm.data.pose_position='POSE';custom_neutral(arm)

@@ -53,6 +53,13 @@ for m in j['meshes']:
   uv=ac(at['TEXCOORD_0']).astype('f4');ix=j['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source'];image=j['images'][ix];bv=j['bufferViews'][image['bufferView']];a=bv.get('byteOffset',0);img=np.asarray(Image.open(io.BytesIO(bin0[a:a+bv['byteLength']])).convert('RGB')).copy(order='C');h,w=img.shape[:2];mask=np.zeros((h,w),'u1');tag=ids[0];keys=(['RW.Front.w','RW.Side.w'] if mat['name']=='Kane_Skin' else ['RW.Hair.F','RW.Hair.S'])
   fw=np.ascontiguousarray(b1[tag+'@'+keys[0]][ind],'f4');sw=np.ascontiguousarray(b1[tag+'@'+keys[1]][ind],'f4');coords=np.ascontiguousarray(new[ind],'f4')
   dll.raster(len(tri),w,h,*[bc(q) for q in (uv,coords,fw,sw,tri,img,mask,refs[0],refs[1])],1024,1024,.80 if mat['name']=='Kane_Skin' else .82)
+  rear_key=tag+'@RW.Hair.Back'
+  if rear_key in b1.files:
+   # Dorsal brush comes from the supplied OWNER Body-Back head crop, not an inferred view.
+   back=np.ascontiguousarray(np.asarray(Image.open(work/'Owner-Back-Pigment.png').convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS)),dtype='u1')
+   rear=np.ascontiguousarray(b1[rear_key][ind],'f4');zero=np.zeros_like(rear);rpos=coords.copy();rpos[:,0]=.002-rpos[:,0];r_mask=np.zeros_like(mask)
+   dll.raster(len(tri),w,h,*[bc(q) for q in (uv,rpos,rear,zero,tri,img,r_mask,back,back)],1024,1024,.91)
+   mask=np.maximum(mask,r_mask);summary['owner_rear_pigment_texels']=int(r_mask.sum())
   # Guard only two-texel border outside changed UV regions.
   dist,xy=ndimage.distance_transform_edt(~mask.astype(bool),return_indices=True);ed=(dist>0)&(dist<=1.5);img[ed]=img[xy[0][ed],xy[1][ed]]
   dest=out/('RW-'+image['name']+'.jpg');Image.fromarray(img).save(dest,quality=94,subsampling=0,optimize=True);textures[ix]=(dest.name,dest.read_bytes());image['mimeType']='image/jpeg'

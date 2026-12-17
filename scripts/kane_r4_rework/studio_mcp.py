@@ -8,7 +8,7 @@ D=Path(os.environ['KANE_WORK_DIR']).resolve(strict=True)
 BLENDER=shutil.which(os.environ.get('BLENDER','blender'))
 if not BLENDER: raise SystemExit('Set BLENDER to an installed Blender 5.0.1 executable.')
 M=FastMCP('Kane Lab Rework')
-CHECKPOINT={'face':('sculpt_face.py',None),'hair':('sculpt_hair.py','Face'),'body':('sculpt_body.py','Hair'),'register':('register.py','Body'),'align':('polish.py','Registered'),'pose_asset':('pose_asset.py','Aligned')}
+CHECKPOINT={'face':('sculpt_face.py',None),'hair':('sculpt_hair.py','Face'),'body':('sculpt_body.py','Hair'),'register':('register.py','Body'),'align':('polish.py','Registered'),'pose_asset':('pose_asset.py','Aligned'),'rear':('sculpt_nape.py','Aligned'),'handoff':('handoff.py','Nape')}
 @M.tool()
 def run_kane_stage(stage:str)->dict:
  """Run one fixed, documented stage locally; no shell, arbitrary command, input path or network listener."""

@@ -1,0 +1,261 @@
+{
+  "sculpt": {
+    "stage": "Nape",
+    "owner_source": "Kane-R3-Body-Back.png crop 228x228 (x396,y10); native skull-backed root; crown/nape flow grounded in original owner art",
+    "new_directional_locks": 29,
+    "new_triangles": 0,
+    "objects": {
+      "17 • Ash hair": {
+        "verts": 15166,
+        "changed_gt_0.1mm": 11374,
+        "max_mm": 149.4534,
+        "rms_mm": 34.6378
+      },
+      "18 • Hair strands": {
+        "verts": 26181,
+        "changed_gt_0.1mm": 15475,
+        "max_mm": 156.9249,
+        "rms_mm": 22.1525,
+        "real_fibres_swept": 48
+      },
+      "20 • Loose hair": {
+        "verts": 4788,
+        "changed_gt_0.1mm": 2710,
+        "max_mm": 146.7214,
+        "rms_mm": 36.3963,
+        "real_fibres_swept": 17
+      }
+    },
+    "engine": "5.0.1",
+    "blend_sha256": "a8125386b352826fea2e607e196acb6e070c95930bfee68fbd1d3c45eb39cea3",
+    "bytes": 37200944
+  },
+  "authoritative_rear_reference": {
+    "source": "Kane-R3-Body-Back.png",
+    "sha256": "822ced4b7ab365f3601743490e6d46e620a4165471530f269d08f612cc35aa0a",
+    "crop_xywh": [
+      396,
+      10,
+      228,
+      228
+    ],
+    "independent_owner_head_sheet": false
+  },
+  "rejected_development_pass": {
+    "rays": 54,
+    "skin_hits": 12
+  },
+  "tested_sculpt": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "preservation": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.99,
+          286.25
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.11,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 424.0,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "editable": {
+    "sha256": "a7e7aad1b196df6ec093132f29a13e92dda43eb5f07df6daea377f83c6587ebe",
+    "bytes": 46036217,
+    "inferred": [
+      {
+        "camera": "RW Inferred | Right profile",
+        "packed_image": "INFERRED | Right profile",
+        "angle": -90,
+        "source_sha256": "6fe0d3d0838132ae30bef8f1bd1588fc8d39a099d9de7db024c907d4a9c4f229",
+        "opacity": 0.28
+      },
+      {
+        "camera": "RW Inferred | Rear close-up",
+        "packed_image": "INFERRED | Rear close-up",
+        "angle": 180,
+        "source_sha256": "9fee936b6d4459bcf5cd5f8e034b3145f72c3155ab25094870ff827d2c76f5fa",
+        "opacity": 0.28
+      },
+      {
+        "camera": "RW Inferred | Silver side rear 3-4",
+        "packed_image": "INFERRED | Silver side rear 3-4",
+        "angle": -135,
+        "source_sha256": "71303cb1c590226ce241fc02214eca8b6e614cab420a688ebf9389c9d9a147ec",
+        "opacity": 0.28
+      },
+      {
+        "camera": "RW Inferred | Scar side rear 3-4",
+        "packed_image": "INFERRED | Scar side rear 3-4",
+        "angle": 135,
+        "source_sha256": "d43e0a65c155bb15f471ec92aa6d1729b95f6a1d20b2829d21263838ed314c03",
+        "opacity": 0.28
+      }
+    ],
+    "original_packed_cameras": 5,
+    "packed_images": 23,
+    "unpacked_external_images": [],
+    "blender": "5.0.1"
+  },
+  "confirmed_reopen_cameras": {
+    "engine": "5.0.1",
+    "active_scene": "Kane R4 | Blackened Plate",
+    "open_workspace": "01 Portrait",
+    "workspaces": {
+      "01 Portrait": [
+        {
+          "type": "VIEW_3D",
+          "camera": "RW Goal | Face Front",
+          "perspective": "CAMERA",
+          "overlays": true
+        }
+      ],
+      "02 Face": [
+        {
+          "type": "VIEW_3D",
+          "camera": "RW Goal | Face Front",
+          "perspective": "CAMERA",
+          "overlays": true
+        }
+      ],
+      "03 Profile": [
+        {
+          "type": "VIEW_3D",
+          "camera": "RW Goal | Face Side",
+          "perspective": "CAMERA",
+          "overlays": true
+        }
+      ],
+      "04 Compare": [
+        {
+          "type": "IMAGE_EDITOR",
+          "image": "Kane-R3-Head-Front.png"
+        },
+        {
+          "type": "VIEW_3D",
+          "camera": "RW Goal | Face Front",
+          "perspective": "CAMERA",
+          "overlays": true
+        }
+      ]
+    },
+    "original": {
+      "RW Goal | Face Front": {
+        "packed": true,
+        "image": "Kane-R3-Head-Front.png",
+        "sha256": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Face Side": {
+        "packed": true,
+        "image": "Kane-R3-Head-Side.png",
+        "sha256": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Front": {
+        "packed": true,
+        "image": "Kane-R3-Body-Front.png",
+        "sha256": "8ba2cc9202acc4492a4e97d87b3e81ae6763c98b517079647641ffd12a552448",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Side": {
+        "packed": true,
+        "image": "Kane-R3-Body-Side.png",
+        "sha256": "c056cc987821aa18e59470b7a0146f432d492412bea839aef06990564f5728fd",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Back": {
+        "packed": true,
+        "image": "Kane-R3-Body-Back.png",
+        "sha256": "822ced4b7ab365f3601743490e6d46e620a4165471530f269d08f612cc35aa0a",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal detail | Back from Body-Back": {
+        "packed": true,
+        "image": "OWNER DETAIL | crop of Body-Back",
+        "sha256": "7c258cbb3a14478499f0c1360740b886bfd5c5ff4ee237011ab2953c89f4cdbb",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      }
+    },
+    "inferred": {
+      "RW Inferred | Right profile": {
+        "packed": true,
+        "image": "INFERRED | Right profile",
+        "sha256": "6fe0d3d0838132ae30bef8f1bd1588fc8d39a099d9de7db024c907d4a9c4f229",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Rear close-up": {
+        "packed": true,
+        "image": "INFERRED | Rear close-up",
+        "sha256": "9fee936b6d4459bcf5cd5f8e034b3145f72c3155ab25094870ff827d2c76f5fa",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Silver side rear 3-4": {
+        "packed": true,
+        "image": "INFERRED | Silver side rear 3-4",
+        "sha256": "71303cb1c590226ce241fc02214eca8b6e614cab420a688ebf9389c9d9a147ec",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Scar side rear 3-4": {
+        "packed": true,
+        "image": "INFERRED | Scar side rear 3-4",
+        "sha256": "d43e0a65c155bb15f471ec92aa6d1729b95f6a1d20b2829d21263838ed314c03",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      }
+    },
+    "unpacked_images": [],
+    "packed_verified": 23
+  },
+  "curve_keys_source_matched": true
+}
