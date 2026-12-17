@@ -1,0 +1,22 @@
+BRANCH GLTF
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Engine 4.8-stable (official)
+Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46.0, 1372.0), S: (1094.0, 40.0)]
+Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
+Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
+KANE R4 PASS []
+NATIVE F5 MESH
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+F5 asset: res://KaneR4/Kane-Rework.gltf
+Native Bounds: {"Kane_Blackened_Plate":{"bounds_change_m":0.0208718543872237,"old_tri":56944,"tri":56944},"Kane_Face":{"bounds_change_m":0.00579766812734306,"old_tri":29844,"tri":29844},"Kane_Hair":{"bounds_change_m":0.0533291138708591,"old_tri":29720,"tri":29720},"Kane_Wisps":{"bounds_change_m":0.0891080796718597,"old_tri":9240,"tri":9240}}
+REWORK geometry PASS []
+PORTABLE GLB, CLEAN IMPORT
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Engine 4.8-stable (official)
+Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46.0, 1372.0), S: (1094.0, 40.0)]
+Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
+Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
+KANE R4 PASS []

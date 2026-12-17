@@ -10,7 +10,7 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 
 **Verification:** cleanly reopened the saved sculpt in official Blender 5.0.1 (cloud, headless via stdio MCP). 31 skinned meshes retain their topology counts and complete per-vertex weights; 65 rest bones/parents, 45 actions/names/ranges, 45 NLA track names, 5 facial morphs. Largest transported expression displacement discrepancy 1.2e−7 m. Owner approval pending.
 
-**Rebuild:** use the exact editable input above, not the Godot GLB. Create `<work>/work` and `<work>/delivery`. Run `blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P scripts/kane_r4_rework/sculpt_face.py -- <absolute-work>`. The script produces `delivery/Kane-R4-Face.blend`; the packed Goal is alongside the model in workspace **04 Compare**. Full Blender output belongs in the external delivery, not generated Git output. Default F5 still uses the original R4 until a separately tested runtime body/face delivery is available.
+**Rebuild:** use the exact editable input above, not the Godot GLB. Create `<work>/work` and `<work>/delivery`. Run `blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P scripts/kane_r4_rework/sculpt_face.py -- <absolute-work>`. The script produces `delivery/Kane-R4-Face.blend`; the packed Goal is alongside the model in workspace **04 Compare**. Full Blender output belongs in the external delivery, not generated Git output. At this historical face-only checkpoint F5 used R4; see the current runtime below.
 
 
 ## 02 Hair
@@ -24,7 +24,7 @@ Run `sculpt_hair.py` on the **Face** checkpoint to produce `delivery/Kane-R4-Hai
 
 [Goal / input / reshaped body](body-compare.jpg) · [neutral standing targets](neutral-body.jpg) · [pose stress sheet](poses.jpg) · [verify rig and key curves](body.json). Lower, curved scarf drape; slimmer waist/belt, less flared pauldrons, darker cool steel / softer brass contrast, tapered and longer asymmetrical red panels, and lengthened sabaton toes. Idle pose remained the original: the two silhouettes are not expected to coincide with the illustration's neutral posture. For a closer comparison, an additional **unbaked** FK standing pose is shown beside original front/side/back refs. Garnet cloth and the shape of the pauldrons remain visually different. Three original moving snapshots: walk frame 9, jump 21 and attack 21. These are checks of silhouette, not new gameplay clips.
 
-After Hair run `sculpt_body.py` to produce the Body checkpoint. The 45 original actions' curve paths, component indices, key positions, tangent handles and interpolation hashes match the source. Full Blender/Godot handoff follows separate camera-overlay refinement; this checkpoint alone does not replace default F5.
+After Hair run `sculpt_body.py` to produce the Body checkpoint. The 45 original actions' curve paths, component indices, key positions, tangent handles and interpolation hashes match the source. This checkpoint alone did not replace F5. The branch now uses the tested rework linked below.
 
 
 ## 04 Register actual owner art in the 3D scene, then refine against it
@@ -34,3 +34,7 @@ After Hair run `sculpt_body.py` to produce the Body checkpoint. The 45 original 
 With the profile reference visibly superimposed, the ear was too far forward/low, the most prominent nose area about four pixels low, and the chin about four pixels high. Corrected both auricle meshes and their attachment, cleared the locks around the visible ear, tightened the eye glints and refined the nose and chin. In the exact 512 px front registration the chin y420.4 → 424.0 for Goal y424. In side view the *same sculpted nose vertex* y293.2 → 289.0 for Goal y289; after the edit its immediate neighbour is 0.01 px farther forward and sits at y286.3, so the silhouette error is not literally zero. Reference opacity and wire are off in the third column. Cycles does not render camera-background UI, so the proof frames use that same registered camera and a separate 38% transparent, camera-aligned proof plane inside Blender. This is a real render, not a desktop screenshot. Original owner art is never replaced.
 
 Rebuild after step 03 with `register.py`, then `polish.py`. The optional [standalone pose asset](../../../input/kane/r4/rework-poses/Kane-Goal-Stance.blend) is a single independently appendable Goal stance; it does **not** add an action to the source/runtime's 45 clips. In Blender, import with File → Append → that .blend → Action → Kane RW | Goal Stance.
+
+## 05 Play the rework
+
+**F5 now uses the checked rework.** [Open in Godot / tests / limitations](GODOT.md) · [mesh registration against the three full-body owner drawings](body-overlay.jpg). Windows player and performance certification are not claimed.
