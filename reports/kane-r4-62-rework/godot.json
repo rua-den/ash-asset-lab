@@ -36,19 +36,23 @@
     "KaneFace": {
       "width": 2048,
       "height": 2048,
-      "reglazed_texels": 907429,
+      "reglazed_texels": 1353143,
       "format": "JPEG 4:4:4 q94"
     },
     "KaneHair": {
       "width": 2048,
       "height": 2048,
-      "reglazed_texels": 352110,
+      "reglazed_texels": 394011,
       "format": "JPEG 4:4:4 q94"
     }
   },
   "preserved_skin_morph_animation_buffers": true,
-  "glb_sha256": "c4b6d91f7bb88e8e3b3503b595226c1b7c82fe33a695ca06479e057f96cb582e",
-  "glb_bytes": 25189964,
+  "clean_skull_texels": 957597,
+  "real_ear_texels": 95221,
+  "owner_rear_pigment_texels": 287660,
+  "protected_side_hair_texels": 299492,
+  "glb_sha256": "846a57c9ad36649a5833b16f7ad3a257fe6c16819fe43d0298f9dc86bdbfa096",
+  "glb_bytes": 25358760,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }

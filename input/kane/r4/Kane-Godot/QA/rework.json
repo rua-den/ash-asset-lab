@@ -1,0 +1,58 @@
+{
+  "original_sha256": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+  "meshes": {
+    "Kane_Blackened_Plate": {
+      "exported_verts": 52609,
+      "moved_gt_0.1mm": 33352,
+      "max_mapping_error_m": 0.0
+    },
+    "Kane_Brows": {
+      "exported_verts": 3090,
+      "moved_gt_0.1mm": 2939,
+      "max_mapping_error_m": 0.0
+    },
+    "Kane_Face": {
+      "exported_verts": 18993,
+      "moved_gt_0.1mm": 15335,
+      "max_mapping_error_m": 0.0
+    },
+    "Kane_Hair": {
+      "exported_verts": 26199,
+      "moved_gt_0.1mm": 26199,
+      "max_mapping_error_m": 0.0
+    },
+    "Kane_Strands": {
+      "exported_verts": 26181,
+      "moved_gt_0.1mm": 26181,
+      "max_mapping_error_m": 0.0
+    },
+    "Kane_Wisps": {
+      "exported_verts": 4788,
+      "moved_gt_0.1mm": 4788,
+      "max_mapping_error_m": 0.0
+    }
+  },
+  "uv_atlas": {
+    "KaneFace": {
+      "width": 2048,
+      "height": 2048,
+      "reglazed_texels": 1353143,
+      "format": "JPEG 4:4:4 q94"
+    },
+    "KaneHair": {
+      "width": 2048,
+      "height": 2048,
+      "reglazed_texels": 394011,
+      "format": "JPEG 4:4:4 q94"
+    }
+  },
+  "preserved_skin_morph_animation_buffers": true,
+  "clean_skull_texels": 957597,
+  "real_ear_texels": 95221,
+  "owner_rear_pigment_texels": 287660,
+  "protected_side_hair_texels": 299492,
+  "glb_sha256": "846a57c9ad36649a5833b16f7ad3a257fe6c16819fe43d0298f9dc86bdbfa096",
+  "glb_bytes": 25358760,
+  "branch_data_bytes": 3098976,
+  "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
+}

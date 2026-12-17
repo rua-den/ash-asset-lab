@@ -1,4 +1,4 @@
-BRANCH GLTF
+GODOT BRANCH SIDECAR — EXACT FINAL RUN
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
 Engine 4.8-stable (official)
@@ -6,13 +6,15 @@ Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46
 Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
 Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
 KANE R4 PASS []
-NATIVE F5 MESH
+
+GALLERY, NATIVE GEOMETRY VERIFICATION
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
 F5 asset: res://KaneR4/Kane-Rework.gltf
-Native Bounds: {"Kane_Blackened_Plate":{"bounds_change_m":0.0208718543872237,"old_tri":56944,"tri":56944},"Kane_Face":{"bounds_change_m":0.00579766812734306,"old_tri":29844,"tri":29844},"Kane_Hair":{"bounds_change_m":0.0533291138708591,"old_tri":29720,"tri":29720},"Kane_Wisps":{"bounds_change_m":0.0891080796718597,"old_tri":9240,"tri":9240}}
+Native Bounds: {"Kane_Blackened_Plate":{"bounds_change_m":0.0208718543872237,"old_tri":56944,"tri":56944},"Kane_Face":{"bounds_change_m":0.00733609357848763,"old_tri":29844,"tri":29844},"Kane_Hair":{"bounds_change_m":0.053702037781477,"old_tri":29720,"tri":29720},"Kane_Wisps":{"bounds_change_m":0.118489902466536,"old_tri":9240,"tri":9240}}
 REWORK geometry PASS []
-PORTABLE GLB, CLEAN IMPORT
+
+PORTABLE SINGLE-GLB PROJECT — SEPARATE IMPORT, RECORDED
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
 Engine 4.8-stable (official)
@@ -20,3 +22,6 @@ Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46
 Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
 Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
 KANE R4 PASS []
+
+ZIP CRC, CONTAINED GLB SHA AND SCENE VERIFIED
+FINAL ZIP 18851332 00f918840a5620a6f62d56bfbdfddfaa90307549d6a9ecff8d49c35166423475 180666 6

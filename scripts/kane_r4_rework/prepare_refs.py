@@ -9,6 +9,7 @@ for x in ['Head-Front','Head-Side','Portrait','Body-Front','Body-Side','Body-Bac
  f=base/('Kane-R3-'+x+'.png');shutil.copy2(f,g/f.name)
 assert hashlib.sha256((g/'Kane-R3-Body-Back.png').read_bytes()).hexdigest()=='822ced4b7ab365f3601743490e6d46e620a4165471530f269d08f612cc35aa0a'
 subprocess.run([sys.executable,str(Path(__file__).with_name('pigment_crop.py')),str(w)],check=True)
+subprocess.run([sys.executable,str(Path(__file__).with_name('temple_maps.py')),str(w)],check=True)
 # Optional generated studies: the original six files above always take priority.
 manifest=json.loads(Path(__file__).with_name('inferred-manifest.json').read_text());used=[]
 if args.inferred_zip:

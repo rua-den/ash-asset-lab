@@ -1,0 +1,200 @@
+{
+  "source_commit": "f91a632e8779bdfe6067797a36416acbb8359e1e",
+  "original_editable_sha256": "e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4",
+  "verified_at_utc": "2026-12-17T16:58:49.896832+00:00",
+  "outputs": {
+    "Kane-R4-62-Rework.blend": {
+      "bytes": 46459806,
+      "sha256": "47a1eb22a8a18f08254ed309c28870103ee607fd529a98fdfa6561cd3833d91e"
+    },
+    "Kane-Rework.glb": {
+      "bytes": 25358760,
+      "sha256": "846a57c9ad36649a5833b16f7ad3a257fe6c16819fe43d0298f9dc86bdbfa096"
+    },
+    "Kane-R4-Rework-F5.zip": {
+      "bytes": 18851332,
+      "sha256": "00f918840a5620a6f62d56bfbdfddfaa90307549d6a9ecff8d49c35166423475"
+    }
+  },
+  "blender": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.99,
+          286.25
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.11,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 424.0,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "same_original_action_curve_hashes": 45,
+  "actual_ear_vertices_with_ear_pigment": 532,
+  "temple_stage": {
+    "stage": "Temples",
+    "native_ear_vertices_reshaped": 532,
+    "sculpt": {
+      "verts": 15382,
+      "changed_gt_0.1mm": 532,
+      "max_mm": 26.8766,
+      "rms_mm": 2.2257
+    },
+    "principle": "Only actual ear triangles receive the ear drawing. Featureless skin donor outside ear removes duplicate archived projection. Sides use hair-only protected pigment; no mirrored character markings.",
+    "engine": "5.0.1",
+    "blend_sha256": "5e1c9958b4eb5fe30214f9ab737d5ab07584c92103d05f926663675c8ee0a18a",
+    "bytes": 37625130
+  },
+  "cameras": {
+    "original_view_count": 6,
+    "inferred_view_count": 4,
+    "active_workspace": "01 Portrait",
+    "cameras": {
+      "RW Goal | Face Front": {
+        "packed": true,
+        "image": "Kane-R3-Head-Front.png",
+        "sha256": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Face Side": {
+        "packed": true,
+        "image": "Kane-R3-Head-Side.png",
+        "sha256": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Front": {
+        "packed": true,
+        "image": "Kane-R3-Body-Front.png",
+        "sha256": "8ba2cc9202acc4492a4e97d87b3e81ae6763c98b517079647641ffd12a552448",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Side": {
+        "packed": true,
+        "image": "Kane-R3-Body-Side.png",
+        "sha256": "c056cc987821aa18e59470b7a0146f432d492412bea839aef06990564f5728fd",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal | Body Back": {
+        "packed": true,
+        "image": "Kane-R3-Body-Back.png",
+        "sha256": "822ced4b7ab365f3601743490e6d46e620a4165471530f269d08f612cc35aa0a",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Goal detail | Back from Body-Back": {
+        "packed": true,
+        "image": "OWNER DETAIL | crop of Body-Back",
+        "sha256": "7c258cbb3a14478499f0c1360740b886bfd5c5ff4ee237011ab2953c89f4cdbb",
+        "alpha": 0.38,
+        "front_display": true,
+        "ortho": true
+      }
+    },
+    "inferred_cameras": {
+      "RW Inferred | Right profile": {
+        "packed": true,
+        "image": "INFERRED | Right profile",
+        "sha256": "6fe0d3d0838132ae30bef8f1bd1588fc8d39a099d9de7db024c907d4a9c4f229",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Rear close-up": {
+        "packed": true,
+        "image": "INFERRED | Rear close-up",
+        "sha256": "9fee936b6d4459bcf5cd5f8e034b3145f72c3155ab25094870ff827d2c76f5fa",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Silver side rear 3-4": {
+        "packed": true,
+        "image": "INFERRED | Silver side rear 3-4",
+        "sha256": "71303cb1c590226ce241fc02214eca8b6e614cab420a688ebf9389c9d9a147ec",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      },
+      "RW Inferred | Scar side rear 3-4": {
+        "packed": true,
+        "image": "INFERRED | Scar side rear 3-4",
+        "sha256": "d43e0a65c155bb15f471ec92aa6d1729b95f6a1d20b2829d21263838ed314c03",
+        "alpha": 0.28,
+        "front_display": true,
+        "ortho": true
+      }
+    },
+    "packed_images": 25,
+    "unpacked_images": []
+  },
+  "posterior_check": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "godot": {
+    "engine": "4.8-stable (official)",
+    "status": "PASS",
+    "samples": 2121,
+    "hand_motion_clips": 41,
+    "bone_count": 65,
+    "helmet_switches": 572,
+    "issues": []
+  },
+  "game_glb": {
+    "artifact": "Kane-Rework.glb",
+    "sha256": "846a57c9ad36649a5833b16f7ad3a257fe6c16819fe43d0298f9dc86bdbfa096",
+    "bytes": 25358760,
+    "mesh_triangles": {
+      "Kane_Blackened_Plate": 56944,
+      "Kane_Brows": 5356,
+      "Kane_Face": 29844,
+      "Kane_Hair": 29720,
+      "Kane_Strands": 49562,
+      "Kane_Wisps": 9240
+    },
+    "triangles": 180666,
+    "bones": 65,
+    "clips": 45,
+    "sources": "This JSON is the verified deliverable (not canonical input R4)."
+  },
+  "windows_player": "NOT_RUN",
+  "hardware_fps": "NOT_RUN",
+  "original_source_and_owner_status": "Not a 100% match claim. Opposite profile and rear-obliques are inferred views. Owner sign-off pending."
+}

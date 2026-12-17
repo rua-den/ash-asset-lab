@@ -60,6 +60,16 @@ for m in j['meshes']:
    rear=np.ascontiguousarray(b1[rear_key][ind],'f4');zero=np.zeros_like(rear);rpos=coords.copy();rpos[:,0]=.002-rpos[:,0];r_mask=np.zeros_like(mask)
    dll.raster(len(tri),w,h,*[bc(q) for q in (uv,rpos,rear,zero,tri,img,r_mask,back,back)],1024,1024,.91)
    mask=np.maximum(mask,r_mask);summary['owner_rear_pigment_texels']=int(r_mask.sum())
+  def lateral_ref_pass(srcimg,weights,stat):
+   sw2=np.ascontiguousarray(weights[ind],dtype='f4');fw2=np.zeros_like(sw2);m2=np.zeros_like(mask)
+   if isinstance(srcimg,str): image2=np.ascontiguousarray(np.asarray(Image.open(work/srcimg).convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS)),dtype='u1')
+   else:image2=srcimg
+   dll.raster(len(tri),w,h,*[bc(q) for q in (uv,coords,fw2,sw2,tri,img,m2,image2,image2)],1024,1024,1.)
+   np.maximum(mask,m2,out=mask);summary[stat]=int(m2.sum())
+  if tag+'@RW.Temple.Clean' in b1.files:
+   lateral_ref_pass('Owner-Temples-Clean.png',b1[tag+'@RW.Temple.Clean'],'clean_skull_texels')
+   lateral_ref_pass(refs[1],b1[tag+'@RW.Ear.Exclusive'],'real_ear_texels')
+  if tag+'@RW.Hair.SideClean' in b1.files:lateral_ref_pass('Owner-Side-HairPigment.png',b1[tag+'@RW.Hair.SideClean'],'protected_side_hair_texels')
   # Guard only two-texel border outside changed UV regions.
   dist,xy=ndimage.distance_transform_edt(~mask.astype(bool),return_indices=True);ed=(dist>0)&(dist<=1.5);img[ed]=img[xy[0][ed],xy[1][ed]]
   dest=out/('RW-'+image['name']+'.jpg');Image.fromarray(img).save(dest,quality=94,subsampling=0,optimize=True);textures[ix]=(dest.name,dest.read_bytes());image['mimeType']='image/jpeg'
