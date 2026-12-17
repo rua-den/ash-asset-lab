@@ -1,0 +1,30 @@
+Tôi muốn chỉnh model Kane hiện có theo bộ tham chiếu R3 trong Blender.
+Hãy làm trên bản sao của model. Nếu chưa có mesh, hãy yêu cầu file model
+trước khi chỉnh. Kane-R3-Reference.blend chỉ chứa ảnh và vật liệu mẫu.
+
+1. Đọc Reference.json để khớp hướng và tỉ lệ với model gốc. Giữ nguyên
+   chiều cao trong game. Giữ rig, bind pose, skin weights, UV, shape keys,
+   animation và các điểm gắn trang bị đang hoạt động. Chỉ thay đổi tư thế
+   trên bản xem thử để so ảnh nếu cần.
+
+2. Khớp hình khối theo Head-Front và Head-Side. Căn mắt và đáy cằm trước,
+   rồi đến gò má, hàm, môi và tai. Tham khảo Portrait cho thần thái.
+   Để mí ôm nhãn cầu, tạo viền ướt mảnh, mống mắt hổ phách với đồng tử tối.
+   Để ánh phản chiếu mắt đến từ nguồn sáng. Giữ biểu cảm nghỉ tự nhiên.
+
+3. Bên trái của Kane có sẹo mảnh cắt mày và đoạn ngắn trên gò má, trâm
+   khăn đỏ và ba lá giáp vai. Bên phải của Kane có lọn tóc bạc. Giữ từng
+   phần này chỉnh được riêng. Nếu đang dùng Mirror, tách chi tiết bất
+   đối xứng khỏi phần đối xứng. Đừng nhân đôi sẹo hoặc lọn bạc.
+
+4. Ưu tiên Body-Front khi số lớp hoặc đường viền giữa các ảnh hơi khác.
+   Body-Side cho chiều sâu. Body-Back cho tóc gáy, huy hiệu lưng và dây
+   lưng. Giữ khoảng trống ở khuỷu tay và gối để nhân vật cử động được.
+   Phân biệt thép xanh đen, đồng xước, da thuộc và khăn vải đỏ rượu.
+   Tách vùng da mặt, sẹo, mắt, tóc và trang bị thành các lớp dễ chỉnh.
+   Có thể dùng vật liệu Kane làm điểm khởi đầu. Tránh đưa ánh sáng và
+   bóng đổ trong ảnh tham chiếu vào bản màu nền của da.
+
+5. Kiểm tra hình nhìn thẳng, nghiêng, sau lưng và cận mặt góc ba phần tư.
+   Nếu model có rig, thử chớp mắt, xoay đầu, nâng tay và gập gối.
+   Ghi rõ phần đã chỉnh và chỗ nào còn sai khác so với ảnh.

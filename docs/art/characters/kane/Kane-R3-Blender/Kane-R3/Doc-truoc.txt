@@ -1,0 +1,43 @@
+KANE R3    /    ASH REQUIEM
+Bộ ảnh tham chiếu cho Blender 4.3.2
+
+Mở Kane-R3-Reference.blend với Load UI bật. Cả sáu ảnh đã nhúng trong file.
+Đưa mesh vào collection 00 Model. Đặt chân ở Z = 0, mặt hướng về −Y.
+Mốc 1,85 m tính từ đế giày đến tóc chỉ dùng để căn ảnh. Giữ tỉ lệ của
+model gốc nếu dự án đã quy định chiều cao khác.
+
+01 Body      Numpad 1 xem trước, 3 xem nghiêng, Ctrl + 1 xem sau.
+02 Face      Nhìn thẳng. Dùng Numpad 3 để xem cùng độ phóng đại từ bên.
+03 Profile   Góc nghiêng. Dùng Numpad 1 để quay lại chính diện.
+04 Compare   Chân dung và góc nhìn cận mặt để đối chiếu biểu cảm.
+
+Dùng các tab trên trong cùng scene. Mỗi tab đã bật Local Collections.
+Ảnh chỉ hiện ở góc nhìn trực giao tương ứng và sẽ ẩn khi xoay tự do.
+Nếu không có bàn phím số, dùng View > Viewpoint > Front, Right hoặc Back.
+Nếu mở với giao diện riêng, chỉ bật một trong hai collection Body và Face.
+Các ảnh được khóa chọn. Nếu cần di chuyển, bật cột Selectable trong
+bộ lọc Outliner và mở khóa chọn cho các ảnh muốn chỉnh.
+
+Khi dựng mặt
+Dùng hai ảnh Head để khớp mắt, cằm, góc hàm và tai. Chú ý mí trên bọc
+quanh nhãn cầu, viền ướt ở mí dưới và bất đối xứng nhẹ của cung mày.
+Lọn bạc ở bên phải Kane. Sẹo cắt mày trái, tiếp xuống gò má cùng bên.
+Trâm khăn và ba lá giáp vai ở bên trái Kane. Nhìn thẳng, bên trái Kane
+nằm bên phải ảnh. Ưu tiên ảnh cận mặt cho sẹo, ảnh toàn thân phía trước
+cho trang phục. Dùng ảnh nghiêng để ước lượng chiều sâu.
+Các góc được vẽ riêng nên nếp vải, ngón tay, mảng giáp và tóc có thể lệch.
+
+Vật liệu
+Trong Material Properties chọn một trong 11 vật liệu có tiền tố Kane.
+Đây là màu và thông số khởi điểm. Da có tán xạ dưới bề mặt và hạt mịn.
+Khi dùng vật liệu tạo hạt theo tọa độ Object, hãy kiểm tra tỉ lệ đối tượng.
+Sửa màu trong Base Color, độ bóng ở Roughness, hạt ở Surface grain và
+Micro relief. Vẽ thêm màu cục bộ ở má, sống mũi và tai theo UV của mesh.
+Ánh sáng trong ảnh chân dung chỉ để tham khảo khi lên đèn.
+
+Dùng với AI
+PNG chứa ảnh riêng, một góc mỗi file. Reference.json ghi tên object,
+trục, mốc giải phẫu ước lượng và phép đổi từ pixel sang mét. Prompts.json
+chứa prompt đã dùng để vẽ lại bằng công cụ tạo ảnh tích hợp.
+File Blender chứa ảnh nền và vật liệu mẫu. Chưa có mesh, rig hay texture
+UV. Các ảnh tham chiếu không xuất hiện trong bản render F12.
