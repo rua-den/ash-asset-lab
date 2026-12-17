@@ -1,0 +1,57 @@
+{
+  "sha": "55cd9957a18f153e739f4bfa9a8d1abdadb049884925ed5a735f548347223c1b",
+  "previous_scarf": "7f175fc2a380590a438f63483da24833fbfac718e1872041dffa0ff7fc330e0e",
+  "real_geometry_adjustment_by_material": {
+    "Kane_Gambeson": {
+      "moved_vertices": 488,
+      "max_mm": 21.18893153965473,
+      "non_inverted_triangles": 4844
+    },
+    "Kane_Gilt": {
+      "moved_vertices": 1107,
+      "max_mm": 21.703338250517845,
+      "non_inverted_triangles": 15864
+    },
+    "Kane_Iron": {
+      "moved_vertices": 1854,
+      "max_mm": 21.703338250517845,
+      "non_inverted_triangles": 3768
+    },
+    "Kane_Obsidian": {
+      "moved_vertices": 600,
+      "max_mm": 21.66447602212429,
+      "non_inverted_triangles": 3576
+    },
+    "Kane_Blue_steel": {
+      "moved_vertices": 1280,
+      "max_mm": 21.676260977983475,
+      "non_inverted_triangles": 3376
+    },
+    "Kane_Light_gold": {
+      "moved_vertices": 2144,
+      "max_mm": 21.70957811176777,
+      "non_inverted_triangles": 6344
+    },
+    "Kane_Bronze": {
+      "moved_vertices": 1802,
+      "max_mm": 17.559245228767395,
+      "non_inverted_triangles": 7120
+    },
+    "Kane_Edge": {
+      "moved_vertices": 285,
+      "max_mm": 17.220348119735718,
+      "non_inverted_triangles": 2808
+    },
+    "Kane_Oxblood": {
+      "moved_vertices": 266,
+      "max_mm": 10.51419973373413,
+      "non_inverted_triangles": 2944
+    },
+    "Kane_Hide": {
+      "moved_vertices": 50,
+      "max_mm": 0.8707168162800372,
+      "non_inverted_triangles": 412
+    }
+  },
+  "scope": "Only localized pauldron silhouette and associated armor cloth seam normals; head, rig, limbs/sockets and scarf pigment unchanged."
+}

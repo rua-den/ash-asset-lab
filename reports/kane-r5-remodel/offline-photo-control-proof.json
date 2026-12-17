@@ -1,0 +1,10 @@
+{
+  "sha": "55cd9957a18f153e739f4bfa9a8d1abdadb049884925ed5a735f548347223c1b",
+  "tiles": 24,
+  "tab_states": true,
+  "slider": 0.73,
+  "keyboard_wrap": true,
+  "external_assets": 0,
+  "breakpoint_css": "2 cols at 650px",
+  "limitation": "JavaScript logic via controlled DOM fixture, not a real browser; installed Chromium executable unavailable."
+}
