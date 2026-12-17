@@ -1,9 +1,9 @@
 # Asset Lab interactive viewer
 
-> On the review branch, F5 opens [Kagari R34](../scripts/kagari_r34/README.md). The B instructions below describe main.
+> F5 opens [Kagari R34](../scripts/kagari_r34/README.md). Select [R34 Motion v1.0](KAGARI_R34_MOTION.md) for nine attacks. Esc returns to the sandbox.
 
 Open `godot_scratch/project.godot` in Godot 4.7.2 and press **F5**. The
-original viewer opens at **1920×1080** with **Kagari B**, the only active
+original viewer opens at **1920×1080** with **Kagari R34**, the only active
 baseline. No CMD, ZIP, Blender build or old candidate is required. Use a
 separate game window if the embedded editor panel shrinks the image.
 
