@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kane R4 · Đối chiếu chân dung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141b;color:#efebe1;font:15px/1.55 system-ui,sans-serif}main{width:min(1200px,94%);margin:3.4vh auto;display:grid;grid-template-columns:minmax(240px,1fr) minmax(320px,2fr);gap:5vw;align-items:center}aside{padding-left:2.3vw}small{font:600 11px/1.4 system-ui;letter-spacing:.24em;color:#dcac77}h1{font:normal clamp(52px,7vw,96px)/1 Georgia,serif;margin:.18em 0;color:#fff8ec}p{color:#bbbfc6;max-width:35ch}nav{display:grid;gap:5px;margin-top:32px}button{background:#181e28;color:inherit;border:1px solid #313a48;font:inherit;text-align:left;padding:9px 14px;cursor:pointer;border-radius:4px}button[aria-pressed=true]{border-color:#dca664;color:#ffdda9;background:#30251f}button:hover{color:#fff7eb;border-color:#c5a884}#view{position:relative;width:min(100%,73vh);aspect-ratio:1122/1402;max-height:92vh;max-width:100%;margin:auto;overflow:hidden;border-radius:5px;border:1px solid #394152;background:#222b38;--x:42%}img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;user-select:none;pointer-events:none}#ref{clip-path:inset(0 calc(100% - var(--x)) 0 0)}#bar{position:absolute;height:100%;left:var(--x);width:1px;background:#ffddaa;pointer-events:none}#bar:before{content:"↔";position:absolute;top:74%;transform:translate(-50%,-50%);background:#ffddaa;color:#2c1c0e;border-radius:50%;width:38px;line-height:38px;text-align:center;font-size:21px}#range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}#range:focus-visible~#bar{box-shadow:0 0 5px #fff}#compare span{position:absolute;bottom:12px;padding:5px 11px;font:600 12px/1.5 system-ui;background:#10141bd9;color:#ffe4bc;border-radius:3px;pointer-events:none}#l{left:12px}#r{right:12px}#caption{font-size:14px;color:#bdb9b1;margin-top:25px;min-height:5em}
+@media(max-width:780px){main{display:flex;flex-direction:column;gap:14px;margin:15px auto}aside{display:contents}h1{font-size:40px;margin:0}aside>p{display:none}nav{order:3;display:flex;gap:6px;flex-wrap:wrap;margin:0}button{font-size:13px;padding:6px 9px}#view{width:min(100%,55vh)}#caption{display:block;order:4;margin:0;max-width:100%}}
+</style>
+<main>
+<aside>
+<small>ASH REQUIEM &nbsp;/&nbsp; BLACKENED PLATE</small>
+<h1>Kane R4</h1>
+<p>Kéo đường chia trên ảnh để đối chiếu nét mặt và chất liệu ở cùng góc máy.</p>
+<nav aria-label="Chọn góc nhìn"></nav>
+<p id="caption" aria-live="polite"></p>
+</aside>
+<section id="view">
+<img id="render" src="Preview/Kane-R4-Portrait.png" alt="Kane R4 trong Blender">
+<div id="compare">
+<img id="ref" src="Preview/Kane-R3-Portrait.png" alt="Ảnh chân dung R3 gốc">
+<input id="range" type="range" min="0" max="100" value="42" aria-label="Phần trăm chiều rộng hiển thị ảnh mẫu">
+<div id="bar"></div><span id="l">Mẫu R3</span><span id="r">Blender R4</span>
+</div>
+</section>
+</main>
+<script>
+const item=id=>document.getElementById(id),nav=document.querySelector('nav');
+const tabs=[['Đối chiếu','Portrait','Trái là ảnh mẫu ban đầu. Phải là ảnh Cycles render từ file Blender ở frame 2.'],['Chân dung','Portrait','Góc máy mặc định khi mở file. Bấm F12 trong Blender để render lại.'],['Chính diện','Front','So sánh độ cao hai mắt, độ rộng hàm và vị trí sẹo.'],['Phía sẹo','Side','Góc nghiêng về phía sẹo bên trái của Kane.'],['Phía lọn bạc','Reverse','Góc nhìn từ phía phải của Kane, cho thấy lọn tóc bạc.'],['Toàn thân','Body','Trang bị và tỉ lệ ở tư thế Idle_Loop.'],['Vật liệu cơ bản','Base','Cùng lưới 3D khi đặt Art influence bằng 0. Lớp màu từ chân dung được tắt để xem ánh sáng trên bề mặt.']];
+function show(i){item('compare').hidden=i!==0;item('render').src='Preview/Kane-R4-'+tabs[i][1]+'.png';item('caption').textContent=tabs[i][2];Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+tabs.forEach((d,i)=>{let b=document.createElement('button');b.textContent=d[0];b.onclick=()=>show(i);nav.appendChild(b)});
+item('range').oninput=e=>item('view').style.setProperty('--x',e.target.value+'%');show(0)
+</script>
+</html>

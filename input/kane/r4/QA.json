@@ -1,0 +1,482 @@
+{
+  "file": "Kane-R4.blend",
+  "blender": "4.3.2",
+  "sha256": "e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4",
+  "character_meshes": 31,
+  "bones": 65,
+  "nla_tracks": 45,
+  "actions": 45,
+  "images_embedded": 17,
+  "shape_keys": [
+    "Basis",
+    "Blink.R",
+    "Brow Lift.R",
+    "Blink.L",
+    "Brow Lift.L",
+    "Half Smile"
+  ],
+  "mesh_audit": [
+    {
+      "name": "00 • Arming doublet and gloves",
+      "vertices": 4979,
+      "polygons": 8342,
+      "triangles": 8342,
+      "max_bone_weight_error": 1.2293457984924316e-07
+    },
+    {
+      "name": "01 • Vesper helm",
+      "vertices": 4688,
+      "polygons": 5127,
+      "triangles": 9068,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "02 • Blackened cuirass",
+      "vertices": 3072,
+      "polygons": 3368,
+      "triangles": 5848,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "03 • Sliding plackart",
+      "vertices": 1632,
+      "polygons": 1760,
+      "triangles": 3200,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "04 • Oath scarf",
+      "vertices": 1789,
+      "polygons": 2114,
+      "triangles": 3342,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "05 • Sword belt",
+      "vertices": 2764,
+      "polygons": 3132,
+      "triangles": 5328,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "06 • Split standard.l",
+      "vertices": 1671,
+      "polygons": 1632,
+      "triangles": 3146,
+      "max_bone_weight_error": 1.862645149230957e-08
+    },
+    {
+      "name": "06 • Split standard.r",
+      "vertices": 1671,
+      "polygons": 1632,
+      "triangles": 3146,
+      "max_bone_weight_error": 1.862645149230957e-08
+    },
+    {
+      "name": "07 • Spaulder.l",
+      "vertices": 2221,
+      "polygons": 2390,
+      "triangles": 4278,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "07 • Spaulder.r",
+      "vertices": 1809,
+      "polygons": 1958,
+      "triangles": 3486,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "08 • Rerebrace.l",
+      "vertices": 272,
+      "polygons": 288,
+      "triangles": 528,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "08 • Rerebrace.r",
+      "vertices": 272,
+      "polygons": 288,
+      "triangles": 528,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "09 • Couters.l",
+      "vertices": 228,
+      "polygons": 240,
+      "triangles": 440,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "09 • Couters.r",
+      "vertices": 228,
+      "polygons": 240,
+      "triangles": 440,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "10 • Vambrace.l",
+      "vertices": 562,
+      "polygons": 670,
+      "triangles": 1072,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "10 • Vambrace.r",
+      "vertices": 562,
+      "polygons": 670,
+      "triangles": 1072,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "11 • Gauntlet.l",
+      "vertices": 348,
+      "polygons": 396,
+      "triangles": 660,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "11 • Gauntlet.r",
+      "vertices": 348,
+      "polygons": 396,
+      "triangles": 660,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "12 • Cuisses.l",
+      "vertices": 1258,
+      "polygons": 1260,
+      "triangles": 2332,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "12 • Cuisses.r",
+      "vertices": 1258,
+      "polygons": 1260,
+      "triangles": 2332,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "13 • Poleyn.l",
+      "vertices": 437,
+      "polygons": 474,
+      "triangles": 838,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "13 • Poleyn.r",
+      "vertices": 437,
+      "polygons": 474,
+      "triangles": 838,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "14 • Greave.l",
+      "vertices": 1062,
+      "polygons": 1089,
+      "triangles": 2064,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "14 • Greave.r",
+      "vertices": 1062,
+      "polygons": 1089,
+      "triangles": 2064,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "15 • Sabaton.l",
+      "vertices": 302,
+      "polygons": 264,
+      "triangles": 480,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "15 • Sabaton.r",
+      "vertices": 302,
+      "polygons": 264,
+      "triangles": 480,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "16 • Kane face",
+      "vertices": 15382,
+      "polygons": 15214,
+      "triangles": 29844,
+      "max_bone_weight_error": 2.9802322387695312e-08
+    },
+    {
+      "name": "17 • Ash hair",
+      "vertices": 15166,
+      "polygons": 16246,
+      "triangles": 29720,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "18 • Hair strands",
+      "vertices": 26181,
+      "polygons": 25409,
+      "triangles": 49562,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "19 • Brow strands",
+      "vertices": 3090,
+      "polygons": 2884,
+      "triangles": 5356,
+      "max_bone_weight_error": 0.0
+    },
+    {
+      "name": "20 • Loose hair",
+      "vertices": 4788,
+      "polygons": 4704,
+      "triangles": 9240,
+      "max_bone_weight_error": 0.0
+    }
+  ],
+  "base_vertices": 99841,
+  "base_polygons": 105274,
+  "base_triangles": 189734,
+  "edit_mode": {
+    "16 • Kane face": "Vertex selected, moved 0.5 mm and restored in a disposable session",
+    "17 • Ash hair": "Vertex selected, moved 0.5 mm and restored in a disposable session",
+    "19 • Brow strands": "Vertex selected, moved 0.5 mm and restored in a disposable session",
+    "02 • Blackened cuirass": "Vertex selected, moved 0.5 mm and restored in a disposable session"
+  },
+  "helmet_toggles": 4,
+  "shape_key_max_displacement_mm": {
+    "Blink.R": 7.889,
+    "Brow Lift.R": 3.821,
+    "Blink.L": 8.1372,
+    "Brow Lift.L": 3.4822,
+    "Half Smile": 2.7523
+  },
+  "animation_check": [
+    {
+      "track": "A_TPose",
+      "frame": 37,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Crouch_Fwd_Loop",
+      "frame": 30,
+      "head_vertex_error_mm": 6e-05
+    },
+    {
+      "track": "Crouch_Idle_Loop",
+      "frame": 44,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Dance_Loop",
+      "frame": 15,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Death01",
+      "frame": 36,
+      "head_vertex_error_mm": 6e-05
+    },
+    {
+      "track": "Driving_Loop",
+      "frame": 25,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Fixing_Kneeling",
+      "frame": 78,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Hit_Chest",
+      "frame": 5,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Hit_Head",
+      "frame": 6,
+      "head_vertex_error_mm": 2e-05
+    },
+    {
+      "track": "Idle_Loop",
+      "frame": 37,
+      "head_vertex_error_mm": 0.00013
+    },
+    {
+      "track": "Idle_Talking_Loop",
+      "frame": 44,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Idle_Torch_Loop",
+      "frame": 19,
+      "head_vertex_error_mm": 0.00013
+    },
+    {
+      "track": "Interact",
+      "frame": 30,
+      "head_vertex_error_mm": 2e-05
+    },
+    {
+      "track": "Jog_Fwd_Loop",
+      "frame": 14,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Jump_Land",
+      "frame": 19,
+      "head_vertex_error_mm": 0.00019
+    },
+    {
+      "track": "Jump_Loop",
+      "frame": 37,
+      "head_vertex_error_mm": 0.00013
+    },
+    {
+      "track": "Jump_Start",
+      "frame": 20,
+      "head_vertex_error_mm": 0.00024
+    },
+    {
+      "track": "PickUp_Table",
+      "frame": 12,
+      "head_vertex_error_mm": 2e-05
+    },
+    {
+      "track": "Pistol_Aim_Down",
+      "frame": 2,
+      "head_vertex_error_mm": 5e-05
+    },
+    {
+      "track": "Pistol_Aim_Neutral",
+      "frame": 2,
+      "head_vertex_error_mm": 5e-05
+    },
+    {
+      "track": "Pistol_Aim_Up",
+      "frame": 2,
+      "head_vertex_error_mm": 3e-05
+    },
+    {
+      "track": "Pistol_Idle_Loop",
+      "frame": 25,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Pistol_Reload",
+      "frame": 25,
+      "head_vertex_error_mm": 3e-05
+    },
+    {
+      "track": "Pistol_Shoot",
+      "frame": 9,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Punch_Cross",
+      "frame": 15,
+      "head_vertex_error_mm": 2e-05
+    },
+    {
+      "track": "Punch_Jab",
+      "frame": 13,
+      "head_vertex_error_mm": 5e-05
+    },
+    {
+      "track": "Push_Loop",
+      "frame": 40,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Roll",
+      "frame": 22,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Roll_RM",
+      "frame": 22,
+      "head_vertex_error_mm": 6e-05
+    },
+    {
+      "track": "Sitting_Enter",
+      "frame": 19,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Sitting_Exit",
+      "frame": 15,
+      "head_vertex_error_mm": 0.00013
+    },
+    {
+      "track": "Sitting_Idle_Loop",
+      "frame": 25,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Sitting_Talking_Loop",
+      "frame": 44,
+      "head_vertex_error_mm": 0.00012
+    },
+    {
+      "track": "Spell_Simple_Enter",
+      "frame": 8,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Spell_Simple_Exit",
+      "frame": 6,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Spell_Simple_Idle_Loop",
+      "frame": 31,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Spell_Simple_Shoot",
+      "frame": 7,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Sprint_Loop",
+      "frame": 10,
+      "head_vertex_error_mm": 3e-05
+    },
+    {
+      "track": "Swim_Fwd_Loop",
+      "frame": 20,
+      "head_vertex_error_mm": 6e-05
+    },
+    {
+      "track": "Swim_Idle_Loop",
+      "frame": 50,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Sword_Attack",
+      "frame": 23,
+      "head_vertex_error_mm": 3e-05
+    },
+    {
+      "track": "Sword_Attack_RM",
+      "frame": 23,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Sword_Idle",
+      "frame": 25,
+      "head_vertex_error_mm": 0.0
+    },
+    {
+      "track": "Walk_Formal_Loop",
+      "frame": 20,
+      "head_vertex_error_mm": 1e-05
+    },
+    {
+      "track": "Walk_Loop",
+      "frame": 20,
+      "head_vertex_error_mm": 1e-05
+    }
+  ],
+  "status": "PASS"
+}

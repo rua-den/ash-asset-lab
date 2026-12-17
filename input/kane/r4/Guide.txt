@@ -1,0 +1,47 @@
+KANE R4   •   ASH REQUIEM     /     BLENDER 4.3.2
+
+Mở file với Load UI. Tab 01 Portrait mở theo góc ảnh mẫu, frame 2 của
+Idle_Loop. Nhấn F12 để xem bằng ánh sáng Cycles đã thiết lập. Material
+Preview có thể cho kết quả màu hơi khác. Ở tab 04 Compare, ảnh gốc nằm
+bên trái, nhân vật 3D ở bên phải. Numpad 0 thoát camera để xoay.
+Các camera khác trong Scene gồm Front, Side, Reverse và Full body.
+
+Để sửa mặt, chọn 16 • Kane face > Object Data Properties > Shape Keys
+> Basis, bấm Tab. Nhóm đỉnh Edit | chọn từng bộ phận. Chỉnh Blink.L,
+Blink.R, Brow Lift.L, Brow Lift.R, Half Smile từ 0 tới 1 để thử nét mặt.
+17 là tóc chính, 18 là sợi tóc, 19 là lông mày và 20 là tóc con.
+Armature > Custom Properties > Helmet dùng để đội và tháo mũ.
+
+Vật liệu R4
+Dùng ảnh chân dung và góc nghiêng R3 làm nguồn màu cho các UV riêng.
+Kane.Paint, Kane.Profile, PaintMask, ProfileMask và Pigment phải đi cùng
+lưới khi chỉnh. Lớp màu có sẵn ánh sáng từ hình vẽ, ưu tiên góc chân dung.
+Mở Shader Editor, chọn vật liệu R4 • Complexion, chọn nhóm Art direction
+rồi bấm Tab. Trong nhóm Kane R4 | Art direction, đổi giá trị Art influence.
+1 giữ cách phối màu theo ảnh mẫu. 0 hiển thị vật liệu cơ bản dưới đèn 3D.
+Giá trị này dùng chung cho da, mắt, tóc và khăn. Các bề mặt khác giữ shader
+kim loại, da thuộc và vải của trang phục.
+
+Giới hạn
+Dựng trên model R3 với khung xương R2. Đây là bản Blender. Ánh sáng vẽ
+sẵn có thể hiện rõ khi đổi đèn hoặc xoay góc lớn. Phần sau và vùng khuất
+được dựng gần đúng. Khăn, giáp và các tà vải có thể giao nhau ở tư thế
+gập sâu như Roll. Mắt dùng lớp bề mặt có mí và biểu cảm chớp mắt.
+Trước khi xuất game cần kiểm tra shader, bake texture và thử các clip.
+
+Đối chiếu sau khi giải nén
+Mở Compare.html bằng trình duyệt, kéo thanh chia ngang qua ảnh hoặc
+dùng các phím mũi tên khi chọn thanh chia. Giữ nguyên thư mục Preview.
+Ảnh Base chụp lại cùng camera chân dung với Art influence bằng 0.
+
+Kiểm tra trên bản sao của thư mục
+Chạy các lệnh sau từ thư mục chứa Kane-R4.blend, với Blender trong PATH.
+Chúng ghi lại kết quả kiểm tra và ảnh xem trước, không lưu đè file blend.
+
+blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P Tools/verify.py
+blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P Tools/render.py -- hero turn full base
+
+QA.json kiểm tra rig, trọng số và chế độ sửa đỉnh. Với mỗi clip, phép thử
+chọn một khung hình giữa, đối chiếu đỉnh đầu với phép biến đổi xương Head
+khi các biểu cảm về 0. Phép thử không đánh giá va chạm trên mọi khung hình
+hoặc đo phần trăm giống nhau giữa hai hình.
