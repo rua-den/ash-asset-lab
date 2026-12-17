@@ -1,5 +1,5 @@
 # ASH Asset Lab — Phase 1
-> **Review branch:** [Kagari R25 cleaner front portrait](scripts/kagari_r25/README.md). Open `godot_scratch/project.godot` and press **F5**. B remains the baseline on main.
+> **Review branch:** [Kagari R27-L7 lower-lid checkpoint](scripts/kagari_r27_l7/README.md). Open `godot_scratch/project.godot` in Godot 4.7.2 and press **F5**. B remains the baseline on main.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
