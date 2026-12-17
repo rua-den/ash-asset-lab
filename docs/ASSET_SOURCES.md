@@ -34,9 +34,9 @@ The palette, armor, cloth, shaders and weapon presentation are the owner's ASH
 code/data, not Quaternius content and not re-licensed as CC0. No combat, player
 controller, game state or production integration is included.
 
-### Kane R3 D5C
+### Kane R3 D5B4
 
-The character presentation in [Kane R3 D5C](../input/kane/r3/README.md) is original
+The character presentation in [Kane R3 D5B4](../input/kane/r3/README.md) is original
 project artwork authored in Blender GUI MCP on the above stock rig. Goal
 inputs are the owner's [R3 PNG and alignment reference](art/characters/kane/Kane-R3-Blender/Kane-R3)
 at `df9b4cf`, not an imported mesh or newly downloaded third-party asset.

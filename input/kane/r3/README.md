@@ -1,4 +1,4 @@
-# Kane R3 D5C · visual work-in-progress
+# Kane R3 D5B4 · visual work-in-progress
 
 Open Godot 4.7.2 → `input/kane/preview/project.godot` → **F5**. Keep the full
 checkout; no Blender conversion, launcher, ZIP or external service is needed.
@@ -14,7 +14,7 @@ carry basis and follows hand position; don't grade combat blade angles here.
 - Kane stock: ASH REQUIEM `9c6940ab9c9e0764215c0f347b5ef2933e2796b0`, skin
   `ashcroft_plate`, [source lock](../source_lock.json). Shared Quaternius
   assets retain their original CC0 terms and attribution.
-- Armor D5 and Face 03C were authored/exported through Blender 4.3.2 GUI MCP.
+- Armor D5 and Face B04 were authored/exported through Blender 4.3.2 GUI MCP.
   These are the two authored source layers for Godot, not extra versions of a
   release binary. The [receipt](validation.json) pins both and the editable
   integrated Blender file that is not tracked.
@@ -28,3 +28,5 @@ still need work. A 15-pose grip test and camera captures do not establish
 continuous clipping, blink/shape keys, Windows FPS or production integration.
 
 Prior F5 checkpoint [C02](https://github.com/rua-den/ash-asset-lab/commit/415fda8d8223f5d6da8b9897f52092bbc297fc70) is retained for comparison. D5C fits scarf to actual torso surfaces, improves rear plate and elbows/knee shape, and replaces the hair with matte, lower-count geometry. Some folds overlap at portrait scale and the knee can still show an edge gap.
+
+D5B4 updates only the scalp and hair geometry on the tested D5 outfit. The prior [D5C preview](https://github.com/rua-den/ash-asset-lab/commit/0f08b6aa26bbc7c4502e3a996256757ea3c81b16) remains available for A/B and its recorded run/slash reference. D5B4 does not fix the existing outfit overlap.

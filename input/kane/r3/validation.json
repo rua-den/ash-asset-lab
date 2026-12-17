@@ -1,13 +1,13 @@
 {
-  "checkpoint": "D5C visual blockout, approved for preview only",
+  "checkpoint": "D5B4 visual blockout, approved for preview only",
   "goal_commit": "df9b4cfac23608912c153d9b0931f035069b885c",
   "stock_commit": "9c6940ab9c9e0764215c0f347b5ef2933e2796b0",
   "authoring": "Blender 4.3.2 GUI MCP",
   "test_environment": "Godot 4.7.2 Linux GL Compatibility, real 1920x1080 window, software rendering",
   "assets_sha256": {
     "Kane-R3-Armor-native.glb": "55282c79b1a9b7be329dbdbef5a26427b7dd871ffd02021cf8cb0af796197a59",
-    "Kane-R3-Face-native.glb": "1766924fdcd45a3cae3c31b0f9d2d00a574bff728b9652d23fb5afc4911549c0",
-    "Kane-R3-D5C-Checkpoint.blend (editable archival source)": "2d16b3d0995b6017bbcd202e655b2edb8d9ea9b76ad4c1d09954aa99f640441f"
+    "Kane-R3-Face-native.glb": "01a7c5c6d105f5ad63dcc45e2df96d280556844534ca60f09521cc0268d52612",
+    "Kane-R3-D5B4-Checkpoint.blend (editable archival source)": "63b7d56b2074056c8a9117b73e2af866512260fc131077936876007fccbf5d77"
   },
   "smoke": {
     "original_bones_and_ual_clip_count": [
@@ -26,7 +26,7 @@
     "palm_grip_distance_limit_m": 0.00015,
     "result": "PASS as technical preview",
     "limitations": "No continuous intersection assertion, face blink, native Windows FPS/VRAM or production test",
-    "f5_d5c": "Opened at 1920x1080"
+    "f5_d5b4": "Opened at 1920x1080"
   },
   "independent_review": {
     "decision": "GO for a labeled test checkpoint; not final or production approved",
@@ -34,22 +34,19 @@
     "canonical_gltf_rig_validators": "both layers pass with 0.0001 m tolerance",
     "maximum_rest_translation_delta_m": 7.24e-07,
     "missing_binds": 0,
-    "triangles_before_weapon": 91434,
-    "uncertainty": "Work in progress only: portrait scarf seams overlap in some poses, leading knee lip can still gap, hair/scarf/eyes and rear wraps need more polish. No claim of being clipping-free or Windows benchmark.",
-    "estimated_goal_match_visual": {
-      "front_percent": 63,
-      "threequarter_percent": 61,
-      "side_percent": 54,
-      "rear_percent_range": [
-        54,
-        55
-      ],
+    "triangles_before_weapon": 94666,
+    "uncertainty": "Scarf overlap, knee gap and outfit material/detail are unchanged. Hair is still stylized, with a too-bright and thick silver forelock; no Windows FPS/VRAM claim.",
+    "same_camera_hair_ab": "B04 better than 03C in front, three-quarter and crown; only RGB pixels of the head/hair can differ; original skin/eyes/brows/scar attributes and texture payloads unchanged",
+    "estimated_goal_match_visual_hair_only": {
+      "hair_previous_03c_percent": 55,
+      "hair_b04_percent": 67,
       "portrait_percent_range": [
-        55,
-        56
+        58,
+        60
       ],
-      "approximate_overall_percent": 58
+      "whole_body": "not rescored for hairstyle-only change"
     }
   },
-  "previous_preview_commit": "415fda8d8223f5d6da8b9897f52092bbc297fc70"
+  "previous_preview_commit": "415fda8d8223f5d6da8b9897f52092bbc297fc70",
+  "previous_hair_comparison_commit": "0f08b6aa26bbc7c4502e3a996256757ea3c81b16"
 }
