@@ -1,4 +1,4 @@
-# Kane R4 rework — Face → Hair → Body
+# Kane R4 rework — Camera-registered sculpt
 
 Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
 
@@ -25,3 +25,12 @@ Run `sculpt_hair.py` on the **Face** checkpoint to produce `delivery/Kane-R4-Hai
 [Goal / input / reshaped body](body-compare.jpg) · [neutral standing targets](neutral-body.jpg) · [pose stress sheet](poses.jpg) · [verify rig and key curves](body.json). Lower, curved scarf drape; slimmer waist/belt, less flared pauldrons, darker cool steel / softer brass contrast, tapered and longer asymmetrical red panels, and lengthened sabaton toes. Idle pose remained the original: the two silhouettes are not expected to coincide with the illustration's neutral posture. For a closer comparison, an additional **unbaked** FK standing pose is shown beside original front/side/back refs. Garnet cloth and the shape of the pauldrons remain visually different. Three original moving snapshots: walk frame 9, jump 21 and attack 21. These are checks of silhouette, not new gameplay clips.
 
 After Hair run `sculpt_body.py` to produce the Body checkpoint. The 45 original actions' curve paths, component indices, key positions, tangent handles and interpolation hashes match the source. Full Blender/Godot handoff follows separate camera-overlay refinement; this checkpoint alone does not replace default F5.
+
+
+## 04 Register actual owner art in the 3D scene, then refine against it
+
+[Owner / in-camera wire + reference / clean sculpt](overlay.jpg) · [mesh only with all colour projections off](clay.jpg) · [registration and re-opened QA](overlay.json). Five orthographic cameras use the original packed **front and profile head**, and **front, side and back standing body**, at 38% with actual Blender Camera Background Images. Each also has an optional matching in-place Image Empty, hidden to avoid overlaying the reference twice. **04 Compare** retains the source in its own Image Editor. No camera references are in the game mesh.
+
+With the profile reference visibly superimposed, the ear was too far forward/low, the most prominent nose area about four pixels low, and the chin about four pixels high. Corrected both auricle meshes and their attachment, cleared the locks around the visible ear, tightened the eye glints and refined the nose and chin. In the exact 512 px front registration the chin y420.4 → 424.0 for Goal y424. In side view the *same sculpted nose vertex* y293.2 → 289.0 for Goal y289; after the edit its immediate neighbour is 0.01 px farther forward and sits at y286.3, so the silhouette error is not literally zero. Reference opacity and wire are off in the third column. Cycles does not render camera-background UI, so the proof frames use that same registered camera and a separate 38% transparent, camera-aligned proof plane inside Blender. This is a real render, not a desktop screenshot. Original owner art is never replaced.
+
+Rebuild after step 03 with `register.py`, then `polish.py`. The optional [standalone pose asset](../../../input/kane/r4/rework-poses/Kane-Goal-Stance.blend) is a single independently appendable Goal stance; it does **not** add an action to the source/runtime's 45 clips. In Blender, import with File → Append → that .blend → Action → Kane RW | Goal Stance.

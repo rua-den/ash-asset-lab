@@ -1,0 +1,187 @@
+{
+  "registration": {
+    "input": "411eaac6ee52bc3f521aa417a2a190e7caad94cfb8a9e81c9bf5563d2f734806",
+    "reference": {
+      "Face Front": {
+        "camera": "RW Goal | Face Front",
+        "packed": true,
+        "image": "Head-Front",
+        "angle": 0,
+        "scale": 0.322,
+        "target": [
+          0.001,
+          -0.015,
+          1.6984
+        ],
+        "aspect": 1.0,
+        "opacity": 0.3799999952316284
+      },
+      "Face Side": {
+        "camera": "RW Goal | Face Side",
+        "packed": true,
+        "image": "Head-Side",
+        "angle": 90,
+        "scale": 0.322,
+        "target": [
+          0.001,
+          -0.015,
+          1.69
+        ],
+        "aspect": 1.0,
+        "opacity": 0.3799999952316284
+      },
+      "Body Front": {
+        "camera": "RW Goal | Body Front",
+        "packed": true,
+        "image": "Body-Front",
+        "angle": 0,
+        "scale": 1.985,
+        "target": [
+          0.001,
+          -0.005,
+          0.922
+        ],
+        "aspect": 0.6666666666666666,
+        "opacity": 0.3799999952316284
+      },
+      "Body Side": {
+        "camera": "RW Goal | Body Side",
+        "packed": true,
+        "image": "Body-Side",
+        "angle": 90,
+        "scale": 1.985,
+        "target": [
+          0.001,
+          -0.005,
+          0.922
+        ],
+        "aspect": 0.6666666666666666,
+        "opacity": 0.3799999952316284
+      },
+      "Body Back": {
+        "camera": "RW Goal | Body Back",
+        "packed": true,
+        "image": "Body-Back",
+        "angle": 180,
+        "scale": 1.985,
+        "target": [
+          0.001,
+          -0.005,
+          0.922
+        ],
+        "aspect": 0.6666666666666666,
+        "opacity": 0.3799999952316284
+      }
+    },
+    "output": "a4f5e5b44855aa16ca3556f251210c5cfd99a8f205a050c69efad236d1a1d1bd"
+  },
+  "sculpt": {
+    "stage": "Aligned",
+    "objects": {
+      "face": {
+        "verts": 15382,
+        "changed_gt_0.1mm": 3414,
+        "max_mm": 17.4856,
+        "rms_mm": 2.6429
+      },
+      "17 • Ash hair": {
+        "verts": 15166,
+        "changed_gt_0.1mm": 3334,
+        "max_mm": 11.9719,
+        "rms_mm": 1.2426
+      },
+      "18 • Hair strands": {
+        "verts": 26181,
+        "changed_gt_0.1mm": 3702,
+        "max_mm": 11.0654,
+        "rms_mm": 1.0229
+      },
+      "20 • Loose hair": {
+        "verts": 4788,
+        "changed_gt_0.1mm": 1596,
+        "max_mm": 11.194,
+        "rms_mm": 1.4562
+      }
+    },
+    "profile_tip_before": [
+      73.45806121826172,
+      293.1666259765625
+    ],
+    "profile_tip_after": [
+      73.9954833984375,
+      289.03480529785156
+    ],
+    "profile_goal_tip": [
+      74,
+      289
+    ],
+    "front_chin_before": [
+      262.078369140625,
+      420.4182662963867
+    ],
+    "front_chin_after": [
+      262.078369140625,
+      423.9971618652344
+    ],
+    "front_goal_chin_y": 424,
+    "visible_ear_bounds_before": [
+      [
+        235.9150390625,
+        219.86773681640625
+      ],
+      [
+        290.9671630859375,
+        317.1160888671875
+      ]
+    ],
+    "visible_ear_target_center_px": [
+      286.5,
+      257.0
+    ],
+    "owner_view": "positive X lateral; opposite ear retains its original asymmetry",
+    "background_opacity": 0.38,
+    "engine": "5.0.1",
+    "blend_sha256": "60fb2a8194c4ed882ff04cc804262cc58008ffa260611836fb92efbcb5a76d77",
+    "bytes": 36559906
+  },
+  "reopened_sculpt": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.99,
+          286.25
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.11,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 424.0,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "mode": "Real Cycles framebuffer, fixed camera; 38% translucent in-world proof plane from same packed owner reference as camera-background. Not a desktop screenshot.",
+  "pose_asset_sha256": "a450f12ed81b5e07a132f12d247996f2d7077be456bdbc1c152a5ef5b6f085cb"
+}
