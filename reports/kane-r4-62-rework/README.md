@@ -1,4 +1,4 @@
-# Kane R4 rework — 01 Face
+# Kane R4 rework — Face → Hair
 
 Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
 
@@ -11,3 +11,10 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 **Verification:** cleanly reopened the saved sculpt in official Blender 5.0.1 (cloud, headless via stdio MCP). 31 skinned meshes retain their topology counts and complete per-vertex weights; 65 rest bones/parents, 45 actions/names/ranges, 45 NLA track names, 5 facial morphs. Largest transported expression displacement discrepancy 1.2e−7 m. Owner approval pending.
 
 **Rebuild:** use the exact editable input above, not the Godot GLB. Create `<work>/work` and `<work>/delivery`. Run `blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P scripts/kane_r4_rework/sculpt_face.py -- <absolute-work>`. The script produces `delivery/Kane-R4-Face.blend`; the packed Goal is alongside the model in workspace **04 Compare**. Full Blender output belongs in the external delivery, not generated Git output. Default F5 still uses the original R4 until a separately tested runtime body/face delivery is available.
+
+
+## 02 Hair
+
+[Goal / face checkpoint / hair sculpt](hair-compare.jpg) · [checkpoint and QA](hair.json). On the same face, the new crown is slightly higher and broader, the ear opening is clearer, and the nape now tapers into strands below the base of the ear instead of a short bundle. 153 original hair components dressed; 28 original flyaway tubes repositioned along the looser nape. Profile/front colour brushed onto the real hair surface; no new triangles, cards or head weights. The posterior mass is still more regular than the illustration and the original ear's pink helix remains sculptural. Owner approval pending.
+
+Run `sculpt_hair.py` on the **Face** checkpoint to produce `delivery/Kane-R4-Hair.blend` with the side Goal set in **04 Compare**. This stage does not update the default Godot model.

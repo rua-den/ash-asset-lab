@@ -1,0 +1,70 @@
+{
+  "sculpt": {
+    "stage": "Hair",
+    "dressed_hair_components": 153,
+    "repurposed_nape_wisps": 28,
+    "mesh_count_change": 0,
+    "triangle_count_change": 0,
+    "objects": {
+      "17 • Ash hair": {
+        "verts": 15166,
+        "changed_gt_0.1mm": 15166,
+        "max_mm": 47.9215,
+        "rms_mm": 17.9864
+      },
+      "18 • Hair strands": {
+        "verts": 26181,
+        "changed_gt_0.1mm": 26181,
+        "max_mm": 46.0574,
+        "rms_mm": 14.208
+      },
+      "20 • Loose hair": {
+        "verts": 4788,
+        "changed_gt_0.1mm": 4788,
+        "max_mm": 257.9999,
+        "rms_mm": 111.3119
+      }
+    },
+    "engine": "5.0.1",
+    "blend_sha256": "2ed8335d001b303d70c5b11708e49c7308fd764ae4b15b3c346249aa90e64573",
+    "bytes": 36547711
+  },
+  "reopen_qa": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.46,
+          293.17
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.13,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 420.42,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  }
+}
