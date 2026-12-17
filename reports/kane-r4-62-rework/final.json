@@ -196,5 +196,11 @@
   },
   "windows_player": "NOT_RUN",
   "hardware_fps": "NOT_RUN",
-  "original_source_and_owner_status": "Not a 100% match claim. Opposite profile and rear-obliques are inferred views. Owner sign-off pending."
+  "original_source_and_owner_status": "Not a 100% match claim. Opposite profile and rear-obliques are inferred views. Owner sign-off pending.",
+  "blender_helmet": {
+    "source_driver_sweep_identical": true,
+    "checked_off_on_off_on": true,
+    "viewport_and_render_visibility": true,
+    "file": "helmet.json"
+  }
 }

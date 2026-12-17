@@ -1,0 +1,59 @@
+{
+  "engine": "5.0.1",
+  "helm_object": "01 \u2022 Vesper helm",
+  "rows": [
+    {
+      "requested": false,
+      "surfaces_hidden_render": true,
+      "surfaces_hidden_viewport": true
+    },
+    {
+      "requested": true,
+      "surfaces_hidden_render": false,
+      "surfaces_hidden_viewport": false
+    },
+    {
+      "requested": false,
+      "surfaces_hidden_render": true,
+      "surfaces_hidden_viewport": true
+    },
+    {
+      "requested": true,
+      "surfaces_hidden_render": false,
+      "surfaces_hidden_viewport": false
+    }
+  ],
+  "drivers": [
+    {
+      "output": "hide_viewport",
+      "expression": "1 - worn",
+      "source": [
+        [
+          "worn",
+          [
+            [
+              "Armature",
+              "[\"Helmet\"]"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "output": "hide_render",
+      "expression": "1 - worn",
+      "source": [
+        [
+          "worn",
+          [
+            [
+              "Armature",
+              "[\"Helmet\"]"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "follows_requested_visibility": true
+}

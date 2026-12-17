@@ -16,3 +16,16 @@ The actual run used official Blender 5.0.1 build `a3db93c5b259`, CPU Cycles, on 
    `pose_asset.py` on Aligned builds a **separate** one-pose library; it does not alter the game clips.
 4. Optional local MCP using Python MCP SDK: set `KANE_INPUT`, `KANE_WORK_DIR`, `BLENDER` and use `studio_mcp.py` as a local stdio server. This runs fixed stages only; it does not listen on a network interface.
 5. With the same Blender command, run `check_stage.py -- WORK baseline` against R4 and `check_stage.py -- WORK Final` against the candidate. For runtime export run `bake_deltas.py -- WORK baseline` against R4 and `bake_deltas.py -- WORK rework` against the candidate. Call `python runtime.py WORK /absolute/original/Kane-R4.glb GODOT_DIR/KaneR4` with numpy, scipy, Pillow and a C compiler (`cc`; tested Linux). The compiler is only for reproducing the two 2K atlas bakes, not needed to open an existing Godot project. Source SHA and bounds checks reject an incompatible R4. Blender file hashes describe this delivered binary, not a promise that resaving a .blend produces byte-identical bytes. See the [Godot smoke](GODOT.md).
+
+### Reproduce the final comparison frames (optional)
+
+The delivery does not depend on the camera illumination rendered into any overlay. To generate the same clean plates with the exact file, run these with the same Blender and substitute WORK and the repository paths, or use the equivalent argument array in PowerShell. The pipe-delimited text in the .blend camera names is not a shell command.
+
+```
+blender -b --disable-autoexec Kane-R4-62-Rework.blend --python-exit-code 1 -P scripts/kane_r4_rework/render.py -- WORK ship color h0,h45,h90,h135,h180,h225,h270,h315,h32 448 5
+blender -b --disable-autoexec Kane-R4-62-Rework.blend --python-exit-code 1 -P scripts/kane_r4_rework/overlay.py -- WORK ship-overlay "Face Front,Face Side" 0.38 wire
+blender -b --disable-autoexec Kane-R4-62-Rework.blend --python-exit-code 1 -P scripts/kane_r4_rework/render.py -- WORK ship-poses color "b0@GoalStance@2,b90@GoalStance@2,b180@GoalStance@2,b36@Walk_Loop@9,b30@Jump_Start@21,b40@Sword_Attack@21" 448 4
+blender -b --disable-autoexec Kane-R4-62-Rework.blend --python-exit-code 1 -P scripts/kane_r4_rework/helmet_probe.py -- WORK ship
+```
+
+Use an absolute WORK path. Outputs from these calls go to `WORK/render/` and `WORK/work/`; they do not save over the delivered mesh. Art-output hashes are for the delivered pixels, not a promise of bit-for-bit Cycles determinism on another operating system. The linked [gallery](index.html) is static and opens locally without a webserver.

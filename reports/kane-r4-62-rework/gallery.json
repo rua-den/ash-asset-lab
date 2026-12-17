@@ -1,0 +1,150 @@
+{
+  "source_artifact": "Kane-R4-62-Rework.blend",
+  "source_sha256": "47a1eb22a8a18f08254ed309c28870103ee607fd529a98fdfa6561cd3833d91e",
+  "engine": "Blender 5.0.1 a3db93c5b259 via isolated stdio MCP; CPU Cycles",
+  "frames": {
+    "ship": [
+      {
+        "file": "h0-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "714e91605da851dbe604b910528205a74ba8c83ab5fa1d7c0312cd2ba23c93c6"
+      },
+      {
+        "file": "h135-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "2cc28bcb76711f8de1c9e9f2e43475a9ed2fb65d31e3fe3b3254807ae0069903"
+      },
+      {
+        "file": "h180-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "b3eb5458cecbca4456dedd896edec2a45daf56634e4aae4ce82ca73b2ba8ce56"
+      },
+      {
+        "file": "h225-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "22f3631a0e31b5dc5ce41da93f914cacff1a8d2d22e2af7a91ca261bd25e1e17"
+      },
+      {
+        "file": "h270-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "9cce7afe39dc91eff16c28102013cbc73aa0da0be9a5ec3080d1914264f48fe4"
+      },
+      {
+        "file": "h315-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "4b0b4aaf92a9c15e2360ec92a2f731fd84bbecd96e856e94b438b53e295c7585"
+      },
+      {
+        "file": "h32-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "6720a6cd08a5b9f0446d171e9316cc1bf0dc2171f8382e8855974b541c1f1af7"
+      },
+      {
+        "file": "h45-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "173a0c13fec9f7605ce3d5981823f383909da90fd4ae573ef295aae525d2645b"
+      },
+      {
+        "file": "h90-color.png",
+        "dimensions": [
+          448,
+          448
+        ],
+        "sha256": "6910283a0802dccc616e5712e4d0ddcc23b94437400cf53296af17520d1ff91a"
+      }
+    ],
+    "ship-overlay": [
+      {
+        "file": "Face-Front.png",
+        "dimensions": [
+          620,
+          620
+        ],
+        "sha256": "ba603bfd8a4279ef02f5165518bdacf846de4d4ea2b60fd155880ff6626d1dd1"
+      },
+      {
+        "file": "Face-Side.png",
+        "dimensions": [
+          620,
+          620
+        ],
+        "sha256": "5a5c2d2b012d771beba1fe2abd4557925ddd1a81dd5d0c6ee17943fbe5f3b19d"
+      }
+    ],
+    "ship-poses": [
+      {
+        "file": "b0@GoalStance@2-color.png",
+        "dimensions": [
+          313,
+          448
+        ],
+        "sha256": "3acfc6f0be9f7854e1d03ccc63ee31a02b8af9f3ea335aaa9e8ad60f3e9e36de"
+      },
+      {
+        "file": "b180@GoalStance@2-color.png",
+        "dimensions": [
+          313,
+          448
+        ],
+        "sha256": "2fff8b725cd231c653145c1f099f148e1886efff1d384be461ae6c0e5522feb8"
+      },
+      {
+        "file": "b30@Jump_Start@21-color.png",
+        "dimensions": [
+          470,
+          448
+        ],
+        "sha256": "265c56793e0e4536247dda4f12af26f1155a26e32747c7d7b0c5e2d02fbfddb3"
+      },
+      {
+        "file": "b36@Walk_Loop@9-color.png",
+        "dimensions": [
+          313,
+          448
+        ],
+        "sha256": "d98706a56d11be7000b20e67efaf3a99bb51367d7d0063cb169d1031d9fe9d06"
+      },
+      {
+        "file": "b40@Sword_Attack@21-color.png",
+        "dimensions": [
+          470,
+          448
+        ],
+        "sha256": "bee790b56d77fee226ec09dcd4d53d46b34569242ba02bb83d0f26b279f953d2"
+      },
+      {
+        "file": "b90@GoalStance@2-color.png",
+        "dimensions": [
+          313,
+          448
+        ],
+        "sha256": "8b42b6941b4a9e902da8abc9ebe8b696a12dca489ff1f7ea5ec2dd0b14de41bf"
+      }
+    ]
+  },
+  "note": "sha256 values address genuine raw Cycles PNGs before the images are composed into display JPEGs. GPU, driver and Blender version can change bit exact pixels."
+}

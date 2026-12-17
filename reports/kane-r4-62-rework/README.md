@@ -13,6 +13,10 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 **Rebuild:** use the exact editable input above, not the Godot GLB. Create `<work>/work` and `<work>/delivery`. Run `blender -b --disable-autoexec Kane-R4.blend --python-exit-code 1 -P scripts/kane_r4_rework/sculpt_face.py -- <absolute-work>`. The script produces `delivery/Kane-R4-Face.blend`; the packed Goal is alongside the model in workspace **04 Compare**. Full Blender output belongs in the external delivery, not generated Git output. At this historical face-only checkpoint F5 used R4; see the current runtime below.
 
 
+## Current delivery
+
+**[Open the comparison gallery](index.html)** · [exact artifact IDs and native verification](final.json) · [F5 instructions](GODOT.md). Start with the final front and profile with the original artwork on the geometry, then turn to the opposite temple. Older milestones below are preserved for comparison.
+
 ## 02 Hair
 
 [Goal / face checkpoint / hair sculpt](hair-compare.jpg) · [checkpoint and QA](hair.json). On the same face, the new crown is slightly higher and broader, the ear opening is clearer, and the nape now tapers into strands below the base of the ear instead of a short bundle. 153 original hair components dressed; 28 original flyaway tubes repositioned along the looser nape. Profile/front colour brushed onto the real hair surface; no new triangles, cards or head weights. The posterior mass is still more regular than the illustration and the original ear's pink helix remains sculptural. Owner approval pending.
@@ -45,3 +49,15 @@ Rebuild after step 03 with `register.py`, then `polish.py`. The optional standal
 [Owner crop / previous / rebuilt rear and oblique](nape-review.jpg) · [mesh, reference, integrity and scalp checks](nape.json). The **original** Body-Back showed feathered V-shaped layering above the red scarf. Registered a crop of that drawing as a sixth camera view; it is an owner detail, not a separately authored orthographic head sheet. Recurved 29 existing mesh locks into layered bands and redirected 48 existing fibre groups plus 17 loose wisps. The inner hair cap follows the real head surface, so the scalp cannot bulge through at the sampled back-head points. A fixed 9×6 test hit bare skin 12/54 times on a rejected draft; corrected release 0/54. This is not a guarantee about every pixel or pose. No new triangles. The high crown is still softer in the drawing, and the material reads warmer under the original rig lights.
 
 The artist handoff packs **four separately labelled INFERRED** angles (-90, 180, -135, +135). They are 28% reference overlays, not new owner drawings, not ground truth, and were not sampled into the game. The 5 original camera registrations + 1 cropped original are at 38%. On reopening Blender, **01 Portrait** actually opens with the live front camera. Choose 04 Compare for the split viewport and original reference, or 03 Profile for the side. The Native .blend remains in the private delivery; the repository keeps sources and small evidence.
+
+## 07 The other profile, and the delivered mesh
+
+The eight-view review exposed a flaw the preferred three-quarter portrait concealed: at −90° the old R4 paint projected a second pinna onto the cheek/under-jaw and produced rectangular streaks above it. [Earlier vs final on both temples](temples.jpg). The real 532 pinna vertices were resculpted to follow the sides of the cranium. Ear markings now land only on the actual two ears; a protected hair-only donor removes skin pixels from the real lock surfaces. Both pigment gates are baked into the two 2K runtime UV atlases, not applied as camera cheats. The optional opposite-profile drawing is explicitly inferred; only +90° has an owner-authored isolated profile.
+
+[Final owner Goal / in-place 38% wire / clean model](ship-overlay.jpg) · [eight actual clean Blender views](final-turn.jpg) · [comparison against the four inferred angles, NOT owner goals](inferred.jpg) · [rear detail against the owner's original body drawing](back.jpg) · [delivery checks](final.json). All images of the model are Cycles renders of the actual mesh. Nothing was pushed to the game or main. The hair still reads in more structured locks than the loosely illustrated crown, and the PBR metal/scarf lighting is not an illustration match. Subjective sign-off remains with the owner.
+
+Final dressed mesh rerendered in the [three matched standing views](final-body.jpg) and in [six real poses / frames](final-poses.jpg), not a repaint of an older body contact sheet. The [Blender helmet visibility probe](helmet.json) swept Off→On→Off→On in viewport AND renderer with auto-execution disabled, exactly matching the archived source drivers.
+
+[Full owner three-quarter portrait, crop and real final render](portrait.jpg). This sixth owner drawing is a perspective painting; the 32° viewport is approximately related, not the calibrated front/profile pair. The source was cropped uniformly at (141,0) to (1043,902) only for this detail sheet.
+
+[Dimensions and SHA-256 of 17 genuine raw proof frames](gallery.json); [commands to recreate them](REBUILD.md).
