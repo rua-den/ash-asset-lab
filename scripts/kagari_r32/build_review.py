@@ -10,13 +10,18 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parents[2]
 REF = ROOT / "docs/art/characters/kagari/reference-v1.2"
 GLB = ROOT / "output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb"
-SHA = "f43ec698aba2c7c1d3239c54af62cac9de5fec453fa4880b41e4f7a893e73fcf"
-DEST = ROOT / "output/kagari_r32/Kagari_R32.blend"
+# Later checkpoints reuse the exact camera, pose and lighting setup.
+REVISION, SHA, BASE = globals().get("REVIEW", (
+    "R32",
+    "f43ec698aba2c7c1d3239c54af62cac9de5fec453fa4880b41e4f7a893e73fcf",
+    "e664a93855e2c83d1fc35f6c37134441c471bbf5",
+))
+DEST = ROOT / f"output/kagari_{REVISION.lower()}/Kagari_{REVISION}.blend"
 
 if not bpy.app.background:
     raise RuntimeError("Run in Blender background mode in a separate process")
 if not GLB.is_file() or hashlib.sha256(GLB.read_bytes()).hexdigest() != SHA:
-    raise ValueError("Press F5 in godot_scratch to assemble Kagari R32 first")
+    raise ValueError(f"Press F5 in godot_scratch to assemble Kagari {REVISION} first")
 if DEST.exists():
     raise FileExistsError(f"Move the existing review scene before rebuilding: {DEST}")
 DEST.parent.mkdir(parents=True, exist_ok=True)
@@ -177,17 +182,17 @@ for frame,data in [(1,standing),(12,standing),(13,sprint),(20,sprint)]:
             k.keyframe_insert(data_path='value',frame=frame)
 for ob in [arm]+list(bpy.data.shape_keys):
     if ob.animation_data.action:
-        ob.animation_data.action.name='R32 • Review • '+ob.name
+        ob.animation_data.action.name=REVISION+' • Review • '+ob.name
 scene.frame_start=1
 scene.frame_end=20
-scene.name='Kagari R32 • Goal review'
+scene.name=f'Kagari {REVISION} • Goal review'
 scene.render.resolution_x=960
 scene.render.resolution_y=1280
 scene.cycles.samples=32
 scene.render.use_persistent_data=False
 scene.render.filepath='//review/Kagari_'
 scene.render.fps=24
-scene['Source']='rua-den/ash-asset-lab • e664a93855e2c83d1fc35f6c37134441c471bbf5'
+scene['Source']='rua-den/ash-asset-lab • '+BASE
 scene['Runtime SHA-256']=SHA
 
 def refpath(pattern):
@@ -291,8 +296,8 @@ for m in bpy.data.materials:
         if node.type=='TEX_IMAGE' and node.image and node.image.colorspace_settings.name=='sRGB':
             m.node_tree.nodes.active=node
             break
-note=bpy.data.texts.new('READ ME • KAGARI R32')
-note.write("""KAGARI   /   R32     •     ASH ASSET LAB
+note=bpy.data.texts.new(f'READ ME • KAGARI {REVISION}')
+note.write(f"""KAGARI   /   {REVISION}     •     ASH ASSET LAB
 
 Chọn khung hình trên Timeline để chuyển camera. Numpad 0 trở về camera.
 01–02   Chính diện và ¾ phía sẹo. Ảnh chi tiết của Goal V1.2.
@@ -302,12 +307,12 @@ Chọn khung hình trên Timeline để chuyển camera. Numpad 0 trở về cam
 
 Nhấn biểu tượng hai vòng tròn để bật Viewport Overlays. Trong Object Data Properties của camera, chỉnh Background Images và Opacity để so hình. F12 render model với đèn studio. Ảnh nền chỉ dùng trong viewport.
 Ảnh Goal V1 gốc đã được đóng gói trong Image Editor. Mỗi khung chạy là một góc nhìn của cùng một tư thế nên nhịp chân có thể lệch so với tranh.
-Các action R32 • Review chỉ dùng cho bảng góc này. 53 clip gốc nằm trong NLA. Dùng GLB riêng cho Godot để giữ các kênh animation của R31.
+Các action {REVISION} • Review chỉ dùng cho bảng góc này. 53 clip gốc nằm trong NLA. Dùng GLB riêng cho Godot để giữ các kênh animation của R31.
 """)
 if len(scene.timeline_markers) != 20 or sum(len(o.data.background_images) for o in cams.values()) != 18:
-    raise RuntimeError("Incomplete R32 camera setup")
+    raise RuntimeError(f"Incomplete {REVISION} camera setup")
 if len(arm.data.bones) != 65 or len(arm.animation_data.nla_tracks) != 53:
-    raise RuntimeError("Unexpected R32 rig or clip count")
+    raise RuntimeError(f"Unexpected {REVISION} rig or clip count")
 bpy.ops.wm.save_as_mainfile(filepath=str(DEST),compress=True,relative_remap=False)
 print('wrote',len(scene.timeline_markers),'views',len(bpy.data.actions),'actions',len(bpy.data.images),'images')
 if not DEST.is_file() or DEST.stat().st_size == 0:

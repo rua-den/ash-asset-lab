@@ -14,10 +14,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_r31():
+def read_source(revision, checksum):
     data = bytearray()
     ranges = []
-    for line in (BUNDLE / "kagari_r31.map").read_text(encoding="ascii").splitlines():
+    for line in (BUNDLE / f"kagari_{revision}.map").read_text(encoding="ascii").splitlines():
         name, offset, size = line.split("\t")
         if Path(name).name != name or name in (".", ".."):
             raise ValueError(name)
@@ -26,8 +26,8 @@ def read_r31():
             start = len(data)
             data.extend(src.read(int(size)))
             ranges.append((start, len(data), name, int(offset)))
-    if digest(data) != R31:
-        raise ValueError("R31 source bundle checksum mismatch")
+    if digest(data) != checksum:
+        raise ValueError(f"{revision} source bundle checksum mismatch")
     return data, ranges
 
 
@@ -40,11 +40,12 @@ def views(data):
         yield pos, n, digest(data[pos:pos + n])
 
 
-def pack(source, dest):
+def pack(source, dest, *, previous_revision="r31", previous_hash=R31,
+         revision="r32", expected_hash=R32):
     current = source.read_bytes()
-    if digest(current) != R32:
-        raise ValueError("Expected the verified R32 GLB")
-    previous, ranges = read_r31()
+    if digest(current) != expected_hash:
+        raise ValueError(f"Expected the verified {revision} GLB")
+    previous, ranges = read_source(previous_revision, previous_hash)
     old = {key: pos for pos, size, key in views(previous)}
     shared = []
     for pos, size, key in views(current):
@@ -66,7 +67,7 @@ def pack(source, dest):
         while start < stop:
             i, offset = divmod(len(extra), CHUNK)
             n = min(stop - start, CHUNK - offset)
-            rows.append((f"kagari_r32.part{i:02d}", offset, n))
+            rows.append((f"kagari_{revision}.part{i:02d}", offset, n))
             extra.extend(current[start:start+n])
             start += n
 
@@ -84,17 +85,17 @@ def pack(source, dest):
 
     dest.mkdir(parents=True, exist_ok=True)
     for i, start in enumerate(range(0, len(extra), CHUNK)):
-        (dest / f"kagari_r32.part{i:02d}").write_bytes(extra[start:start + CHUNK])
+        (dest / f"kagari_{revision}.part{i:02d}").write_bytes(extra[start:start + CHUNK])
     check = hashlib.sha256()
     for name, offset, size in rows:
-        folder = dest if name.startswith("kagari_r32.") else BUNDLE
+        folder = dest if name.startswith(f"kagari_{revision}.") else BUNDLE
         with (folder / name).open("rb") as src:
             src.seek(offset)
             check.update(src.read(size))
-    if check.hexdigest() != R32:
-        raise ValueError("Reconstructed R32 checksum mismatch")
+    if check.hexdigest() != expected_hash:
+        raise ValueError(f"Reconstructed {revision} checksum mismatch")
     recipe = "".join(f"{name}\t{offset}\t{size}\n" for name, offset, size in rows).encode("ascii")
-    (dest / "kagari_r32.map").write_bytes(recipe)
+    (dest / f"kagari_{revision}.map").write_bytes(recipe)
     print(f"Reused {len(current)-len(extra)} bytes, added {len(extra)} bytes")
     print(f"{len(rows)} ranges, map SHA-256 {digest(recipe)}")
 

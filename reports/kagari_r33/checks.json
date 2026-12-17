@@ -1,0 +1,71 @@
+{
+  "base_commit": "fde318cff5d9f6aa20f7391d5c73d457ddf65b01",
+  "runtime_sha256": "7ca785b4a5bb7551c536357f4d122838d46ab7b16e2049342a75010b8c56737b",
+  "platform": "Linux",
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "headless": {
+    "cold_cache": "pass",
+    "missing_part_rejected": true,
+    "corrupt_part_rejected": true,
+    "sandbox": "pass",
+    "motion_studio": "pass",
+    "clips": 53,
+    "joints": 65,
+    "finite_pose_samples": 159,
+    "upgrade_from_r32": "pass"
+  },
+  "blender": {
+    "version": "5.3.1",
+    "rebuilt_glb_byte_identical": true,
+    "reopened_review_cameras": 20,
+    "packed_camera_guides": 18,
+    "clips": 53,
+    "sampled_poses": 379,
+    "sampling": "Every integer frame of Sprint_Loop, Jog_Fwd_Loop, Walk_Loop and Idle_Loop. Up to five evenly spaced rounded frames of each other clip.",
+    "bvh_pairs": [
+      "cape/boots",
+      "cape/outfit",
+      "cape/gloves",
+      "brows_and_lashes/eyes"
+    ],
+    "poses_with_triangle_contacts": {
+      "R32": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "R33": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "not_run": [
+    "Windows hardware",
+    "Graphical Godot session",
+    "Full collision sweep of all mesh pairs",
+    "Browser layout verification"
+  ],
+  "r32_comparison": {
+    "unchanged_animation_channels": 10404,
+    "unchanged_inverse_binds": true,
+    "unchanged_morph_deltas": true,
+    "unchanged_indices": true,
+    "unchanged_skin_weights": true,
+    "unchanged_joint_indices": true,
+    "vertex_count_delta": 0,
+    "triangle_count_delta": 0
+  },
+  "offline_comparison": {
+    "views_per_revision": 20,
+    "guides": 18,
+    "controls": "Node.js DOM simulation at 390 and 1440 CSS pixels",
+    "sheet_dimensions": [
+      3072,
+      1024
+    ]
+  }
+}

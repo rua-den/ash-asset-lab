@@ -30,9 +30,17 @@ assets were introduced.
 
 ### Kagari R32 review
 
-The [R32 viewer inputs](../input/kagari_d_preview/README.md) derive from
+The [R32 viewer inputs](../scripts/kagari_r32/README.md) derive from
 R31 and the same CC0 sources. The sculpt uses the existing project
 [portrait reference](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png)
 for facial registration and local skin tones. Hair strands, brass rosettes
 and textile detail are procedural. The standing and running reference
 sheets are camera overlays in the local Blender scene only.
+
+### Kagari R33 review
+
+The [R33 viewer inputs](../input/kagari_d_preview/README.md) derive from
+[R32](https://github.com/rua-den/ash-asset-lab/commit/fde318cff5d9f6aa20f7391d5c73d457ddf65b01).
+The same project portrait sets the fringe and hood contours. The replacement
+hood colour and normal maps use procedural twill, a centre seam and stitches.
+The review page loads the existing V1 and V1.2 references from this checkout.

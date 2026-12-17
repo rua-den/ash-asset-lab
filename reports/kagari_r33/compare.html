@@ -1,0 +1,120 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kagari • R33 | Đối chiếu Goal</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#131212;color:#f2ece3;font:15px/1.5 system-ui,sans-serif;--brass:#e5be8a;--muted:#beb2a7;--line:#423b35}
+body{margin:0;padding:0 3.7vw 22px;max-width:1720px;margin:auto}
+header,nav,.flex,footer,.caps,.bar,.overlay{display:flex;align-items:center;gap:14px}header{padding:20px 0 14px;justify-content:space-between;border-bottom:1px solid var(--line)}h1{font:normal 32px/1 Georgia,serif;letter-spacing:.12em;margin:0}small,.caps{font:600 11px/1.6 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+header small{border-left:1px solid #68584a;padding:2px 0 2px 17px}
+button{font:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;color:#dfd6cd;white-space:nowrap}button:hover{background:#352d2a;border-color:#96785e}button[aria-pressed=true]{background:#ecd1aa;border-color:#ecd1aa;color:#261e16}
+button:focus-visible{outline:2px solid #fad59d;outline-offset:3px}
+nav{justify-content:space-between;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.group{display:flex;gap:5px}.group button{font-size:14px}
+h2{font:normal 23px/1.3 Georgia,serif;margin:0}.bar{justify-content:space-between;margin:8px 0 14px;flex-wrap:wrap}.counter{color:var(--brass);font:13px ui-monospace,monospace}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:min(100%,164vh);margin:auto}
+main.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(100%,111vh)}
+figure{margin:0;min-width:0;background:#221f1e;border-radius:6px;overflow:hidden;border:1px solid #3c3530}
+figure.active{border-color:#b89163}figcaption{padding:8px 13px;color:#f1e7dd;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+figcaption span{color:var(--muted);font-size:12px}.active figcaption{color:var(--brass)}
+.stage{aspect-ratio:3/4;overflow:hidden;position:relative;touch-action:none;cursor:zoom-in;background:#403735}.layer{position:absolute;inset:0;transform-origin:center;display:grid;place-items:center}
+.layer img{display:block;width:400%;height:100%;object-fit:fill;position:absolute;inset:0;pointer-events:none;user-select:none}
+.layer canvas{width:100%;height:100%;position:absolute;inset:0}
+.overlay{justify-content:center;padding:16px 0;flex-wrap:wrap;font-size:14px}.overlay input{accent-color:var(--brass);width:min(26vw,310px);cursor:pointer}.overlay output{min-width:43px;color:var(--brass)}
+#angles{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}#angles button{padding:7px 12px;font-size:13px}
+.zoom{display:flex;align-items:center;gap:6px}.zoom button{padding:6px 12px}#reset{min-width:75px}
+.note{color:var(--muted);max-width:940px;text-align:center;margin:12px auto;font-size:13px}
+[hidden]{display:none!important}footer{border-top:1px solid var(--line);margin-top:19px;color:var(--muted);font-size:12px;padding-top:13px;justify-content:space-between;flex-wrap:wrap}
+dialog{background:#201d1b;border:1px solid #705947;border-radius:9px;max-width:min(96vw,1230px);padding:20px;color:#e9dfd2}dialog::backdrop{background:#080606e3}dialog img{max-height:78vh;max-width:100%;display:block;margin:auto}dialog p,dialog ul{max-width:745px}dialog .bar{margin-top:0}dialog li{margin-bottom:7px}
+@media(max-width:800px){body{padding:0 12px 18px}h1{font-size:24px}header{padding-top:16px;flex-wrap:wrap}header small{font-size:10px;padding-left:10px}button,.group button{font-size:12px;padding:7px 9px}h2{font-size:19px}.bar,.flex,.overlay{gap:8px}main,main.two{gap:5px;max-width:100%}figcaption{font-size:12px;padding:6px 7px}figcaption span{display:none}.overlay{font-size:12px}#angles button{font-size:12px;padding:6px 8px}nav{margin-top:12px}.note{font-size:12px}#reset{min-width:55px}.zoom button{padding:5px 8px}.overlay input{width:29vw}}
+@media(max-width:560px){main:not(.two){grid-template-columns:1fr 1fr}main:not(.two) #old{grid-column:1/3;width:49%;justify-self:center;order:3}header .group{width:100%}header .group button{flex:1}#toggleOld{margin-left:auto}.overlay{padding:10px 0}#angles{gap:4px}nav{flex-wrap:wrap}}
+</style>
+<header><div class="flex"><h1>KAGARI</h1><small>ASH ASSET LAB &nbsp; / &nbsp; R33</small></div><div class="group"><button id="goalFull">Goal V1 gốc ↗</button><button id="info">Thông số & kiểm tra</button></div></header>
+<nav><div class="group" id="groups"><button>Gương mặt</button><button>Đứng</button><button>Chạy</button></div><div class="group"><button id="toggleOld">Ẩn R32</button><button id="prev" aria-label="Góc trước">←</button><button id="next" aria-label="Góc sau">→</button></div></nav>
+<div class="bar"><div class="flex"><span id="num" class="counter"></span><h2 id="viewName"></h2></div><div class="zoom"><button id="less" aria-label="Thu nhỏ">−</button><button id="reset">100%</button><button id="more" aria-label="Phóng to">+</button></div></div>
+<main id="panes">
+<figure id="old"><figcaption>R32 <span>Bản trước</span></figcaption><div class="stage"><div class="layer"><img id="before" alt="R32"></div></div></figure>
+<figure class="active"><figcaption>R33 <span>Blender Cycles</span></figcaption><div class="stage"><div class="layer"><img id="after" alt="R33"><canvas id="trace" width="1050" height="1400" style="opacity:0"></canvas></div></div></figure>
+<figure id="reference"><figcaption>Goal V1.2 <span>Ảnh đối chiếu</span></figcaption><div class="stage"><div class="layer"><canvas id="ref" width="1050" height="1400"></canvas></div></div></figure>
+</main>
+<div class="overlay" id="mixbox"><label for="mix">Chồng Goal lên R33</label><input id="mix" type="range" min="0" max="100" value="0"><output id="pct">0%</output><button id="clear">Tắt lớp ảnh</button></div>
+<div id="angles"></div><p id="note" class="note"></p>
+<footer><span>Phím ← → đổi góc. Lăn chuột để phóng to, giữ và kéo để di chuyển. Nhấn đúp để đặt lại.</span><span>ASH ASSET LAB &nbsp; / &nbsp; fde318cf</span></footer>
+<dialog id="modal"><div class="bar"><h2 id="dlgtitle"></h2><button id="close">Đóng ×</button></div><img id="sheet" alt="Bảng tạo hình Kagari V1"><section id="data" hidden>
+<p>R33 được dựng từ model R32 ở nhánh <b>work/kagari-viewport-face-review</b>, commit <code>fde318cf</code>. Các góc tương ứng dùng chung camera, ánh sáng và tư thế. Ảnh Goal được vẽ riêng từng góc nên có khác biệt về phối cảnh và nhịp chân.</p>
+<ul><li>R33 chỉnh 18 lọn tóc mái, đường cong của mũ, thớ vải, chỉ viền và nếp khăn. Tóc mai, độ dày viền mũ và các nếp gấp quanh khóa đồng vẫn khác ảnh mẫu.</li>
+<li>GLB có 22 mesh, 81.594 tam giác, 65 xương và 53 clip. Đã đối chiếu 10.404 kênh animation, dữ liệu morph và ma trận liên kết xương với R32.</li>
+<li>Trong 379 tư thế, kiểm tra tam giác giữa tà áo với ủng, bộ đồ và găng tay đều ghi nhận 0 giao cắt. Mi mắt và nhãn cầu cũng không giao nhau trong các mẫu đã kiểm tra. Kiểm tra này chỉ bao phủ các cặp đã nêu.</li>
+<li>Godot 4.8 chạy không giao diện đã lấy mẫu 3 thời điểm trên mỗi clip. Chưa kiểm thử trực quan trên Windows hay tích hợp vào game.</li></ul>
+<p>Trong Blender, chọn khung 1–4 để xem mặt, 5–12 để xem dáng đứng và 13–20 để xem dáng chạy. Có 18 lớp ảnh đối chiếu. Khung 3 và 4 chỉ có model.</p>
+</section></dialog>
+<script>
+const assets={
+  "master": "../../docs/art/characters/kagari/reference-v1.2/00_Goal/KAGARI_VISUAL_GOAL_V1.webp",
+  "g00": "../../docs/art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png",
+  "g11": "../../docs/art/characters/kagari/reference-v1.2/01_Standing/01_Front_Back.png",
+  "g12": "../../docs/art/characters/kagari/reference-v1.2/01_Standing/02_Front_Three_Quarter.png",
+  "g13": "../../docs/art/characters/kagari/reference-v1.2/01_Standing/03_Profiles.png",
+  "g14": "../../docs/art/characters/kagari/reference-v1.2/01_Standing/04_Rear_Three_Quarter.png",
+  "g21": "../../docs/art/characters/kagari/reference-v1.2/02_Running/01_Front_Back.png",
+  "g22": "../../docs/art/characters/kagari/reference-v1.2/02_Running/02_Front_Three_Quarter.png",
+  "g23": "../../docs/art/characters/kagari/reference-v1.2/02_Running/03_Profiles.png",
+  "g24": "../../docs/art/characters/kagari/reference-v1.2/02_Running/04_Rear_Three_Quarter.png"
+};
+const $=id=>document.getElementById(id);
+const head=['Chính diện','¾ phía sẹo','¾ đối diện','Nghiêng phía sẹo'],body=['Chính diện','¾ phía sẹo','Nghiêng phía sẹo','¾ sau phía sẹo','Sau lưng','¾ sau đối diện','Nghiêng đối diện','¾ đối diện'];
+let pos=0,hidden=innerWidth<560,z=1,x=0,y=0,token=0;
+function transform(){
+ x=Math.min((z-1)/2,Math.max(-(z-1)/2,x));y=Math.min((z-1)/2,Math.max(-(z-1)/2,y));
+ document.querySelectorAll('.layer').forEach(el=>el.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')');
+ $('reset').textContent=Math.round(100*z)+'%';
+}
+function zoom(to,cx=0,cy=0){const old=z;z=Math.max(1,Math.min(6,to));x=cx-(cx-x)*z/old;y=cy-(cy-y)*z/old;transform()}
+function overlay(){let a=pos===2||pos===3?0:Number($('mix').value);$('trace').style.opacity=a/100;$('pct').textContent=a+'%'}
+function update(){
+ const group=pos<4?0:pos<12?1:2,offset=[0,4,12][group],index=pos-offset,names=group?body:head,hasRef=pos!==2&&pos!==3;
+ const seq=++token;
+ const begin=Math.floor(pos/4)*4+1;
+ const atlas=String(begin).padStart(2,'0')+'-'+String(begin+3).padStart(2,'0')+'.webp';
+ for(const [id,rev] of [['before','R32'],['after','R33']]){
+   const img=$(id);
+   img.src=rev+'_'+atlas;
+   img.style.left=-(pos%4)*100+'%';
+   img.alt=rev+' / '+names[index];
+ }
+ $('old').hidden=hidden&&hasRef;$('reference').hidden=!hasRef;$('mixbox').hidden=!hasRef;
+ $('panes').className=(hidden||!hasRef)?'two':'';
+ $('toggleOld').disabled=!hasRef;$('toggleOld').textContent=hidden&&hasRef?'Hiện R32':'Ẩn R32';$('toggleOld').hidden=!hasRef;
+ $('num').textContent=String(pos+1).padStart(2,'0')+' / 20';
+ $('viewName').textContent=names[index];
+ Array.from($('groups').children).forEach((el,k)=>el.setAttribute('aria-pressed',k===group));
+ $('angles').replaceChildren(...names.map((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>show(offset+i);b.setAttribute('aria-pressed',i===index);return b}));
+ $('note').textContent=!hasRef?'Bộ Goal thiếu ảnh cận tương ứng. Hai bản render được đặt cùng góc để kiểm tra khối.':group===2?'Cả 8 góc dùng cùng một thời điểm của Sprint_Loop. Tranh gốc có thể khác pha tay chân.':group===1?'Góc đứng dùng tư thế đối chiếu riêng. Thanh trượt thay đổi độ đậm của ảnh mẫu.':'So vị trí mắt, sẹo, tóc mái, đường viền mũ và hai khóa đồng. Có thể phóng to đồng thời các khung.';
+ overlay();
+ if(!hasRef)return;
+ const [sheet,side]=group?[[1,0],[2,0],[3,0],[4,1],[1,1],[4,0],[3,1],[2,1]][index]:[0,index];
+ const mag=group===2?[.96,.81,.725,.81,.96,.81,.725,.81][index]:1;
+ let im=new Image();
+ for(const id of ['trace','ref'])$(id).getContext('2d').clearRect(0,0,1050,1400);
+ im.onload=()=>{if(seq!==token)return;const w=im.naturalWidth/2,h=im.naturalHeight,r=Math.min(1400*mag/h,1050/w);
+ for(const id of ['trace','ref']){const c=$(id).getContext('2d');c.imageSmoothingQuality='high';c.drawImage(im,w*side,0,w,h,(1050-w*r)/2,(1400-h*r)/2,w*r,h*r)}};
+ im.onerror=()=>{if(seq===token)$('note').textContent='Thiếu ảnh Goal. Hãy mở trang này trong thư mục reports/kagari_r33 của repo đầy đủ.'};
+ im.src=assets['g'+group+sheet];
+}
+function show(i){pos=(i+20)%20;zoom(1);update()}
+Array.from($('groups').children).forEach((el,k)=>el.onclick=()=>show([0,4,12][k]));
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);
+$('mix').oninput=overlay;$('clear').onclick=()=>{$('mix').value=0;overlay()};
+$('toggleOld').onclick=()=>{hidden=!hidden;update()};
+$('more').onclick=()=>zoom(z*1.35);$('less').onclick=()=>zoom(z/1.35);$('reset').onclick=()=>zoom(1);
+for(let el of document.querySelectorAll('.stage')){
+ let start;
+ el.onwheel=e=>{e.preventDefault();let b=el.getBoundingClientRect();zoom(z*Math.exp(-.0017*e.deltaY),(e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};
+ el.ondblclick=()=>zoom(1);
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,x,y];el.style.cursor='grabbing'};
+ el.onpointermove=e=>{if(!start)return;x=start[2]+(e.clientX-start[0])/el.clientWidth;y=start[3]+(e.clientY-start[1])/el.clientHeight;transform()};
+ el.onpointerup=el.onpointercancel=()=>{start=null;el.style.cursor='zoom-in'};
+}
+function dialog(isGoal){$('sheet').hidden=!isGoal;$('data').hidden=isGoal;$('dlgtitle').textContent=isGoal?'Kagari  /  Goal V1':'R33  /  Kiểm tra kỹ thuật';if(isGoal)$('sheet').src=assets.master;$('modal').showModal()}
+$('close').onclick=()=>$('modal').close();$('goalFull').onclick=()=>dialog(true);$('info').onclick=()=>dialog(false);
+document.addEventListener('keydown',e=>{if($('modal').open||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)});
+update();
+</script></html>

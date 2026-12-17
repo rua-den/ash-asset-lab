@@ -1,5 +1,5 @@
 extends "../kagari_goal_combat/motion_view_runtime.gd"
-## Checkout-ready Kagari R32 preview: Asset Lab F5 or legacy script CLI.
+## Checkout-ready Kagari R33 preview: Asset Lab F5 or legacy script CLI.
 const Bundle=preload("res://kagari_bundle.gd")
 const GLB_HASH:=Bundle.GLB_HASH
 const MOTION_HASH:=Bundle.MOTION_HASH
@@ -37,7 +37,7 @@ var screenshot:String
 var missing_problem:String
 
 func make_ui():
-	root.title="Kagari R32 | ASH Asset Lab local preview"
+	root.title="Kagari R33 | ASH Asset Lab local preview"
 	root.content_scale_size=BOARD
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
@@ -51,11 +51,11 @@ func show_problem(why:String):
 	bg.color=INK
 	bg.size=Vector2(BOARD)
 	ui.add_child(bg)
-	label(ui,Vector2(100,75),"KAGARI R32  /  LOCAL PREVIEW",54,PAPER,true)
+	label(ui,Vector2(100,75),"KAGARI R33  /  LOCAL PREVIEW",54,PAPER,true)
 	label(ui,Vector2(103,177),why,29,GOLD)
 	label(ui,Vector2(103,263),"Restore the packaged preview files from the Asset Lab checkout:",26,PAPER)
 	label(ui,Vector2(103,324),BUNDLED_PATH+"/",32,GOLD)
-	label(ui,Vector2(103,384),"Model parts, kagari_r32.map and motion.json",25,PAPER)
+	label(ui,Vector2(103,384),"Model parts, kagari_r33.map and motion.json",25,PAPER)
 	label(ui,Vector2(103,461),"Press F5 again in the Asset Lab Godot project after restoring the files.",24,MUTED)
 	label(ui,Vector2(103,518),"The historical V1/V2 viewer remains available as main.tscn.",23,MUTED)
 
@@ -263,7 +263,7 @@ func run():
 		print("KAGARI_D_BUNDLE_OK ",running_glb_hash," clips=53 default_scene=",get_tree().current_scene!=null)
 		quit()
 		return
-	if DisplayServer.get_name().to_lower()=="headless":return fail("Kagari R32 local preview needs a graphical Godot backend")
+	if DisplayServer.get_name().to_lower()=="headless":return fail("Kagari R33 local preview needs a graphical Godot backend")
 	make_ui()
 	comp_font=SystemFont.new()
 	comp_font.font_names=PackedStringArray(["Georgia","DejaVu Serif"])
