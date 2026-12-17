@@ -1,0 +1,112 @@
+{
+  "frozen_parent": "93891e517364b5cb00e29eae1199e2163e945c0f",
+  "source_e5c_glb_sha256": "8025bb0127fde69997713b849e019be321b059e71250795fc861ce190050d5aa",
+  "a2_geometry_source_sha256": "0c3aaa8fe54d847cab78da2db627e7f1bc2f101e1df0ad1af7984cb220f47e98",
+  "only_modified_from_owner": {
+    "position_normal_buffer_view_ids": [
+      67,
+      68,
+      156,
+      157,
+      163,
+      164,
+      170,
+      171
+    ],
+    "retained_A2_neck_image_buffer_view_id": 113
+  },
+  "other_buffer_views_byte_identical": 8994,
+  "protected_fields": [
+    "all face meshes",
+    "eye/lips/scar",
+    "forelock front positions",
+    "skin/bind",
+    "45 animations",
+    "65 skeletal joints",
+    "5 face shapes",
+    "UV and COLOR_0",
+    "camera",
+    "helmet",
+    "weapon",
+    "controller"
+  ],
+  "sculpt": {
+    "Kane_Blackened_Plate": {
+      "vertices_moved": 1731,
+      "max_mm": 10.500167846679688,
+      "rest_turns_over_90": 0,
+      "triangles_with_area_loss_over_90pct": 0
+    },
+    "Kane_Hair": {
+      "vertices_moved": 7861,
+      "max_mm": 30.454870223999023,
+      "rest_turns_over_90": 0,
+      "triangles_with_area_loss_over_90pct": 0
+    },
+    "Kane_Strands": {
+      "vertices_moved": 5208,
+      "max_mm": 29.708740234375,
+      "rest_turns_over_90": 0,
+      "triangles_with_area_loss_over_90pct": 0
+    },
+    "Kane_Wisps": {
+      "vertices_moved": 48,
+      "max_mm": 4.832780838012695,
+      "rest_turns_over_90": 0,
+      "triangles_with_area_loss_over_90pct": 0
+    }
+  },
+  "standard_gltf_package": {
+    "asset_hashes": {
+      "Kane-R4-E5C.gltf": "c64f0943508ec945c545b52cddc7b43ca8858e539ac2a6c97d7a186c77b14aae",
+      "Kane-R4-E5C_ContourGeometry.bin": "d44bf987d194831297ab4f3ce0b12f2633827ea788bb93e20f3652bfd126af75",
+      "Kane-R4-E5C_KaneFace.png": "30f2ac8299ef1b1bfa3372d21721896738738857845c0e1c278119976d62915b",
+      "Kane-R4.glb": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68"
+    },
+    "decoded_buffer_view_sha256": "6891e641b886bbb28b68c0000fffe41ff59dcdc649a14d3ce911f9787db353ff",
+    "resolved_views": 9003,
+    "independent_cold_f5": "PASS",
+    "independent_canonical": "PASS",
+    "native_1920x1080_rgb_exact_frames": 20,
+    "native_total_RGB_pixel_differences": 0,
+    "thirteen_source_images_byte_identical": true,
+    "independent_parity_log_sha256": "3635ac3dd6643dfd05c41bccd325db8a08a7f1eb296d95b7d990845a3e88c25c"
+  },
+  "godot_independent_qa": {
+    "model": "Astra 6.3 Extra High",
+    "engine": "Godot 4.8-stable (Linux)",
+    "canonical": "PASS",
+    "poses": 2121,
+    "helmet_switches": 572,
+    "named_clips": 45,
+    "native_fixed_full_hd_frames": 20,
+    "a2_e5c_numeric_pose_morph_socket_camera_probe": "byte-identical",
+    "visual_gate": "GO for isolated WIP, not Goal PASS",
+    "rough_goal_match_overall_percent": 83,
+    "canonical_log_sha256": "ae4e250bbb92574a77acc2d5447b76a540f766b3cef1f47584a582b67028471b"
+  },
+  "sampled_mesh_contact": {
+    "discrete_blender_pose_count": 24,
+    "pair_group_labels": [
+      "Scarf vs head skin",
+      "Scarf vs glove",
+      "Scarf vs upper armor (no metal trim)"
+    ],
+    "before_sum": [
+      17829,
+      0,
+      62974
+    ],
+    "after_sum": [
+      17717,
+      0,
+      61997
+    ],
+    "new_contact_face_sum": [
+      36,
+      0,
+      2423
+    ],
+    "note": "original contacts and shifted face pairs remain; not a continuous clearance claim"
+  }
+}

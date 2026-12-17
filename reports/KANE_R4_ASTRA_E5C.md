@@ -1,0 +1,20 @@
+# Kane R4 E5C — Asset Lab work checkpoint
+
+E5C improves the real R4 model's nape silhouette and upper scarf folds. It is not a Goal PASS or ASH REQUIEM integration. Begin from owner R4 Git commit `93891e517364b5cb00e29eae1199e2163e945c0f`; compare with tracked original Goal R3 reference art at `df9b4cfac23608912c153d9b0931f035069b885c`. A2 interim at `1ddad407345722e9808e70748aafbe5a0a38100b` remains its own work branch.
+
+## What to open
+
+Import `input/kane/r4-astra-new/Kane-R4-Godot/Kane-Godot/project.godot` in Godot 4.8 and **F5**. F for close-up, mouse drag for both sides/rear, H for helmet, Tab for practice, then WASD/Shift, J for slash and K for roll. The variant is referenced explicitly by `Kane.tscn`. The original R4 file is unchanged; opening the original GLB by itself will not show E5C.
+
+This repository keeps the owner GLB, asset folders and licenses intact. The small standard glTF variant reads its unchanged geometry/animations from that file, an external E5C geometry buffer, and a dedicated copy of the already tested A2 neck atlas. It uses ordinary Godot import, not a delta application script, an absolute path, or a duplicate full GLB. Use `QA/verify_astra_e5c.py` only for auditing, not to play.
+
+## Changes from A2
+
+- **Astra 6.3 Extra High / Blender authoring**, GUI Blender MCP, official Blender 5.0.1: bring the back hair envelope inward where it was too blocky, stagger the lower tips, and keep the front silhouette/silver forelock, scar and actual face mesh unchanged. Configured from Goal front and side artist-plane mappings. Pose/geometry sampled in fixed viewpoints before touching tint; D4 texture/matte trials were not used.
+- Round the native upper scarf's two current folds and keep the clasp, metal trim, upper armor, skin and coat proportions anchored. Steps still visible on the inner edge; some scarf/armor contacts are intentional or hidden and remain. In 24 discrete Blender animation samples, raw scarf/head triangle pairs were 17,829 → 17,717; scarf/upper-armor (trim excluded) 62,974 → 61,997; glove contacts stayed zero. Some contact indices changed. This is discrete tri overlap evidence, not proof of zero penetration.
+- Independently checked ordinary topology against A2: 0 new surface-direction reversals, 0 negative vertex-normal dot tests, and 0 degenerate triangles in changed primitives. Maximum position difference per edited surface: scarf 10.50 mm, main hair 30.45 mm, strands 29.71 mm, wisps 4.83 mm. Existing skin weights, joints/binds, positions of the face mesh, UVs, vertex colors, lips/eye/glint/scar, 65 bones, 45 actions, 5 face shape keys and cameras remain intact. Helmet/weapon geometry and game scripts unchanged.
+- **Astra 6.3 Extra High / independent QA:** Godot 4.8 cold desktop F5, canonical PASS (2,121 sample poses and 572 helmet swaps), 20 matched native Full HD stills including both sides/rear and held Sprint/Roll/Sword_Attack. A2/E5C numeric morph, camera target, head lock, animation phase and right-hand grip probes byte-identical. No obvious newly exposed ear/scalp hole or cloth poke in those captures. Still not a Windows FPS or continuous collision gate.
+
+The rough visual judgement against the original 2D reference was front 84%, three-quarter 83%, side 81%, rear 83%, overall about **83%**, not a measured 3D similarity. Face identity is unchanged, not “improved by 3%”. Main gaps: over-thick panels near ears, partly exposed neck band, angular inner folds and the difference between baked art and live studio light. Next art lane should address visible shape/cloth and painted/no-bake parity, rather than successively tweak roughness.
+
+Independent packaging repeat: cold import of only the intended package files; all 9,003 resolved buffer views and 13 source image payloads match the approved full E5C GLB. Default native Linux F5 and canonical replay PASS. The 20 Full HD screenshots and numeric pose/morph probe are exactly equal to full E5C (0 differing RGB pixels). Source hashes are in QA; no dependency on the ignored local Blender or Godot caches.
