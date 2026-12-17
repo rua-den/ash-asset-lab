@@ -1,0 +1,10 @@
+Astra 6.3 Extra High. Exact R6 GLB SHA-256 06641b27af56b77b2de7a54094b39a7da6be2ca996baf91b1c56d7bfd735c207.
+Authoring and visual evidence: Blender 5.0.1 GUI via MCP 2025-11-25; stdio initialize, tools/list, get_scene_info, execute_blender_code, look.
+Independent Blender reimport: 65 bones, 53 clips, 159 poses, 0 hair vs outer hood/eyes intersections. The shared test script prints R5_REIMPORT_OK regardless of exact input SHA.
+Static embedded-textures validator passed. Exact R5 BIN prefix, nodes, skin and 53 original animation streams unchanged.
+Graphical Godot 4.7.2 Linux/X11 gl_compatibility, cold F5 reconstructed from the runtime parts. No Windows GPU or full collision guarantee.
+R5_REIMPORT_OK 53 159 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"06641b27af56b77b2de7a54094b39a7da6be2ca996baf91b1c56d7bfd735c207","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}

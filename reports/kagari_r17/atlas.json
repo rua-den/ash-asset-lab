@@ -1,0 +1,159 @@
+{
+  "source_sha256": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "candidate_sha256": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "replaced": {
+    "6": {
+      "name": "KGR_R17_Claret_Color",
+      "pixels": 512245,
+      "size_wh": [
+        832,
+        1088
+      ],
+      "sha256": "0ae721c025e3bae3ea3d6d876e4fbf49d945341223463bc03aa4924d67da7d3b"
+    },
+    "8": {
+      "name": "KGR_R17_Velvet_Color",
+      "pixels": 229238,
+      "size_wh": [
+        896,
+        256
+      ],
+      "sha256": "6acfc5bf8500be6df780d7f0559d5a55255166d2b37a3ce63301fd98b97d47f0"
+    },
+    "11": {
+      "name": "KGR_R17_Rosette_Color",
+      "pixels": 16384,
+      "size_wh": [
+        128,
+        128
+      ],
+      "sha256": "fe372d0e921563254a4904ed09c397f54adade0f190b48cd2fbfe13b63a0235c"
+    },
+    "15": {
+      "name": "KGR_R17_Coif_Color",
+      "pixels": 432281,
+      "size_wh": [
+        1456,
+        1456
+      ],
+      "sha256": "72f6dc8e42dcff6cc218f3ebdfd9188faaf2ed44a1ecf0cbad108ffeb225d219"
+    },
+    "16": {
+      "name": "KGR_R17_Lap_Color",
+      "pixels": 98265,
+      "size_wh": [
+        512,
+        192
+      ],
+      "sha256": "c9e3d8193bc1cd630d536ba4ed6ad06780a2347203b9109d944550534932b28e"
+    },
+    "23": {
+      "name": "KGR_R17_Fald_Color",
+      "pixels": 409482,
+      "size_wh": [
+        1280,
+        320
+      ],
+      "sha256": "4c57610eeead621bc52919e06a9590885f88c720dad536526e90aa6e05e98018"
+    },
+    "25": {
+      "name": "KGR_R17_PortraitRelief",
+      "pixels": 8321,
+      "size_wh": [
+        2048,
+        2048
+      ],
+      "sha256": "ea0f0a710a23b3879670215c0b29c635509f19578993a3411e8a206d2c6070cc",
+      "bbox_xy_inclusive": [
+        240,
+        373,
+        512,
+        512
+      ]
+    },
+    "26": {
+      "name": "KGR_R17_PortraitWithHandsColor",
+      "pixels": 61620,
+      "size_wh": [
+        2048,
+        2048
+      ],
+      "sha256": "8ce71387c6d29871658613c9614ef25b49841a1af401232bb18d298f73d2d740",
+      "bbox_xy_inclusive": [
+        197,
+        358,
+        558,
+        616
+      ]
+    },
+    "32": {
+      "name": "KGR_R17_BurnishedBoot_Normal",
+      "pixels": 99239,
+      "size_wh": [
+        640,
+        640
+      ],
+      "sha256": "00ab5f18b7d86e9c52faee54f723b0925d32e31055e54aa593f044ad3e158799",
+      "changed_blender_tiles": [
+        0,
+        1,
+        2,
+        9
+      ]
+    },
+    "33": {
+      "name": "KGR_R17_BurnishedBoot_Albedo",
+      "pixels": 101756,
+      "size_wh": [
+        640,
+        640
+      ],
+      "sha256": "aea394c73cd901c4483cc0ff6e2f7a613451695acf07edee07dd1543acd6d9d4",
+      "changed_blender_tiles": [
+        0,
+        1,
+        2,
+        9
+      ]
+    },
+    "34": {
+      "name": "KGR_R17_BurnishedBoot_ORM",
+      "pixels": 101820,
+      "size_wh": [
+        640,
+        640
+      ],
+      "sha256": "8f43856652e786485ca081b25d8c47fb7cb3f913a430a23635f77334591b9dd6",
+      "changed_blender_tiles": [
+        0,
+        1,
+        2,
+        9
+      ]
+    },
+    "36": {
+      "name": "KGR_R17_Verdigris_Color",
+      "pixels": 16384,
+      "size_wh": [
+        128,
+        128
+      ],
+      "sha256": "11c3e6f161ad6a591941238f0a9f990f5e13ee620f4ed146376d87d8497730ab"
+    }
+  },
+  "added": {
+    "name": "KGR_R17_PortraitMatteRM",
+    "sha256": "95c1bd93359787d8b7f9789d6bf092305a293b2e1e9cf65cb687fbe37fcac715",
+    "png_bytes": 9440,
+    "bbox_xy_inclusive": [
+      47,
+      83,
+      141,
+      134
+    ],
+    "active_pixels": 4091,
+    "outside_roughness": 0.5800000031789143,
+    "inherited_roughness": 0.5799999833106995,
+    "peak_roughness": 0.8290588280733894
+  }
+}

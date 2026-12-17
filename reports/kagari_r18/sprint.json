@@ -1,0 +1,844 @@
+{
+  "sha256": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "blender": "4.3.2",
+  "sprint_samples": 97,
+  "non_adjacent_pairs": 0,
+  "pairs_beyond_attachment": 0,
+  "all_pairs": 149,
+  "samples": [
+    {
+      "phase": 0.0,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.010406,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.020813,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.031219,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.041625,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.052031,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.062437,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.072844,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.08325,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.093656,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.104063,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.114469,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.124875,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.135281,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.145687,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.156094,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.1665,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.176906,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.187312,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.197719,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 2,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.208125,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 2,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.218531,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.228938,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.239344,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.24975,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.260156,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.270562,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.280969,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.291375,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.301781,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.312188,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.322594,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.333,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.343406,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.353813,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.364219,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.374625,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.385031,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 5,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.395438,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.405844,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.41625,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.426656,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.437062,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.447469,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 6,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.457875,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.468281,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.478687,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.489094,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.4995,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.509906,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.520313,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 4,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.530719,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.541125,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 3,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.551531,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 2,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.561937,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {
+        "mantle": {
+          "pairs": 2,
+          "occupied_rows": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "phase": 0.572344,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.58275,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.593156,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.603563,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.613969,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.624375,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.634781,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.645188,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.655594,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.666,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.676406,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.686812,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.697219,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.707625,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.718031,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.728438,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.738844,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.74925,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.759656,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.770062,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.780469,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.790875,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.801281,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.811688,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.822094,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.8325,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.842906,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.853313,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.863719,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.874125,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.884531,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.894938,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.905344,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.91575,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.926156,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.936562,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.946969,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.957375,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.967781,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.978188,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.988594,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    },
+    {
+      "phase": 0.999,
+      "self": 0,
+      "free_cloth": 0,
+      "details": {}
+    }
+  ]
+}

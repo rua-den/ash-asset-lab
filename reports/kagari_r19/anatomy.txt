@@ -1,0 +1,17 @@
+Kagari Asset Lab R19 exact runtime portrait regression
+Worker: Astra 6.3 Extra High
+Independent test: cold import in live visible Blender 4.3.2 with genuine BlenderMCP 2.6.7. Models unedited during QA.
+Baseline g18b ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f
+Candidate g19d4f.glb 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e
+PASS 65 bones / 53 NLA. Exact matched anatomical and accessory pairing at the same 658 sample points.
+PASS all face-to-hair/hood/collar/brow/globe sets identical, 4,230 ROI triangles.
+PASS all 1,251-mouth/1,632-nose indexed contacts identical (45 rest oral; 0 nasal contacts).
+PASS lid 118 probes ×658 identical; eye aperture at 0°/+39°/−39° identical.
+Terms: inherited numerical contacts are not equivalent to visible defects; no new pairs in tested channels. No Windows/F5 claim. Art review is separate.
+Trace oral 91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34
+Trace nasal 733ae33c333023b5b2738dca296b49271b84531137ad807d8a7872aea8abd31b
+Trace oral-motion 11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4
+Trace nasal-motion 73cbe1e3a00cd55f2eeff753af42e1e023ee36ff9ea5116ba444b4ae1995902d
+Trace lash-motion 89ea56867ce72d8272e404ed2ae8f71691249bff2f15b5b1aa0026cda67f2077
+Trace aperture 6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80
+Trace face-contacts 4f980be1ee4b23a85248fb751cb6682147ce6183d2318da8bb5c331dd8470031

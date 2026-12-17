@@ -1,0 +1,127 @@
+{
+  "base": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "native": "70be7b91cea8ae773245ebe84fa0a23e1f260344df2ff24651f3a9734481d381",
+  "updated_objects": {
+    "Superhero_Female": {
+      "patch_source_gltf_xyz_mm": [
+        [
+          -23.515881970524788,
+          1609.2288494110107,
+          82.26931095123291
+        ],
+        [
+          23.51588010787964,
+          1636.900782585144,
+          103.43596339225769
+        ]
+      ],
+      "moved_rows_mm_ge_0_001": 673,
+      "off_scope_pos_max_mm": 0.0006224691442908472,
+      "off_scope_normal_max": 0.0006164470026308284,
+      "authored_min_z_mm": 1608.2,
+      "max_pos_delta_mm": 2.02119153619008,
+      "max_normal_delta": 0.2394217213024521,
+      "texture_changes": {
+        "base": {
+          "changed_pixels": 30002,
+          "extent_yx": [
+            [
+              375,
+              515
+            ],
+            [
+              215,
+              537
+            ]
+          ],
+          "encoded_bytes_delta": 187
+        },
+        "normal": {
+          "changed_pixels": 3970,
+          "extent_yx": [
+            [
+              386,
+              513
+            ],
+            [
+              258,
+              493
+            ]
+          ],
+          "encoded_bytes_delta": -858
+        }
+      }
+    },
+    "Eyes": {
+      "max_pos_delta_mm": 0.00024027400458748784,
+      "max_normal_delta": 0.0005058491696966948,
+      "texture_changes": {
+        "base": {
+          "changed_pixels": 1409,
+          "extent_yx": [
+            [
+              105,
+              151
+            ],
+            [
+              103,
+              150
+            ]
+          ],
+          "encoded_bytes_delta": -51
+        }
+      }
+    },
+    "Eyebrows": {
+      "max_pos_delta_mm": 0.00024027400458748784,
+      "max_normal_delta": 0.0005196010370677928,
+      "texture_changes": {
+        "base": {
+          "changed_pixels": 0,
+          "extent_yx": null,
+          "encoded_bytes_delta": 0
+        }
+      }
+    },
+    "K_Hair": {
+      "max_pos_delta_mm": 0.000240512139048994,
+      "max_normal_delta": 0.0006473893375255937,
+      "texture_changes": {
+        "base": {
+          "changed_pixels": 0,
+          "extent_yx": null,
+          "encoded_bytes_delta": 0
+        }
+      }
+    }
+  },
+  "orm_reused": true,
+  "native_is_static_geometry_rehearsal": true,
+  "score": "Qualitative portrait marginal improvement vs R17; evidence supplied for owner review, not a standalone 97% full-body pass.",
+  "exact_replay_alone": "direction_b.py; actual Blender 4.3.2 MCP GUI, genuine BlenderMCP legacy add-on; integrated base already contains R17 B surfaces.",
+  "callback_sha256": "9d44afd51cf28af7691c92531ac3d7a65e9f25065c6fdcd3adfc2567f21a5414",
+  "master_sha256": "a4b5ac63a35124a9f9b73b720ad922f5740876c3ba0180995b3a18738d24bfd7",
+  "scope": "65 joint / 53 clip in packed source; native GLB static rehearsal, preserve exact packed rig, runtime animations and protected channels upon integration. No Windows test.",
+  "proof_hashes": {
+    "shots/R18B-compare-open.png": "bb4ef3e6a3f16cbe627b7097040a072700601fad1b81984deab71b3b2d98ebc5",
+    "shots/R18B-compare-front.png": "c293dc06799d62071aa91ad4303cccac02b9d6d49f4b7033b17119a1922227ac",
+    "shots/R18B-compare-threeq.png": "09c322e82b5c39a07de73b896c45c40fd01a0e0cdd7de45b4d6dd49dff5eece7",
+    "shots/PBR-final-B-open.png": "a061e3e385b8ae7087c32822c898d84edf574e09bc764b707e1913361290e7d4",
+    "shots/MCP-final-B-front.png": "ad1ed3a635d93d68b22dc9c0699bebb6e676f33c7c41b43d8215c96d487a84c8",
+    "shots/MCP-final-B-threeq.png": "ec19383ead17cb313adcbed1d81525704bb0b250796a8a78966029c2229b35f0"
+  },
+  "same_pose_regressions": {
+    "oral-motion": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+    "nasal-motion": "73cbe1e3a00cd55f2eeff753af42e1e023ee36ff9ea5116ba444b4ae1995902d",
+    "aperture": "6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80",
+    "lash-motion": "bb050028bdac2d831d1617fb0bf9976af50dcb1d633c3525667c931339eed573",
+    "trim": "1e7114b9c13e7f523ebd1af04c020d3822a7fca72c74ffc5f179a698f890be46",
+    "motions": "ed490d9f25a873ba3624ee5d189d2947223da09799eb794e1d4d9614f340f607"
+  },
+  "sample_notes": "658 sampled body poses; unchanged oral pairs, no nose contact across 1632 checked candidate triangles; 118 lash probes retained p95 and maximum, candidate-vs-original max numerical delta +0.00021mm. 49 dense sprint checks.",
+  "superseded_trials": {
+    "A": "Iris was flatter/darker at low; B retains warm depth.",
+    "R17B": "Published checkpoint; preserve unchanged."
+  },
+  "original_r18b_evidence": "1a18f55031f6e8cb2f17f7bbde68b5a857315993a7f072b4fbc71d25c35dfb3a"
+}

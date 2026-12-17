@@ -1,0 +1,27 @@
+Kagari R19 author and orchestration: Astra 6.3 Extra High.
+Fresh interactive Blender 4.3.2 MCP 2.6.7 replay; no headless authoring.
+Reproduction callback SHA-256, in execution order:
+2d006082943f392d55a4170148c4911eca877b13ed2bb1cdc45d170702316b5e  sculpt.py
+dd3d71c2fd96765595a0a0b7084abd85cc029d177fe40ccfefe9dba43a6d5386  nose.py
+MCP replay, tested integrated candidate and Godot-rebuilt asset are byte-identical:
+8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e  R19.glb
+8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e  g19d4f.glb
+8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e  KAGARI_VIEWPORT_FACE.glb
+Unchanged animation/weight streams and exact smoke:
+R7_CHANNELS_OK 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e {'K_Cape': 53, 'K_Mantle': 8, 'K_Outfit': 8} nonjoint channels are original weight tracks, not missing bones
+R7_FRESH_IMPORT 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e 53 658 {} {'bag:body': 41, 'straps:body': 46, 'metal:body': 13}
+R18_SUBFRAMES 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e 53 3616 {} {}
+SPRINT 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e 97 0 0 149
+R8_SUPPLEMENT 8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e 658 sprint self-contacts 0 hair-linen poses 0 clips []
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}

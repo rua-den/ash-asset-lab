@@ -18,3 +18,38 @@ The Kagari build uses constant roughness `0.58` and metallic `0.0` for the skin.
 ### Kagari V2 scanned PBR surfaces
 
 Kagari V2 uses CC0 Leather037, Fabric054 and Metal032 by [ambientCG](https://ambientcg.com/), plus [Rough Linen](https://polyhaven.com/a/rough_linen) by Rico Cilliers and colormass for Poly Haven. The 512 px source maps, original USD attribution records, pinned redistribution links and licensing terms are in [input/kagari_v2_pbr/LICENSE.txt](../input/kagari_v2_pbr/LICENSE.txt). The pipeline derives textile normals from scanned weave and combines scanned channels with mapped garment stitching and edge wear. Kagari's skin, eye textures, mesh and animation provenance remain Quaternius as documented above.
+
+### Kagari R31 review
+
+The [R31 viewer inputs](../scripts/kagari_r31/README.md) continue
+the Lab's R28-V2, R29 and R30 work on the Quaternius and CC0 surfaces
+documented above. The eyelid and lip patches use the project's existing
+[Goal V1.2 face sheet](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png).
+The two iris charts and their catchlights are procedural. No new third-party
+assets were introduced.
+
+### Kagari R32 review
+
+The [R32 viewer inputs](../scripts/kagari_r32/README.md) derive from
+R31 and the same CC0 sources. The sculpt uses the existing project
+[portrait reference](art/characters/kagari/reference-v1.2/03_Details/01_Face_Hood_Clasp.png)
+for facial registration and local skin tones. Hair strands, brass rosettes
+and textile detail are procedural. The standing and running reference
+sheets are camera overlays in the local Blender scene only.
+
+### Kagari R33 review
+
+The [R33 viewer inputs](../scripts/kagari_r33/README.md) derive from
+[R32](https://github.com/rua-den/ash-asset-lab/commit/fde318cff5d9f6aa20f7391d5c73d457ddf65b01).
+The same project portrait sets the fringe and hood contours. The replacement
+hood colour and normal maps use procedural twill, a centre seam and stitches.
+The review page loads the existing V1 and V1.2 references from this checkout.
+
+### Kagari R34 review
+
+The [R34 viewer inputs](../input/kagari_d_preview/README.md) derive from
+[R33](https://github.com/rua-den/ash-asset-lab/commit/ae625e615fed5716cd6a032d43a12fe3ee9f2dd0).
+Only the long cape was reshaped, using the project's
+[standing](art/characters/kagari/reference-v1.2/01_Standing/03_Profiles.png) and
+[running](art/characters/kagari/reference-v1.2/02_Running/03_Profiles.png)
+studies. The viewer uses the existing textures, skeleton and motion sources.

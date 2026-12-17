@@ -1,0 +1,183 @@
+{
+  "old": {
+    "standard": {
+      "lower cheek L": {
+        "L_median": 0.3102777118946901,
+        "R_minus_G_relative": 0.2927047763282707
+      },
+      "lower cheek R": {
+        "L_median": 0.26350150195772115,
+        "R_minus_G_relative": 0.2998387849971548
+      },
+      "cheek next to lip L": {
+        "L_median": 0.16523259031216936,
+        "R_minus_G_relative": 0.4174860501635669
+      },
+      "cheek next to lip R": {
+        "L_median": 0.14309520135769535,
+        "R_minus_G_relative": 0.3664504907491095
+      },
+      "philtrum L": {
+        "L_median": 0.32395410385080625,
+        "R_minus_G_relative": 0.27319846269409137
+      },
+      "philtrum R": {
+        "L_median": 0.3550425382836035,
+        "R_minus_G_relative": 0.23438772397252727
+      },
+      "skin below lip": {
+        "L_median": 0.14198828554575643,
+        "R_minus_G_relative": 0.4790085997097364
+      },
+      "sealed inner lip": {
+        "L_median": 0.02168286786842216,
+        "R_minus_G_relative": 0.4934454328670313
+      }
+    },
+    "reversed": {
+      "lower cheek L": {
+        "L_median": 0.26856757511150336,
+        "R_minus_G_relative": 0.29812179805415107
+      },
+      "lower cheek R": {
+        "L_median": 0.3036200718594359,
+        "R_minus_G_relative": 0.3043664665233878
+      },
+      "cheek next to lip L": {
+        "L_median": 0.12534994416526588,
+        "R_minus_G_relative": 0.3790942568582298
+      },
+      "cheek next to lip R": {
+        "L_median": 0.19063389763929683,
+        "R_minus_G_relative": 0.39029624104571753
+      },
+      "philtrum L": {
+        "L_median": 0.22996879015521943,
+        "R_minus_G_relative": 0.3069573206196839
+      },
+      "philtrum R": {
+        "L_median": 0.3485837646940765,
+        "R_minus_G_relative": 0.22394768007407975
+      },
+      "skin below lip": {
+        "L_median": 0.14674067555626033,
+        "R_minus_G_relative": 0.4777742956941174
+      },
+      "sealed inner lip": {
+        "L_median": 0.021194244825543686,
+        "R_minus_G_relative": 0.5163224851178972
+      }
+    },
+    "matched_side_checks": {
+      "lower cheek": {
+        "standard_key_L_minus_R": 0.04677620993696896,
+        "reverse_key_L_minus_R": -0.03505249674793254,
+        "mean_signed_bias_not_an_albedo_estimate": 0.005861856594518211,
+        "key_halfdifference": 0.04091435334245075
+      },
+      "cheek next to lip": {
+        "standard_key_L_minus_R": 0.022137388954474008,
+        "reverse_key_L_minus_R": -0.06528395347403096,
+        "mean_signed_bias_not_an_albedo_estimate": -0.021573282259778476,
+        "key_halfdifference": 0.04371067121425248
+      },
+      "philtrum": {
+        "standard_key_L_minus_R": -0.03108843443279724,
+        "reverse_key_L_minus_R": -0.11861497453885705,
+        "mean_signed_bias_not_an_albedo_estimate": -0.07485170448582715,
+        "key_halfdifference": 0.04376327005302991
+      }
+    }
+  },
+  "candidate": {
+    "standard": {
+      "lower cheek L": {
+        "L_median": 0.30897669503287994,
+        "R_minus_G_relative": 0.2891530289561621
+      },
+      "lower cheek R": {
+        "L_median": 0.2631149341307586,
+        "R_minus_G_relative": 0.28832585866086136
+      },
+      "cheek next to lip L": {
+        "L_median": 0.16191335619521616,
+        "R_minus_G_relative": 0.4070136438788537
+      },
+      "cheek next to lip R": {
+        "L_median": 0.14050354478815164,
+        "R_minus_G_relative": 0.35312976616958075
+      },
+      "philtrum L": {
+        "L_median": 0.31438055499127404,
+        "R_minus_G_relative": 0.27561533890017714
+      },
+      "philtrum R": {
+        "L_median": 0.3522204897874014,
+        "R_minus_G_relative": 0.23172455641568787
+      },
+      "skin below lip": {
+        "L_median": 0.14731576012710573,
+        "R_minus_G_relative": 0.45300586230192097
+      },
+      "sealed inner lip": {
+        "L_median": 0.025343031935643273,
+        "R_minus_G_relative": 0.5185870003744066
+      }
+    },
+    "reversed": {
+      "lower cheek L": {
+        "L_median": 0.26671968046429584,
+        "R_minus_G_relative": 0.2933547835013919
+      },
+      "lower cheek R": {
+        "L_median": 0.3025378107889172,
+        "R_minus_G_relative": 0.29883669960619047
+      },
+      "cheek next to lip L": {
+        "L_median": 0.12305446805722679,
+        "R_minus_G_relative": 0.3621721863013957
+      },
+      "cheek next to lip R": {
+        "L_median": 0.1890903966696797,
+        "R_minus_G_relative": 0.3793400278352489
+      },
+      "philtrum L": {
+        "L_median": 0.22179075671950058,
+        "R_minus_G_relative": 0.30495793353766276
+      },
+      "philtrum R": {
+        "L_median": 0.33779503968935043,
+        "R_minus_G_relative": 0.23099983030782253
+      },
+      "skin below lip": {
+        "L_median": 0.14986435178045068,
+        "R_minus_G_relative": 0.45723279797135385
+      },
+      "sealed inner lip": {
+        "L_median": 0.024938267637953024,
+        "R_minus_G_relative": 0.5013253241010919
+      }
+    },
+    "matched_side_checks": {
+      "lower cheek": {
+        "standard_key_L_minus_R": 0.04586176090212135,
+        "reverse_key_L_minus_R": -0.03581813032462139,
+        "mean_signed_bias_not_an_albedo_estimate": 0.005021815288749981,
+        "key_halfdifference": 0.04083994561337137
+      },
+      "cheek next to lip": {
+        "standard_key_L_minus_R": 0.021409811407064522,
+        "reverse_key_L_minus_R": -0.0660359286124529,
+        "mean_signed_bias_not_an_albedo_estimate": -0.02231305860269419,
+        "key_halfdifference": 0.04372287000975871
+      },
+      "philtrum": {
+        "standard_key_L_minus_R": -0.03783993479612735,
+        "reverse_key_L_minus_R": -0.11600428296984985,
+        "mean_signed_bias_not_an_albedo_estimate": -0.0769221088829886,
+        "key_halfdifference": 0.03908217408686125
+      }
+    }
+  },
+  "limit": "Both same-model-camera PBR scene under swapped key arrangement. Shadow bias in this small sample includes pose/self-occlusion, not proof of material lighting removal. No Goal brightness used or score calculated."
+}

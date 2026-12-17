@@ -1,0 +1,20 @@
+{
+  "unit": "pixels on 1536 x 1024 reference, front view only",
+  "projection": "render xy = [420,252]+2.126*(reference xy-[395,371]) for both 840 square renders. Same transform everywhere.",
+  "trace": "Traced image-right eyelid on Goal. Reflect across x=395 for other eye. Upper and lower globe openings measured by z-buffering eye and face meshes without lashes. Each eye sampled in 64 columns at 442..505 or symmetric x, y step 0.125.",
+  "seam": "Darkest point in linear combination of sRGB channels (.299,.587,.114) in each of 95 columns x=349..443 over y=526..542, Gaussian sigma .68 reference px and step 0.125. Compared with hand trace.",
+  "metric": "mean absolute vertical deviation on sampled columns. Not a general similarity measure.",
+  "seam_goal_vs_trace": 0.361,
+  "R30": {
+    "upper": 3.04,
+    "lower": 2.072,
+    "seam_vs_trace": 1.965,
+    "seam_vs_goal": 2.188
+  },
+  "R31": {
+    "upper": 0.37,
+    "lower": 0.263,
+    "seam_vs_trace": 0.872,
+    "seam_vs_goal": 0.664
+  }
+}

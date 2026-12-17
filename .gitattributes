@@ -4,3 +4,17 @@ input/kagari_d_preview/KAGARI_SHOULDER_LEG.part* -text
 
 # Append-only revision B payload for the bundled viewer.
 input/kagari_d_preview/kagari_refinement_*.bin -text
+
+# R5 review adds an append-only portrait suffix, part of the same F5 GLB.
+input/kagari_d_preview/kagari_portrait_suffix.part* -text
+
+# F5 verifies the exact range map and the completed GLB on every platform.
+input/kagari_d_preview/kagari_r31.map -text
+input/kagari_d_preview/kagari_r31.part* -text
+input/kagari_d_preview/kagari_r32.map -text
+input/kagari_d_preview/kagari_r32.part* -text
+input/kagari_d_preview/kagari_r33.map -text
+input/kagari_d_preview/kagari_r33.part* -text
+input/kagari_d_preview/kagari_r34.map -text
+input/kagari_d_preview/kagari_r34.part* -text
+input/kagari_d_preview/r34_motion_v1.bin -text

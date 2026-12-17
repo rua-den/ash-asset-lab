@@ -1,4 +1,7 @@
 # ASH Asset Lab — Phase 1
+> **[Kagari R34 Motion v1.0](docs/KAGARI_R34_MOTION.md)** · F5 → **R34 Motion v1.0 / 9 attacks**. Press Esc to return to the original sandbox.
+>
+> **[ASH REQUIEM integration plan](docs/KAGARI_R34_INTEGRATION.md)** · [Kagari R34 cape profiles](scripts/kagari_r34/README.md). Open `godot_scratch/project.godot` and press **F5**. R34 is the active Asset Lab baseline.
 
 Free, local-first Blender (bpy) pipeline for ASH REQUIEM 3D assets. Works headless, no Blender MCP, no paid APIs.
 
@@ -15,10 +18,9 @@ Requires Blender (official build; tested 5.3.1 via `winget install BlenderFounda
 
 ## Kagari baseline for Blender and Godot
 
-**Kagari B (D face + thigh strap refinement) is the sole active baseline.**
-Open `godot_scratch/project.godot` with Godot 4.7.2 and press **F5**. No CMD,
-ZIP, or Blender build is needed. For Blender import, exact hashes, the Goal
-V1.2 reference and older Git checkpoints, use the
+F5 loads **R34**. For Blender import, the runtime hash and
+Goal V1.2 comparisons, see the [R34 review](scripts/kagari_r34/README.md).
+For historical Kagari B and older Git checkpoints, use the
 [Kagari handoff](docs/KAGARI_CODEX_HANDOFF.md).
 See [viewer controls](docs/ASSET_VIEWER.md) and the
 [storage policy](docs/REPOSITORY_STORAGE.md).

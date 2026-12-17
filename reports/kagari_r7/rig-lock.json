@@ -1,0 +1,42 @@
+{
+  "source": "06641b27af56b77b2de7a54094b39a7da6be2ca996baf91b1c56d7bfd735c207",
+  "native": "77e7bf3b55083752cef4de27926594caea4bddfe37b4d5fcbbabb731b796e588",
+  "candidate": "453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672",
+  "bytes": 93330376,
+  "bin_prefix_preserved": 78875016,
+  "skeleton": 65,
+  "animations": 53,
+  "native_bind_delta": 3.993511199951172e-06,
+  "exact_images": 27,
+  "reused_images": 3,
+  "morphs_preserved": {
+    "K_Cape_R2_Seamed": 9,
+    "KGR_V4_Three_Panel_Mantle": 2,
+    "K_Outfit": 2
+  },
+  "triangles": 61976,
+  "triangles_per_node": {
+    "Eyebrows": 1064,
+    "Eyes": 768,
+    "K_Belt": 1075,
+    "K_Boots": 3111,
+    "K_BootWelts": 1424,
+    "K_Cape": 2940,
+    "K_Collar": 6460,
+    "K_Filigree": 355,
+    "K_Gloves": 770,
+    "K_Hair": 8224,
+    "K_Hardware": 236,
+    "K_Hood": 10890,
+    "K_LeatherRig": 784,
+    "K_Mantle": 2996,
+    "K_MantleLap": 512,
+    "K_Outfit": 2188,
+    "K_Pouch": 297,
+    "K_Tailoring": 864,
+    "K_TrouserDetail": 1344,
+    "K_TunicPanels": 1024,
+    "K_Wraps": 4180,
+    "Superhero_Female": 10470
+  }
+}

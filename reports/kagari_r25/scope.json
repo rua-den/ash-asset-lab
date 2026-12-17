@@ -1,0 +1,23 @@
+{
+  "source": "cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134",
+  "native": "cc6f0750183b2e3131168155021e33f5b110a5f9057a12975fd6e61a7357196a",
+  "packed": "41cd1612b9e2ce7bacad67f1aa5420a20f3abd0e75d84f28ea557c2355b242cc",
+  "scope": {
+    "baseColorTexture": {
+      "pixels": 146599,
+      "bounds_uv0": [
+        163,
+        231,
+        595,
+        675
+      ],
+      "picture_sha256": "8e0675d334f715e829b4b981c9808d9f313125127cb92a09fd0308f469c9a25b",
+      "protected_pixels_changed": 0
+    }
+  },
+  "changed_raw_buffer_views": [
+    11628
+  ],
+  "geometry_rig_uv_actions_other_images_exact": true,
+  "texture_slots": 41
+}

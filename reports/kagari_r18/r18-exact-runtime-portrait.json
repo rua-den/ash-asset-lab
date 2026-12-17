@@ -1,0 +1,50 @@
+{
+  "source_sha256": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "candidate_sha256": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "checks": {
+    "nasal": {
+      "source_trace_sha256": "733ae33c333023b5b2738dca296b49271b84531137ad807d8a7872aea8abd31b",
+      "candidate_trace_sha256": "733ae33c333023b5b2738dca296b49271b84531137ad807d8a7872aea8abd31b",
+      "trace_byte_identical": true
+    },
+    "nasal-motion": {
+      "source_trace_sha256": "73cbe1e3a00cd55f2eeff753af42e1e023ee36ff9ea5116ba444b4ae1995902d",
+      "candidate_trace_sha256": "73cbe1e3a00cd55f2eeff753af42e1e023ee36ff9ea5116ba444b4ae1995902d",
+      "trace_byte_identical": true
+    },
+    "oral": {
+      "source_trace_sha256": "91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34",
+      "candidate_trace_sha256": "91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34",
+      "trace_byte_identical": true
+    },
+    "oral-motion": {
+      "source_trace_sha256": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+      "candidate_trace_sha256": "11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4",
+      "trace_byte_identical": true
+    },
+    "lash-motion": {
+      "source_trace_sha256": "89ea56867ce72d8272e404ed2ae8f71691249bff2f15b5b1aa0026cda67f2077",
+      "candidate_trace_sha256": "89ea56867ce72d8272e404ed2ae8f71691249bff2f15b5b1aa0026cda67f2077",
+      "trace_byte_identical": true,
+      "max_delta_mm": 0.0,
+      "max_increase_mm": 0.0,
+      "p95_mm": 0.7186684999999999,
+      "max_mm": 3.53673
+    },
+    "aperture": {
+      "source_trace_sha256": "6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80",
+      "candidate_trace_sha256": "6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80",
+      "trace_byte_identical": true
+    }
+  },
+  "trace_tools": {
+    "mouth_exact.py": "5fc9e60b978d6921b19a1908a59304a41504edad9c50899d5d6bcdd060e6b4d8",
+    "mouth_motion.py": "b426fac3354568760072395d4371c16a6a38da77a8802c977f7f6f3bfc07b620",
+    "nasal_exact.py": "147b6357646db41fc1b9d95154e79023d999f8718e0fe221a7be669be935172e",
+    "nasal_motion.py": "337eca26a05c3530bec46aa90a04e8a1af6c666269f5a3b4324fbaeb8d38a168",
+    "lash_motion.py": "601f9a59f134c43c189e80e1f02435d3a32774c131be0f2bbc244749926b3c46",
+    "aperture.py": "2b096a4c76833a9fde80f50a7d8ed9f8134bb106013a48c09a9b3c3f45fe6713",
+    "reset_r17e.py": "05583d850bb82e18db32f38e1c37d01d90cd76f3381b6af4896558bdf107eb62",
+    "reset_r18b.py": "a865f3108cc500bb31a821959778d98701b8a5c3429bcb416576cfb685700dab"
+  }
+}

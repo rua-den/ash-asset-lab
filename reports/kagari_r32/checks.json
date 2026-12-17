@@ -1,0 +1,56 @@
+{
+  "base_commit": "e664a93855e2c83d1fc35f6c37134441c471bbf5",
+  "runtime_sha256": "f43ec698aba2c7c1d3239c54af62cac9de5fec453fa4880b41e4f7a893e73fcf",
+  "platform": "Linux",
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "headless": {
+    "cold_cache": "pass",
+    "upgrade_from_r31": "pass",
+    "missing_part_rejected": true,
+    "corrupt_part_rejected": true,
+    "sandbox": "pass",
+    "motion_studio": "pass",
+    "clips": 53,
+    "joints": 65,
+    "finite_pose_samples": 159
+  },
+  "r31_comparison": {
+    "unchanged_animation_channels": 10404,
+    "unchanged_inverse_binds": true,
+    "unchanged_morph_deltas": true
+  },
+  "blender": {
+    "version": "5.3.1",
+    "rebuilt_glb_byte_identical": true,
+    "reopened_review_cameras": 20,
+    "packed_camera_guides": 18,
+    "clips": 53,
+    "sampled_poses": 379,
+    "sampling": "Every integer frame of Sprint_Loop, Jog_Fwd_Loop, Walk_Loop and Idle_Loop. Up to five evenly spaced rounded frames of each other clip.",
+    "bvh_pairs": [
+      "cape/boots",
+      "cape/outfit",
+      "cape/gloves",
+      "brows_and_lashes/eyes"
+    ],
+    "poses_with_triangle_contacts": {
+      "R31": [
+        0,
+        0,
+        0,
+        379
+      ],
+      "R32": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "not_run": [
+    "Windows hardware",
+    "Graphical Godot session",
+    "Full collision sweep of all mesh pairs"
+  ]
+}

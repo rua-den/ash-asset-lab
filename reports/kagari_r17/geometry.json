@@ -1,0 +1,457 @@
+{
+  "source": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "candidate": "9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f",
+  "triangles": 69542,
+  "material_changes": {
+    "K_Belt:0": "KGR_R17_BurnishedBoot_Leather",
+    "K_Belt:1": "KGR_R17_BurnishedBoot_Leather",
+    "K_Belt:2": "KGR_R17_BurnishedBoot_Leather",
+    "K_Belt:3": "KGR_R17_BurnishedBoot_Brass",
+    "K_Belt:4": "KGR_R17_BurnishedBoot_Brass",
+    "K_Belt:5": "KGR_R17_BurnishedBoot_SolesAndCloth",
+    "K_Boots:0": "KGR_R17_BurnishedBoot_Leather",
+    "K_Boots:1": "KGR_R17_BurnishedBoot_SolesAndCloth",
+    "K_Boots:2": "KGR_R17_BurnishedBoot_Leather",
+    "K_BootWelts:0": "KGR_R17_BurnishedBoot_Leather",
+    "K_BootWelts:1": "KGR_R17_BurnishedBoot_Leather",
+    "K_BootWelts:2": "KGR_R17_BurnishedBoot_Brass",
+    "K_BootWelts:3": "KGR_R17_BurnishedBoot_Brass",
+    "K_BootWelts:4": "KGR_R17_BurnishedBoot_SolesAndCloth",
+    "K_Cape:0": "KGR_R17_Claret",
+    "K_Collar:0": "KGR_R17_Velvet",
+    "K_Collar:3": "KGR_R17_Rosette",
+    "K_Hood:0": "KGR_R17_Coif",
+    "K_Hood:2": "KGR_R17_Verdigris",
+    "K_Mantle:0": "KGR_R17_Fald",
+    "K_MantleLap:0": "KGR_R17_Lap",
+    "Superhero_Female:0": "KGR_R17_HandsAndFace"
+  },
+  "streams": {
+    "Eyebrows:0": {
+      "triangles": 1064,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "Eyes:0": {
+      "triangles": 768,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:0": {
+      "triangles": 436,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:1": {
+      "triangles": 208,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:2": {
+      "triangles": 208,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:3": {
+      "triangles": 150,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:4": {
+      "triangles": 10,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Belt:5": {
+      "triangles": 63,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Boots:0": {
+      "triangles": 1445,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Boots:1": {
+      "triangles": 1368,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Boots:2": {
+      "triangles": 298,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_BootWelts:0": {
+      "triangles": 704,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_BootWelts:1": {
+      "triangles": 484,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_BootWelts:2": {
+      "triangles": 188,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_BootWelts:3": {
+      "triangles": 20,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_BootWelts:4": {
+      "triangles": 28,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Cape:0": {
+      "triangles": 2940,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:0": {
+      "triangles": 3692,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:1": {
+      "triangles": 1440,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:2": {
+      "triangles": 1074,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:3": {
+      "triangles": 1846,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:4": {
+      "triangles": 724,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Collar:5": {
+      "triangles": 186,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Filigree:0": {
+      "triangles": 128,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Filigree:1": {
+      "triangles": 192,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Filigree:2": {
+      "triangles": 35,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Gloves:0": {
+      "triangles": 2454,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Gloves:1": {
+      "triangles": 20,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Gloves:2": {
+      "triangles": 888,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hair:0": {
+      "triangles": 10168,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hardware:0": {
+      "triangles": 174,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hardware:1": {
+      "triangles": 20,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hardware:2": {
+      "triangles": 42,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hood:0": {
+      "triangles": 5238,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hood:1": {
+      "triangles": 3408,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hood:2": {
+      "triangles": 1212,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Hood:3": {
+      "triangles": 1560,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_LeatherRig:0": {
+      "triangles": 272,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_LeatherRig:1": {
+      "triangles": 256,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_LeatherRig:2": {
+      "triangles": 256,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Mantle:0": {
+      "triangles": 1184,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Mantle:1": {
+      "triangles": 1480,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Mantle:2": {
+      "triangles": 332,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_MantleLap:0": {
+      "triangles": 384,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_MantleLap:1": {
+      "triangles": 128,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Outfit:0": {
+      "triangles": 2188,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Pouch:0": {
+      "triangles": 104,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Pouch:1": {
+      "triangles": 64,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Pouch:2": {
+      "triangles": 48,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Pouch:3": {
+      "triangles": 32,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Pouch:4": {
+      "triangles": 49,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Tailoring:0": {
+      "triangles": 184,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Tailoring:1": {
+      "triangles": 184,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Tailoring:2": {
+      "triangles": 392,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Tailoring:3": {
+      "triangles": 104,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TrouserDetail:0": {
+      "triangles": 312,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TrouserDetail:1": {
+      "triangles": 624,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TrouserDetail:2": {
+      "triangles": 312,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TrouserDetail:3": {
+      "triangles": 96,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TunicPanels:0": {
+      "triangles": 352,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TunicPanels:1": {
+      "triangles": 360,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TunicPanels:2": {
+      "triangles": 160,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_TunicPanels:3": {
+      "triangles": 152,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:0": {
+      "triangles": 1020,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:1": {
+      "triangles": 584,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:2": {
+      "triangles": 628,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:3": {
+      "triangles": 890,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:4": {
+      "triangles": 878,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:5": {
+      "triangles": 64,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "K_Wraps:6": {
+      "triangles": 116,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    },
+    "Superhero_Female:0": {
+      "triangles": 10470,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "max_displacement": 0.0
+    }
+  }
+}

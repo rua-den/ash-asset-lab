@@ -1,0 +1,133 @@
+{
+  "base_sha256": "8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e",
+  "candidate_sha256": "cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134",
+  "animations_exact": 53,
+  "unique_anim_accessors_exact": 10430,
+  "skin_exact": 1,
+  "joints": 65,
+  "images_exact": 41,
+  "texture_material_records_exact": [
+    41,
+    54
+  ],
+  "mesh_metadata_exact": 22,
+  "changed_mesh_streams": [
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "POSITION",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "NORMAL",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "TEXCOORD_0",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "TEXCOORD_1",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "TEXCOORD_2",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "TEXCOORD_3",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "TEXCOORD_4",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "COLOR_0",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "COLOR_1",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "COLOR_2",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "JOINTS_0",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "WEIGHTS_0",
+      "count": [
+        5893,
+        6780
+      ]
+    },
+    {
+      "mesh": "Superhero_Female",
+      "primitive": 0,
+      "stream": "indices",
+      "count": [
+        31410,
+        32682
+      ]
+    }
+  ]
+}

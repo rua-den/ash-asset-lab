@@ -1,0 +1,23 @@
+Astra 6.3 Extra High: 3 isolated Blender 4.3.2 GUI sessions, Blender MCP 2.6.7 / protocol 2025-11-25
+MCP tools: initialize, tools/list, get_scene_info, execute_blender_code, look.
+Authoring pass hashes, in replay order (sha256):
+fb90e653b40fe811a183b98e3712c133d339f85af8d22e10956dc1d480a61293  face.py
+419dd03d7e2dde0481e2c7c1f31e9294ff5eb74cdebd046621b7a9097e0acf03  outfit.py
+d0b84a668ad58442c205058bd147ed5cd7a6f4557d58ebb470c39f4bf4ee7633  yoke.py
+Exact fresh GLB readback:
+R7_FRESH_IMPORT 453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672 53 658 {} {'bag:body': 45, 'straps:body': 46, 'bag:gloves': 2, 'metal:body': 13}
+R7_CHANNELS_OK 453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672 {'K_Cape': 53, 'K_Mantle': 8, 'K_Outfit': 8} nonjoint channels are original weight tracks, not missing bones
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}
+Reconstructed by the Godot sandbox; binary compare with tested candidate: identical
+453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672  KAGARI_VIEWPORT_FACE.glb

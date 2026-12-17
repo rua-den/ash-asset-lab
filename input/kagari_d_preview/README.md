@@ -1,13 +1,20 @@
-# Kagari D viewer input
+# Kagari R34 viewer input
 
-Kagari B is the sole active GLB. The original numbered names are retained
-for compatibility, but the loader streams only their shared BIN bytes
-between B’s header and tail and verifies the finished B file. It does not
-write an original D GLB. Open `godot_scratch/project.godot` and press **F5**.
+Press **F5** in `godot_scratch/project.godot` for the
+[R34 review](../../scripts/kagari_r34/README.md). The checksum-pinned
+`kagari_r34.map` lists file, offset and byte count in output order. The loader
+combines 57,212,642 bytes from existing inputs and 3,551,598 new bytes from
+one R34 part. Keep the previous parts and maps intact. R33 remains
+available at [ae625e61](https://github.com/rua-den/ash-asset-lab/tree/ae625e615fed5716cd6a032d43a12fe3ee9f2dd0).
+Kagari B remains on main.
 
 | File | SHA-256 |
 | --- | --- |
-| KAGARI_D_REFINEMENT.glb (Kagari B) | `02390cd3f06907a20a97243500e7b6e765580cf1cd71ec14a29e9275bb462730` |
+| output/kagari_d_preview/KAGARI_VIEWPORT_FACE.glb | `3a5d159075b4e5c132186c2f63cd385ca90188100f0863a70b08590fa3542b9f` |
+| kagari_r34.map | `ee975b49d5c2830aff2bbf866f61f6b2c80d5a7b9b1ea9706388a02c57a367a5` |
 | motion.json | `70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b` |
 
-The model is a Lab-authored derivative of Quaternius CC0 rig/texture/animation assets ([female](../poc01/female/LICENSE.txt), [UAL](../poc01/ual/LICENSE.txt)) with [documented CC0 material sources](../kagari_v2_pbr/LICENSE.txt). See [source provenance](../../docs/ASSET_SOURCES.md) and the [exact D build and validation record](../../scripts/kagari_fit_v4/README.md). Bow motion remains a draft.
+The Lab model uses Quaternius CC0 assets ([female](../poc01/female/LICENSE.txt),
+[UAL](../poc01/ual/LICENSE.txt)), [CC0 materials](../kagari_v2_pbr/LICENSE.txt)
+and the project's Kagari references. See [source provenance](../../docs/ASSET_SOURCES.md).
+Bow motion remains a draft.

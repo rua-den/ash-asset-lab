@@ -1,0 +1,53 @@
+{
+  "source": "5750b411f96544867e67dd8160956877ec57727d15d8491ee0237bcd9b071577",
+  "candidate": "83b8cc7003ae4a39c23543dc946f62440d13827a6aa478f6209884e66290a614",
+  "triangles": 68312,
+  "material_changes": {
+    "Eyes:0": "KGR_R12_Globe",
+    "K_Belt:0": "KGR_R12_Cordovan_Leather",
+    "K_Belt:1": "KGR_R12_Cordovan_Leather",
+    "K_Belt:2": "KGR_R12_Cordovan_Leather",
+    "K_Belt:3": "KGR_R12_Cordovan_Brass",
+    "K_Belt:4": "KGR_R12_Cordovan_Brass",
+    "K_Belt:5": "KGR_R12_Cordovan_SolesAndCloth",
+    "K_Boots:0": "KGR_R12_Cordovan_Leather",
+    "K_Boots:1": "KGR_R12_Cordovan_SolesAndCloth",
+    "K_Boots:2": "KGR_R12_Cordovan_Leather",
+    "K_BootWelts:0": "KGR_R12_Cordovan_Leather",
+    "K_BootWelts:1": "KGR_R12_Cordovan_Leather",
+    "K_BootWelts:2": "KGR_R12_Cordovan_Brass",
+    "K_BootWelts:3": "KGR_R12_Cordovan_Brass",
+    "K_BootWelts:4": "KGR_R12_Cordovan_SolesAndCloth",
+    "K_Collar:0": "KGR_R12_Merlot",
+    "K_Collar:1": "KGR_R12_Ecru",
+    "K_Collar:2": "KGR_R12_Tobacco",
+    "K_Wraps:3": "KGR_R12_Fold",
+    "K_Wraps:4": "KGR_R12_Linen",
+    "Superhero_Female:0": "KGR_R12_PortraitC"
+  },
+  "streams": {
+    "K_Collar:1": {
+      "peak_skin_transfer": 0.0,
+      "triangles": 1440,
+      "shift_max_mm": 9.800554506314965,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.8645760621331323,
+      "max_relative_area": 1.4772455532254989
+    },
+    "Superhero_Female:0": {
+      "peak_skin_transfer": 1.1920928955078125e-07,
+      "triangles": 10470,
+      "shift_max_mm": 2.5126348371590477,
+      "new_degenerate": 0,
+      "turns_over_90": 0,
+      "min_relative_area": 0.6690794513948349,
+      "max_relative_area": 1.740358342386179
+    }
+  },
+  "added_faces": {
+    "K_Collar:0": 392,
+    "K_Collar:2": 280,
+    "K_Collar:3": 60
+  }
+}

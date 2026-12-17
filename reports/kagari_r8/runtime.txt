@@ -1,0 +1,28 @@
+Astra 6.3 Extra High: three isolated Blender 4.3.2 GUI sessions / Blender MCP 2.6.7 / protocol 2025-11-25
+Model editing: execute_blender_code on MCP, plus viewport inspection. No headless model edits.
+Source hashes in replay order (SHA256):
+284a2a90ab3ca0c4640abd4cd911fdf21db735386809b342f9c651790e4d5c76  face.py
+524c3a9162d6548e2673b757b7edda000f43d7bee42492e2e3bc2aa8e179983c  cape.py
+8928ff5ae4ffeb1a740018a19afb7021a9207b5d98b0d90b6cc94eb3af21ca95  yoke.py
+Fresh GUI MCP replay and candidate were compared byte for byte: identical.
+2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876  R8final.glb
+2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876  checkR8final.glb
+Unmodified R7 read-only checks on R8 and supplemental checks:
+R7_FRESH_IMPORT 2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876 53 658 {} {'bag:body': 45, 'straps:body': 46, 'bag:gloves': 2, 'metal:body': 13}
+R7_CHANNELS_OK 2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876 {'K_Cape': 53, 'K_Mantle': 8, 'K_Outfit': 8} nonjoint channels are original weight tracks, not missing bones
+R8_SUPPLEMENT 453f1558ddc01cd5b746fa4011a867ff93f7b45d6dfe141a5f9ba84b8f425672 658 sprint self-contacts 0 hair-linen poses 635 clips ['KGR_Bow_Fire_V1', 'KGR_Kick_Side_V1', 'KGR_Kick_Front_V1', 'KGR_Punch_Rear_V1', 'KGR_Punch_Lead_V1', 'KGR_Slash_Rising_V1', 'KGR_Slash_Diag_RL_V1', 'KGR_Slash_Diag_LR_V1', 'Walk_Loop', 'Walk_Formal_Loop', 'Sword_Idle', 'Sword_Attack_RM', 'Sword_Attack', 'Swim_Idle_Loop', 'Swim_Fwd_Loop', 'Sprint_Loop', 'Spell_Simple_Exit', 'Spell_Simple_Enter', 'Sitting_Talking_Loop', 'Sitting_Idle_Loop', 'Sitting_Exit', 'Sitting_Enter', 'Roll_RM', 'Roll', 'Push_Loop', 'Punch_Jab', 'Punch_Cross', 'Pistol_Shoot', 'Pistol_Reload', 'Pistol_Idle_Loop', 'Pistol_Aim_Up', 'Pistol_Aim_Neutral', 'Pistol_Aim_Down', 'PickUp_Table', 'Jump_Start', 'Jump_Loop', 'Jump_Land', 'Jog_Fwd_Loop', 'Interact', 'Idle_Torch_Loop', 'Idle_Talking_Loop', 'Idle_Loop', 'Hit_Head', 'Hit_Chest', 'Fixing_Kneeling', 'Driving_Loop', 'Death01', 'Dance_Loop', 'Crouch_Idle_Loop', 'Crouch_Fwd_Loop', 'A_TPose']
+R8_SUPPLEMENT 2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876 658 sprint self-contacts 0 hair-linen poses 13 clips ['Swim_Fwd_Loop', 'Sprint_Loop', 'Spell_Simple_Shoot', 'Roll', 'Push_Loop', 'Pistol_Aim_Up']
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}
+Reconstructed by the Godot sandbox; binary compare with tested candidate: identical
+2a2f375ed474fb7547114efb7d6ba39af68933a6097b391f17af9ec754c3d876  KAGARI_VIEWPORT_FACE.glb

@@ -1,0 +1,265 @@
+{
+  "valid": true,
+  "errors": [],
+  "bytes": 60683804,
+  "meshes": 22,
+  "primitives": 71,
+  "triangles": 81594,
+  "vertices": 76199,
+  "nodes": 88,
+  "materials": 54,
+  "skins": 1,
+  "joints": 65,
+  "animations": 53,
+  "extensions_used": [
+    "KHR_materials_specular"
+  ],
+  "textures": [
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 376182
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 768,
+      "bytes": 163987
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 96286
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 107299
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 99312
+    },
+    {
+      "mime": "image/png",
+      "width": 1440,
+      "height": 1880,
+      "bytes": 4925065
+    },
+    {
+      "mime": "image/png",
+      "width": 1440,
+      "height": 1880,
+      "bytes": 5218630
+    },
+    {
+      "mime": "image/png",
+      "width": 832,
+      "height": 1088,
+      "bytes": 569621
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 512,
+      "bytes": 1528616
+    },
+    {
+      "mime": "image/png",
+      "width": 768,
+      "height": 320,
+      "bytes": 460608
+    },
+    {
+      "mime": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 410059
+    },
+    {
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 31126
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 15177
+    },
+    {
+      "mime": "image/png",
+      "width": 64,
+      "height": 64,
+      "bytes": 9190
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 605428
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 1926485
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 480,
+      "bytes": 875814
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 48,
+      "bytes": 20602
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 110564
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 92316
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 90736
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 102970
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 106508
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 384,
+      "bytes": 1156258
+    },
+    {
+      "mime": "image/png",
+      "width": 96,
+      "height": 96,
+      "bytes": 14221
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 5861759
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 3748317
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 509863
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 670684
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 431543
+    },
+    {
+      "mime": "image/png",
+      "width": 320,
+      "height": 448,
+      "bytes": 238427
+    },
+    {
+      "mime": "image/png",
+      "width": 320,
+      "height": 448,
+      "bytes": 241364
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 379319
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 735882
+    },
+    {
+      "mime": "image/png",
+      "width": 640,
+      "height": 640,
+      "bytes": 315568
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 5819302
+    },
+    {
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "bytes": 88705
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 512,
+      "bytes": 1619778
+    },
+    {
+      "mime": "image/png",
+      "width": 1536,
+      "height": 384,
+      "bytes": 1336279
+    },
+    {
+      "mime": "image/png",
+      "width": 1024,
+      "height": 480,
+      "bytes": 1064905
+    },
+    {
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1987783
+    }
+  ]
+}

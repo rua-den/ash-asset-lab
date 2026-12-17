@@ -1,0 +1,60 @@
+{
+  "input": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "sha256": "85217949f199f062e40843f1af5c29bc83095b3ab90ab7392f6f3f39e1ae8587",
+  "materials_renamed_in_place": {
+    "40": [
+      "KGR_R15_AnkleLeather_Leather",
+      "KGR_R17_BurnishedBoot_Leather"
+    ],
+    "41": [
+      "KGR_R15_AnkleLeather_Brass",
+      "KGR_R17_BurnishedBoot_Brass"
+    ],
+    "42": [
+      "KGR_R15_AnkleLeather_SolesAndCloth",
+      "KGR_R17_BurnishedBoot_SolesAndCloth"
+    ]
+  },
+  "existing_atlases_replaced": {
+    "KGR_R15_AnkleLeather_Albedo": {
+      "new": "KGR_R17_BurnishedBoot_Albedo",
+      "bytes_before": 388603,
+      "bytes_after": 388472,
+      "sha256": "aea394c73cd901c4483cc0ff6e2f7a613451695acf07edee07dd1543acd6d9d4"
+    },
+    "KGR_R15_AnkleLeather_Normal": {
+      "new": "KGR_R17_BurnishedBoot_Normal",
+      "bytes_before": 342045,
+      "bytes_after": 379319,
+      "sha256": "00ab5f18b7d86e9c52faee54f723b0925d32e31055e54aa593f044ad3e158799"
+    },
+    "KGR_R15_AnkleLeather_ORM": {
+      "new": "KGR_R17_BurnishedBoot_ORM",
+      "bytes_before": 361129,
+      "bytes_after": 315568,
+      "sha256": "8f43856652e786485ca081b25d8c47fb7cb3f913a430a23635f77334591b9dd6"
+    }
+  },
+  "users": [
+    "K_Belt",
+    "K_BootWelts",
+    "K_Boots"
+  ],
+  "only_edited_tiles": [
+    0,
+    1,
+    2,
+    9
+  ],
+  "belt_tiles_unchanged": [
+    3,
+    5,
+    7,
+    8,
+    11
+  ],
+  "new_geometry": false,
+  "image_count": 40,
+  "texture_count": 40,
+  "net_bytes": -8416
+}

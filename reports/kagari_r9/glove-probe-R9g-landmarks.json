@@ -1,0 +1,6870 @@
+{
+  "label": "R9g",
+  "method": "Per-side BVH triangle pair overlaps, source skin only. L = + bind X. Regions use rest X and strongest bone. 3.4 mm welded-open-edge exclusion and 1.7 mm signed normal stretch proxy on palm/cuff skin triangle center and 3 interior samples; only candidate clip, not proof of mesh volume or visual severity. Tri lattice and material splits affect counts; compare only matched topology. Finger/thumb edge pair counts are intentionally retained, not classified defects.",
+  "major": {
+    "Idle_Loop": {
+      "ratio": 0.12,
+      "sides": {
+        "L": {
+          "triangle_pairs": 232,
+          "skin_triangles": 84,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "finger_opening": 159,
+            "thumb_opening": 43,
+            "wrist_cuff": 26
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.629
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 233,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "finger_opening": 155,
+            "thumb_opening": 51,
+            "wrist_cuff": 23
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.358
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "Walk_Loop": {
+      "ratio": 0.35,
+      "sides": {
+        "L": {
+          "triangle_pairs": 230,
+          "skin_triangles": 83,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "finger_opening": 159,
+            "thumb_opening": 37,
+            "wrist_cuff": 30
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 0.599
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 233,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "finger_opening": 155,
+            "thumb_opening": 52,
+            "wrist_cuff": 22
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.671
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "Jog_Fwd_Loop": {
+      "ratio": 0.5,
+      "sides": {
+        "L": {
+          "triangle_pairs": 235,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "wrist_cuff": 25,
+            "thumb_opening": 47,
+            "finger_opening": 159,
+            "palm_or_dorsum": 4
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.358
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 235,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "finger_opening": 155,
+            "thumb_opening": 52,
+            "wrist_cuff": 24
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.531
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "Sprint_Loop": {
+      "ratio": 0.2,
+      "sides": {
+        "L": {
+          "triangle_pairs": 235,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 4,
+            "thumb_opening": 47,
+            "finger_opening": 159,
+            "wrist_cuff": 25
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.358
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 235,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "thumb_opening": 52,
+            "finger_opening": 155,
+            "wrist_cuff": 24,
+            "palm_or_dorsum": 4
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.531
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "Jump_Loop": {
+      "ratio": 0.43,
+      "sides": {
+        "L": {
+          "triangle_pairs": 137,
+          "skin_triangles": 52,
+          "by_skin_bind_region": {
+            "thumb_opening": 22,
+            "wrist_cuff": 35,
+            "palm_or_dorsum": 8,
+            "finger_opening": 72
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.68
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 119,
+          "skin_triangles": 46,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 7,
+            "finger_opening": 55,
+            "thumb_opening": 35,
+            "wrist_cuff": 22
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.441
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "Roll": {
+      "ratio": 0.4,
+      "sides": {
+        "L": {
+          "triangle_pairs": 187,
+          "skin_triangles": 87,
+          "by_skin_bind_region": {
+            "finger_opening": 26,
+            "palm_or_dorsum": 55,
+            "thumb_opening": 22,
+            "wrist_cuff": 84
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.63,
+            "palm_or_dorsum": 1.518
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 118,
+          "skin_triangles": 42,
+          "by_skin_bind_region": {
+            "thumb_opening": 23,
+            "palm_or_dorsum": 5,
+            "wrist_cuff": 35,
+            "finger_opening": 55
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.462
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    },
+    "KGR_Slash_Diag_LR_V1": {
+      "ratio": 0.41,
+      "sides": {
+        "L": {
+          "triangle_pairs": 105,
+          "skin_triangles": 42,
+          "by_skin_bind_region": {
+            "palm_or_dorsum": 6,
+            "finger_opening": 55,
+            "thumb_opening": 15,
+            "wrist_cuff": 29
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.364
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 479,
+          "skin_triangles": 181,
+          "by_skin_bind_region": {
+            "finger_opening": 155,
+            "palm_or_dorsum": 35,
+            "thumb_opening": 53,
+            "wrist_cuff": 236
+          },
+          "interior_proxy_face_count": {
+            "wrist_cuff": 3
+          },
+          "max_proxy_mm": {
+            "wrist_cuff": 1.928,
+            "palm_or_dorsum": 1.057
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": [
+            [
+              1.928,
+              "wrist_cuff",
+              [
+                -0.61,
+                0.05225,
+                1.43413
+              ],
+              [
+                2027,
+                2375,
+                2160
+              ]
+            ],
+            [
+              1.751,
+              "wrist_cuff",
+              [
+                -0.61717,
+                0.05451,
+                1.43465
+              ],
+              [
+                2373,
+                2159,
+                2374
+              ]
+            ],
+            [
+              1.704,
+              "wrist_cuff",
+              [
+                -0.6401,
+                0.0175,
+                1.4025
+              ],
+              [
+                2145,
+                2135,
+                2136
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "KGR_Bow_Fire_V1": {
+      "ratio": 0.52,
+      "sides": {
+        "L": {
+          "triangle_pairs": 390,
+          "skin_triangles": 139,
+          "by_skin_bind_region": {
+            "finger_opening": 159,
+            "thumb_opening": 30,
+            "wrist_cuff": 201
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.447
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        },
+        "R": {
+          "triangle_pairs": 227,
+          "skin_triangles": 88,
+          "by_skin_bind_region": {
+            "wrist_cuff": 32,
+            "thumb_opening": 34,
+            "finger_opening": 155,
+            "palm_or_dorsum": 6
+          },
+          "interior_proxy_face_count": {},
+          "max_proxy_mm": {
+            "wrist_cuff": 1.581
+          },
+          "landmarks_mm_region_bindXYZm_skinVertexIds": []
+        }
+      }
+    }
+  },
+  "clips": {
+    "KGR_Punch_Lead_V1": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.355
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.302
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 22,
+              "palm_or_dorsum": 6,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.379
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 238,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.63,
+              "palm_or_dorsum": 0.121
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 236,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 48,
+              "wrist_cuff": 25,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.66
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 234,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.332,
+              "palm_or_dorsum": 0.135
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 234,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333,
+              "palm_or_dorsum": 0.135
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 238,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.52,
+              "palm_or_dorsum": 0.102
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 237,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "wrist_cuff": 25,
+              "thumb_opening": 49,
+              "finger_opening": 155,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.36
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "thumb_opening": 42,
+              "wrist_cuff": 27,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 238,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "thumb_opening": 50,
+              "wrist_cuff": 26,
+              "finger_opening": 155,
+              "palm_or_dorsum": 7
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.51
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "wrist_cuff": 22,
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.368
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "thumb_opening": 42,
+              "wrist_cuff": 27,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 22,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.245
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.305
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 42,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.611
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.348
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "KGR_Slash_Diag_LR_V1": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 46,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 106,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 236,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "palm_or_dorsum": 6,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.641
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 106,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 16,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 269,
+            "skin_triangles": 106,
+            "by_skin_bind_region": {
+              "wrist_cuff": 49,
+              "thumb_opening": 51,
+              "palm_or_dorsum": 14,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.588
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 353,
+            "skin_triangles": 136,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "wrist_cuff": 132,
+              "palm_or_dorsum": 15
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.458,
+              "palm_or_dorsum": 1.165
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.361
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 409,
+            "skin_triangles": 172,
+            "by_skin_bind_region": {
+              "thumb_opening": 59,
+              "wrist_cuff": 144,
+              "finger_opening": 155,
+              "palm_or_dorsum": 51
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.691,
+              "palm_or_dorsum": 1.509
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.441
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 487,
+            "skin_triangles": 188,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 43,
+              "thumb_opening": 65,
+              "wrist_cuff": 224
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.888,
+              "palm_or_dorsum": 1.511
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.888,
+                "wrist_cuff",
+                [
+                  -0.60944,
+                  0.03757,
+                  1.4297
+                ],
+                [
+                  2031,
+                  2156,
+                  2158
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 104,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 14,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 649,
+            "skin_triangles": 242,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 73,
+              "wrist_cuff": 353,
+              "thumb_opening": 68,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 4
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.921,
+              "palm_or_dorsum": 1.264
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.921,
+                "wrist_cuff",
+                [
+                  -0.60624,
+                  0.04742,
+                  1.43353
+                ],
+                [
+                  2041,
+                  2027,
+                  2160
+                ]
+              ],
+              [
+                1.903,
+                "wrist_cuff",
+                [
+                  -0.61,
+                  0.05225,
+                  1.43413
+                ],
+                [
+                  2027,
+                  2375,
+                  2160
+                ]
+              ],
+              [
+                1.803,
+                "wrist_cuff",
+                [
+                  -0.61717,
+                  0.05451,
+                  1.43465
+                ],
+                [
+                  2373,
+                  2159,
+                  2374
+                ]
+              ],
+              [
+                1.796,
+                "wrist_cuff",
+                [
+                  -0.60672,
+                  0.06085,
+                  1.43368
+                ],
+                [
+                  2032,
+                  2375,
+                  2040
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.41,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 479,
+            "skin_triangles": 181,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 35,
+              "thumb_opening": 53,
+              "wrist_cuff": 236
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 3
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.928,
+              "palm_or_dorsum": 1.057
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.928,
+                "wrist_cuff",
+                [
+                  -0.61,
+                  0.05225,
+                  1.43413
+                ],
+                [
+                  2027,
+                  2375,
+                  2160
+                ]
+              ],
+              [
+                1.751,
+                "wrist_cuff",
+                [
+                  -0.61717,
+                  0.05451,
+                  1.43465
+                ],
+                [
+                  2373,
+                  2159,
+                  2374
+                ]
+              ],
+              [
+                1.704,
+                "wrist_cuff",
+                [
+                  -0.6401,
+                  0.0175,
+                  1.4025
+                ],
+                [
+                  2145,
+                  2135,
+                  2136
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 108,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 13,
+              "wrist_cuff": 34
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 414,
+            "skin_triangles": 144,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 10,
+              "thumb_opening": 51,
+              "wrist_cuff": 198
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.246,
+              "palm_or_dorsum": 1.1
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.246,
+                "wrist_cuff",
+                [
+                  -0.60624,
+                  0.04742,
+                  1.43353
+                ],
+                [
+                  2041,
+                  2027,
+                  2160
+                ]
+              ],
+              [
+                1.747,
+                "wrist_cuff",
+                [
+                  -0.60615,
+                  0.04032,
+                  1.43109
+                ],
+                [
+                  2031,
+                  2041,
+                  2156
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 334,
+            "skin_triangles": 116,
+            "by_skin_bind_region": {
+              "thumb_opening": 47,
+              "wrist_cuff": 132,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.527
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 108,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "thumb_opening": 12,
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "wrist_cuff": 36
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 322,
+            "skin_triangles": 109,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "wrist_cuff": 118
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.332
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 114,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "thumb_opening": 12,
+              "palm_or_dorsum": 1,
+              "finger_opening": 55,
+              "wrist_cuff": 46
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.45
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 374,
+            "skin_triangles": 128,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 163,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.626
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "thumb_opening": 12,
+              "palm_or_dorsum": 1,
+              "finger_opening": 55,
+              "wrist_cuff": 41
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.45
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 356,
+            "skin_triangles": 125,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 148,
+              "palm_or_dorsum": 2,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.597
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 110,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 37,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 286,
+            "skin_triangles": 109,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 73,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.384
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 33,
+              "palm_or_dorsum": 7
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 241,
+            "skin_triangles": 93,
+            "by_skin_bind_region": {
+              "wrist_cuff": 28,
+              "thumb_opening": 49,
+              "finger_opening": 155,
+              "palm_or_dorsum": 9
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 240,
+            "skin_triangles": 92,
+            "by_skin_bind_region": {
+              "thumb_opening": 50,
+              "finger_opening": 155,
+              "wrist_cuff": 27,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 155,
+              "thumb_opening": 50,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.251
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "KGR_Slash_Diag_RL_V1": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 46,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 238,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.526
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "wrist_cuff": 33,
+              "thumb_opening": 12,
+              "palm_or_dorsum": 7
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 277,
+            "skin_triangles": 110,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 20,
+              "wrist_cuff": 50
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.576,
+              "palm_or_dorsum": 1.474
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 110,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "thumb_opening": 12,
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "wrist_cuff": 37
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 321,
+            "skin_triangles": 125,
+            "by_skin_bind_region": {
+              "thumb_opening": 62,
+              "finger_opening": 155,
+              "palm_or_dorsum": 25,
+              "wrist_cuff": 79
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.748,
+              "palm_or_dorsum": 0.832
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.748,
+                "wrist_cuff",
+                [
+                  -0.60524,
+                  0.07452,
+                  1.40871
+                ],
+                [
+                  2072,
+                  2033,
+                  2036
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "thumb_opening": 12,
+              "palm_or_dorsum": 1,
+              "finger_opening": 55,
+              "wrist_cuff": 41
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.518
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 369,
+            "skin_triangles": 152,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 65,
+              "palm_or_dorsum": 42,
+              "wrist_cuff": 107
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.828,
+              "palm_or_dorsum": 1.266
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.828,
+                "wrist_cuff",
+                [
+                  -0.60835,
+                  0.03118,
+                  1.41608
+                ],
+                [
+                  2028,
+                  2143,
+                  2141
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 110,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 37,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 432,
+            "skin_triangles": 165,
+            "by_skin_bind_region": {
+              "wrist_cuff": 176,
+              "thumb_opening": 59,
+              "palm_or_dorsum": 42,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.615,
+              "palm_or_dorsum": 1.423
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 479,
+            "skin_triangles": 181,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 33,
+              "thumb_opening": 52,
+              "wrist_cuff": 239
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.129,
+              "palm_or_dorsum": 0.702
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.129,
+                "wrist_cuff",
+                [
+                  -0.61654,
+                  0.04618,
+                  1.4344
+                ],
+                [
+                  2107,
+                  2155,
+                  2159
+                ]
+              ],
+              [
+                1.837,
+                "wrist_cuff",
+                [
+                  -0.61,
+                  0.05225,
+                  1.43413
+                ],
+                [
+                  2027,
+                  2375,
+                  2160
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 531,
+            "skin_triangles": 198,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 31,
+              "wrist_cuff": 293,
+              "thumb_opening": 52,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.92,
+              "palm_or_dorsum": 1.093
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.92,
+                "wrist_cuff",
+                [
+                  -0.61717,
+                  0.05451,
+                  1.43465
+                ],
+                [
+                  2373,
+                  2159,
+                  2374
+                ]
+              ],
+              [
+                1.915,
+                "wrist_cuff",
+                [
+                  -0.6105,
+                  0.0638,
+                  1.43332
+                ],
+                [
+                  2032,
+                  2164,
+                  2375
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 6,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 442,
+            "skin_triangles": 156,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 12,
+              "wrist_cuff": 230,
+              "thumb_opening": 45
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.243
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.243,
+                "wrist_cuff",
+                [
+                  -0.60624,
+                  0.04742,
+                  1.43353
+                ],
+                [
+                  2041,
+                  2027,
+                  2160
+                ]
+              ],
+              [
+                2.111,
+                "wrist_cuff",
+                [
+                  -0.60624,
+                  0.04742,
+                  1.43353
+                ],
+                [
+                  2041,
+                  2027,
+                  2160
+                ]
+              ],
+              [
+                2.028,
+                "wrist_cuff",
+                [
+                  -0.60615,
+                  0.04032,
+                  1.43109
+                ],
+                [
+                  2031,
+                  2041,
+                  2156
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 103,
+            "skin_triangles": 41,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 55,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 447,
+            "skin_triangles": 172,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 32,
+              "wrist_cuff": 206,
+              "thumb_opening": 54,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.833,
+              "palm_or_dorsum": 1.1
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.833,
+                "wrist_cuff",
+                [
+                  -0.60615,
+                  0.04032,
+                  1.43109
+                ],
+                [
+                  2031,
+                  2041,
+                  2156
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 41,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 16,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 456,
+            "skin_triangles": 174,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 31,
+              "wrist_cuff": 216,
+              "thumb_opening": 54,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.969,
+              "palm_or_dorsum": 1.353
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.969,
+                "wrist_cuff",
+                [
+                  -0.62039,
+                  0.05128,
+                  1.43541
+                ],
+                [
+                  2373,
+                  2107,
+                  2159
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 41,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 16,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 477,
+            "skin_triangles": 177,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 34,
+              "wrist_cuff": 235,
+              "thumb_opening": 53,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.047,
+              "palm_or_dorsum": 1.32
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.047,
+                "wrist_cuff",
+                [
+                  -0.61717,
+                  0.05451,
+                  1.43465
+                ],
+                [
+                  2373,
+                  2159,
+                  2374
+                ]
+              ],
+              [
+                1.72,
+                "wrist_cuff",
+                [
+                  -0.61,
+                  0.05225,
+                  1.43413
+                ],
+                [
+                  2027,
+                  2375,
+                  2160
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 106,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 16,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 375,
+            "skin_triangles": 151,
+            "by_skin_bind_region": {
+              "thumb_opening": 65,
+              "wrist_cuff": 115,
+              "palm_or_dorsum": 40,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.627,
+              "palm_or_dorsum": 1.553
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 41,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 16,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 250,
+            "skin_triangles": 93,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 54,
+              "palm_or_dorsum": 1,
+              "wrist_cuff": 40
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 234,
+            "skin_triangles": 83,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 4,
+              "thumb_opening": 48,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.004
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 106,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 231,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 45,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "KGR_Slash_Rising_V1": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 46,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 240,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "palm_or_dorsum": 8,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.421
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 12,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 381,
+            "skin_triangles": 159,
+            "by_skin_bind_region": {
+              "wrist_cuff": 120,
+              "thumb_opening": 63,
+              "palm_or_dorsum": 43,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.871,
+              "palm_or_dorsum": 1.339
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.871,
+                "wrist_cuff",
+                [
+                  -0.60835,
+                  0.03118,
+                  1.41608
+                ],
+                [
+                  2028,
+                  2143,
+                  2141
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 110,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 37,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 398,
+            "skin_triangles": 162,
+            "by_skin_bind_region": {
+              "thumb_opening": 66,
+              "wrist_cuff": 134,
+              "palm_or_dorsum": 43,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.819,
+              "palm_or_dorsum": 1.516
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.819,
+                "wrist_cuff",
+                [
+                  -0.60835,
+                  0.03118,
+                  1.41608
+                ],
+                [
+                  2028,
+                  2143,
+                  2141
+                ]
+              ],
+              [
+                1.728,
+                "wrist_cuff",
+                [
+                  -0.61511,
+                  0.02947,
+                  1.41565
+                ],
+                [
+                  2142,
+                  2672,
+                  2140
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 41,
+              "palm_or_dorsum": 1
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.576
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 398,
+            "skin_triangles": 164,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 71,
+              "palm_or_dorsum": 44,
+              "wrist_cuff": 128
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.976,
+              "palm_or_dorsum": 1.542
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.976,
+                "wrist_cuff",
+                [
+                  -0.60154,
+                  0.0762,
+                  1.42357
+                ],
+                [
+                  2068,
+                  2029,
+                  2039
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 12,
+              "wrist_cuff": 41,
+              "palm_or_dorsum": 1
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.565
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 390,
+            "skin_triangles": 154,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 69,
+              "palm_or_dorsum": 43,
+              "wrist_cuff": 123
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.783,
+              "palm_or_dorsum": 1.05
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.783,
+                "wrist_cuff",
+                [
+                  -0.6084,
+                  0.0382,
+                  1.4045
+                ],
+                [
+                  2035,
+                  2034,
+                  2139
+                ]
+              ],
+              [
+                1.705,
+                "wrist_cuff",
+                [
+                  -0.59837,
+                  0.05837,
+                  1.40147
+                ],
+                [
+                  2060,
+                  2030,
+                  2067
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 107,
+            "skin_triangles": 45,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "wrist_cuff": 33,
+              "thumb_opening": 12,
+              "palm_or_dorsum": 7
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 312,
+            "skin_triangles": 123,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 59,
+              "palm_or_dorsum": 23,
+              "wrist_cuff": 75
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.664,
+              "palm_or_dorsum": 1.217
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 15,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 274,
+            "skin_triangles": 110,
+            "by_skin_bind_region": {
+              "thumb_opening": 53,
+              "palm_or_dorsum": 16,
+              "finger_opening": 155,
+              "wrist_cuff": 50
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.826,
+              "palm_or_dorsum": 0.77
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.826,
+                "wrist_cuff",
+                [
+                  -0.59837,
+                  0.05837,
+                  1.40147
+                ],
+                [
+                  2060,
+                  2030,
+                  2067
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.751
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 295,
+            "skin_triangles": 114,
+            "by_skin_bind_region": {
+              "wrist_cuff": 62,
+              "thumb_opening": 59,
+              "palm_or_dorsum": 19,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.68,
+              "palm_or_dorsum": 1.229
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 104,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 13,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.703
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.703,
+                "wrist_cuff",
+                [
+                  0.64352,
+                  0.01351,
+                  1.40287
+                ],
+                [
+                  640,
+                  630,
+                  641
+                ]
+              ]
+            ]
+          },
+          "R": {
+            "triangle_pairs": 301,
+            "skin_triangles": 119,
+            "by_skin_bind_region": {
+              "wrist_cuff": 69,
+              "thumb_opening": 56,
+              "palm_or_dorsum": 21,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.456,
+              "palm_or_dorsum": 0.414
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 104,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 13,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.697
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 295,
+            "skin_triangles": 118,
+            "by_skin_bind_region": {
+              "thumb_opening": 53,
+              "wrist_cuff": 65,
+              "palm_or_dorsum": 22,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333,
+              "palm_or_dorsum": 0.414
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 104,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 13,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.698
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 295,
+            "skin_triangles": 119,
+            "by_skin_bind_region": {
+              "thumb_opening": 55,
+              "wrist_cuff": 64,
+              "palm_or_dorsum": 21,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.925,
+              "palm_or_dorsum": 1.396
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.925,
+                "wrist_cuff",
+                [
+                  -0.59691,
+                  0.05001,
+                  1.40199
+                ],
+                [
+                  2070,
+                  2043,
+                  2060
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 104,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 14,
+              "wrist_cuff": 30
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.619
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 267,
+            "skin_triangles": 104,
+            "by_skin_bind_region": {
+              "wrist_cuff": 51,
+              "thumb_opening": 50,
+              "palm_or_dorsum": 11,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.789
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.789,
+                "wrist_cuff",
+                [
+                  -0.60553,
+                  0.05625,
+                  1.40096
+                ],
+                [
+                  2060,
+                  2043,
+                  2030
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.372
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 259,
+            "skin_triangles": 103,
+            "by_skin_bind_region": {
+              "wrist_cuff": 40,
+              "thumb_opening": 54,
+              "palm_or_dorsum": 10,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.879
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.879,
+                "wrist_cuff",
+                [
+                  -0.60611,
+                  0.06433,
+                  1.40112
+                ],
+                [
+                  2067,
+                  2030,
+                  2038
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 14,
+              "wrist_cuff": 31
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 240,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "wrist_cuff": 23,
+              "thumb_opening": 54,
+              "finger_opening": 155,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.56
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 108,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 55,
+              "thumb_opening": 13,
+              "wrist_cuff": 34
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.364
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "palm_or_dorsum": 7,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.373
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "KGR_Bow_Fire_V1": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 413,
+            "skin_triangles": 143,
+            "by_skin_bind_region": {
+              "thumb_opening": 37,
+              "wrist_cuff": 217,
+              "finger_opening": 159
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.63
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 224,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 30,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 403,
+            "skin_triangles": 141,
+            "by_skin_bind_region": {
+              "thumb_opening": 32,
+              "finger_opening": 159,
+              "wrist_cuff": 212
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 224,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 30,
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 385,
+            "skin_triangles": 135,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 196
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 225,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "wrist_cuff": 36,
+              "thumb_opening": 34,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 394,
+            "skin_triangles": 134,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 205
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.691
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 223,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "wrist_cuff": 33,
+              "thumb_opening": 35,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 385,
+            "skin_triangles": 135,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 196
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 226,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 29,
+              "thumb_opening": 35,
+              "palm_or_dorsum": 7,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 367,
+            "skin_triangles": 135,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 178
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 228,
+            "skin_triangles": 90,
+            "by_skin_bind_region": {
+              "thumb_opening": 37,
+              "wrist_cuff": 30,
+              "palm_or_dorsum": 6,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 379,
+            "skin_triangles": 136,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 190
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 225,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 30,
+              "thumb_opening": 34,
+              "palm_or_dorsum": 6,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.342
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 379,
+            "skin_triangles": 138,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 190
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 227,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 32,
+              "thumb_opening": 34,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.545
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 390,
+            "skin_triangles": 139,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 201
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.438
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 227,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 32,
+              "thumb_opening": 34,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.578
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.52,
+        "sides": {
+          "L": {
+            "triangle_pairs": 390,
+            "skin_triangles": 139,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 201
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.447
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 227,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 32,
+              "thumb_opening": 34,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.581
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 381,
+            "skin_triangles": 138,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 192
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 227,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 32,
+              "thumb_opening": 34,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.559
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 397,
+            "skin_triangles": 145,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 208
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.399
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 228,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 34,
+              "thumb_opening": 34,
+              "finger_opening": 155,
+              "palm_or_dorsum": 5
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.509
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 432,
+            "skin_triangles": 149,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 241,
+              "palm_or_dorsum": 2
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.484
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 226,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 30,
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 6
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 410,
+            "skin_triangles": 149,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 219,
+              "palm_or_dorsum": 2
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.507
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 230,
+            "skin_triangles": 90,
+            "by_skin_bind_region": {
+              "wrist_cuff": 28,
+              "thumb_opening": 39,
+              "finger_opening": 155,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 386,
+            "skin_triangles": 134,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 197
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.768
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.768,
+                "wrist_cuff",
+                [
+                  0.62162,
+                  0.0638,
+                  1.43432
+                ],
+                [
+                  658,
+                  868,
+                  657
+                ]
+              ]
+            ]
+          },
+          "R": {
+            "triangle_pairs": 228,
+            "skin_triangles": 90,
+            "by_skin_bind_region": {
+              "thumb_opening": 38,
+              "finger_opening": 155,
+              "palm_or_dorsum": 7,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 409,
+            "skin_triangles": 145,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 30,
+              "wrist_cuff": 220
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.568
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 226,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 29,
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.115
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 416,
+            "skin_triangles": 145,
+            "by_skin_bind_region": {
+              "thumb_opening": 36,
+              "finger_opening": 159,
+              "wrist_cuff": 221
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.64
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 228,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 31,
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "Sword_Attack": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "thumb_opening": 20,
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 223,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 155,
+              "thumb_opening": 35,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "thumb_opening": 20,
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 222,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 38,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 5
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {},
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 20,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 231,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 40,
+              "wrist_cuff": 34,
+              "palm_or_dorsum": 2
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 55,
+              "thumb_opening": 20,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 231,
+            "skin_triangles": 90,
+            "by_skin_bind_region": {
+              "thumb_opening": 36,
+              "wrist_cuff": 40,
+              "finger_opening": 155
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.332
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "wrist_cuff": 35,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 208,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 35,
+              "wrist_cuff": 18
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "thumb_opening": 20,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 284,
+            "skin_triangles": 120,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 36,
+              "wrist_cuff": 58
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.865,
+              "palm_or_dorsum": 1.245
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.865,
+                "wrist_cuff",
+                [
+                  -0.60813,
+                  0.06926,
+                  1.43139
+                ],
+                [
+                  2039,
+                  2164,
+                  2032
+                ]
+              ],
+              [
+                1.724,
+                "wrist_cuff",
+                [
+                  -0.61069,
+                  0.07518,
+                  1.42676
+                ],
+                [
+                  2029,
+                  2379,
+                  2039
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "thumb_opening": 17,
+              "wrist_cuff": 32,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.121
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 285,
+            "skin_triangles": 125,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 40,
+              "wrist_cuff": 55
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 4
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.059,
+              "palm_or_dorsum": 1.372
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.059,
+                "wrist_cuff",
+                [
+                  -0.60672,
+                  0.06085,
+                  1.43368
+                ],
+                [
+                  2032,
+                  2375,
+                  2040
+                ]
+              ],
+              [
+                2.0,
+                "wrist_cuff",
+                [
+                  -0.60553,
+                  0.05625,
+                  1.40096
+                ],
+                [
+                  2060,
+                  2043,
+                  2030
+                ]
+              ],
+              [
+                1.777,
+                "wrist_cuff",
+                [
+                  -0.6105,
+                  0.0638,
+                  1.43332
+                ],
+                [
+                  2032,
+                  2164,
+                  2375
+                ]
+              ],
+              [
+                1.741,
+                "wrist_cuff",
+                [
+                  -0.59837,
+                  0.05837,
+                  1.40147
+                ],
+                [
+                  2060,
+                  2030,
+                  2067
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 105,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "thumb_opening": 14,
+              "wrist_cuff": 31,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.576
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 289,
+            "skin_triangles": 123,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 39,
+              "wrist_cuff": 60
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 5
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.331,
+              "palm_or_dorsum": 1.644
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.331,
+                "wrist_cuff",
+                [
+                  -0.60672,
+                  0.06085,
+                  1.43368
+                ],
+                [
+                  2032,
+                  2375,
+                  2040
+                ]
+              ],
+              [
+                2.219,
+                "wrist_cuff",
+                [
+                  -0.6105,
+                  0.0638,
+                  1.43332
+                ],
+                [
+                  2032,
+                  2164,
+                  2375
+                ]
+              ],
+              [
+                2.13,
+                "wrist_cuff",
+                [
+                  -0.60649,
+                  0.05525,
+                  1.43412
+                ],
+                [
+                  2027,
+                  2040,
+                  2375
+                ]
+              ],
+              [
+                2.008,
+                "wrist_cuff",
+                [
+                  -0.60813,
+                  0.06926,
+                  1.43139
+                ],
+                [
+                  2039,
+                  2164,
+                  2032
+                ]
+              ],
+              [
+                1.882,
+                "wrist_cuff",
+                [
+                  -0.60553,
+                  0.05625,
+                  1.40096
+                ],
+                [
+                  2060,
+                  2043,
+                  2030
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 109,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "thumb_opening": 17,
+              "wrist_cuff": 32,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.303
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 284,
+            "skin_triangles": 120,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 36,
+              "wrist_cuff": 58
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 2
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.898,
+              "palm_or_dorsum": 1.607
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.898,
+                "wrist_cuff",
+                [
+                  -0.60813,
+                  0.06926,
+                  1.43139
+                ],
+                [
+                  2039,
+                  2164,
+                  2032
+                ]
+              ],
+              [
+                1.706,
+                "wrist_cuff",
+                [
+                  -0.61069,
+                  0.07518,
+                  1.42676
+                ],
+                [
+                  2029,
+                  2379,
+                  2039
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 20,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 248,
+            "skin_triangles": 104,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 22,
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "wrist_cuff": 36
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 3
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 2.004,
+              "palm_or_dorsum": 1.287
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                2.004,
+                "wrist_cuff",
+                [
+                  -0.60813,
+                  0.06926,
+                  1.43139
+                ],
+                [
+                  2039,
+                  2164,
+                  2032
+                ]
+              ],
+              [
+                1.932,
+                "wrist_cuff",
+                [
+                  -0.60154,
+                  0.0762,
+                  1.42357
+                ],
+                [
+                  2068,
+                  2029,
+                  2039
+                ]
+              ],
+              [
+                1.901,
+                "wrist_cuff",
+                [
+                  -0.6105,
+                  0.0638,
+                  1.43332
+                ],
+                [
+                  2032,
+                  2164,
+                  2375
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35,
+              "thumb_opening": 20,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 209,
+            "skin_triangles": 81,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "wrist_cuff": 19
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "wrist_cuff": 35,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 225,
+            "skin_triangles": 83,
+            "by_skin_bind_region": {
+              "thumb_opening": 37,
+              "finger_opening": 155,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 223,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 37,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 225,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "wrist_cuff": 31,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 223,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "wrist_cuff": 29,
+              "thumb_opening": 35,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 221,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 155,
+              "thumb_opening": 35,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.114
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "Walk_Loop": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 229,
+            "skin_triangles": 82,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 39,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.599
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "wrist_cuff": 22,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.308
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 228,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 38,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.095
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "wrist_cuff": 22,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.593
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 224,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 34,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.318
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 237,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 54,
+              "finger_opening": 155,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 223,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 32,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.871
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 240,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "wrist_cuff": 24,
+              "thumb_opening": 57,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 225,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 34,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.644
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 239,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 24,
+              "thumb_opening": 56,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.332
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 228,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 38,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.908
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 22,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.466
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 229,
+            "skin_triangles": 82,
+            "by_skin_bind_region": {
+              "wrist_cuff": 27,
+              "thumb_opening": 39,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.486
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 231,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "thumb_opening": 43,
+              "wrist_cuff": 25,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.672
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 50,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.544
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 49,
+              "finger_opening": 159,
+              "wrist_cuff": 23,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.309
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 231,
+            "skin_triangles": 82,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 46,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.556
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 50,
+              "finger_opening": 159,
+              "wrist_cuff": 22,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.594
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 230,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 45,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.101
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 237,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 50,
+              "finger_opening": 159,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 224,
+            "skin_triangles": 86,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 40,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.804
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 240,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "thumb_opening": 53,
+              "wrist_cuff": 24,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 223,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 37,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.804
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 239,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 24,
+              "thumb_opening": 52,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 225,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 39,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.481
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 237,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 24,
+              "thumb_opening": 50,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.374
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 228,
+            "skin_triangles": 88,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.647
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 49,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.668
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 232,
+            "skin_triangles": 83,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 45,
+              "finger_opening": 155,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.233
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 85,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 48,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.494
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 229,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "wrist_cuff": 23,
+              "thumb_opening": 47,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.472
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "Sprint_Loop": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "palm_or_dorsum": 4,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 47,
+              "finger_opening": 159,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 47,
+              "finger_opening": 159,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "wrist_cuff": 24,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 47,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "wrist_cuff": 24,
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 47,
+              "finger_opening": 159,
+              "wrist_cuff": 25,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 47,
+              "wrist_cuff": 25,
+              "finger_opening": 159,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.359
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 52,
+              "finger_opening": 155,
+              "wrist_cuff": 24,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "thumb_opening": 47,
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "palm_or_dorsum": 4,
+              "thumb_opening": 47,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 159,
+              "thumb_opening": 47,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.531
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "Jump_Land": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 137,
+            "skin_triangles": 52,
+            "by_skin_bind_region": {
+              "finger_opening": 72,
+              "thumb_opening": 22,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 8
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.681
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 119,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 55,
+              "thumb_opening": 35,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.441
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 135,
+            "skin_triangles": 51,
+            "by_skin_bind_region": {
+              "thumb_opening": 25,
+              "wrist_cuff": 30,
+              "palm_or_dorsum": 7,
+              "finger_opening": 73
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.668
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 153,
+            "skin_triangles": 59,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 81,
+              "thumb_opening": 44,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.673
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 140,
+            "skin_triangles": 54,
+            "by_skin_bind_region": {
+              "finger_opening": 78,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 26,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.566
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 189,
+            "skin_triangles": 73,
+            "by_skin_bind_region": {
+              "thumb_opening": 51,
+              "wrist_cuff": 21,
+              "finger_opening": 113,
+              "palm_or_dorsum": 4
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.198
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 162,
+            "skin_triangles": 61,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 10,
+              "finger_opening": 88,
+              "thumb_opening": 35,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.655
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.346
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 177,
+            "skin_triangles": 71,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 9,
+              "finger_opening": 99,
+              "thumb_opening": 42,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.309
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 232,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.359
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 179,
+            "skin_triangles": 73,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 8,
+              "finger_opening": 102,
+              "thumb_opening": 40,
+              "wrist_cuff": 29
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.065
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 46,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.4
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 211,
+            "skin_triangles": 80,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 137,
+              "thumb_opening": 45,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.567
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "finger_opening": 155,
+              "palm_or_dorsum": 7,
+              "thumb_opening": 49,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 48,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.333
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 43,
+              "finger_opening": 159,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.344
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 43,
+              "finger_opening": 159,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 48,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.401
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 43,
+              "finger_opening": 159,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 7,
+              "finger_opening": 155,
+              "thumb_opening": 46,
+              "wrist_cuff": 25
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.451
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 232,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 155,
+              "thumb_opening": 47,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.573
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 234,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 155,
+              "thumb_opening": 49,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.45
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 235,
+            "skin_triangles": 89,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 6,
+              "finger_opening": 155,
+              "thumb_opening": 50,
+              "wrist_cuff": 24
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.567
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 52,
+              "wrist_cuff": 22
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.236
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.322
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ],
+    "Roll": [
+      {
+        "ratio": 0.0,
+        "sides": {
+          "L": {
+            "triangle_pairs": 117,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 54,
+              "thumb_opening": 24,
+              "wrist_cuff": 34
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.579
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.0625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 119,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 54,
+              "thumb_opening": 24,
+              "wrist_cuff": 36
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.625
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 127,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "finger_opening": 64,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 23,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.555
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 115,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 54,
+              "thumb_opening": 20,
+              "wrist_cuff": 36
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.386
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 116,
+            "skin_triangles": 40,
+            "by_skin_bind_region": {
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 36,
+              "thumb_opening": 20
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.586
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.1875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 110,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 54,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 1,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.45
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 126,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "finger_opening": 63,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.236
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.25,
+        "sides": {
+          "L": {
+            "triangle_pairs": 113,
+            "skin_triangles": 50,
+            "by_skin_bind_region": {
+              "finger_opening": 42,
+              "thumb_opening": 20,
+              "palm_or_dorsum": 1,
+              "wrist_cuff": 50
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.575
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 123,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 63,
+              "thumb_opening": 20,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.701
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.701,
+                "wrist_cuff",
+                [
+                  -0.64352,
+                  0.01351,
+                  1.40287
+                ],
+                [
+                  2145,
+                  2146,
+                  2135
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "ratio": 0.3125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 188,
+            "skin_triangles": 97,
+            "by_skin_bind_region": {
+              "finger_opening": 64,
+              "palm_or_dorsum": 38,
+              "thumb_opening": 20,
+              "wrist_cuff": 66
+            },
+            "interior_proxy_face_count": {
+              "wrist_cuff": 1
+            },
+            "max_proxy_mm": {
+              "wrist_cuff": 1.957,
+              "palm_or_dorsum": 0.624
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": [
+              [
+                1.957,
+                "wrist_cuff",
+                [
+                  0.60672,
+                  0.06085,
+                  1.43368
+                ],
+                [
+                  527,
+                  535,
+                  870
+                ]
+              ]
+            ]
+          },
+          "R": {
+            "triangle_pairs": 122,
+            "skin_triangles": 44,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5,
+              "finger_opening": 59
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.457
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 258,
+            "skin_triangles": 107,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 58,
+              "finger_opening": 63,
+              "thumb_opening": 23,
+              "wrist_cuff": 114
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.615,
+              "palm_or_dorsum": 1.365
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 116,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35,
+              "finger_opening": 53
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.457
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.4375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 160,
+            "skin_triangles": 70,
+            "by_skin_bind_region": {
+              "finger_opening": 51,
+              "palm_or_dorsum": 26,
+              "thumb_opening": 21,
+              "wrist_cuff": 62
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.679,
+              "palm_or_dorsum": 1.462
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 118,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.472
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5,
+        "sides": {
+          "L": {
+            "triangle_pairs": 125,
+            "skin_triangles": 46,
+            "by_skin_bind_region": {
+              "thumb_opening": 25,
+              "wrist_cuff": 41,
+              "palm_or_dorsum": 5,
+              "finger_opening": 54
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 0.667
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 118,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5,
+              "finger_opening": 55
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.495
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.5625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 112,
+            "skin_triangles": 39,
+            "by_skin_bind_region": {
+              "finger_opening": 54,
+              "palm_or_dorsum": 5,
+              "thumb_opening": 20,
+              "wrist_cuff": 33
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.121
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 120,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "thumb_opening": 23,
+              "finger_opening": 57,
+              "wrist_cuff": 35,
+              "palm_or_dorsum": 5
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.526
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.625,
+        "sides": {
+          "L": {
+            "triangle_pairs": 117,
+            "skin_triangles": 42,
+            "by_skin_bind_region": {
+              "thumb_opening": 22,
+              "finger_opening": 55,
+              "palm_or_dorsum": 5,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.615
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 121,
+            "skin_triangles": 43,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 5,
+              "finger_opening": 58,
+              "thumb_opening": 23,
+              "wrist_cuff": 35
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.565
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.6875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 140,
+            "skin_triangles": 55,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "thumb_opening": 30,
+              "finger_opening": 72,
+              "wrist_cuff": 34
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.498
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 143,
+            "skin_triangles": 50,
+            "by_skin_bind_region": {
+              "finger_opening": 76,
+              "thumb_opening": 35,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.577
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.75,
+        "sides": {
+          "L": {
+            "triangle_pairs": 168,
+            "skin_triangles": 62,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 95,
+              "thumb_opening": 37,
+              "wrist_cuff": 32
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.26
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 169,
+            "skin_triangles": 63,
+            "by_skin_bind_region": {
+              "thumb_opening": 45,
+              "finger_opening": 92,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 28
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.628
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.8125,
+        "sides": {
+          "L": {
+            "triangle_pairs": 198,
+            "skin_triangles": 70,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 130,
+              "thumb_opening": 37,
+              "wrist_cuff": 27
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.686
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 200,
+            "skin_triangles": 76,
+            "by_skin_bind_region": {
+              "finger_opening": 126,
+              "thumb_opening": 47,
+              "palm_or_dorsum": 4,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.414
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.875,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.631
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.36
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      },
+      {
+        "ratio": 0.9375,
+        "sides": {
+          "L": {
+            "triangle_pairs": 232,
+            "skin_triangles": 84,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 159,
+              "thumb_opening": 43,
+              "wrist_cuff": 26
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.629
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          },
+          "R": {
+            "triangle_pairs": 233,
+            "skin_triangles": 87,
+            "by_skin_bind_region": {
+              "palm_or_dorsum": 4,
+              "finger_opening": 155,
+              "thumb_opening": 51,
+              "wrist_cuff": 23
+            },
+            "interior_proxy_face_count": {},
+            "max_proxy_mm": {
+              "wrist_cuff": 1.358
+            },
+            "landmarks_mm_region_bindXYZm_skinVertexIds": []
+          }
+        }
+      }
+    ]
+  },
+  "rest": {
+    "L": {
+      "triangle_pairs": 45,
+      "skin_triangles": 17,
+      "by_skin_bind_region": {
+        "palm_or_dorsum": 5,
+        "thumb_opening": 12,
+        "wrist_cuff": 28
+      },
+      "interior_proxy_face_count": {},
+      "max_proxy_mm": {
+        "wrist_cuff": 1.364
+      },
+      "landmarks_mm_region_bindXYZm_skinVertexIds": []
+    },
+    "R": {
+      "triangle_pairs": 45,
+      "skin_triangles": 17,
+      "by_skin_bind_region": {
+        "thumb_opening": 13,
+        "palm_or_dorsum": 5,
+        "wrist_cuff": 27
+      },
+      "interior_proxy_face_count": {},
+      "max_proxy_mm": {
+        "wrist_cuff": 1.368
+      },
+      "landmarks_mm_region_bindXYZm_skinVertexIds": []
+    }
+  }
+}

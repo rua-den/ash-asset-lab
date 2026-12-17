@@ -1,0 +1,12 @@
+Astra 6.3 Extra High: exact GLB 5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50.
+Blender 5.0.1 actual UI and exact imported GLB capture through localhost MCP 2025-11-25.
+Fresh import independent of the authoring scene, preserve 65 bones/53 clips.
+GLB validator with embedded-texture checks passed from the exact R5 export.
+Clipping probe samples hair vs outer hood and eyeballs only, not complete collar or game collision coverage.
+Godot 4.7.2 gl_compatibility llvmpipe/X11, clean runtime cache rebuild from tracked byte chunks.
+These are graphical Linux tests on software OpenGL, not Windows or performance measurements.
+R5_REIMPORT_OK 53 159 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}

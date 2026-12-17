@@ -1,0 +1,14 @@
+Old: 9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f New: ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f
+pair | rest before/after | poses before/after | triangles before/after | fewer | more | new poses | worst increase
+yoke:body 186 186 431 431 47666 47666 0 0 0 -
+hem:body 20 20 407 407 6262 6262 0 0 0 -
+yoke:lap 0 0 0 0 0 0 0 0 0 -
+yoke:skin 0 0 1 1 47 47 0 0 0 -
+yoke:scarf 899 899 658 658 637596 637596 0 0 0 -
+yoke:hood 673 673 658 658 470464 470464 0 0 0 -
+yoke:wrap 36 36 406 406 12816 12816 0 0 0 -
+yoke:cape 0 0 152 152 4604 4604 0 0 0 -
+yoke:gloves 0 0 0 0 0 0 0 0 0 -
+wrap:skin 0 0 133 133 11355 11338 4 2 0 (10, ('KGR_Slash_Rising_V1', 20))
+wrap:gloves 470 470 658 658 284678 284678 0 0 0 -
+wrap:body 60 60 658 658 366812 366812 0 0 0 -

@@ -1,0 +1,30 @@
+Astra 6.3 Extra High: three isolated Blender 4.3.2 GUI sessions / Blender MCP 2.6.7 / protocol 2025-11-25
+Model editing: execute_blender_code on MCP, plus viewport inspection. No headless model edits.
+Source hashes in replay order (SHA256):
+c1f0cbc3acce2454e39727abed9e44984cb193b662ea787721f730ae95f871bb  lids.py
+bc20e52e91926b0241af4c3169b5831ec6869b61fb68dfbb0ec68b789ce876d7  pigment.py
+e8bdd35a6dc4f4532bb542becb5c9e1a6f23cc18156c9de32a2d828e6f37eb88  spearwork.py
+258f00363df4c33b34d0154e0239ee90704ecfec8974e66fb619e9b0d7a29014  hands.py
+Fresh GUI MCP replay and candidate were compared byte for byte: identical.
+d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95  g14c.glb
+d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95  checkR14g14c-final.glb
+Unmodified R7 read-only checks on R14, R8 supplemental checks and R10 sprint check:
+R7_FRESH_IMPORT d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95 53 658 {} {'bag:body': 41, 'straps:body': 46, 'metal:body': 13}
+R7_CHANNELS_OK d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95 {'K_Cape': 53, 'K_Mantle': 8, 'K_Outfit': 8} nonjoint channels are original weight tracks, not missing bones
+R8_SUPPLEMENT d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95 658 sprint self-contacts 0 hair-linen poses 0 clips []
+logs/g13f.sprint:SPRINT 911441bcf7725d4325e159767dd7fa5badb970ab9dce24ad0264183f4ac40b49 97 0 0 149
+logs/g14c.sprint:SPRINT d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95 97 0 0 149
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+KAGARI_D_PREVIEW_CONTROLS_OK {"camera":true,"clips":8,"display":"X11","exact_glb_sha256":"d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95","exact_manifest_sha256":"70e4527568ad01ec83bc32de65899f928bc7a88dac89e738a9d34fa7414d165b","max_pose_error_m":0.00000256853832070192,"normal_and_half_speed":true,"pause":true,"renderer":"gl_compatibility","restart":true,"scrub_bow":true}
+Reconstructed by the Godot sandbox; binary compare with tested candidate: identical
+d83b752cd30070cc50edf8153fa97d22a40aabe29dd5f7d18fb325a54d973c95  KAGARI_VIEWPORT_FACE.glb

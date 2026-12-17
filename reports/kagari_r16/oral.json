@@ -1,0 +1,9 @@
+{
+  "source": "ecd6334f9c86834e480f7ea7a1f1417d22661a6ef53c4a2440bae45ca4bd9095",
+  "candidate": "cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d",
+  "triangles": 1251,
+  "rest_pairs_before": 45,
+  "rest_pairs_after": 45,
+  "introduced": [],
+  "cleared": []
+}

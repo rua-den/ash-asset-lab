@@ -1,0 +1,12 @@
+PROOF_SHA cbf58c0e72ea8d59dadc564836b61d65bd3b87cef4dd74fceba3561549f2ab5d
+POSE_CHECK low KGR_Slash_Rising_V1 23 26
+POSE_CHECK slash KGR_Slash_Diag_RL_V1 8 -36
+POSE_CHECK fall Jump_Land 5 -43
+POSE_CHECK sprint-hem Sprint_Loop 16 -55
+POSE_CHECK punch KGR_Punch_Lead_V1 6 36
+PROOF_SHA 9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f
+POSE_CHECK low KGR_Slash_Rising_V1 23 26
+POSE_CHECK slash KGR_Slash_Diag_RL_V1 8 -36
+POSE_CHECK fall Jump_Land 5 -43
+POSE_CHECK sprint-hem Sprint_Loop 16 -55
+POSE_CHECK punch KGR_Punch_Lead_V1 6 36

@@ -2,7 +2,7 @@
 
 ## Active baseline
 
-Kagari B is the only active starting model. See the [handoff](KAGARI_CODEX_HANDOFF.md).
+Kagari R34 is the active starting model. Motion v1.0 adds two clips via a verified binary patch. See the [handoff](KAGARI_CODEX_HANDOFF.md).
 The shared runtime parts are not separate candidate exports. Keep authored geometry, materials, rig and clips unchanged for packaging-only changes.
 
 ## Historical V2 freeze

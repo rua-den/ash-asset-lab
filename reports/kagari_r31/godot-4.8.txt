@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+KAGARI_D_SANDBOX_OK 53 clips; quick-clip, pause, speed, camera, jump, roll, slash, shadows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+KAGARI_D_BUNDLE_OK 8a33c8813ef0c7184da5f61983da4141376d7bcb67ddd04fc59f04e7c89eb0d4 clips=53 default_scene=true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+KAGARI_R31_PLAYBACK_OK clips=53 joints=65 samples=159

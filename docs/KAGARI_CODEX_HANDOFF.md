@@ -1,4 +1,10 @@
-# Kagari handoff: single active baseline
+# Kagari R34 handoff
+
+Open godot_scratch/project.godot and press F5 for the [53-clip sandbox](../scripts/kagari_r34/README.md). Select [R34 Motion v1.0](KAGARI_R34_MOTION.md) to generate output/kagari_d_preview/Kagari-R34-Motion.glb with 55 animations. Use that file for the [game integration plan](KAGARI_R34_INTEGRATION.md).
+
+## Archived Kagari B at 40bfc46d19964f3666b90d270269aed2af20efc3
+
+The following instructions apply only to that historical checkout.
 
 **Kagari B (D face + right thigh strap refinement)** is the only starting model.
 Its exact runtime GLB SHA-256 is

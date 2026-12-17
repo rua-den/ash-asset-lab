@@ -1,0 +1,159 @@
+{
+  "R18": "ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f",
+  "R19": "8c9cd725af1ac41b6edcef10c45b368713710253c8e9d05358fe93e7a924921e",
+  "tables": {
+    "yoke": {
+      "samples": 658,
+      "strict_payload_equal": false,
+      "source_payload": "209c8bd53d45d1960e34957221c798a908dc9b7bfb3989b28a6642cb65c481f9",
+      "final_payload": "9b1345c17444f38af1d66638608dca908a8415a9051cbf79ab82534e52c48ac2",
+      "added": [],
+      "removed": [],
+      "pair_changes": [
+        {
+          "clip": "KGR_Slash_Diag_LR_V1",
+          "frame": 8,
+          "pair": "wrap:skin",
+          "before": 410,
+          "after": 397,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Diag_LR_V1",
+          "frame": 9,
+          "pair": "wrap:skin",
+          "before": 344,
+          "after": 347,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Diag_LR_V1",
+          "frame": 10,
+          "pair": "wrap:skin",
+          "before": 230,
+          "after": 258,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 17,
+          "pair": "wrap:skin",
+          "before": 418,
+          "after": 414,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 18,
+          "pair": "wrap:skin",
+          "before": 621,
+          "after": 622,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 19,
+          "pair": "wrap:skin",
+          "before": 779,
+          "after": 777,
+          "new_presence": false
+        },
+        {
+          "clip": "KGR_Slash_Rising_V1",
+          "frame": 20,
+          "pair": "wrap:skin",
+          "before": 713,
+          "after": 676,
+          "new_presence": false
+        }
+      ],
+      "count_before": {
+        "hem:body": 6282,
+        "wrap:body": 366872,
+        "wrap:gloves": 285148,
+        "yoke:body": 47852,
+        "yoke:hood": 471137,
+        "yoke:scarf": 638495,
+        "yoke:wrap": 12852,
+        "yoke:cape": 4604,
+        "wrap:skin": 11338,
+        "yoke:skin": 47
+      },
+      "count_after": {
+        "hem:body": 6282,
+        "wrap:body": 366872,
+        "wrap:gloves": 285148,
+        "yoke:body": 47852,
+        "yoke:hood": 471137,
+        "yoke:scarf": 638495,
+        "yoke:wrap": 12852,
+        "yoke:cape": 4604,
+        "wrap:skin": 11314,
+        "yoke:skin": 47
+      }
+    },
+    "trim": {
+      "samples": 658,
+      "strict_payload_equal": true,
+      "source_payload": "ab377e689fd14967a297dca2f73370018703db48487b215e8cd7e79c4835c91b",
+      "final_payload": "ab377e689fd14967a297dca2f73370018703db48487b215e8cd7e79c4835c91b",
+      "added": [],
+      "removed": [],
+      "pair_changes": [],
+      "count_before": {
+        "sleeve:body": 38641
+      },
+      "count_after": {
+        "sleeve:body": 38641
+      }
+    },
+    "leather": {
+      "samples": 658,
+      "strict_payload_equal": true,
+      "source_payload": "06fc99c265e695bf1dfc54f03a67e90ec976530636c4f8ff871e2913e131ccba",
+      "final_payload": "06fc99c265e695bf1dfc54f03a67e90ec976530636c4f8ff871e2913e131ccba",
+      "added": [],
+      "removed": [],
+      "pair_changes": [],
+      "count_before": {
+        "boots:welt": 31946,
+        "bag:body": 3532,
+        "belt:body": 4529,
+        "boots:body": 16782,
+        "straps:body": 1478,
+        "welt:body": 5778,
+        "boots:skin": 641,
+        "metal:body": 488
+      },
+      "count_after": {
+        "boots:welt": 31946,
+        "bag:body": 3532,
+        "belt:body": 4529,
+        "boots:body": 16782,
+        "straps:body": 1478,
+        "welt:body": 5778,
+        "boots:skin": 641,
+        "metal:body": 488
+      }
+    },
+    "dense": {
+      "samples": 3616,
+      "strict_payload_equal": true,
+      "source_payload": "a17e15519ace148122d4b2c8d23d1da4d2c0e57ba825b66070c6016210c20f71",
+      "final_payload": "a17e15519ace148122d4b2c8d23d1da4d2c0e57ba825b66070c6016210c20f71"
+    },
+    "sprint": {
+      "samples": 97,
+      "strict_payload_equal": true,
+      "source_payload": "d4f29c3222f4fa2992388f0ace82e68f1c21b4a04a95e75944fd727272448a5c",
+      "final_payload": "d4f29c3222f4fa2992388f0ace82e68f1c21b4a04a95e75944fd727272448a5c"
+    },
+    "extras": {
+      "samples": 658,
+      "strict_payload_equal": true,
+      "source_payload": "53a1fd77825e771b6c63db0426e93895332fb3fe1f57903a8b6072de52ed5882",
+      "final_payload": "53a1fd77825e771b6c63db0426e93895332fb3fe1f57903a8b6072de52ed5882"
+    }
+  },
+  "new_touch_states": 0
+}

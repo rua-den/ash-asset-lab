@@ -1,0 +1,42 @@
+{
+  "sha256_R21_R25": [
+    "cea5dfcf3879be76942a227b727bec6e9966763138ae22843ae68496c2350134",
+    "41cd1612b9e2ce7bacad67f1aa5420a20f3abd0e75d84f28ea557c2355b242cc"
+  ],
+  "material_and_image_records_unchanged": true,
+  "unique_changed_BIN_bufferView": [
+    11628
+  ],
+  "total_buffer_views": 12113,
+  "only_changed_image_slot": [
+    26
+  ],
+  "total_embedded_image_slots": 41,
+  "source_image_rgba_sha256": "576c92817a9a7e34891f97ae5ca8792a6853d2409ec8de5c2cd441d7750cd9a3",
+  "candidate_image_rgba_sha256": "926ba3914a66c71cb327b46b5dbac2191078f1b18b3eb4677ae5601b66761a55",
+  "candidate_image_png_sha256": "8e0675d334f715e829b4b981c9808d9f313125127cb92a09fd0308f469c9a25b",
+  "image_slot_usage": [
+    [
+      31,
+      "baseColorTexture"
+    ]
+  ],
+  "changed_face_RGB_pixels": 146599,
+  "UV0_box_xyxy": [
+    163,
+    231,
+    595,
+    675
+  ],
+  "changed_protected_pixels_including_hands": 0,
+  "changed_alpha_pixels": 0,
+  "guard_radius_px": 3,
+  "geometry_UV_body_weights_morphs_skin_and_animation_record_payload_bytes_exact": true,
+  "clips": 53,
+  "joints": 65,
+  "morph_targets": 13,
+  "runtime_bytes": [
+    102508524,
+    102514428
+  ]
+}

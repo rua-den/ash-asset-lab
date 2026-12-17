@@ -1,0 +1,21 @@
+ASH / Kagari Asset Lab R18B exact-runtime portrait verification
+Worker: Astra 6.3 Extra High
+Source: g17e 9c0f8490a38afe7b57a5a5ebd1939faf0adb6fe5b7f106c9650b7c7504d7eb6f
+Candidate: g18b ffe9cdd81094b77028d682f0830402d69a82cc49924fed79c874b3da4eb1f28f
+Environment: Linux cloud, Blender 4.3.2 interactive GUI via genuine BlenderMCP 2.6.7 / SDK 1.29.0. Fresh source and candidate import with SHA checks. Read-only diagnostics. No Windows/F5 or art-look claim.
+Both: 65 bones, 53 NLA clips. The exact same action and sample windows were evaluated with an unchanged source index/weld map. Imported models not edited.
+PASS nasal: rest nasal pair count unchanged 0; new pairs 0; 1,632 fixed indexed triangles
+  trace sha256: 733ae33c333023b5b2738dca296b49271b84531137ad807d8a7872aea8abd31b
+PASS nasal-motion: 658 posed frames, 1,632 fixed indexed triangles each, all 0 nasal self-overlaps in both GLBs
+  trace sha256: 73cbe1e3a00cd55f2eeff753af42e1e023ee36ff9ea5116ba444b4ae1995902d
+PASS oral: rest mouth pair count unchanged 45; new pairs 0; 1,251 fixed indexed triangles
+  trace sha256: 91639c68d9962383a382deb039ea24aef5fe24533029fb82269007231e003d34
+PASS oral-motion: 658 posed frames, 1,251 fixed indexed triangles, same 65,999 inherited numerical oral pair occurrences; peak 151 in both
+  trace sha256: 11bd209d5b1aadbb6f084ba0101f6fa01c9e6e15ee0789a9ee4d9695d5c7a0d4
+PASS lash-motion: 118 roots, each at 658 poses: p95 0.7186685 mm and max 3.53673 mm unchanged; worst pointwise delta 0.0000000 mm (gate <0.001 mm).
+  trace sha256: 89ea56867ce72d8272e404ed2ae8f71691249bff2f15b5b1aa0026cda67f2077
+PASS aperture: exact 0°/±39° eye visibility/vertical pupil proxy: frontal 262 mm² / 12 mm both; three-quarter recorded unchanged at six measures
+  trace sha256: 6c7b52803e264af7b10700378a21c26ddb87a5548f07141a42e1d5ca87e04b80
+Zero new ghost contacts in the tested regions. Raw ancestral oral pairs are numerical contacts, not a count of visible clipping. The reported proximity values are inherited and not a global collision proof.
+MCP read-only runtime capture sha256: 333d637c303330d007c181ce6a55a8150f6e4b1fb457aa4fd50649392b6428d2
+PASS — bounded exact-runtime portrait regression. No Windows/device claim; do not infer overall visual percent from numeric guards.

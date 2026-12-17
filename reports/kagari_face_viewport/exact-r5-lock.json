@@ -1,0 +1,32 @@
+{
+  "r5_glb_sha256": "5227dde4f8b1a1426c2f8ffcc7688b5e540fb389373da37cae7a9ead14c80b50",
+  "native_unanimated_export_sha256": "eb731540cc97ce038bde7f5170781240a612a394c441ca90856152d0ff06bec8",
+  "r6_glb_sha256": "06641b27af56b77b2de7a54094b39a7da6be2ca996baf91b1c56d7bfd735c207",
+  "r5_bin_exact_prefix_bytes": 86848668,
+  "appended_bytes": 1900720,
+  "exact_rig_and_animation_clips": 53,
+  "exact_unchanged_meshes": 18,
+  "triangles_before_and_after": 57107,
+  "mesh_edits": {
+    "Eyebrows": {
+      "vertices": 430,
+      "max_component_mm": 3.2793,
+      "indices_and_joint_weights_unchanged": true
+    },
+    "Eyes": {
+      "vertices": 556,
+      "max_component_mm": 0.0,
+      "indices_and_joint_weights_unchanged": true
+    },
+    "K_Hair": {
+      "vertices": 5004,
+      "max_component_mm": 26.9105,
+      "indices_and_joint_weights_unchanged": true
+    },
+    "Superhero_Female": {
+      "vertices": 5892,
+      "max_component_mm": 1.0611,
+      "indices_and_joint_weights_unchanged": true
+    }
+  }
+}

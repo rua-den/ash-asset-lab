@@ -1,0 +1,6 @@
+upper:hair poses 0 0 pairs 0 0 worse []
+upper:face poses 0 0 pairs 0 0 worse []
+bib:face poses 0 0 pairs 0 0 worse []
+sleeve:body poses 654 654 pairs 38641 38641 worse []
+lip:hair poses 0 0 pairs 0 0 worse []
+lip:face poses 0 0 pairs 0 0 worse []
