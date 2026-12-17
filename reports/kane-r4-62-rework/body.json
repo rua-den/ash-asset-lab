@@ -1,0 +1,146 @@
+{
+  "sculpt": {
+    "stage": "Body",
+    "objects": {
+      "02 • Blackened cuirass": {
+        "verts": 3072,
+        "changed_gt_0.1mm": 3034,
+        "max_mm": 19.0,
+        "rms_mm": 10.2885
+      },
+      "03 • Sliding plackart": {
+        "verts": 1632,
+        "changed_gt_0.1mm": 1624,
+        "max_mm": 12.948,
+        "rms_mm": 7.8317
+      },
+      "04 • Oath scarf": {
+        "verts": 1789,
+        "changed_gt_0.1mm": 1448,
+        "max_mm": 28.424,
+        "rms_mm": 15.7248
+      },
+      "05 • Sword belt": {
+        "verts": 2764,
+        "changed_gt_0.1mm": 2754,
+        "max_mm": 8.9991,
+        "rms_mm": 6.4634
+      },
+      "06 • Split standard.r": {
+        "verts": 1671,
+        "changed_gt_0.1mm": 1371,
+        "max_mm": 34.89,
+        "rms_mm": 17.1102
+      },
+      "06 • Split standard.l": {
+        "verts": 1671,
+        "changed_gt_0.1mm": 1402,
+        "max_mm": 48.8899,
+        "rms_mm": 25.7734
+      },
+      "07 • Spaulder.r": {
+        "verts": 1809,
+        "changed_gt_0.1mm": 1746,
+        "max_mm": 35.7253,
+        "rms_mm": 20.02
+      },
+      "10 • Vambrace.r": {
+        "verts": 562,
+        "changed_gt_0.1mm": 132,
+        "max_mm": 3.6623,
+        "rms_mm": 0.9258
+      },
+      "12 • Cuisses.r": {
+        "verts": 1258,
+        "changed_gt_0.1mm": 876,
+        "max_mm": 5.9178,
+        "rms_mm": 2.7747
+      },
+      "14 • Greave.r": {
+        "verts": 1062,
+        "changed_gt_0.1mm": 480,
+        "max_mm": 2.2893,
+        "rms_mm": 0.6517
+      },
+      "15 • Sabaton.r": {
+        "verts": 302,
+        "changed_gt_0.1mm": 87,
+        "max_mm": 20.1068,
+        "rms_mm": 5.8297
+      },
+      "07 • Spaulder.l": {
+        "verts": 2221,
+        "changed_gt_0.1mm": 2158,
+        "max_mm": 37.2561,
+        "rms_mm": 21.1609
+      },
+      "10 • Vambrace.l": {
+        "verts": 562,
+        "changed_gt_0.1mm": 132,
+        "max_mm": 3.6623,
+        "rms_mm": 0.9258
+      },
+      "12 • Cuisses.l": {
+        "verts": 1258,
+        "changed_gt_0.1mm": 877,
+        "max_mm": 5.9178,
+        "rms_mm": 2.7747
+      },
+      "14 • Greave.l": {
+        "verts": 1062,
+        "changed_gt_0.1mm": 480,
+        "max_mm": 2.2873,
+        "rms_mm": 0.6517
+      },
+      "15 • Sabaton.l": {
+        "verts": 302,
+        "changed_gt_0.1mm": 87,
+        "max_mm": 20.1068,
+        "rms_mm": 5.8297
+      }
+    },
+    "clip_edits": 0,
+    "engine": "5.0.1",
+    "blend_sha256": "411eaac6ee52bc3f521aa417a2a190e7caad94cfb8a9e81c9bf5563d2f734806",
+    "bytes": 36561428
+  },
+  "reopen": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.46,
+          293.17
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 356.13,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 420.42,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "original_keyframed_actions_exact": 45
+}

@@ -1,4 +1,4 @@
-# Kane R4 rework — Face → Hair
+# Kane R4 rework — Face → Hair → Body
 
 Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
 
@@ -18,3 +18,10 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 [Goal / face checkpoint / hair sculpt](hair-compare.jpg) · [checkpoint and QA](hair.json). On the same face, the new crown is slightly higher and broader, the ear opening is clearer, and the nape now tapers into strands below the base of the ear instead of a short bundle. 153 original hair components dressed; 28 original flyaway tubes repositioned along the looser nape. Profile/front colour brushed onto the real hair surface; no new triangles, cards or head weights. The posterior mass is still more regular than the illustration and the original ear's pink helix remains sculptural. Owner approval pending.
 
 Run `sculpt_hair.py` on the **Face** checkpoint to produce `delivery/Kane-R4-Hair.blend` with the side Goal set in **04 Compare**. This stage does not update the default Godot model.
+
+
+## 03 Silhouette and poses
+
+[Goal / input / reshaped body](body-compare.jpg) · [neutral standing targets](neutral-body.jpg) · [pose stress sheet](poses.jpg) · [verify rig and key curves](body.json). Lower, curved scarf drape; slimmer waist/belt, less flared pauldrons, darker cool steel / softer brass contrast, tapered and longer asymmetrical red panels, and lengthened sabaton toes. Idle pose remained the original: the two silhouettes are not expected to coincide with the illustration's neutral posture. For a closer comparison, an additional **unbaked** FK standing pose is shown beside original front/side/back refs. Garnet cloth and the shape of the pauldrons remain visually different. Three original moving snapshots: walk frame 9, jump 21 and attack 21. These are checks of silhouette, not new gameplay clips.
+
+After Hair run `sculpt_body.py` to produce the Body checkpoint. The 45 original actions' curve paths, component indices, key positions, tangent handles and interpolation hashes match the source. Full Blender/Godot handoff follows separate camera-overlay refinement; this checkpoint alone does not replace default F5.
