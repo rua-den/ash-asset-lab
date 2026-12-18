@@ -1,5 +1,5 @@
-# Checkpoint hiện tại — Kane R4 JawPinned
+# Checkpoint hiện tại — Kane R4 OrbitalPearl
 
-[Bo hai góc hàm, hình và kiểm nghiệm](jaw-pinned-review.md) · [Profile môi LipContour](lip-review.md) · [viền đồng RimSoft](rim-review.md). Đây là mốc Lab đang thử, không phải model đã chốt hoặc bản ASH REQUIEM.
+[Bớt lóe ở mắt, kiểm chớp và đọc lại đỉnh thật trong Godot](orbital-pearl-review.md). Vẫn giữ [góc hàm JawPinned](jaw-pinned-review.md), [môi LipContour](lip-review.md) và [viền đồng RimSoft](rim-review.md). Chưa chốt thiết kế và chưa đưa vào game.
 
-Mở input/kane/r4/Kane-Godot bằng Godot 4.8 rồi bấm F5. File Kane-Rework.gltf giữ nguyên cấu trúc; hai file dữ liệu mặt thật được cập nhật. Các ảnh Goal và giới hạn test Windows ghi trong review.
+Godot 4.8: mở input/kane/r4/Kane-Godot, bấm F5 để thử. Không phải bản cài game Windows.
