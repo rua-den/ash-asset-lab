@@ -1,0 +1,662 @@
+{
+  "scene": "Actual Blender 5.0.1 via local MCP stdio, Linux headless.",
+  "source": "GoalCanon",
+  "candidate": "GoalArmorSeal",
+  "blend_sha256": "f947f6eb5ebb634b1b76c521e2bdf962fe1fca80eaff5386aa5dc7f0c1974a89",
+  "safe_motion": {
+    "seal-full": {
+      "frames": 135,
+      "clips": 45,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 0,
+      "cross_part_polygon_overlap_sum": [
+        190135,
+        190135
+      ]
+    },
+    "seal-focus": {
+      "frames": 120,
+      "clips": 8,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 1,
+      "cross_part_polygon_overlap_sum": [
+        230747,
+        230745
+      ]
+    },
+    "seal-core": {
+      "frames": 70,
+      "clips": 14,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 0,
+      "cross_part_polygon_overlap_sum": [
+        81518,
+        81518
+      ]
+    }
+  },
+  "fixed_goal_projection": {
+    "armor0": {
+      "Front": {
+        "upper_shoulder": 20.181,
+        "lower_shoulder": 2.846,
+        "forearm": 5.661
+      },
+      "Side": {
+        "upper_shoulder": 8.597,
+        "lower_shoulder": 9.141,
+        "forearm": 12.277
+      },
+      "Back": {
+        "upper_shoulder": 19.25,
+        "lower_shoulder": 3.936,
+        "forearm": 4.357
+      }
+    },
+    "armor1": {
+      "Front": {
+        "upper_shoulder": 7.208,
+        "lower_shoulder": 3.821,
+        "forearm": 3.955
+      },
+      "Side": {
+        "upper_shoulder": 7.264,
+        "lower_shoulder": 8.885,
+        "forearm": 11.045
+      },
+      "Back": {
+        "upper_shoulder": 8.583,
+        "lower_shoulder": 2.756,
+        "forearm": 2.652
+      }
+    },
+    "armorguard": {
+      "Front": {
+        "upper_shoulder": 18.236,
+        "lower_shoulder": 2.859,
+        "forearm": 4.018
+      },
+      "Side": {
+        "upper_shoulder": 8.431,
+        "lower_shoulder": 8.987,
+        "forearm": 11.045
+      },
+      "Back": {
+        "upper_shoulder": 18.639,
+        "lower_shoulder": 3.41,
+        "forearm": 2.714
+      }
+    },
+    "armorwing": {
+      "Front": {
+        "upper_shoulder": 13.944,
+        "lower_shoulder": 2.679,
+        "forearm": 4.018
+      },
+      "Side": {
+        "upper_shoulder": 8.431,
+        "lower_shoulder": 8.987,
+        "forearm": 11.045
+      },
+      "Back": {
+        "upper_shoulder": 15.125,
+        "lower_shoulder": 3.231,
+        "forearm": 2.714
+      }
+    },
+    "seal": {
+      "Front": {
+        "upper_shoulder": 19.25,
+        "lower_shoulder": 2.756,
+        "forearm": 4.107
+      },
+      "Side": {
+        "upper_shoulder": 8.472,
+        "lower_shoulder": 8.987,
+        "forearm": 11.804
+      },
+      "Back": {
+        "upper_shoulder": 18.542,
+        "lower_shoulder": 3.538,
+        "forearm": 2.804
+      }
+    }
+  },
+  "drafts": {
+    "guard-full": {
+      "frames": 135,
+      "clips": 45,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [
+        [
+          67,
+          "Push_Loop@40.0",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          641,
+          708
+        ],
+        [
+          63,
+          "Push_Loop@11.2",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          663,
+          726
+        ],
+        [
+          50,
+          "Push_Loop@68.8",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          682,
+          732
+        ],
+        [
+          32,
+          "Push_Loop@68.8",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          720,
+          752
+        ],
+        [
+          21,
+          "Push_Loop@11.2",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          700,
+          721
+        ],
+        [
+          14,
+          "Death01@36.0",
+          "10 • Vambrace.l / 07 • Spaulder.l",
+          86,
+          100
+        ],
+        [
+          12,
+          "Pistol_Shoot@16.34",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          343
+        ],
+        [
+          12,
+          "Pistol_Idle_Loop@7.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          321,
+          333
+        ],
+        [
+          12,
+          "Pistol_Aim_Neutral@4.3",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          343
+        ],
+        [
+          12,
+          "Pistol_Aim_Neutral@2.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          343
+        ],
+        [
+          12,
+          "Pistol_Aim_Neutral@0.7",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          343
+        ],
+        [
+          10,
+          "Pistol_Shoot@9.5",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          512,
+          522
+        ],
+        [
+          10,
+          "Pistol_Idle_Loop@43.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          329,
+          339
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@4.3",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@2.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@0.7",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          5,
+          "Pistol_Shoot@9.5",
+          "09 • Couters.r / 02 • Blackened cuirass",
+          73,
+          78
+        ],
+        [
+          4,
+          "Sitting_Exit@15.5",
+          "10 • Vambrace.l / 12 • Cuisses.l",
+          324,
+          328
+        ],
+        [
+          3,
+          "Pistol_Aim_Down@4.3",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          567
+        ],
+        [
+          3,
+          "Pistol_Aim_Down@2.5",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          567
+        ],
+        [
+          3,
+          "Pistol_Aim_Down@0.7",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          567
+        ],
+        [
+          2,
+          "Swim_Fwd_Loop@34.4",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          421,
+          423
+        ],
+        [
+          2,
+          "Sitting_Enter@19.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          428,
+          430
+        ],
+        [
+          2,
+          "Push_Loop@68.8",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          386,
+          388
+        ],
+        [
+          2,
+          "Pistol_Reload@43.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          366,
+          368
+        ],
+        [
+          2,
+          "Pistol_Idle_Loop@43.0",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          472,
+          474
+        ],
+        [
+          2,
+          "Pistol_Idle_Loop@25.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          333,
+          335
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@4.3",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@2.5",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@0.7",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Driving_Loop@7.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          429,
+          431
+        ],
+        [
+          2,
+          "Driving_Loop@43.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          423,
+          425
+        ],
+        [
+          2,
+          "Driving_Loop@25.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          421,
+          423
+        ]
+      ],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 44,
+      "cross_part_polygon_overlap_sum": [
+        190135,
+        189773
+      ]
+    },
+    "wing-full": {
+      "frames": 135,
+      "clips": 45,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [
+        [
+          142,
+          "Push_Loop@11.2",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          663,
+          805
+        ],
+        [
+          84,
+          "Push_Loop@68.8",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          682,
+          766
+        ],
+        [
+          73,
+          "Push_Loop@40.0",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          641,
+          714
+        ],
+        [
+          29,
+          "Push_Loop@11.2",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          700,
+          729
+        ],
+        [
+          18,
+          "Push_Loop@68.8",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          720,
+          738
+        ],
+        [
+          14,
+          "Death01@36.0",
+          "10 • Vambrace.l / 07 • Spaulder.l",
+          86,
+          100
+        ],
+        [
+          12,
+          "Pistol_Idle_Loop@7.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          321,
+          333
+        ],
+        [
+          10,
+          "Pistol_Shoot@9.5",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          512,
+          522
+        ],
+        [
+          10,
+          "Pistol_Shoot@16.34",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          341
+        ],
+        [
+          10,
+          "Pistol_Idle_Loop@43.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          329,
+          339
+        ],
+        [
+          10,
+          "Pistol_Aim_Neutral@4.3",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          341
+        ],
+        [
+          10,
+          "Pistol_Aim_Neutral@2.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          341
+        ],
+        [
+          10,
+          "Pistol_Aim_Neutral@0.7",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          331,
+          341
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@4.3",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@2.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          9,
+          "Pistol_Aim_Down@0.7",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          361,
+          370
+        ],
+        [
+          5,
+          "Pistol_Shoot@9.5",
+          "09 • Couters.r / 02 • Blackened cuirass",
+          73,
+          78
+        ],
+        [
+          4,
+          "Sitting_Exit@15.5",
+          "10 • Vambrace.l / 12 • Cuisses.l",
+          324,
+          328
+        ],
+        [
+          4,
+          "Pistol_Aim_Down@4.3",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          568
+        ],
+        [
+          4,
+          "Pistol_Aim_Down@2.5",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          568
+        ],
+        [
+          4,
+          "Pistol_Aim_Down@0.7",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          564,
+          568
+        ],
+        [
+          2,
+          "Swim_Fwd_Loop@34.4",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          421,
+          423
+        ],
+        [
+          2,
+          "Sitting_Enter@19.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          428,
+          430
+        ],
+        [
+          2,
+          "Pistol_Shoot@2.66",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          532,
+          534
+        ],
+        [
+          2,
+          "Pistol_Reload@43.0",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          519,
+          521
+        ],
+        [
+          2,
+          "Pistol_Reload@43.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          366,
+          368
+        ],
+        [
+          2,
+          "Pistol_Idle_Loop@43.0",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          472,
+          474
+        ],
+        [
+          2,
+          "Pistol_Idle_Loop@25.0",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          463,
+          465
+        ],
+        [
+          2,
+          "Pistol_Idle_Loop@25.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          333,
+          335
+        ],
+        [
+          2,
+          "Pistol_Aim_Up@4.3",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          316,
+          318
+        ],
+        [
+          2,
+          "Pistol_Aim_Up@2.5",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          316,
+          318
+        ],
+        [
+          2,
+          "Pistol_Aim_Up@0.7",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          316,
+          318
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@4.3",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@2.5",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Pistol_Aim_Neutral@0.7",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          476,
+          478
+        ],
+        [
+          2,
+          "Driving_Loop@7.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          429,
+          431
+        ],
+        [
+          2,
+          "Driving_Loop@43.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          423,
+          425
+        ],
+        [
+          2,
+          "Driving_Loop@25.0",
+          "07 • Spaulder.r / 02 • Blackened cuirass",
+          421,
+          423
+        ]
+      ],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 41,
+      "cross_part_polygon_overlap_sum": [
+        190135,
+        189947
+      ]
+    }
+  },
+  "runtime": "PENDING. Playable GoalCanon unchanged at this checkpoint."
+}
