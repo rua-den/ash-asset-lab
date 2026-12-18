@@ -1,7 +1,7 @@
 """Localized costume sculpt; uses real skinned comparison-pose coordinates, then transports edits to rest."""
 import bpy,sys,numpy as np,hashlib
 from pathlib import Path
-argv=sys.argv[sys.argv.index('--')+1:];root=Path(argv[0]);label=argv[1];amt=float(argv[2]) if len(argv)>2 else 1.; mode=argv[3] if len(argv)>3 else ''; wings=mode in ('wings','sealwing');guard=mode in ('guard','wings','seal','sealwing','distal');strict=mode in ('seal','sealwing','distal')
+argv=sys.argv[sys.argv.index('--')+1:];root=Path(argv[0]);label=argv[1];amt=float(argv[2]) if len(argv)>2 else 1.; mode=argv[3] if len(argv)>3 else ''; wings=mode in ('wings','sealwing');strict=mode in ('seal','sealwing','distal','sealfair','distalfair');guard=mode in ('guard','wings') or strict; fair=mode in ('sealfair','distalfair')
 sys.path.insert(0,str(Path(__file__).resolve().parent));from common import *
 from goal_pose import pose_to_goal
 assert bpy.context.scene.get('Rework milestone')=='GoalCanon'
@@ -86,8 +86,31 @@ for k,(o,Q,J,world) in start.items():
    t=np.bincount(n1,weights=wgt[n2],minlength=len(Q))/np.maximum(sz,1)
    wgt=np.minimum(wgt,t*1.055)
   for cc in clusters.values():wgt[cc]=float(np.min(wgt[cc]))
-  if kind=='08' or (mode=='distal' and kind!='10'):wgt[:]=0. # deliberate retention: primary rerebrace draft collided with breastplate
-  d*=wgt[:,None];allowed={'contact_locked_vertices':int(fixed.sum()),'total_guarded_lt_0.7':int((wgt<.7).sum()),'outer_vertices_gt_0.7':int((wgt>.7).sum())}
+  if kind=='08' or (mode in ('distal','distalfair') and kind!='10'):wgt[:]=0. # deliberate retention: primary rerebrace draft collided with breastplate
+  if fair:
+   # Control the curvature along actual welded edges, not just the amount slider at individual pins.
+   # A max step equal to 18% of each edge length avoids dents and broken highlights at trim.
+   de=np.r_[np.asarray(x0),np.asarray(y0)]
+   df=np.r_[np.asarray(y0),np.asarray(x0)]
+   ell=np.linalg.norm(Q[de]-Q[df],axis=1)
+   lim=ell*(.15 if kind=='07' else .23)
+   D=wgt*dlen
+   for step in range(40):
+    before=D.copy()
+    # Iterated connected erosion is monotone and holds original locks exactly.
+    np.minimum.at(D,de,before[df]+lim)
+    for cc in clusters.values():D[cc]=float(np.min(D[cc]))
+    if np.max(before-D)<1.0e-7:break
+   wgt=np.divide(D,np.maximum(dlen,1e-9))
+   # Low-frequency weighted mean cannot violate the existing hard clearance envelope. Trim duplicates are kept together.
+   wd=np.r_[np.ones(len(Q)),np.exp(-ell/.011)]
+   divisor=np.bincount(n1,weights=wd,minlength=len(Q))
+   for _ in range(6):
+    U=np.bincount(n1,weights=wd*wgt[n2],minlength=len(Q))/np.maximum(divisor,1e-6)
+    wgt=np.minimum(wgt,.30*wgt+.70*U)
+    for cc in clusters.values():wgt[cc]=float(np.min(wgt[cc]))
+   if np.any(wgt[fixed]):raise ValueError('Feathering disturbed protected point')
+  d*=wgt[:,None];allowed={'contact_locked_vertices':int(fixed.sum()),'total_guarded_lt_0.7':int((wgt<.7).sum()),'outer_vertices_gt_0.7':int((wgt>.7).sum()),'edge_fairing':fair}
  # Rest carries geometry, the applied displacement is not part of an animation or an extra modifier.
  rd=np.linalg.solve(J,(d@np.linalg.inv(world).T)[:,:,None])[:,:,0]
  apply(o,rd)

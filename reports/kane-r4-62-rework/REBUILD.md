@@ -44,3 +44,8 @@ Reopen the verified `36a7802` editable .blend, **not the original R4 or an older
 
 ## Additional GoalCanon solve
 After creating GoalRefine, run `jaw_canon.py -- WORK GoalJawCorner 1 corner` from the exact GoalRefine file and `cloth_canon.py -- WORK GoalCanon` from that jaw file. The corner candidate wins the same dense profile raster checked against the actual 512 image; other passes in the JSON remain alternatives, not part of the shipped mesh. Copy `WORK/work/goal-pbr-jawcloth.json` to `WORK/work/goal-pbr.json` before baking (leave old source palette alone for reproducing the prior stage). Repeat `bake_deltas.py -- WORK rework` and game export from the current `Kane-R4-GoalCanon.blend`. Add the separate pose action with File → Append → the supplied stance file → Action → Kane RW | Goal Stance Refined, not by overwriting the animation library.
+
+
+## Latest branch runtime: ArmorPlay
+
+Keep the exact GoalCanon mesh. Rebuild the protection masks per [prior armor evidence](kane-armor-stage.md). Run `armor_sculpt.py -- WORK GoalArmorSealFair 1 sealfair` on that exact GoalCanon editable. Run `armor_matte.py -- WORK GoalArmorPlay split` on SealFair; keep `goal-pbr-armor-matte-split.json` as `WORK/work/goal-pbr.json` for the runtime export. This is the independently color-tested grade. Do not promote the rejected armed-shoulder trials. On the final asset, run `capture_goal.py -- WORK armor-play all "Body Back,Body Front,Body Side" 512`; `armor_board.py` arranges the true photographs without repainting. See the [latest verified source and tests](kane-armor-play.md).

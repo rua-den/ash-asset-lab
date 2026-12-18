@@ -1,6 +1,6 @@
 # Kane R4 rework — Camera-registered sculpt
 
-**Current:** [GoalCanon: repaired chin/neck contour, scarf and tested F5](goalcanon-notes.md). [GoalRefine](goal-refine.md) and the other checkpoints below are deliberately preserved as historical evidence, not the latest mesh.
+**Current:** [ArmorPlay: guarded cuffs and satin steel, tested in the Lab](kane-armor-play.md) · [new Blender stills and original poses](armor-play-motion.jpg). [GoalCanon](goalcanon-gallery.md) contains the previous head/hair and scarf comparison. Historical checkpoints stay below.
 
 Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
 
@@ -17,7 +17,7 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 
 ## Current delivery
 
-**[Open the comparison gallery](index.html)** · [exact artifact IDs and native verification](final.json) · [F5 instructions](GODOT.md). Start with the final front and profile with the original artwork on the geometry, then turn to the opposite temple. Older milestones below are preserved for comparison.
+**[Open the latest armor and runtime comparison](kane-armor-play.md)** · [Earlier full GoalCanon head gallery](index.html) · [exact artifact IDs and native verification](final.json) · [F5 instructions](GODOT.md). Start with the final front and profile with the original artwork on the geometry, then turn to the opposite temple. Older milestones below are preserved for comparison.
 
 ## 02 Hair
 

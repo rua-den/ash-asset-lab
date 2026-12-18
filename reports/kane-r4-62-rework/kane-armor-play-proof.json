@@ -1,0 +1,839 @@
+{
+  "scope": "ASH Asset Lab only, no design lock or game integration",
+  "checkpoint": "ArmorPlay (edge-faired armor + measured split material palette)",
+  "engine_fit": "official Blender 5.0.1 a3db93c5b259 over isolated stdio MCP; actual CPU Cycles, no root/Windows UI.",
+  "native_verification": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.11,
+          289.6
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.9,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "png_proof": {
+    "official_fixed_body_frames": {
+      "Front": [
+        {
+          "file": "goal/Kane-R3-Body-Front.png",
+          "sha256": "8ba2cc9202acc4492a4e97d87b3e81ae6763c98b517079647641ffd12a552448",
+          "pixels": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "file": "render/canon-final/clean/Body-Front.png",
+          "sha256": "38b2ec6f5a95c6366becb94b826c1a924c5786d5bb2df1cdd02514e8cc4ff39b",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clean/Body-Front.png",
+          "sha256": "39193f92389d5cc5bce000da6ed41f74e87dc3a13d5c2e9093824a2b5b0f3e0f",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/wire/Body-Front.png",
+          "sha256": "257a3bd9171de2a7bbd4d46cd94380e1183d907385833ec660810967c15ffa43",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clay/Body-Front.png",
+          "sha256": "101dcabcdee788216ee51aaa781b7c0b6e3d4bb4a33496f4bcec5621d9357e6d",
+          "pixels": [
+            341,
+            512
+          ]
+        }
+      ],
+      "Side": [
+        {
+          "file": "goal/Kane-R3-Body-Side.png",
+          "sha256": "c056cc987821aa18e59470b7a0146f432d492412bea839aef06990564f5728fd",
+          "pixels": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "file": "render/canon-final/clean/Body-Side.png",
+          "sha256": "5937c964afd6d7365031fd3fa83527558deaba7a233bf7d290674b3afc937708",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clean/Body-Side.png",
+          "sha256": "0c7946c2c74a6a0ba5238b81afcc204f8c73a7f8afbfba9d7185d2d185e233d5",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/wire/Body-Side.png",
+          "sha256": "b2862c6635510cd4d98901c8cc5c3f718f668f1a2cb4a82c671b6f9828e7e5d3",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clay/Body-Side.png",
+          "sha256": "82771bad6f69785e3bda121a7aab364792b34fa93dddf37cea43f7dc99ff7491",
+          "pixels": [
+            341,
+            512
+          ]
+        }
+      ],
+      "Back": [
+        {
+          "file": "goal/Kane-R3-Body-Back.png",
+          "sha256": "822ced4b7ab365f3601743490e6d46e620a4165471530f269d08f612cc35aa0a",
+          "pixels": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "file": "render/canon-final/clean/Body-Back.png",
+          "sha256": "c7a8dde6c039c71a33d3b5e5656609e6ff199ea13b957d6250e300442dd465af",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clean/Body-Back.png",
+          "sha256": "58acf99a98d1d1e54bcd2658df7f2ddb80c89191629e3d99571291662c5cec93",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/wire/Body-Back.png",
+          "sha256": "879e8d73bea7895a315d223e716b72f1bba03505aa3dc2ce6dc4ffaeff5801ed",
+          "pixels": [
+            341,
+            512
+          ]
+        },
+        {
+          "file": "render/armor-play/clay/Body-Back.png",
+          "sha256": "c9741ca286339fa40a21c789a7f1c20572b2921fdddcba8d65c73c7c300c7fa8",
+          "pixels": [
+            341,
+            512
+          ]
+        }
+      ]
+    },
+    "motion_frames": [
+      {
+        "file": "render/armor-play-excursions/b160@Punch_Jab@6-color.png",
+        "sha256": "2765efcf3edb06e5c6711e345eca5cebc43ec92ccac2ce0b51e437e7f6d60052",
+        "pixels": [
+          333,
+          476
+        ]
+      },
+      {
+        "file": "render/armor-play-excursions/b180@Roll@11-color.png",
+        "sha256": "db3744a9fa8e7862c6499ce58011fc3ab0301413ef63f9795a1b9e5ebefaaa1d",
+        "pixels": [
+          333,
+          476
+        ]
+      },
+      {
+        "file": "render/armor-play-excursions/b195@Sword_Attack@11-color.png",
+        "sha256": "c23bf9897b81dc1c8dfef40a690cbaba27667e14338758b17ff704a80f0a27c5",
+        "pixels": [
+          499,
+          476
+        ]
+      },
+      {
+        "file": "render/armor-play-excursions/b35@Jump_Start@20-color.png",
+        "sha256": "916007e9081b67c09954f3a94f6b8a49fb42a732ef8f452ff39b90c451cc448f",
+        "pixels": [
+          499,
+          476
+        ]
+      }
+    ]
+  },
+  "exact_clean_extract": {
+    "fresh_temp_path_was_new_before_import": true,
+    "zip_sha256": "06b9df37aeb4648179d2d2280863861da36ac5b908b908a791736b4f848d52c4",
+    "zip_bytes": 16785372,
+    "glb_sha256": "efe82d86863da46ae6c399242cd2e28a381eca30be69a63f56d64a94a4edd497",
+    "blender_sha256": "92b83e451e4b8cc912018c4d3acc35ae39683dd84990d8087b1e8a58e2ef0aed",
+    "native_godot_4_8_f5_smoke": {
+      "bone_count": 65,
+      "clips": [
+        {
+          "clip": "Idle",
+          "hand_motion_m": 0.0423,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Walk",
+          "hand_motion_m": 0.3529,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Sprint",
+          "hand_motion_m": 0.6336,
+          "loop": true,
+          "seconds": 0.667
+        },
+        {
+          "clip": "Sword_Idle",
+          "hand_motion_m": 0.0582,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sword_Attack",
+          "hand_motion_m": 1.2505,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Roll",
+          "hand_motion_m": 0.984,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Jump_Start",
+          "hand_motion_m": 0.9584,
+          "loop": false,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Jump",
+          "hand_motion_m": 0.0808,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Jump_Land",
+          "hand_motion_m": 0.8452,
+          "loop": false,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Punch_Cross",
+          "hand_motion_m": 0.5815,
+          "loop": false,
+          "seconds": 1.0
+        },
+        {
+          "clip": "Dance",
+          "hand_motion_m": 0.2496,
+          "loop": true,
+          "seconds": 1.0
+        },
+        {
+          "clip": "A_TPose",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Crouch_Fwd",
+          "hand_motion_m": 0.1117,
+          "loop": true,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Crouch_Idle",
+          "hand_motion_m": 0.0696,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Death01",
+          "hand_motion_m": 1.671,
+          "loop": false,
+          "seconds": 2.4
+        },
+        {
+          "clip": "Driving",
+          "hand_motion_m": 0.0015,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "hand_motion_m": 0.8765,
+          "loop": false,
+          "seconds": 5.2
+        },
+        {
+          "clip": "Hit_Chest",
+          "hand_motion_m": 0.1145,
+          "loop": false,
+          "seconds": 0.333
+        },
+        {
+          "clip": "Hit_Head",
+          "hand_motion_m": 0.0415,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Idle_Talking",
+          "hand_motion_m": 0.042,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Idle_Torch",
+          "hand_motion_m": 0.0503,
+          "loop": true,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Interact",
+          "hand_motion_m": 0.0341,
+          "loop": false,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Jog_Fwd",
+          "hand_motion_m": 0.7632,
+          "loop": true,
+          "seconds": 0.933
+        },
+        {
+          "clip": "PickUp_Table",
+          "hand_motion_m": 0.263,
+          "loop": false,
+          "seconds": 0.833
+        },
+        {
+          "clip": "Pistol_Aim_Down",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Up",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Idle",
+          "hand_motion_m": 0.0087,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hand_motion_m": 0.2313,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hand_motion_m": 0.0477,
+          "loop": false,
+          "seconds": 0.633
+        },
+        {
+          "clip": "Punch_Jab",
+          "hand_motion_m": 0.2062,
+          "loop": false,
+          "seconds": 0.867
+        },
+        {
+          "clip": "Push",
+          "hand_motion_m": 0.0131,
+          "loop": true,
+          "seconds": 2.667
+        },
+        {
+          "clip": "Roll_RM",
+          "hand_motion_m": 5.0066,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Sitting_Enter",
+          "hand_motion_m": 0.2896,
+          "loop": false,
+          "seconds": 1.3
+        },
+        {
+          "clip": "Sitting_Exit",
+          "hand_motion_m": 0.3534,
+          "loop": false,
+          "seconds": 1.033
+        },
+        {
+          "clip": "Sitting_Idle",
+          "hand_motion_m": 0.0016,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sitting_Talking",
+          "hand_motion_m": 0.0415,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Spell_Simple_Enter",
+          "hand_motion_m": 0.2712,
+          "loop": false,
+          "seconds": 0.533
+        },
+        {
+          "clip": "Spell_Simple_Exit",
+          "hand_motion_m": 0.2711,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Spell_Simple_Idle",
+          "hand_motion_m": 0.0588,
+          "loop": true,
+          "seconds": 2.1
+        },
+        {
+          "clip": "Spell_Simple_Shoot",
+          "hand_motion_m": 0.0386,
+          "loop": false,
+          "seconds": 0.5
+        },
+        {
+          "clip": "Swim_Fwd",
+          "hand_motion_m": 0.6994,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Swim_Idle",
+          "hand_motion_m": 0.243,
+          "loop": true,
+          "seconds": 3.333
+        },
+        {
+          "clip": "Sword_Attack_RM",
+          "hand_motion_m": 2.2055,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Walk_Formal",
+          "hand_motion_m": 0.1137,
+          "loop": true,
+          "seconds": 1.333
+        }
+      ],
+      "engine": "4.8-stable (official)",
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "issues": [],
+      "jump_height_m": 0.849267363548279,
+      "roll_m": 3.15000057220459,
+      "samples": 2121,
+      "sprint_m": 2.11999940872192,
+      "status": "PASS",
+      "walk_m": 0.619996190071106
+    }
+  },
+  "runtime_accessors": {
+    "source_sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d",
+    "runtime_sha256": "efe82d86863da46ae6c399242cd2e28a381eca30be69a63f56d64a94a4edd497",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 8
+  },
+  "fixed_beam_contour_before": {
+    "Front": {
+      "upper_shoulder": 20.181,
+      "lower_shoulder": 2.846,
+      "forearm": 5.661
+    },
+    "Side": {
+      "upper_shoulder": 8.597,
+      "lower_shoulder": 9.141,
+      "forearm": 12.277
+    },
+    "Back": {
+      "upper_shoulder": 19.25,
+      "lower_shoulder": 3.936,
+      "forearm": 4.357
+    }
+  },
+  "fixed_beam_contour_after": {
+    "Front": {
+      "upper_shoulder": 19.903,
+      "lower_shoulder": 2.731,
+      "forearm": 4.268
+    },
+    "Side": {
+      "upper_shoulder": 8.514,
+      "lower_shoulder": 9.038,
+      "forearm": 11.991
+    },
+    "Back": {
+      "upper_shoulder": 19.056,
+      "lower_shoulder": 3.641,
+      "forearm": 2.964
+    }
+  },
+  "sampled_rig_checks": {
+    "armorplay-full": {
+      "frames": 135,
+      "clips": 45,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 0,
+      "cross_part_polygon_overlap_sum": [
+        190135,
+        190135
+      ]
+    },
+    "sealfair-focus": {
+      "frames": 120,
+      "clips": 8,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 1,
+      "cross_part_polygon_overlap_sum": [
+        230747,
+        230745
+      ]
+    },
+    "sealfair-core": {
+      "frames": 70,
+      "clips": 14,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 0,
+      "cross_part_polygon_overlap_sum": [
+        81518,
+        81518
+      ]
+    },
+    "corrective-neutral": {
+      "frames": 1,
+      "clips": 1,
+      "same_sampled_world_joint_heads": true,
+      "new_cross_part_contacts": [],
+      "increased_cross_part_contacts_gt1": [
+        [
+          38,
+          "Registered_Goal_Stance@2.0",
+          "07 • Spaulder.r / 04 • Oath scarf",
+          164,
+          202
+        ],
+        [
+          20,
+          "Registered_Goal_Stance@2.0",
+          "07 • Spaulder.l / 02 • Blackened cuirass",
+          348,
+          368
+        ],
+        [
+          14,
+          "Registered_Goal_Stance@2.0",
+          "07 • Spaulder.l / 04 • Oath scarf",
+          204,
+          218
+        ]
+      ],
+      "increased_cross_part_contacts_1": [],
+      "decreased_cross_part_samples": 1,
+      "cross_part_polygon_overlap_sum": [
+        1266,
+        1318
+      ]
+    }
+  },
+  "geometry_parity_note": "All 60 evaluated neutral point/triangle fields hash-matched between tested SealFair and ArmorPlay; combined primary also re-ran exact full sample sweep. Dense combat/focus came from same pre-shading geometry. Original face/hair atlas and scene controls unchanged.",
+  "material_probe": {
+    "comparison_scope": "Median RGB on the identical pixel coordinates in fixed-frame model-labelled shoulder regions (mask requires the selected color class in older model AND owner Goal). Not physical reflectance or a whole-model percent match. Illustrated Goal may have a different light from 3D.",
+    "all_three_views": {
+      "data": {
+        "Front": {
+          "by_sample": {
+            "owner_goal": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  38.5,
+                  39.0,
+                  47.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 290,
+                "median_rgb": [
+                  123.5,
+                  87.0,
+                  60.0
+                ]
+              }
+            },
+            "before": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  33.0,
+                  42.0,
+                  60.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 290,
+                "median_rgb": [
+                  112.0,
+                  73.0,
+                  56.0
+                ]
+              }
+            },
+            "candidate": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  38.0,
+                  45.0,
+                  57.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 290,
+                "median_rgb": [
+                  123.0,
+                  78.0,
+                  55.0
+                ]
+              }
+            }
+          },
+          "rgb_distance_before_and_candidate": {
+            "plate_surface": [
+              14.431,
+              11.673
+            ],
+            "trim": [
+              18.554,
+              10.308
+            ]
+          }
+        },
+        "Side": {
+          "by_sample": {
+            "owner_goal": {
+              "plate_surface": {
+                "matched_same_coordinates": 1048,
+                "median_rgb": [
+                  51.0,
+                  49.0,
+                  56.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 198,
+                "median_rgb": [
+                  154.0,
+                  102.0,
+                  64.0
+                ]
+              }
+            },
+            "before": {
+              "plate_surface": {
+                "matched_same_coordinates": 1048,
+                "median_rgb": [
+                  42.0,
+                  44.0,
+                  56.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 198,
+                "median_rgb": [
+                  119.0,
+                  72.0,
+                  47.5
+                ]
+              }
+            },
+            "candidate": {
+              "plate_surface": {
+                "matched_same_coordinates": 1048,
+                "median_rgb": [
+                  47.0,
+                  44.5,
+                  52.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 198,
+                "median_rgb": [
+                  132.0,
+                  76.5,
+                  46.0
+                ]
+              }
+            }
+          },
+          "rgb_distance_before_and_candidate": {
+            "plate_surface": [
+              10.296,
+              7.228
+            ],
+            "trim": [
+              48.962,
+              38.187
+            ]
+          }
+        },
+        "Back": {
+          "by_sample": {
+            "owner_goal": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  46.0,
+                  46.0,
+                  51.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 83,
+                "median_rgb": [
+                  108.0,
+                  62.0,
+                  34.0
+                ]
+              }
+            },
+            "before": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  34.0,
+                  39.0,
+                  54.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 83,
+                "median_rgb": [
+                  114.0,
+                  78.0,
+                  57.0
+                ]
+              }
+            },
+            "candidate": {
+              "plate_surface": {
+                "matched_same_coordinates": 2422,
+                "median_rgb": [
+                  40.0,
+                  45.0,
+                  54.0
+                ]
+              },
+              "trim": {
+                "matched_same_coordinates": 83,
+                "median_rgb": [
+                  122.0,
+                  82.0,
+                  57.0
+                ]
+              }
+            }
+          },
+          "rgb_distance_before_and_candidate": {
+            "plate_surface": [
+              14.213,
+              6.782
+            ],
+            "trim": [
+              28.653,
+              33.541
+            ]
+          }
+        }
+      }
+    }
+  },
+  "not_run": [
+    "Windows native engine",
+    "hardware GPU timing or FPS",
+    "runtime Godot screenshots (this environment disallows the virtual display socket; all actual RGB screenshot proof is Blender)",
+    "all continuous animation frames",
+    "production integration in ASH REQUIEM"
+  ]
+}

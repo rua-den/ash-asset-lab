@@ -3,7 +3,7 @@
   "meshes": {
     "Kane_Blackened_Plate": {
       "exported_verts": 52609,
-      "moved_gt_0.1mm": 34109,
+      "moved_gt_0.1mm": 34950,
       "max_mapping_error_m": 0.0
     },
     "Kane_Brows": {
@@ -50,59 +50,59 @@
   "goal_materials": {
     "Kane_Blue_steel": {
       "factor": [
-        0.79,
-        0.86,
-        0.95
+        0.9954000000000001,
+        0.8686,
+        0.72675
       ],
-      "roughness": 0.448
+      "roughness": 0.506
     },
     "Kane_Iron": {
       "factor": [
-        0.88,
-        0.93,
-        1.0
+        1.0,
+        1.0,
+        0.943
       ],
-      "roughness": 0.445
+      "roughness": 0.473
     },
     "Kane_Obsidian": {
       "factor": [
-        0.86,
-        0.93,
-        0.987
+        1.0,
+        1.0,
+        0.9475199999999999
       ],
-      "roughness": 0.446
+      "roughness": 0.476
     },
     "Kane_Gilt": {
       "factor": [
-        0.79,
-        0.83,
-        0.91
+        0.9045500000000001,
+        0.9437099999999999,
+        0.96551
       ],
-      "roughness": 0.455
+      "roughness": 0.469
     },
     "Kane_Light_gold": {
       "factor": [
-        0.76,
-        0.83,
-        0.92
+        0.89528,
+        0.82419,
+        0.77096
       ],
-      "roughness": 0.38
+      "roughness": 0.407
     },
     "Kane_Bronze": {
       "factor": [
-        0.86,
-        0.85,
-        0.89
+        0.9889999999999999,
+        0.99365,
+        1.0
       ],
-      "roughness": 0.44
+      "roughness": 0.46
     },
     "Kane_Edge": {
       "factor": [
-        0.74,
-        0.81,
-        0.9
+        0.86358,
+        0.9072000000000001,
+        0.9846000000000001
       ],
-      "roughness": 0.36
+      "roughness": 0.382
     },
     "Kane_Oxblood": {
       "factor": [
@@ -158,8 +158,8 @@
   "owner_rear_pigment_texels": 287660,
   "protected_side_hair_texels": 299492,
   "silver_forelock_atlas_texels": 1852,
-  "glb_sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d",
-  "glb_bytes": 25361520,
+  "glb_sha256": "efe82d86863da46ae6c399242cd2e28a381eca30be69a63f56d64a94a4edd497",
+  "glb_bytes": 25361584,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }
