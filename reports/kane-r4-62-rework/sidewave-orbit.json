@@ -1,0 +1,70 @@
+{
+  "sourced_native": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+  "frames": [
+    {
+      "file": "h0-color.png",
+      "sha256": "d7bac98d4d8d04bc097348a3d25ab98c963e915a690f9b8e23748011146eb9ff",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h45-color.png",
+      "sha256": "d4653147dd1a1f15e9c8b0d306fb766355cb8a0e4ee3919ea750c47119935284",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h90-color.png",
+      "sha256": "e6d88341aae0fb308efac4bf7d88f74e36db4ec332518c72207ba31837038452",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h135-color.png",
+      "sha256": "18f5210e0aaaf6e37e368596c6470d7d46783ede4d96da55bc38b7d2f6d5be6c",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h180-color.png",
+      "sha256": "122c85a4839b737174b3a827199904cd20714f0637a511582d3e5cd544ddc0dd",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h225-color.png",
+      "sha256": "1fea513f40eb2e3f7ead8a3866a848cebf925178a0127abb33de2e884be1efd4",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h270-color.png",
+      "sha256": "f261fc6ac34fc5eb15a87027f44e8dfe055ee70d6c58be31bcfb838b47f54ab2",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "h315-color.png",
+      "sha256": "8001369e8842915022867e44e25585979ca5cb3c253e82633019331e2e49989c",
+      "size": [
+        416,
+        416
+      ]
+    }
+  ],
+  "limits": "Actual Cycles from Blender 5.0.1; ordinary head orbit, not eight verified owner art registrations. No native desktop or Godot framebuffer."
+}

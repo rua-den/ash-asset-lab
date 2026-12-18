@@ -26,3 +26,7 @@ Mở `input/kane/r4/Kane-Godot/project.godot` với Godot 4.8 → F5. Bản side
 - Blender SHA-256 `80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9`
 - ZIP SHA-256 `d8db1a023a7f4d468bf01ebaee6abdaabb16ab66f0a6fbbcb2af899bccf42aa3`
 - GLB SHA-256 `5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8`
+
+## Quay đầu 8 góc trên cùng SideWave
+
+[8 ảnh Blender thật](sidewave-orbit.jpg) · [hồ sơ SHA của 8 frame](sidewave-orbit.json) · [ảnh gốc từng góc](sidewave-raw/orbit). Đây là vòng nhìn cùng mesh đã kiểm F5, không phải tám ảnh Goal chính thức. Góc 225° còn bè và tối ở cụm tóc dưới sau tai; ảnh Goal gốc chỉ có toàn thân mặt sau, không tự coi góc chéo đó là một Goal mới. Commit này chỉ thêm ảnh, không đổi model, đèn trong file giao, runtime, hoặc rig.
