@@ -1,0 +1,370 @@
+{
+  "verified_blend": {
+    "file": "Kane-R4-GoalSideSweepArc.blend",
+    "sha256": "4cfdd238db454e79fe8642a0978f79f04cb0d28a580c1670a2ed6f8ee0fc131c"
+  },
+  "portable_zip": {
+    "file": "Kane-R4-SideSweepArc-F5.zip",
+    "sha256": "73b0280482097ff5d8bae0c08d13a87ef71456de77cf1a9688b87c92bc75385a",
+    "bytes": 17738838
+  },
+  "native_sculpt": {
+    "scope": "New physical curvature and broad cross-section narrowing in nine existing rooted ribbons. All roots and tips fixed, low curved profile based on owner Goal with front width constraint. No overlay used as mesh pigment; no camera, lighting, texture or other object edits.",
+    "exact_source_blend_sha256": "c15887831cfb2c0ba60cfe73348c5553440e7e3090d57aa7a34d55651ebc9dd7",
+    "original_triangles_unchanged": 29720,
+    "original_Head_skin_unchanged": true,
+    "scope_geometry": {
+      "verts": 15166,
+      "changed_gt_0.1mm": 860,
+      "max_mm": 20.4509,
+      "rms_mm": 2.1043
+    },
+    "ribbons": [
+      {
+        "old_lock": 97,
+        "multiplier": 0.95,
+        "root_tip_same": true,
+        "mid_side_raise_px": 18.231661044478862,
+        "mid_side_back_px": 11.68696220799927,
+        "side_lateral_reduction_mm": 0.705600343307956,
+        "native_strong_normal_cos_min": 0.8900997638702393,
+        "moved_n": 120
+      },
+      {
+        "old_lock": 98,
+        "multiplier": 0.95,
+        "root_tip_same": true,
+        "mid_side_raise_px": 20.67419501749441,
+        "mid_side_back_px": 13.654584616205609,
+        "side_lateral_reduction_mm": 1.2095005079275436,
+        "native_strong_normal_cos_min": 0.8143050670623779,
+        "moved_n": 120
+      },
+      {
+        "old_lock": 100,
+        "multiplier": 0.95,
+        "root_tip_same": true,
+        "mid_side_raise_px": 24.179962897747217,
+        "mid_side_back_px": 19.012470826857687,
+        "side_lateral_reduction_mm": 2.5753671420515163,
+        "native_strong_normal_cos_min": 0.9029545187950134,
+        "moved_n": 120
+      },
+      {
+        "old_lock": 102,
+        "multiplier": 0.76,
+        "root_tip_same": true,
+        "mid_side_raise_px": 18.94101015612704,
+        "mid_side_back_px": 17.36914209337791,
+        "side_lateral_reduction_mm": 2.273682592328139,
+        "native_strong_normal_cos_min": 0.7756195664405823,
+        "moved_n": 120
+      },
+      {
+        "old_lock": 104,
+        "multiplier": 0.95,
+        "root_tip_same": true,
+        "mid_side_raise_px": 17.386488922483,
+        "mid_side_back_px": 20.54766872657082,
+        "side_lateral_reduction_mm": 1.9880857361646047,
+        "native_strong_normal_cos_min": 0.8519538640975952,
+        "moved_n": 120
+      },
+      {
+        "old_lock": 17,
+        "multiplier": 0.285,
+        "root_tip_same": true,
+        "mid_side_raise_px": 2.845830039321053,
+        "mid_side_back_px": 1.7074980235926318,
+        "side_lateral_reduction_mm": 0.2505664417433458,
+        "native_strong_normal_cos_min": 0.7115417718887329,
+        "moved_n": 70
+      },
+      {
+        "old_lock": 18,
+        "multiplier": 0.209,
+        "root_tip_same": true,
+        "mid_side_raise_px": 2.687207809480513,
+        "mid_side_back_px": 1.9194341496289382,
+        "side_lateral_reduction_mm": 0.268254251814461,
+        "native_strong_normal_cos_min": 0.7977570295333862,
+        "moved_n": 70
+      },
+      {
+        "old_lock": 44,
+        "multiplier": 0.95,
+        "root_tip_same": true,
+        "mid_side_raise_px": 6.548398891484453,
+        "mid_side_back_px": 1.964519667445336,
+        "side_lateral_reduction_mm": 0.3529996277440838,
+        "native_strong_normal_cos_min": 0.9445967078208923,
+        "moved_n": 60
+      },
+      {
+        "old_lock": 45,
+        "multiplier": 0.133,
+        "root_tip_same": true,
+        "mid_side_raise_px": 1.3751637672117352,
+        "mid_side_back_px": 0.419097529055005,
+        "side_lateral_reduction_mm": 0.0823665798069529,
+        "native_strong_normal_cos_min": 0.940510630607605,
+        "moved_n": 60
+      }
+    ],
+    "engine": "5.0.1",
+    "blend_sha256": "4cfdd238db454e79fe8642a0978f79f04cb0d28a580c1670a2ed6f8ee0fc131c",
+    "bytes": 46546020
+  },
+  "fixed_goal_measurements": {
+    "CrownSweep": {
+      "Front": {
+        "iou": 0.94086,
+        "border_symmetric_mean_px": 3.93,
+        "extra": 1750,
+        "missing": 4549
+      },
+      "Side": {
+        "iou": 0.94096,
+        "border_symmetric_mean_px": 5.591,
+        "extra": 3732,
+        "missing": 3347
+      }
+    },
+    "SideSweepArc": {
+      "Front": {
+        "iou": 0.94005,
+        "border_symmetric_mean_px": 4.034,
+        "extra": 2310,
+        "missing": 4109
+      },
+      "Side": {
+        "iou": 0.9424,
+        "border_symmetric_mean_px": 5.374,
+        "extra": 3732,
+        "missing": 3174
+      }
+    }
+  },
+  "original_animation_contact_tests": {
+    "quick": {
+      "samples": 9,
+      "new_contact_sets": [],
+      "compared_scoped_existing_face_ids": true,
+      "scope": "original and changed hair triangles relative to unchanged upper torso, shoulders, scarf and sewn outer hem",
+      "old_receipt": "37204d74296606828beb953eb3fc6cfeb5cd0a2482c681b69ad0b3d4e98dedd0",
+      "new_receipt": "37204d74296606828beb953eb3fc6cfeb5cd0a2482c681b69ad0b3d4e98dedd0",
+      "max_Head_only_transform_residual_m": {
+        "17 • Ash hair": 2.3272011295816242e-07
+      }
+    },
+    "full": {
+      "samples": 135,
+      "new_contact_sets": [],
+      "compared_scoped_existing_face_ids": true,
+      "scope": "original and changed hair triangles relative to unchanged upper torso, shoulders, scarf and sewn outer hem",
+      "old_receipt": "507d4d5c78a4f781a8b82d70df182f4fdb9c78bdd031d9bcf8e318b432baf8ea",
+      "new_receipt": "507d4d5c78a4f781a8b82d70df182f4fdb9c78bdd031d9bcf8e318b432baf8ea",
+      "max_Head_only_transform_residual_m": {
+        "17 • Ash hair": 3.819212075484302e-07
+      }
+    },
+    "dense": {
+      "samples": 99,
+      "new_contact_sets": [],
+      "compared_scoped_existing_face_ids": true,
+      "scope": "original and changed hair triangles relative to unchanged upper torso, shoulders, scarf and sewn outer hem",
+      "old_receipt": "022c13f106a69aa1ec6fe6bdb671d584b83b27f1b14cd1fa8cc222193241ad30",
+      "new_receipt": "022c13f106a69aa1ec6fe6bdb671d584b83b27f1b14cd1fa8cc222193241ad30",
+      "max_Head_only_transform_residual_m": {
+        "17 • Ash hair": 3.819212075484302e-07
+      }
+    }
+  },
+  "headless_native_import": {
+    "lab": {
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "test": {
+        "terminal": "PASS",
+        "rig_motion_summary": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+      }
+    },
+    "portable": {
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "test": {
+        "terminal": "PASS",
+        "rig_motion_summary": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+      }
+    },
+    "pristine": {
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "test": {
+        "terminal": "PASS",
+        "rig_motion_summary": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+      }
+    }
+  },
+  "captures": [
+    {
+      "render": "Actual Blender Cycles CPU",
+      "camera_locked": true,
+      "name": "clean/Face-Side.png",
+      "sha256": "f9ae51036ef47de9f3ea08b0ec4db5de7de7b8f6b95bb9c4a4e89e42c794086e",
+      "width": 560,
+      "height": 560
+    },
+    {
+      "render": "Actual Blender Cycles CPU",
+      "camera_locked": true,
+      "name": "clean/Face-Front.png",
+      "sha256": "31c26cba99e2b1b58ae4254c3dd887a9d27ffc78feda5635c3f32ce7646aab4e",
+      "width": 560,
+      "height": 560
+    },
+    {
+      "render": "Actual Blender Cycles CPU",
+      "camera_locked": true,
+      "name": "clean/Portrait.png",
+      "sha256": "b6cd9175be4845a712707939d7fee3cdd595035c5b6cf4db68cd1d47ab672d7e",
+      "width": 448,
+      "height": 560
+    },
+    {
+      "render": "Actual Blender Cycles CPU",
+      "camera_locked": true,
+      "name": "wire/Face-Side.png",
+      "sha256": "8421f45a996cffb7f0055a17724305205009dbf3b4d1c81dfc0dc6827275ac55",
+      "width": 560,
+      "height": 560
+    },
+    {
+      "render": "Actual Blender Cycles CPU",
+      "camera_locked": true,
+      "name": "clay/Face-Side.png",
+      "sha256": "cf6d7563442d8ff80bf6f6d2718463fc4ca789894849e95799026fa379eccd1d",
+      "width": 560,
+      "height": 560
+    }
+  ],
+  "NOT_RUN": [
+    "native Windows exe/editor",
+    "GPU/FPS measurement",
+    "interactive Godot framebuffer",
+    "ASH REQUIEM production game merge/import"
+  ],
+  "not_a_global_similarity_score": true,
+  "previous_hair": "CrownSweep on 6180fa5e3aac8010042a70b36248034cb8d03ea1",
+  "runtime_exact_bit_scope": {
+    "native_stage": "SideSweepArc",
+    "preserve_all_old_bytes_and_other_accessors": true,
+    "scope": "Only Kane_Hair positions and resultant normals; all old node/skins, Oath scarf, shape keys, morphs, animations and material textures exact.",
+    "old_runtime_sha256": "17559da0a47dcfe2faf74fce2b64deb02e4dfb5309102e61703dfaa869da35ca",
+    "new_runtime_sha256": "971cd4783b83fe8cb2e1c5128217628f69268dd9d2aac1b8ede7f48cc2f1d652",
+    "changed_native_vertices": 920,
+    "exact_native_position_coverage": 15166,
+    "runtime_vertices_including_uv_seams": 26199,
+    "moved_runtime_positions": 1479,
+    "min_true_triangle_cosine": 0.7756195207448636,
+    "witness_position_error_m": 0.0,
+    "append_bytes": 628776,
+    "preserved_bin_prefix_bytes": 3290156,
+    "changed_accessors": {
+      "POSITION": 144,
+      "NORMAL": 145
+    },
+    "blender_implicit_diagonal_change_count": 0,
+    "old_export_equivalent_quad_other_diagonals": 171,
+    "runtime_original_indices_exact": true,
+    "exact_git_gallery_parent": "6180fa5e3aac8010042a70b36248034cb8d03ea1"
+  },
+  "scalp_audit": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  }
+}
