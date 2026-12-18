@@ -159,8 +159,8 @@
   "protected_side_hair_texels": 299492,
   "silver_forelock_atlas_texels": 1852,
   "nape_lustre_albedo_texels": 13469,
-  "glb_sha256": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
-  "glb_bytes": 25361008,
+  "glb_sha256": "f7502f6575f92a69df4312518d90603f2a4b33b9df9f96cca119cfc93c16a680",
+  "glb_bytes": 25360920,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }

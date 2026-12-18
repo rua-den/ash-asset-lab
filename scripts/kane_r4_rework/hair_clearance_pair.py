@@ -4,10 +4,11 @@ from pathlib import Path
 from mathutils.bvhtree import BVHTree
 from mathutils import Matrix
 A=sys.argv[sys.argv.index('--')+1:];R=Path(A[0]);sel=A[1] if len(A)>1 else 'both';out=R/'work'
-P0=np.load(out/'probe-FringeHybrid.npz');P1=np.load(out/'probe-SideWave.npz')
-J0=json.loads((out/'probe-FringeHybrid.json').read_text())
+old=A[2] if len(A)>2 else 'FringeHybrid';new=A[3] if len(A)>3 else 'SideWave';file_tag=f'pair-{new}' if old!='FringeHybrid' or new!='SideWave' else 'pair'
+P0=np.load(out/f'probe-{old}.npz');P1=np.load(out/f'probe-{new}.npz')
+J0=json.loads((out/f'probe-{old}.json').read_text())
 s=bpy.context.scene;r=bpy.data.objects['Armature']
-assert s.get('Rework milestone')=='GoalSideWave'
+assert s.get('Rework milestone')=='Goal'+new
 r['Helmet']=0;r.data.pose_position='POSE';N=r.animation_data;N.action=None;N.use_nla=True
 # Test the same artist-mesh resolution exported in glTF (no Blender-only subdiv), without saving.
 bpy_only_subsurf=[]
@@ -19,7 +20,10 @@ for o0 in s.objects:
 bpy.context.view_layer.update()
 
 hair=['17 • Ash hair','18 • Hair strands','20 • Loose hair']
+hair=[k for k in hair if np.max(np.linalg.norm(P0[k]-P1[k],axis=1))>9.9e-5]
+assert hair
 body=['02 • Blackened cuirass','04 • Oath scarf','07 • Spaulder.l','07 • Spaulder.r']
+assert all(np.array_equal(P0[k],P1[k]) for k in body)
 U={n:bpy.data.objects[n] for n in hair+body};P={};I={};Md={};Di={}
 for k,o in U.items():
  t=o.data;o.data.calc_loop_triangles()
@@ -88,9 +92,9 @@ for schedule,case,time in [('full',case_all,[.14,.50,.86]),('dense',case_dense,n
       if v:res[k+' / '+q]=v
     series[lane][act+'@'+str(f)]=res
   # A heartbeat used to avoid discarding real work when executing long stages.
-  (out/f'paired-contact-{schedule}.progress').write_text(f'{len(series["old"])} sampled through {act}\n')
+  (out/f'{file_tag}-contact-{schedule}.progress').write_text(f'{len(series["old"])} sampled through {act}\n')
  for lane,values in series.items():
   receipt={'method':'actual evaluated native polygons at original NLA frames; independently verified head-only transforms for each changed vertex. Old rest positions from exact prior editable; same preserved weights, binding, object transforms and data topology.',
    'mesh_resolution':'exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process','tested_frames':len(values),'tracks':case,'counts':Md,'series':values,'max_head_rig_prediction_difference_m':calibration}
-  (out/f'hair-clearance-pair-{lane}-{schedule}.json').write_text(json.dumps(receipt,separators=(',',':'))+'\n')
+  (out/f'hair-clearance-{file_tag}-{lane}-{schedule}.json').write_text(json.dumps(receipt,separators=(',',':'))+'\n')
  print('Exact native both stages',schedule,len(series['old']),calibration)

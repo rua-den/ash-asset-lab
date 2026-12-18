@@ -1,0 +1,166 @@
+{
+  "canonical_owner_visible_ear_trace_pixels": 4939,
+  "full_native_ear_projected_pixels": 3766,
+  "overlap_pixels_native_ear_and_manual_owner": 3765,
+  "currently_visible_in_overlap": 2361,
+  "full_currently_visible_actual_pinna_px": 2361,
+  "hit_component_labels": [
+    {
+      "mesh_id": 40,
+      "group_if_primary": 39,
+      "occluded_pixels_in_shared_ear_target": 815,
+      "box_seen_y_then_x": [
+        [
+          212,
+          242
+        ],
+        [
+          262,
+          307
+        ]
+      ]
+    },
+    {
+      "mesh_id": 153,
+      "group_if_primary": 152,
+      "occluded_pixels_in_shared_ear_target": 291,
+      "box_seen_y_then_x": [
+        [
+          233,
+          277
+        ],
+        [
+          304,
+          315
+        ]
+      ]
+    },
+    {
+      "mesh_id": 15,
+      "group_if_primary": 14,
+      "occluded_pixels_in_shared_ear_target": 212,
+      "box_seen_y_then_x": [
+        [
+          215,
+          246
+        ],
+        [
+          294,
+          314
+        ]
+      ]
+    },
+    {
+      "mesh_id": 160,
+      "group_if_primary": null,
+      "occluded_pixels_in_shared_ear_target": 56,
+      "box_seen_y_then_x": [
+        [
+          222,
+          272
+        ],
+        [
+          262,
+          313
+        ]
+      ]
+    },
+    {
+      "mesh_id": 161,
+      "group_if_primary": null,
+      "occluded_pixels_in_shared_ear_target": 19,
+      "box_seen_y_then_x": [
+        [
+          224,
+          255
+        ],
+        [
+          278,
+          312
+        ]
+      ]
+    },
+    {
+      "mesh_id": 106,
+      "group_if_primary": 105,
+      "occluded_pixels_in_shared_ear_target": 11,
+      "box_seen_y_then_x": [
+        [
+          223,
+          231
+        ],
+        [
+          303,
+          314
+        ]
+      ]
+    }
+  ],
+  "trace_polygon": [
+    [
+      260,
+      228
+    ],
+    [
+      266,
+      219
+    ],
+    [
+      279,
+      209
+    ],
+    [
+      293,
+      210
+    ],
+    [
+      307,
+      216
+    ],
+    [
+      321,
+      227
+    ],
+    [
+      324,
+      244
+    ],
+    [
+      319,
+      261
+    ],
+    [
+      312,
+      275
+    ],
+    [
+      304,
+      287
+    ],
+    [
+      292,
+      299
+    ],
+    [
+      274,
+      305
+    ],
+    [
+      265,
+      297
+    ],
+    [
+      263,
+      281
+    ],
+    [
+      253,
+      267
+    ],
+    [
+      254,
+      244
+    ]
+  ],
+  "limits": "Manually outlined art rim at originally registered profile; numeric overlap conditional on true native ear geometry. Caller should verify owner circumference does not imply expanding ear by camera lighting."
+}

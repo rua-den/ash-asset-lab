@@ -69,3 +69,8 @@ On exact SideWave native SHA-256 `80f9fdff6423f18fde0cdbeff8e96c9398f831ef602017
 ## Rebuild NapeLustreSoft albedo-only stage
 
 On exact native EyeHood SHA-256 `f2798c571376f15aac970baeaa329ee3870f784135ec9b97171a1ae40acc83b0`, run `nape_lustre.py -- WORK GoalNapeLustreSoft .53` or fixed optional local MCP step `nape_lustre_soft`. It marks only the existing posterior cap and adds the same authored linear albedo used by the optional `RW.NapeLustre` stage of `render_atlas.c` + `runtime.py`. Running the new exporter without that attribute reproduces EyeHood's exact old GLB. Preserve the original palettes from EyeHood and keep all camera registration. `capture_goal.py -- WORK LustreProof all "Rear detail" 512` gives actual registered three modes. [Verified runtime and camera evidence](lustre-proof.json).
+
+
+## Rebuild EarWindowSoft
+
+From exact NapeLustreSoft SHA-256 `2573b04757e311d1b254fa2867484759d27ab45f6e8e5be10b280d781ff17ea7`, copy [the measured prior side ear trace](earwindow-baseline-trace.json) to `WORK/work/temple-window-EyeHood.json`, then run `temple_window.py -- WORK GoalEarWindowSoft .72` via Blender 5.0.1 or fixed MCP step `ear_window_soft`. Use the same optional cap albedo attribute and original R4 export baseline. `temple_window_probe.py` audits the current registered editable geometry. For a motion check, use `hair_clearance_pair.py -- WORK both EyeHood EarWindowSoft`; EyeHood and NapeLustreSoft had identical rest geometry and rig. Prepare `probe-EyeHood.*` and `probe-EarWindowSoft.*` first using `probe_mesh.py`. Camera proof uses original named front, side and portrait with the fitted camera, not a different light rig.

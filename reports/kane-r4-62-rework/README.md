@@ -1,6 +1,6 @@
 # Kane R4 rework — Camera-registered sculpt
 
-**Current:** [NapeLustreSoft: lower nape albedo only, exact Lab F5](lustre-review.md) · [EyeHood brow and orbital sculpt](eyehood-review.md) · [SideWave: side crown and nape](sidewave-review.md) · [prior FringeHybrid forelock](fringe-review.md) · [Guarded armor and eight-view body archive](armor-play-gallery.md). [GoalCanon](goalcanon-gallery.md) preserves the prior face/collar milestone. None of these checkpoints locks the owner’s final design.
+**Current:** [EarWindowSoft: uncover the true ear, exact Lab F5](earwindow-review.md) · [NapeLustreSoft lower albedo and six-view gallery](lustre-review.md) · [EyeHood brow and orbital sculpt](eyehood-review.md) · [SideWave: side crown and nape](sidewave-review.md) · [prior FringeHybrid forelock](fringe-review.md) · [Guarded armor and eight-view body archive](armor-play-gallery.md). [GoalCanon](goalcanon-gallery.md) preserves the prior face/collar milestone. None of these checkpoints locks the owner’s final design.
 
 Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359e1e` and `input/kane/r4/QA.json`. Editable source SHA-256: `e202b3b161f0875e79e0f232455c8e96c3f03ebad4322e86d0ed4ecffe80f4e4`. Not R4 A2 or R5. Asset Lab only.
 
@@ -17,7 +17,7 @@ Source: the original **R4** identified by `f91a632e8779bdfe6067797a36416acbb8359
 
 ## Current delivery
 
-**[Open the latest head and runtime comparison](lustre-review.md)** · [Armor comparison](kane-armor-play.md) · [Earlier full GoalCanon head gallery](index.html) · [exact artifact IDs and native verification](final.json) · [F5 instructions](GODOT.md). Start with the final front and profile with the original artwork on the geometry, then turn to the opposite temple. Older milestones below are preserved for comparison.
+**[Open the latest head and runtime comparison](earwindow-review.md)** · [Armor comparison](kane-armor-play.md) · [Earlier full GoalCanon head gallery](index.html) · [exact artifact IDs and native verification](final.json) · [F5 instructions](GODOT.md). Start with the final front and profile with the original artwork on the geometry, then turn to the opposite temple. Older milestones below are preserved for comparison.
 
 ## 02 Hair
 
@@ -75,6 +75,11 @@ Final dressed mesh rerendered in the [three matched standing views](final-body.j
 [Owner/candidate artwork, original eye closures, exact runtime and native archive hashes](eyehood-review.md) · [true front, side and portrait wire/clay/clean](eyehood-overlay.jpg). Local eye and brow surface changes only. The [SideWave eight-angle archive](sidewave-orbit.jpg) shows the exact prior head, before eye edits; do not label those frames EyeHood. The separately configured Lab remains the only project modified.
 
 
-## NapeLustreSoft • Current separate Lab checkpoint
+## NapeLustreSoft • Colour checkpoint and complete gallery
 
 [Actual rear/oblique Blender frames, owner RGB cross-check and exact one-atlas Godot change](lustre-review.md). No new mesh or pose changes: entire EyeHood geometry and original animation bytes remain identical. The sculpture-only nape candidates were not merged into the default because they did not visibly solve the dark patch even when scalp coverage was restored.
+
+
+## EarWindowSoft • Current separate Lab checkpoint
+
+[Same-camera original Goal, exact face geometry and independent movement evidence](earwindow-review.md). The official profile ear proved correctly placed under three hair ribbons; the selected softer real curl reveals 3,083 of 3,765 native ear-window pixels instead of 2,361. The full 26-photo NapeLustreSoft gallery shows the immediately previous mesh, not the new ear result, and the cloth, armour and body poses remain unchanged.

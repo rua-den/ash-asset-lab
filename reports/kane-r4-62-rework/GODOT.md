@@ -1,6 +1,6 @@
 # Independent runtime verification
 
-**Current build:** NapeLustreSoft, applying a subtle posterior cap colour with no change to any mesh or PBR material object. `Kane-Rework.gltf` and `Kane-Rework.bin` are byte-identical to EyeHood; only the existing hair colour atlas plus the QA receipt were updated. [Art proof](lustre-review.md) · [exact body and animation buffers / clean F5](lustre-proof.json).
+**Current build:** EarWindowSoft. Only Hair/Strands/Wisps positions and normals plus the Hair atlas changed over NapeLustreSoft. Exact face and pinna vertex bytes, head rig, PBR data, original skin/actions/morphs and clothes are unchanged. [Matched ear visual review](earwindow-review.md) · [gated actual output evidence](earwindow-proof.json).
 
 **Asset Lab only; no change to ash-requiem or main.** From this branch, import `input/kane/r4/Kane-Godot/project.godot` in Godot 4.8 and F5. The default gallery points to `res://KaneR4/Kane-Rework.gltf`, not the original R4. This glTF deliberately references the original GLB as a raw buffer: its unmodified animation, skin and other data are not duplicated in Git. Keep the .gltf, .bin, two rebaked atlases and original GLB together. A separate portable ZIP contains the same sculpt in a single self-contained `Kane-Rework.glb`.
 
@@ -28,3 +28,6 @@ Verified half/full blinks and other expression-state samples on the actual nativ
 
 
 NapeLustreSoft has only a physically scoped `KaneHair` base-colour image diff, 13,469 changed atlas texels before JPEG. All 108 native mesh primitive attributes compare byte-exact; original binds/skins/indices/morph/17,550 clip buffers remain exact. Camera proof is Blender Cycles, not a simulated Godot framebuffer. Linux headless does not verify hardware lighting or FPS.
+
+
+EarWindow had all 234 original sampled head/collar/shoulder/chest checks pass with zero new polygon contact IDs. Both tested 416² helmet-on RGB frames are exact matches to NapeLustreSoft. Ear coverage is a local registration diagnostic, not a design lock or hardware/performance claim.

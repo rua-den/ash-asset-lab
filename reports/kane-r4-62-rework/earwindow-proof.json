@@ -1,0 +1,1137 @@
+{
+  "source_branch": "1f3aeb667a0b8e0f2863f11213901b4d5c9103a4",
+  "geometry": {
+    "scope": "Opened native positive-X pinna top against exact canonical side silhouette by recurling three existing blade-like primary ribbons. Actual ears, photo lights, weights, skin component positions and face untouched.",
+    "native_obstructions": {
+      "39": {
+        "vertices_in_native_lock": 92,
+        "largest_centerline_move_mm": 13.04671075195074
+      },
+      "14": {
+        "vertices_in_native_lock": 102,
+        "largest_centerline_move_mm": 7.803272921591997
+      },
+      "152": {
+        "vertices_in_native_lock": 102,
+        "largest_centerline_move_mm": 7.559411693364382
+      }
+    },
+    "cage_guards": {
+      "17 • Ash hair": 1,
+      "18 • Hair strands": 0,
+      "20 • Loose hair": 0
+    },
+    "affected_vertex_receipt": {
+      "17 • Ash hair": {
+        "verts": 15166,
+        "changed_gt_0.1mm": 211,
+        "max_mm": 15.2606,
+        "rms_mm": 0.7785
+      },
+      "18 • Hair strands": {
+        "verts": 26181,
+        "changed_gt_0.1mm": 264,
+        "max_mm": 13.0452,
+        "rms_mm": 0.352
+      },
+      "20 • Loose hair": {
+        "verts": 4788,
+        "changed_gt_0.1mm": 123,
+        "max_mm": 6.208,
+        "rms_mm": 0.3886
+      }
+    },
+    "amount": 0.72,
+    "baseline_native_visible_ear_in_owner_window_px": 2361,
+    "engine": "5.0.1",
+    "blend_sha256": "d1a73f3eb707a2f41c9483933e9ee2ba1d82d0bc230a9511fd55f51bfd4f7aa4",
+    "bytes": 46480422
+  },
+  "rig": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.11,
+          289.6
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.9,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "eye_window": {
+    "factual": "The only canonical isolated profile is from the owner-defined scar side. Ear mesh, references, lights and face were not edited.",
+    "actual_readings": {
+      "EyeHood": {
+        "canonical_owner_visible_ear_trace_pixels": 4939,
+        "full_native_ear_projected_pixels": 3766,
+        "overlap_pixels_native_ear_and_manual_owner": 3765,
+        "currently_visible_in_overlap": 2361,
+        "full_currently_visible_actual_pinna_px": 2361,
+        "hit_component_labels": [
+          {
+            "mesh_id": 40,
+            "group_if_primary": 39,
+            "occluded_pixels_in_shared_ear_target": 815,
+            "box_seen_y_then_x": [
+              [
+                212,
+                242
+              ],
+              [
+                262,
+                307
+              ]
+            ]
+          },
+          {
+            "mesh_id": 153,
+            "group_if_primary": 152,
+            "occluded_pixels_in_shared_ear_target": 291,
+            "box_seen_y_then_x": [
+              [
+                233,
+                277
+              ],
+              [
+                304,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 15,
+            "group_if_primary": 14,
+            "occluded_pixels_in_shared_ear_target": 212,
+            "box_seen_y_then_x": [
+              [
+                215,
+                246
+              ],
+              [
+                294,
+                314
+              ]
+            ]
+          },
+          {
+            "mesh_id": 160,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 56,
+            "box_seen_y_then_x": [
+              [
+                222,
+                272
+              ],
+              [
+                262,
+                313
+              ]
+            ]
+          },
+          {
+            "mesh_id": 161,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 19,
+            "box_seen_y_then_x": [
+              [
+                224,
+                255
+              ],
+              [
+                278,
+                312
+              ]
+            ]
+          },
+          {
+            "mesh_id": 106,
+            "group_if_primary": 105,
+            "occluded_pixels_in_shared_ear_target": 11,
+            "box_seen_y_then_x": [
+              [
+                223,
+                231
+              ],
+              [
+                303,
+                314
+              ]
+            ]
+          }
+        ],
+        "trace_polygon": [
+          [
+            260,
+            228
+          ],
+          [
+            266,
+            219
+          ],
+          [
+            279,
+            209
+          ],
+          [
+            293,
+            210
+          ],
+          [
+            307,
+            216
+          ],
+          [
+            321,
+            227
+          ],
+          [
+            324,
+            244
+          ],
+          [
+            319,
+            261
+          ],
+          [
+            312,
+            275
+          ],
+          [
+            304,
+            287
+          ],
+          [
+            292,
+            299
+          ],
+          [
+            274,
+            305
+          ],
+          [
+            265,
+            297
+          ],
+          [
+            263,
+            281
+          ],
+          [
+            253,
+            267
+          ],
+          [
+            254,
+            244
+          ]
+        ],
+        "limits": "Manually outlined art rim at originally registered profile; numeric overlap conditional on true native ear geometry. Caller should verify owner circumference does not imply expanding ear by camera lighting."
+      },
+      "EarWindowSoft": {
+        "canonical_owner_visible_ear_trace_pixels": 4939,
+        "full_native_ear_projected_pixels": 3766,
+        "overlap_pixels_native_ear_and_manual_owner": 3765,
+        "currently_visible_in_overlap": 3083,
+        "full_currently_visible_actual_pinna_px": 3083,
+        "hit_component_labels": [
+          {
+            "mesh_id": 105,
+            "group_if_primary": 104,
+            "occluded_pixels_in_shared_ear_target": 364,
+            "box_seen_y_then_x": [
+              [
+                214,
+                240
+              ],
+              [
+                269,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 160,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 144,
+            "box_seen_y_then_x": [
+              [
+                212,
+                270
+              ],
+              [
+                266,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 15,
+            "group_if_primary": 14,
+            "occluded_pixels_in_shared_ear_target": 69,
+            "box_seen_y_then_x": [
+              [
+                213,
+                244
+              ],
+              [
+                292,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 161,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 35,
+            "box_seen_y_then_x": [
+              [
+                213,
+                257
+              ],
+              [
+                285,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 106,
+            "group_if_primary": 105,
+            "occluded_pixels_in_shared_ear_target": 34,
+            "box_seen_y_then_x": [
+              [
+                218,
+                231
+              ],
+              [
+                277,
+                314
+              ]
+            ]
+          },
+          {
+            "mesh_id": 69,
+            "group_if_primary": 68,
+            "occluded_pixels_in_shared_ear_target": 26,
+            "box_seen_y_then_x": [
+              [
+                212,
+                216
+              ],
+              [
+                289,
+                301
+              ]
+            ]
+          },
+          {
+            "mesh_id": 1,
+            "group_if_primary": 0,
+            "occluded_pixels_in_shared_ear_target": 10,
+            "box_seen_y_then_x": [
+              [
+                212,
+                214
+              ],
+              [
+                286,
+                291
+              ]
+            ]
+          }
+        ],
+        "trace_polygon": [
+          [
+            260,
+            228
+          ],
+          [
+            266,
+            219
+          ],
+          [
+            279,
+            209
+          ],
+          [
+            293,
+            210
+          ],
+          [
+            307,
+            216
+          ],
+          [
+            321,
+            227
+          ],
+          [
+            324,
+            244
+          ],
+          [
+            319,
+            261
+          ],
+          [
+            312,
+            275
+          ],
+          [
+            304,
+            287
+          ],
+          [
+            292,
+            299
+          ],
+          [
+            274,
+            305
+          ],
+          [
+            265,
+            297
+          ],
+          [
+            263,
+            281
+          ],
+          [
+            253,
+            267
+          ],
+          [
+            254,
+            244
+          ]
+        ],
+        "limits": "Manually outlined art rim at originally registered profile; numeric overlap conditional on true native ear geometry. Caller should verify owner circumference does not imply expanding ear by camera lighting."
+      },
+      "EarWindowFirm": {
+        "canonical_owner_visible_ear_trace_pixels": 4939,
+        "full_native_ear_projected_pixels": 3766,
+        "overlap_pixels_native_ear_and_manual_owner": 3765,
+        "currently_visible_in_overlap": 3076,
+        "full_currently_visible_actual_pinna_px": 3076,
+        "hit_component_labels": [
+          {
+            "mesh_id": 105,
+            "group_if_primary": 104,
+            "occluded_pixels_in_shared_ear_target": 390,
+            "box_seen_y_then_x": [
+              [
+                214,
+                240
+              ],
+              [
+                269,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 160,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 151,
+            "box_seen_y_then_x": [
+              [
+                212,
+                269
+              ],
+              [
+                266,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 69,
+            "group_if_primary": 68,
+            "occluded_pixels_in_shared_ear_target": 69,
+            "box_seen_y_then_x": [
+              [
+                212,
+                221
+              ],
+              [
+                290,
+                310
+              ]
+            ]
+          },
+          {
+            "mesh_id": 161,
+            "group_if_primary": null,
+            "occluded_pixels_in_shared_ear_target": 38,
+            "box_seen_y_then_x": [
+              [
+                212,
+                256
+              ],
+              [
+                288,
+                315
+              ]
+            ]
+          },
+          {
+            "mesh_id": 106,
+            "group_if_primary": 105,
+            "occluded_pixels_in_shared_ear_target": 34,
+            "box_seen_y_then_x": [
+              [
+                218,
+                231
+              ],
+              [
+                277,
+                314
+              ]
+            ]
+          },
+          {
+            "mesh_id": 1,
+            "group_if_primary": 0,
+            "occluded_pixels_in_shared_ear_target": 7,
+            "box_seen_y_then_x": [
+              [
+                213,
+                214
+              ],
+              [
+                285,
+                292
+              ]
+            ]
+          }
+        ],
+        "trace_polygon": [
+          [
+            260,
+            228
+          ],
+          [
+            266,
+            219
+          ],
+          [
+            279,
+            209
+          ],
+          [
+            293,
+            210
+          ],
+          [
+            307,
+            216
+          ],
+          [
+            321,
+            227
+          ],
+          [
+            324,
+            244
+          ],
+          [
+            319,
+            261
+          ],
+          [
+            312,
+            275
+          ],
+          [
+            304,
+            287
+          ],
+          [
+            292,
+            299
+          ],
+          [
+            274,
+            305
+          ],
+          [
+            265,
+            297
+          ],
+          [
+            263,
+            281
+          ],
+          [
+            253,
+            267
+          ],
+          [
+            254,
+            244
+          ]
+        ],
+        "limits": "Manually outlined art rim at originally registered profile; numeric overlap conditional on true native ear geometry. Caller should verify owner circumference does not imply expanding ear by camera lighting."
+      }
+    },
+    "raw": {
+      "Side": [
+        {
+          "file": "goal/Kane-R3-Head-Side.png",
+          "sha256": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734"
+        },
+        {
+          "file": "render/NapeLustreSoft-SixGoal/clean/Face-Side.png",
+          "sha256": "9fbe764c945d493ef32df6af8917067cb7d303f3ae755f4c40bf2907ed8bdcbf"
+        },
+        {
+          "file": "render/EarWindowSoft/clean/Face-Side.png",
+          "sha256": "ba934f0e177140fb82592981905d1d3bdc35e4ff91e6d6cbec393302bbe84f6c"
+        },
+        {
+          "file": "render/EarWindowFirm/clean/Face-Side.png",
+          "sha256": "f99c2d387ef2771adb5d39df68f69b50f5143974810db331cb180434533805c6"
+        }
+      ],
+      "Front": [
+        {
+          "file": "goal/Kane-R3-Head-Front.png",
+          "sha256": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db"
+        },
+        {
+          "file": "render/NapeLustreSoft-SixGoal/clean/Face-Front.png",
+          "sha256": "d20a5cb93e81bd12927acafda6502893bf704318d6207a01b00f9d9560d4b8d4"
+        },
+        {
+          "file": "render/EarWindowSoft/clean/Face-Front.png",
+          "sha256": "c3d8a6af76a30e959cd77f94ec6a14b2ae7999ff893162b642db6cd07036b678"
+        },
+        {
+          "file": "render/EarWindowFirm/clean/Face-Front.png",
+          "sha256": "3740d6ada0447aab395fc52d46179bffaa1eac11a0a98548654308fed27ccc31"
+        }
+      ],
+      "Portrait": [
+        {
+          "file": "goal/Kane-R3-Portrait.png",
+          "sha256": "db019cf0db058845f7576ebdb1432110e6fd3e0ecfd9798c3c3a29b15aa4c1c6"
+        },
+        {
+          "file": "render/NapeLustreSoft-SixGoal/clean/Portrait.png",
+          "sha256": "6968680f95931fe25e2ad0cfc921c193bfdcc3984e214047652549f93b1b2a45"
+        },
+        {
+          "file": "render/EarWindowSoft/clean/Portrait.png",
+          "sha256": "c28cb106a363594286a5e65b682a89f239f3a88dca0396bacc0efe901bb63ae4"
+        },
+        {
+          "file": "render/EarWindowFirm/clean/Portrait.png",
+          "sha256": "548427f5fa9bec72d852f7c93b2a9dbf8d58e538466f9afc1d7cabd8a8b9f691"
+        }
+      ]
+    },
+    "contact": {
+      "EarWindowSoft": {
+        "full": {
+          "motion_samples": 135,
+          "new_polygon_pair_ids": 0,
+          "samples_with_new_contacts": [],
+          "method": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process"
+        },
+        "dense": {
+          "motion_samples": 99,
+          "new_polygon_pair_ids": 0,
+          "samples_with_new_contacts": [],
+          "method": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process"
+        }
+      },
+      "EarWindowFirm": {
+        "full": {
+          "motion_samples": 135,
+          "new_polygon_pair_ids": 0,
+          "samples_with_new_contacts": [],
+          "method": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process"
+        },
+        "dense": {
+          "motion_samples": 99,
+          "new_polygon_pair_ids": 0,
+          "samples_with_new_contacts": [],
+          "method": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process"
+        }
+      }
+    }
+  },
+  "native_scalp_clearance": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "actual_blender_photos": [
+    {
+      "relative": "EarWindowSoft/clay/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "83fa1e798b76d0603276f67c449474f408dcf29ccc14dbc134c4dc2749e503b4"
+    },
+    {
+      "relative": "EarWindowSoft/clay/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "1a72e8f1d98a381abba8854ac03c8a766dbf16bb2c0b93b62525008cec55225e"
+    },
+    {
+      "relative": "EarWindowSoft/clay/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "asset_sha256": "dcf1f4694f64a7a88ec1b1849fd57ba9dece1e668234800ba04323ef7c754910"
+    },
+    {
+      "relative": "EarWindowSoft/clean/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "c3d8a6af76a30e959cd77f94ec6a14b2ae7999ff893162b642db6cd07036b678"
+    },
+    {
+      "relative": "EarWindowSoft/clean/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "ba934f0e177140fb82592981905d1d3bdc35e4ff91e6d6cbec393302bbe84f6c"
+    },
+    {
+      "relative": "EarWindowSoft/clean/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "asset_sha256": "c28cb106a363594286a5e65b682a89f239f3a88dca0396bacc0efe901bb63ae4"
+    },
+    {
+      "relative": "EarWindowSoft/wire/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "cbc5f1ea5ae60477197d59ff57b6fcd0442a6ffcad4c9081462b9488f9551fe4"
+    },
+    {
+      "relative": "EarWindowSoft/wire/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "asset_sha256": "ac355329c2bb2db4cdaa7b4d3c4e8b3f8128b5bfdd64f3f420be9394a1c68de9"
+    },
+    {
+      "relative": "EarWindowSoft/wire/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "asset_sha256": "1780bae699afa21d77d3ce1a63de59f5257d8be3fa552be43f2ac6e719ee1bf2"
+    },
+    {
+      "relative": "ear-final-helmet/clean/Face-Front.png",
+      "size": [
+        416,
+        416
+      ],
+      "asset_sha256": "55ac24fd0d6155144245c57255be856bc05eff902e49919c2796000660bfe0ad"
+    },
+    {
+      "relative": "ear-final-helmet/clean/Face-Side.png",
+      "size": [
+        416,
+        416
+      ],
+      "asset_sha256": "3e2e05a2dd6cf9b48731990689c7d9abde2d4e5f96f3c16043467b4935e687c9"
+    }
+  ],
+  "motion_and_buffers": {
+    "source_sha256": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
+    "runtime_sha256": "f7502f6575f92a69df4312518d90603f2a4b33b9df9f96cca119cfc93c16a680",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 3
+  },
+  "scope": {
+    "source_glb": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
+    "candidate_glb": "f7502f6575f92a69df4312518d90603f2a4b33b9df9f96cca119cfc93c16a680",
+    "all_actual_face_and_brows_geometry_byte_identical": true,
+    "shade_and_material_objects_byte_identical": true,
+    "only_changed_render_primitives": {
+      "Kane_Hair": [
+        "NORMAL",
+        "POSITION"
+      ],
+      "Kane_Strands": [
+        "NORMAL",
+        "POSITION"
+      ],
+      "Kane_Wisps": [
+        "NORMAL",
+        "POSITION"
+      ]
+    },
+    "atlas_only_changed": {
+      "KaneHair": [
+        "a6fd8f204ee21470d0bc8187ee16f323f6ff5caf3f23ab3b087fb903ea7cca47",
+        "a4af03417219fc0e5bd8cc2c030eb035a53187362b1273657ac82dca44b0e5d5"
+      ]
+    }
+  },
+  "f5": {
+    "fresh_temp_path_was_new_before_import": true,
+    "zip_sha256": "f72e72e9f40464b7898025209b3129dda988ca9728942ee599e76bec1b3b725a",
+    "zip_bytes": 16784779,
+    "glb_sha256": "f7502f6575f92a69df4312518d90603f2a4b33b9df9f96cca119cfc93c16a680",
+    "blender_sha256": "d1a73f3eb707a2f41c9483933e9ee2ba1d82d0bc230a9511fd55f51bfd4f7aa4",
+    "native_godot_4_8_f5_smoke": {
+      "bone_count": 65,
+      "clips": [
+        {
+          "clip": "Idle",
+          "hand_motion_m": 0.0423,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Walk",
+          "hand_motion_m": 0.3529,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Sprint",
+          "hand_motion_m": 0.6336,
+          "loop": true,
+          "seconds": 0.667
+        },
+        {
+          "clip": "Sword_Idle",
+          "hand_motion_m": 0.0582,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sword_Attack",
+          "hand_motion_m": 1.2505,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Roll",
+          "hand_motion_m": 0.984,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Jump_Start",
+          "hand_motion_m": 0.9584,
+          "loop": false,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Jump",
+          "hand_motion_m": 0.0808,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Jump_Land",
+          "hand_motion_m": 0.8452,
+          "loop": false,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Punch_Cross",
+          "hand_motion_m": 0.5815,
+          "loop": false,
+          "seconds": 1.0
+        },
+        {
+          "clip": "Dance",
+          "hand_motion_m": 0.2496,
+          "loop": true,
+          "seconds": 1.0
+        },
+        {
+          "clip": "A_TPose",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Crouch_Fwd",
+          "hand_motion_m": 0.1117,
+          "loop": true,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Crouch_Idle",
+          "hand_motion_m": 0.0696,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Death01",
+          "hand_motion_m": 1.671,
+          "loop": false,
+          "seconds": 2.4
+        },
+        {
+          "clip": "Driving",
+          "hand_motion_m": 0.0015,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "hand_motion_m": 0.8765,
+          "loop": false,
+          "seconds": 5.2
+        },
+        {
+          "clip": "Hit_Chest",
+          "hand_motion_m": 0.1145,
+          "loop": false,
+          "seconds": 0.333
+        },
+        {
+          "clip": "Hit_Head",
+          "hand_motion_m": 0.0415,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Idle_Talking",
+          "hand_motion_m": 0.042,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Idle_Torch",
+          "hand_motion_m": 0.0503,
+          "loop": true,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Interact",
+          "hand_motion_m": 0.0341,
+          "loop": false,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Jog_Fwd",
+          "hand_motion_m": 0.7632,
+          "loop": true,
+          "seconds": 0.933
+        },
+        {
+          "clip": "PickUp_Table",
+          "hand_motion_m": 0.263,
+          "loop": false,
+          "seconds": 0.833
+        },
+        {
+          "clip": "Pistol_Aim_Down",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Up",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Idle",
+          "hand_motion_m": 0.0087,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hand_motion_m": 0.2313,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hand_motion_m": 0.0477,
+          "loop": false,
+          "seconds": 0.633
+        },
+        {
+          "clip": "Punch_Jab",
+          "hand_motion_m": 0.2062,
+          "loop": false,
+          "seconds": 0.867
+        },
+        {
+          "clip": "Push",
+          "hand_motion_m": 0.0131,
+          "loop": true,
+          "seconds": 2.667
+        },
+        {
+          "clip": "Roll_RM",
+          "hand_motion_m": 5.0066,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Sitting_Enter",
+          "hand_motion_m": 0.2896,
+          "loop": false,
+          "seconds": 1.3
+        },
+        {
+          "clip": "Sitting_Exit",
+          "hand_motion_m": 0.3534,
+          "loop": false,
+          "seconds": 1.033
+        },
+        {
+          "clip": "Sitting_Idle",
+          "hand_motion_m": 0.0016,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sitting_Talking",
+          "hand_motion_m": 0.0415,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Spell_Simple_Enter",
+          "hand_motion_m": 0.2712,
+          "loop": false,
+          "seconds": 0.533
+        },
+        {
+          "clip": "Spell_Simple_Exit",
+          "hand_motion_m": 0.2711,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Spell_Simple_Idle",
+          "hand_motion_m": 0.0588,
+          "loop": true,
+          "seconds": 2.1
+        },
+        {
+          "clip": "Spell_Simple_Shoot",
+          "hand_motion_m": 0.0386,
+          "loop": false,
+          "seconds": 0.5
+        },
+        {
+          "clip": "Swim_Fwd",
+          "hand_motion_m": 0.6994,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Swim_Idle",
+          "hand_motion_m": 0.243,
+          "loop": true,
+          "seconds": 3.333
+        },
+        {
+          "clip": "Sword_Attack_RM",
+          "hand_motion_m": 2.2055,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Walk_Formal",
+          "hand_motion_m": 0.1137,
+          "loop": true,
+          "seconds": 1.333
+        }
+      ],
+      "engine": "4.8-stable (official)",
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "issues": [],
+      "jump_height_m": 0.849267363548279,
+      "roll_m": 3.15000057220459,
+      "samples": 2121,
+      "sprint_m": 2.11999940872192,
+      "status": "PASS",
+      "walk_m": 0.619996190071106
+    }
+  },
+  "actual_helmet_comparison": {
+    "Face-Front.png": {
+      "exact_RGB_delta_pixels": 0,
+      "max_rgb_channel_delta": 0,
+      "above4_pixels": 0,
+      "sha256_before": "404c5acfe0e40d01cecd361704739468a19e88b635af1f67f4f115a8d8aa4258",
+      "sha256_new": "55ac24fd0d6155144245c57255be856bc05eff902e49919c2796000660bfe0ad",
+      "significant_diff_rect": null
+    },
+    "Face-Side.png": {
+      "exact_RGB_delta_pixels": 0,
+      "max_rgb_channel_delta": 0,
+      "above4_pixels": 0,
+      "sha256_before": "e792a011512ec937b9b577c31fb6b52346001085f31c1bc8269f7075ee8f4f0b",
+      "sha256_new": "3e2e05a2dd6cf9b48731990689c7d9abde2d4e5f96f3c16043467b4935e687c9",
+      "significant_diff_rect": null
+    }
+  },
+  "limits": "This is a visible local improvement only. No owner final likeness/art lock; no Windows/FPS; original art only has one authoritative profile."
+}

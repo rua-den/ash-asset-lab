@@ -22,6 +22,7 @@ REFINEMENTS = {
     'brow_clean': ('brow_ribbon.py', 'GoalSideWave', ['GoalBrowClean', '1.15']),
     'eye_hood': ('orbit_eye.py', 'GoalBrowClean', ['GoalEyeHood', '3.0', '2.2']),
     'nape_lustre_soft': ('nape_lustre.py', 'GoalEyeHood', ['GoalNapeLustreSoft', '.53']),
+    'ear_window_soft': ('temple_window.py', 'GoalNapeLustreSoft', ['GoalEarWindowSoft', '.72']),
     'eye_goal_captures': ('capture_goal.py', 'GoalEyeHood', ['EyeHood', 'all', 'Face Front,Face Side,Portrait', '512'])
 }
 
