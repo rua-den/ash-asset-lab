@@ -35,6 +35,7 @@ def rotate(n,a,b):
 # Compile only local, included raster source.
 so=work/'paint.so';subprocess.run(['cc','-O3','-shared','-fPIC',str(cores/'render_atlas.c'),'-lm','-o',str(so)],check=True)
 dll=ctypes.CDLL(str(so));dll.raster.argtypes=[ctypes.c_int]*3+[ctypes.c_void_p]*9+[ctypes.c_int]*2+[ctypes.c_float];dll.raster.restype=None
+pal_path=work/"goal-pbr.json"; palette=json.loads(pal_path.read_text()) if pal_path.exists() else {}; summary["goal_materials"]=palette
 refs=[np.asarray(Image.open(root/('goal/Kane-R3-Head-'+k+'.png')).convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS),dtype='u1') for k in ('Front','Side')]
 def bc(a):return a.ctypes.data_as(ctypes.c_void_p)
 textures={}
@@ -70,12 +71,26 @@ for m in j['meshes']:
    lateral_ref_pass('Owner-Temples-Clean.png',b1[tag+'@RW.Temple.Clean'],'clean_skull_texels')
    lateral_ref_pass(refs[1],b1[tag+'@RW.Ear.Exclusive'],'real_ear_texels')
   if tag+'@RW.Hair.SideClean' in b1.files:lateral_ref_pass('Owner-Side-HairPigment.png',b1[tag+'@RW.Hair.SideClean'],'protected_side_hair_texels')
+  sil=tag+'@RW.GoalSilver'
+  if sil in b1.files and mat['name']=='Kane_Ash':
+   ww=np.ascontiguousarray(b1[sil][ind]*.26,'f4');zz=np.zeros_like(ww);silvermask=np.zeros_like(mask)
+   # Original silver forelock vertex group only, no projection of a second or mirrored lock.
+   donor=np.empty((1024,1024,3),'u1');donor[:]=[147,156,170]
+   dll.raster(len(tri),w,h,*[bc(q) for q in (uv,coords,ww,zz,tri,img,silvermask,donor,donor)],1024,1024,1.)
+   np.maximum(mask,silvermask,out=mask);summary['silver_forelock_atlas_texels']=int(silvermask.sum())
   # Guard only two-texel border outside changed UV regions.
   dist,xy=ndimage.distance_transform_edt(~mask.astype(bool),return_indices=True);ed=(dist>0)&(dist<=1.5);img[ed]=img[xy[0][ed],xy[1][ed]]
   dest=out/('RW-'+image['name']+'.jpg');Image.fromarray(img).save(dest,quality=94,subsampling=0,optimize=True);textures[ix]=(dest.name,dest.read_bytes());image['mimeType']='image/jpeg'
   summary['uv_atlas'][image['name']]={'width':w,'height':h,'reglazed_texels':int(mask.sum()),'format':'JPEG 4:4:4 q94'}
   mat['pbrMetallicRoughness']['roughnessFactor']=.60 if mat['name']=='Kane_Skin' else .515
  summary['meshes'][m['name']]={'exported_verts':ct,'moved_gt_0.1mm':changed,'max_mapping_error_m':max(errs)}
+# Bone, morph, action and texture buffers remain byte-identical except the two authored UV atlases.
+# Apply the separate Goal look coefficients as PBR values, not lights or environment changes.
+for material in j['materials']:
+ rec=palette.get(material['name'])
+ if rec:
+  pbr=material['pbrMetallicRoughness'];orig=pbr.get('baseColorFactor',[1,1,1,1]);pbr['baseColorFactor']=[max(0.,min(1.,orig[k]*rec['factor'][k])) for k in range(3)]+[orig[-1]]
+  pbr['roughnessFactor']=rec['roughness']
 # Optional portable output links every original unchanged byte, with changed surfaces in the extension section.
 j['buffers'].append({'byteLength':len(extra)});src_extra=copy.deepcopy(j);ext=copy.deepcopy(j)
 ext['buffers'][0].update(uri=source.name,byteLength=len(raw));ext['buffers'][1]['uri']='Kane-Rework.bin'

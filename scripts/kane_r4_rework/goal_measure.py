@@ -44,7 +44,7 @@ def tips(H,xs):
  return [int(np.nonzero(H[:,x])[0].min()) if H[:,x].any() else None for x in xs]
 def err(a,b,range_=(0,512),xrange=(0,512)):
  x0,x1=xrange;y0,y1=range_;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1]
- def bound(a):return a & ~binary_closing(a,iterations=0) if False else a ^ binary_closing(a) if False else a & ((~np.roll(a,1,0))|(~np.roll(a,-1,0))|(~np.roll(a,1,1))|(~np.roll(a,-1,1)))
+ def bound(a):return a & ((~np.roll(a,1,0))|(~np.roll(a,-1,0))|(~np.roll(a,1,1))|(~np.roll(a,-1,1)))
  ax=bound(a);bx=bound(b);da=distance_transform_edt(~ax);db=distance_transform_edt(~bx)
  return {'iou':round((a&b).sum()/max(1,(a|b).sum()),5),'border_symmetric_mean_px':round((db[ax].mean()+da[bx].mean())/2,3) if ax.any() and bx.any() else None,'extra':int((a&~b).sum()),'missing':int((b&~a).sum())}
 cols=[(32,38,49),(140,196,255),(240,198,152),(255,184,75),(255,255,150),(111,63,75),(134,212,255),(176,231,255),(163,169,129)]

@@ -29,3 +29,15 @@ blender -b --disable-autoexec Kane-R4-62-Rework.blend --python-exit-code 1 -P sc
 ```
 
 Use an absolute WORK path. Outputs from these calls go to `WORK/render/` and `WORK/work/`; they do not save over the delivered mesh. Art-output hashes are for the delivered pixels, not a promise of bit-for-bit Cycles determinism on another operating system. The linked [gallery](index.html) is static and opens locally without a webserver.
+
+## Goal refinement (current branch runtime)
+
+Reopen the verified `36a7802` editable .blend, **not the original R4 or an older tagged screenshot**. Its SHA-256 is `47a1eb22a8a18f08254ed309c28870103ee607fd529a98fdfa6561cd3833d91e`. With absolute WORK and the same Blender invocation documented above, repeat:
+1. `hair_polish.py -- WORK GoalHair 1` on that exact archive.
+2. `face_polish.py -- WORK GoalFace 1` on the Hair file.
+3. `hair_detail.py -- WORK GoalHairDetail 1` on the Face file.
+4. `chroma_polish.py -- WORK GoalLook` on the HairDetail file. This writes the material factors for the portable PBR export.
+5. `study_goal.py -- WORK GoalRefine` on the Look file. This saves the **approved-by-tooling, not approved-by-owner** mesh with the new portrait camera. For the optional new editable standing pose, run `pose_goal_asset.py -- WORK` against the saved mesh. It emits a separate project; it does not add a game clip.
+6. Original input for `bake_deltas.py -- WORK baseline` and `runtime.py` is still the same archived R4 .blend and its matching original `Kane-R4.glb`. Pass `rework` to bake from GoalRefine, generate the protected pigment sheets with `pigment_crop.py` / `temple_maps.py`, and rerun the native import/smokes. `goal_audit_glb.py WORK ORIGINAL_GLB NEW_GLB` checks exact clip, skin and morph buffer equality.
+
+`capture_goal.py -- WORK canon clean "Face Front,Face Side,Body Front,Body Side,Body Back,Portrait" 512` produces the clean set. Substitute `wire` for a translucent Goal over the real mesh and `clay` for neutral geometry-only proof. Prefer separate launches per mode on low-memory computers. The comparison pose is separate from the runtime actions and the perspective portrait is an approximate reference solve.

@@ -19,6 +19,9 @@ for o in s.objects:
     E=np.empty(2*len(o.data.edges),np.int32);o.data.edges.foreach_get('vertices',E)
     mats=[m.name if m else '' for m in o.data.materials]
     obj[o.name]={'box':[a.min(0).tolist(),a.max(0).tolist()],'verts':len(a),'triangles':len(tr),'mats':mats,'groups':[g.name for g in o.vertex_groups],'matrix':[list(v) for v in o.matrix_world]}
+    corners=np.empty(len(o.data.loops),dtype='i4');o.data.loops.foreach_get('vertex_index',corners)
+    loops_start=np.empty(len(o.data.polygons),dtype='i4');o.data.polygons.foreach_get('loop_start',loops_start)
+    arr[o.name+'#poly_corners']=corners;arr[o.name+'#poly_starts']=loops_start
     arr[o.name]=a;arr[o.name+'#tri']=tr;arr[o.name+'#edge']=E.reshape(-1,2);f=np.empty(len(o.data.loop_triangles),dtype='i4');o.data.loop_triangles.foreach_get('material_index',f);arr[o.name+'#mat']=f
     if o.name.startswith(('16','17','18','19','20')):
       for k in ['RW.Front.w','RW.Side.w','RW.Hair.F','RW.Hair.S','RW.Hair.Back','RW.Temple.Clean','RW.Ear.Exclusive','RW.Hair.SideClean']:

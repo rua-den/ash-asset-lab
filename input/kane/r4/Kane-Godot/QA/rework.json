@@ -3,17 +3,17 @@
   "meshes": {
     "Kane_Blackened_Plate": {
       "exported_verts": 52609,
-      "moved_gt_0.1mm": 33352,
+      "moved_gt_0.1mm": 33948,
       "max_mapping_error_m": 0.0
     },
     "Kane_Brows": {
       "exported_verts": 3090,
-      "moved_gt_0.1mm": 2939,
+      "moved_gt_0.1mm": 3090,
       "max_mapping_error_m": 0.0
     },
     "Kane_Face": {
       "exported_verts": 18993,
-      "moved_gt_0.1mm": 15335,
+      "moved_gt_0.1mm": 15567,
       "max_mapping_error_m": 0.0
     },
     "Kane_Hair": {
@@ -42,17 +42,124 @@
     "KaneHair": {
       "width": 2048,
       "height": 2048,
-      "reglazed_texels": 394011,
+      "reglazed_texels": 394114,
       "format": "JPEG 4:4:4 q94"
     }
   },
   "preserved_skin_morph_animation_buffers": true,
+  "goal_materials": {
+    "Kane_Blue_steel": {
+      "factor": [
+        0.79,
+        0.86,
+        0.95
+      ],
+      "roughness": 0.448
+    },
+    "Kane_Iron": {
+      "factor": [
+        0.88,
+        0.93,
+        1.0
+      ],
+      "roughness": 0.445
+    },
+    "Kane_Obsidian": {
+      "factor": [
+        0.86,
+        0.93,
+        0.987
+      ],
+      "roughness": 0.446
+    },
+    "Kane_Gilt": {
+      "factor": [
+        0.79,
+        0.83,
+        0.91
+      ],
+      "roughness": 0.455
+    },
+    "Kane_Light_gold": {
+      "factor": [
+        0.76,
+        0.83,
+        0.92
+      ],
+      "roughness": 0.38
+    },
+    "Kane_Bronze": {
+      "factor": [
+        0.86,
+        0.85,
+        0.89
+      ],
+      "roughness": 0.44
+    },
+    "Kane_Edge": {
+      "factor": [
+        0.74,
+        0.81,
+        0.9
+      ],
+      "roughness": 0.36
+    },
+    "Kane_Oxblood": {
+      "factor": [
+        0.98,
+        0.83,
+        0.78
+      ],
+      "roughness": 0.8
+    },
+    "Kane_Wine": {
+      "factor": [
+        1.04,
+        0.88,
+        0.84
+      ],
+      "roughness": 0.8
+    },
+    "Kane_Vermilion": {
+      "factor": [
+        0.91,
+        0.84,
+        0.81
+      ],
+      "roughness": 0.8
+    },
+    "Kane_Ash": {
+      "factor": [
+        0.72,
+        0.79,
+        0.91
+      ],
+      "roughness": 0.454
+    },
+    "Kane_Skin": {
+      "factor": [
+        1.0,
+        0.99,
+        0.98
+      ],
+      "roughness": 0.59
+    },
+    "Kane_Eyes": {
+      "factor": [
+        1.01,
+        0.94,
+        0.85
+      ],
+      "roughness": 0.34
+    }
+  },
   "clean_skull_texels": 957597,
   "real_ear_texels": 95221,
   "owner_rear_pigment_texels": 287660,
   "protected_side_hair_texels": 299492,
-  "glb_sha256": "846a57c9ad36649a5833b16f7ad3a257fe6c16819fe43d0298f9dc86bdbfa096",
-  "glb_bytes": 25358760,
+  "silver_forelock_atlas_texels": 1852,
+  "glb_sha256": "037ddd6f6457718fe26d874ba5261a79bbb90924453d81afad514e2112f5babf",
+  "glb_bytes": 25361392,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }

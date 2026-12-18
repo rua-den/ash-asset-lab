@@ -1,0 +1,157 @@
+{
+  "base_git": "36a7802543bf7e0f228825855e8c2e20da3568e4",
+  "base_native_sha256": "47a1eb22a8a18f08254ed309c28870103ee607fd529a98fdfa6561cd3833d91e",
+  "model_sha256": "480d47dcd3ac20f198f4a2b6c2c70afe8e756ce24e03cbc1b19dfd22ea8d1b3a",
+  "model_bytes": 46473796,
+  "f5_zip_sha256": "067640beb646bb745e831631f7d95a76801bc7ca5974deb2c9b03a63b0f24e63",
+  "f5_zip_bytes": 16756367,
+  "portrait_camera_proof": {
+    "engine": "5.0.1",
+    "portrait_landmark_frame": [
+      560,
+      700
+    ],
+    "portrait_camera": "RW Study | Owner portrait perspective fit",
+    "landmarks": {
+      "silver_side_eye": {
+        "owner_px": [
+          205.0,
+          239.0
+        ],
+        "model_px": [
+          210.67,
+          233.69
+        ],
+        "error_px": 7.77
+      },
+      "scar_side_eye": {
+        "owner_px": [
+          300.0,
+          229.0
+        ],
+        "model_px": [
+          292.42,
+          229.0
+        ],
+        "error_px": 7.58
+      },
+      "nose_tip": {
+        "owner_px": [
+          239.0,
+          287.0
+        ],
+        "model_px": [
+          239.44,
+          288.55
+        ],
+        "error_px": 1.61
+      },
+      "lip_mid": {
+        "owner_px": [
+          247.0,
+          329.0
+        ],
+        "model_px": [
+          249.92,
+          329.39
+        ],
+        "error_px": 2.95
+      },
+      "front_chin": {
+        "owner_px": [
+          271.0,
+          372.0
+        ],
+        "model_px": [
+          267.66,
+          385.82
+        ],
+        "error_px": 14.22
+      }
+    },
+    "portrait_mean_error_px": 6.83,
+    "placement": {
+      "azimuth_deg": 11.809678271040772,
+      "elevation_deg": 5.733693663604305,
+      "roll_deg": -4.142048305640149,
+      "distance_m": 1.4655158184904213,
+      "lens_mm": 126.3752670288086
+    },
+    "not_geometry_or_likeness_score": true,
+    "blend_sha256": "480d47dcd3ac20f198f4a2b6c2c70afe8e756ce24e03cbc1b19dfd22ea8d1b3a",
+    "bytes": 46473796
+  },
+  "geometry_keyframes": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          72.07,
+          288.69
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.73,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "native_equal_edge_polygon_corner_and_polygon_start_arrays": 93,
+  "derived_render_triangulation_may_flip_quad_diagonals": true,
+  "native_unchanged_clip_keys": 45,
+  "rear_hair_coverage": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "export_bytes": {
+    "source_sha256": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+    "runtime_sha256": "037ddd6f6457718fe26d874ba5261a79bbb90924453d81afad514e2112f5babf",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 20
+  },
+  "stages_blender_version": "5.0.1",
+  "f5_checks": {
+    "engine": "4.8-stable (official)",
+    "status": "PASS",
+    "bone_count": 65,
+    "samples": 2121,
+    "hand_motion_clips": 41,
+    "helmet_switches": 572,
+    "issues": []
+  },
+  "native_windows": "NOT_RUN",
+  "hardware_fps": "NOT_RUN",
+  "mcp_stdio_protocol": "2025-11-25",
+  "no_autoexec": true
+}
