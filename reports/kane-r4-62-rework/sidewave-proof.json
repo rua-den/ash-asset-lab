@@ -1,0 +1,808 @@
+{
+  "scope": "ASH Asset Lab review branch only; no art lock, game integration or main",
+  "source_branch_commit": "9d8273049b20321447193c44632f106883681d4e",
+  "native_sculpt": {
+    "source": "FringeHybrid exact published",
+    "mode": "Native crown and nape ribbon profile correction guided by projected surface IDs, no change to frontal silver geometry, no repaint of source.",
+    "groups": {
+      "42": {
+        "controlled_vertices": 92,
+        "followed_profile_centerline_y_mm_max": 3.552766697263943
+      },
+      "46": {
+        "controlled_vertices": 92,
+        "followed_profile_centerline_y_mm_max": 6.517189054727583
+      },
+      "49": {
+        "controlled_vertices": 92,
+        "followed_profile_centerline_y_mm_max": 4.093316061164856
+      },
+      "23": {
+        "controlled_vertices": 102,
+        "followed_profile_centerline_y_mm_max": 5.264313637027087
+      },
+      "19": {
+        "controlled_vertices": 102,
+        "followed_profile_centerline_y_mm_max": 4.8661954935107525
+      },
+      "31": {
+        "controlled_vertices": 92,
+        "followed_profile_centerline_y_mm_max": 4.894332850271807
+      },
+      "33": {
+        "controlled_vertices": 92,
+        "followed_profile_centerline_y_mm_max": 7.827713143879126
+      }
+    },
+    "support_clearance_checks": {
+      "17 • Ash hair": [
+        521,
+        103
+      ],
+      "18 • Hair strands": [
+        332,
+        0
+      ],
+      "20 • Loose hair": [
+        186,
+        15
+      ]
+    },
+    "deltas": {
+      "17 • Ash hair": {
+        "verts": 15166,
+        "changed_gt_0.1mm": 680,
+        "max_mm": 12.3626,
+        "rms_mm": 0.6826
+      },
+      "18 • Hair strands": {
+        "verts": 26181,
+        "changed_gt_0.1mm": 407,
+        "max_mm": 11.2924,
+        "rms_mm": 0.3131
+      },
+      "20 • Loose hair": {
+        "verts": 4788,
+        "changed_gt_0.1mm": 282,
+        "max_mm": 6.2253,
+        "rms_mm": 0.5817
+      }
+    },
+    "amount": 1.06,
+    "engine": "5.0.1",
+    "blend_sha256": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+    "bytes": 46483132
+  },
+  "rig": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.11,
+          289.6
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.9,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "region_geometry": {
+    "photos": {
+      "Face-Side": [
+        {
+          "file": "goal/Kane-R3-Head-Side.png",
+          "sha256": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734"
+        },
+        {
+          "file": "render/FringeHybrid/clean/Face-Side.png",
+          "sha256": "0007737b09a1adaf3f5c22789a14ed82abd2ebafdb9fd863e4fb088a8f9deb17"
+        },
+        {
+          "file": "render/SideWave/clean/Face-Side.png",
+          "sha256": "c9b41079ccc79ee9db064d5b2c5fe8bedffbc60f5106a4b752eac5812769e8d7"
+        }
+      ],
+      "Face-Front": [
+        {
+          "file": "goal/Kane-R3-Head-Front.png",
+          "sha256": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db"
+        },
+        {
+          "file": "render/FringeHybrid/clean/Face-Front.png",
+          "sha256": "add6761a3b4e79c5415a7792e8cd3171e6911914d5b7c682e7dd0d779b9fa8ff"
+        },
+        {
+          "file": "render/SideWave/clean/Face-Front.png",
+          "sha256": "7bfa8d8b3989486ff7ecd03f10a723a4f35bc80b740ff3e5723207d88941085e"
+        }
+      ],
+      "Portrait": [
+        {
+          "file": "goal/Kane-R3-Portrait.png",
+          "sha256": "db019cf0db058845f7576ebdb1432110e6fd3e0ecfd9798c3c3a29b15aa4c1c6"
+        },
+        {
+          "file": "render/FringeHybrid/clean/Portrait.png",
+          "sha256": "6a5a891a3f74d17ef849b46d5681a9ff2efb937580a0c699341f8a5410c232aa"
+        },
+        {
+          "file": "render/SideWave/clean/Portrait.png",
+          "sha256": "5bd450dcf998ef7fec9e491d6ee9a2f0e3f3d98e6165c74771bbefe7d6d946ee"
+        }
+      ]
+    },
+    "local_outline": {
+      "upper_crown": {
+        "rows": [
+          18,
+          34
+        ],
+        "mean_signed": [
+          32.706,
+          17.235
+        ],
+        "mean_absolute": [
+          32.706,
+          17.235
+        ]
+      },
+      "main_rear_shell": {
+        "rows": [
+          72,
+          230
+        ],
+        "mean_signed": [
+          -4.761,
+          1.447
+        ],
+        "mean_absolute": [
+          4.824,
+          2.377
+        ]
+      },
+      "transition": {
+        "rows": [
+          297,
+          317
+        ],
+        "mean_signed": [
+          8.762,
+          8.81
+        ],
+        "mean_absolute": [
+          8.762,
+          8.81
+        ]
+      },
+      "lower_nape": {
+        "rows": [
+          325,
+          354
+        ],
+        "mean_signed": [
+          -6.533,
+          1.867
+        ],
+        "mean_absolute": [
+          6.533,
+          2.933
+        ]
+      }
+    },
+    "limits": "Fixed 512 px canonical side registration; noncanonical head rear not used for scoring. Smaller absolute error only means the measured region is closer.",
+    "before": "FringeHybrid",
+    "candidate": "SideWave"
+  },
+  "profile_head_boundary_mean_px": {
+    "previous": 5.821,
+    "new": 5.57
+  },
+  "visible_iris_proxy": {
+    "Front": {
+      "earlier": 973,
+      "new": 973
+    },
+    "Side": {
+      "earlier": 322,
+      "new": 322
+    }
+  },
+  "rear_scalp": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "photographic_receipt": {
+    "native_blend_sha256": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+    "photos": [
+      {
+        "file": "SideWave/clay/Face-Front.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "4689e0a14c8ed69f3e9cdddea8d47a375235ee71a30094ec23411aee2d8570e5"
+      },
+      {
+        "file": "SideWave/clay/Face-Side.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "9c69d0f1e4fbfe5689b98ef14d3ac4c3c2aba74337f98a6be690fe583cfa9fde"
+      },
+      {
+        "file": "SideWave/clay/Portrait.png",
+        "size": [
+          410,
+          512
+        ],
+        "sha256": "f4443b5e2bdf29408dec7c247354cfa5aa56d3a017350923f715fd0a66441f6c"
+      },
+      {
+        "file": "SideWave/clay/Rear-detail.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "edb9e796a7cb26b53066d9012c562dd6a1176677eddbe18638744ac67cdd118b"
+      },
+      {
+        "file": "SideWave/clean/Face-Front.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "7bfa8d8b3989486ff7ecd03f10a723a4f35bc80b740ff3e5723207d88941085e"
+      },
+      {
+        "file": "SideWave/clean/Face-Side.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "c9b41079ccc79ee9db064d5b2c5fe8bedffbc60f5106a4b752eac5812769e8d7"
+      },
+      {
+        "file": "SideWave/clean/Portrait.png",
+        "size": [
+          410,
+          512
+        ],
+        "sha256": "5bd450dcf998ef7fec9e491d6ee9a2f0e3f3d98e6165c74771bbefe7d6d946ee"
+      },
+      {
+        "file": "SideWave/clean/Rear-detail.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "bdc64bf390018a993585126dde4b725f10e072743532f1fc92b2332806712329"
+      },
+      {
+        "file": "SideWave/wire/Face-Front.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "2d8d860c09b30eef0599d96d2e7e6ac2e4dbf1fed5de574a0e25315066535b7b"
+      },
+      {
+        "file": "SideWave/wire/Face-Side.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "f6951ba1dfb2ba75980d8a0656d9a8dcd391e59d72f7afbecd096de0c402d7e1"
+      },
+      {
+        "file": "SideWave/wire/Portrait.png",
+        "size": [
+          410,
+          512
+        ],
+        "sha256": "12b5d90ea21b45a36688e456c639744f586d31b2b0175f7121b97fcd09c6fc3f"
+      },
+      {
+        "file": "SideWave/wire/Rear-detail.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "10ea962bcfee45d686355b78efde95f9f3c8e9ebde7447feb008b5cf43cd94dd"
+      },
+      {
+        "file": "side-final-helmet/clean/Face-Front.png",
+        "size": [
+          416,
+          416
+        ],
+        "sha256": "8fcbb3c02ce1af23b79c81dc1c6710d6f32f4f2b399953a805f8937c774e02f9"
+      },
+      {
+        "file": "side-final-helmet/clean/Face-Side.png",
+        "size": [
+          416,
+          416
+        ],
+        "sha256": "2da9e9e52179492ba6e6a7278c788dfb4bd02166ac7a8a1ee57e59af53573098"
+      }
+    ],
+    "helmet_rgb_equality": {
+      "Face-Front": {
+        "earlier_frame": "ea006fd5beadf19cbf1885224346fa564c0c7591db94eef340649e3d5a1f9993",
+        "new_frame": "8fcbb3c02ce1af23b79c81dc1c6710d6f32f4f2b399953a805f8937c774e02f9",
+        "rgb_diff_pixels": 0,
+        "max_rgb_diff": 0
+      },
+      "Face-Side": {
+        "earlier_frame": "1c72a010d741bffce85ade03208f9adb6b9146794974df8e039ee8a561696935",
+        "new_frame": "2da9e9e52179492ba6e6a7278c788dfb4bd02166ac7a8a1ee57e59af53573098",
+        "rgb_diff_pixels": 0,
+        "max_rgb_diff": 0
+      }
+    },
+    "scope": "12 actual registered color/clay/wire Cycles frames, two actual helmet-on frames. Body rear crop is derived from original, not a separate orthographic painting. Our 3/4 solve is approximate. No Godot screenshots; no Windows FPS."
+  },
+  "contact": {
+    "full": {
+      "frames": 135,
+      "cases": [
+        "A_TPose",
+        "Crouch_Fwd_Loop",
+        "Crouch_Idle_Loop",
+        "Dance_Loop",
+        "Death01",
+        "Driving_Loop",
+        "Fixing_Kneeling",
+        "Hit_Chest",
+        "Hit_Head",
+        "Idle_Loop",
+        "Idle_Talking_Loop",
+        "Idle_Torch_Loop",
+        "Interact",
+        "Jog_Fwd_Loop",
+        "Jump_Land",
+        "Jump_Loop",
+        "Jump_Start",
+        "PickUp_Table",
+        "Pistol_Aim_Down",
+        "Pistol_Aim_Neutral",
+        "Pistol_Aim_Up",
+        "Pistol_Idle_Loop",
+        "Pistol_Reload",
+        "Pistol_Shoot",
+        "Punch_Cross",
+        "Punch_Jab",
+        "Push_Loop",
+        "Roll",
+        "Roll_RM",
+        "Sitting_Enter",
+        "Sitting_Exit",
+        "Sitting_Idle_Loop",
+        "Sitting_Talking_Loop",
+        "Spell_Simple_Enter",
+        "Spell_Simple_Exit",
+        "Spell_Simple_Idle_Loop",
+        "Spell_Simple_Shoot",
+        "Sprint_Loop",
+        "Swim_Fwd_Loop",
+        "Swim_Idle_Loop",
+        "Sword_Attack",
+        "Sword_Attack_RM",
+        "Sword_Idle",
+        "Walk_Formal_Loop",
+        "Walk_Loop"
+      ],
+      "method": "actual evaluated native polygons at original NLA frames; independently verified head-only transforms for each changed vertex. Old rest positions from exact prior editable; same preserved weights, binding, object transforms and data topology.",
+      "mesh_resolution": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process",
+      "max_head_rig_prediction_difference_m": {
+        "17 • Ash hair": 6.607754219345452e-07,
+        "18 • Hair strands": 4.853755681821781e-07,
+        "20 • Loose hair": 6.454782974785189e-07
+      },
+      "added_part_pair_frames": [],
+      "count_increase_frames": [],
+      "different_polygon_ids_same_part": []
+    },
+    "dense": {
+      "frames": 99,
+      "cases": [
+        "Idle_Loop",
+        "Walk_Loop",
+        "Sprint_Loop",
+        "Sword_Attack",
+        "Punch_Cross",
+        "Jump_Start",
+        "Jump_Land",
+        "Roll",
+        "Pistol_Aim_Down",
+        "Death01",
+        "Sitting_Exit"
+      ],
+      "method": "actual evaluated native polygons at original NLA frames; independently verified head-only transforms for each changed vertex. Old rest positions from exact prior editable; same preserved weights, binding, object transforms and data topology.",
+      "mesh_resolution": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process",
+      "max_head_rig_prediction_difference_m": {
+        "17 • Ash hair": 6.607754219345452e-07,
+        "18 • Hair strands": 4.853755681821781e-07,
+        "20 • Loose hair": 6.454782974785189e-07
+      },
+      "added_part_pair_frames": [],
+      "count_increase_frames": [],
+      "different_polygon_ids_same_part": []
+    }
+  },
+  "gltf_exact_runtime_motion": {
+    "source_sha256": "5341a991d116b51e8b796e7c573ccfada72f583f4e86975a139ae37f84e7f815",
+    "runtime_sha256": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 3
+  },
+  "gltf_exact_runtime_patch": {
+    "prior_glb_sha256": "5341a991d116b51e8b796e7c573ccfada72f583f4e86975a139ae37f84e7f815",
+    "new_glb_sha256": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
+    "changed_position_accessors": {
+      "Kane_Hair": {
+        "POSITION": 1
+      },
+      "Kane_Strands": {
+        "POSITION": 1
+      },
+      "Kane_Wisps": {
+        "POSITION": 1
+      }
+    },
+    "other_changed_mesh_accessors": {
+      "Kane_Hair": {
+        "NORMAL": 1
+      },
+      "Kane_Strands": {
+        "NORMAL": 1
+      },
+      "Kane_Wisps": {
+        "NORMAL": 1
+      }
+    },
+    "texture_sha256_prior_new": {
+      "RW-KaneFace.jpg": [
+        "696b1e1d7fea4567cc3e9710cab9438202b033c1d28145c0b8b10322283f01d8",
+        "696b1e1d7fea4567cc3e9710cab9438202b033c1d28145c0b8b10322283f01d8"
+      ],
+      "RW-KaneHair.jpg": [
+        "9e198c74b3fe123b735222b9ab8d1c607cf968b7bb32da2a40a37de7019412b4",
+        "78eec07abd42f878a50f609194f6c42a1850af2644f07cadf4b02bcd2c91a5c3"
+      ]
+    }
+  },
+  "portable_fresh_import": {
+    "fresh_temp_path_was_new_before_import": true,
+    "zip_sha256": "d8db1a023a7f4d468bf01ebaee6abdaabb16ab66f0a6fbbcb2af899bccf42aa3",
+    "zip_bytes": 16785756,
+    "glb_sha256": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
+    "blender_sha256": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+    "native_godot_4_8_f5_smoke": {
+      "bone_count": 65,
+      "clips": [
+        {
+          "clip": "Idle",
+          "hand_motion_m": 0.0423,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Walk",
+          "hand_motion_m": 0.3529,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Sprint",
+          "hand_motion_m": 0.6336,
+          "loop": true,
+          "seconds": 0.667
+        },
+        {
+          "clip": "Sword_Idle",
+          "hand_motion_m": 0.0582,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sword_Attack",
+          "hand_motion_m": 1.2505,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Roll",
+          "hand_motion_m": 0.984,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Jump_Start",
+          "hand_motion_m": 0.9584,
+          "loop": false,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Jump",
+          "hand_motion_m": 0.0808,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Jump_Land",
+          "hand_motion_m": 0.8452,
+          "loop": false,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Punch_Cross",
+          "hand_motion_m": 0.5815,
+          "loop": false,
+          "seconds": 1.0
+        },
+        {
+          "clip": "Dance",
+          "hand_motion_m": 0.2496,
+          "loop": true,
+          "seconds": 1.0
+        },
+        {
+          "clip": "A_TPose",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Crouch_Fwd",
+          "hand_motion_m": 0.1117,
+          "loop": true,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Crouch_Idle",
+          "hand_motion_m": 0.0696,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Death01",
+          "hand_motion_m": 1.671,
+          "loop": false,
+          "seconds": 2.4
+        },
+        {
+          "clip": "Driving",
+          "hand_motion_m": 0.0015,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "hand_motion_m": 0.8765,
+          "loop": false,
+          "seconds": 5.2
+        },
+        {
+          "clip": "Hit_Chest",
+          "hand_motion_m": 0.1145,
+          "loop": false,
+          "seconds": 0.333
+        },
+        {
+          "clip": "Hit_Head",
+          "hand_motion_m": 0.0415,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Idle_Talking",
+          "hand_motion_m": 0.042,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Idle_Torch",
+          "hand_motion_m": 0.0503,
+          "loop": true,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Interact",
+          "hand_motion_m": 0.0341,
+          "loop": false,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Jog_Fwd",
+          "hand_motion_m": 0.7632,
+          "loop": true,
+          "seconds": 0.933
+        },
+        {
+          "clip": "PickUp_Table",
+          "hand_motion_m": 0.263,
+          "loop": false,
+          "seconds": 0.833
+        },
+        {
+          "clip": "Pistol_Aim_Down",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Up",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Idle",
+          "hand_motion_m": 0.0087,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hand_motion_m": 0.2313,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hand_motion_m": 0.0477,
+          "loop": false,
+          "seconds": 0.633
+        },
+        {
+          "clip": "Punch_Jab",
+          "hand_motion_m": 0.2062,
+          "loop": false,
+          "seconds": 0.867
+        },
+        {
+          "clip": "Push",
+          "hand_motion_m": 0.0131,
+          "loop": true,
+          "seconds": 2.667
+        },
+        {
+          "clip": "Roll_RM",
+          "hand_motion_m": 5.0066,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Sitting_Enter",
+          "hand_motion_m": 0.2896,
+          "loop": false,
+          "seconds": 1.3
+        },
+        {
+          "clip": "Sitting_Exit",
+          "hand_motion_m": 0.3534,
+          "loop": false,
+          "seconds": 1.033
+        },
+        {
+          "clip": "Sitting_Idle",
+          "hand_motion_m": 0.0016,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sitting_Talking",
+          "hand_motion_m": 0.0415,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Spell_Simple_Enter",
+          "hand_motion_m": 0.2712,
+          "loop": false,
+          "seconds": 0.533
+        },
+        {
+          "clip": "Spell_Simple_Exit",
+          "hand_motion_m": 0.2711,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Spell_Simple_Idle",
+          "hand_motion_m": 0.0588,
+          "loop": true,
+          "seconds": 2.1
+        },
+        {
+          "clip": "Spell_Simple_Shoot",
+          "hand_motion_m": 0.0386,
+          "loop": false,
+          "seconds": 0.5
+        },
+        {
+          "clip": "Swim_Fwd",
+          "hand_motion_m": 0.6994,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Swim_Idle",
+          "hand_motion_m": 0.243,
+          "loop": true,
+          "seconds": 3.333
+        },
+        {
+          "clip": "Sword_Attack_RM",
+          "hand_motion_m": 2.2055,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Walk_Formal",
+          "hand_motion_m": 0.1137,
+          "loop": true,
+          "seconds": 1.333
+        }
+      ],
+      "engine": "4.8-stable (official)",
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "issues": [],
+      "jump_height_m": 0.849267363548279,
+      "roll_m": 3.15000057220459,
+      "samples": 2121,
+      "sprint_m": 2.11999940872192,
+      "status": "PASS",
+      "walk_m": 0.619996190071106
+    }
+  },
+  "limits": [
+    "Local px metrics are not whole-model art likeness.",
+    "Scope is fixed sampled pose/three part types, not continuous animation.",
+    "Windows and GPU hardware performance NOT_RUN.",
+    "Actual Blender Cycles frames, not a native Windows UI or Godot screenshot.",
+    "Owner design approval pending."
+  ]
+}

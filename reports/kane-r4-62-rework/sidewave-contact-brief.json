@@ -1,0 +1,91 @@
+{
+  "pass": true,
+  "result_by_schedule": {
+    "full": {
+      "frames": 135,
+      "cases": [
+        "A_TPose",
+        "Crouch_Fwd_Loop",
+        "Crouch_Idle_Loop",
+        "Dance_Loop",
+        "Death01",
+        "Driving_Loop",
+        "Fixing_Kneeling",
+        "Hit_Chest",
+        "Hit_Head",
+        "Idle_Loop",
+        "Idle_Talking_Loop",
+        "Idle_Torch_Loop",
+        "Interact",
+        "Jog_Fwd_Loop",
+        "Jump_Land",
+        "Jump_Loop",
+        "Jump_Start",
+        "PickUp_Table",
+        "Pistol_Aim_Down",
+        "Pistol_Aim_Neutral",
+        "Pistol_Aim_Up",
+        "Pistol_Idle_Loop",
+        "Pistol_Reload",
+        "Pistol_Shoot",
+        "Punch_Cross",
+        "Punch_Jab",
+        "Push_Loop",
+        "Roll",
+        "Roll_RM",
+        "Sitting_Enter",
+        "Sitting_Exit",
+        "Sitting_Idle_Loop",
+        "Sitting_Talking_Loop",
+        "Spell_Simple_Enter",
+        "Spell_Simple_Exit",
+        "Spell_Simple_Idle_Loop",
+        "Spell_Simple_Shoot",
+        "Sprint_Loop",
+        "Swim_Fwd_Loop",
+        "Swim_Idle_Loop",
+        "Sword_Attack",
+        "Sword_Attack_RM",
+        "Sword_Idle",
+        "Walk_Formal_Loop",
+        "Walk_Loop"
+      ],
+      "method": "actual evaluated native polygons at original NLA frames; independently verified head-only transforms for each changed vertex. Old rest positions from exact prior editable; same preserved weights, binding, object transforms and data topology.",
+      "mesh_resolution": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process",
+      "max_head_rig_prediction_difference_m": {
+        "17 \u2022 Ash hair": 6.607754219345452e-07,
+        "18 \u2022 Hair strands": 4.853755681821781e-07,
+        "20 \u2022 Loose hair": 6.454782974785189e-07
+      },
+      "added_part_pair_frames": [],
+      "count_increase_frames": [],
+      "different_polygon_ids_same_part": []
+    },
+    "dense": {
+      "frames": 99,
+      "cases": [
+        "Idle_Loop",
+        "Walk_Loop",
+        "Sprint_Loop",
+        "Sword_Attack",
+        "Punch_Cross",
+        "Jump_Start",
+        "Jump_Land",
+        "Roll",
+        "Pistol_Aim_Down",
+        "Death01",
+        "Sitting_Exit"
+      ],
+      "method": "actual evaluated native polygons at original NLA frames; independently verified head-only transforms for each changed vertex. Old rest positions from exact prior editable; same preserved weights, binding, object transforms and data topology.",
+      "mesh_resolution": "exported pre-subdivision cage; disabled Blender-viewport subdivision only inside this unsaved proof process",
+      "max_head_rig_prediction_difference_m": {
+        "17 \u2022 Ash hair": 6.607754219345452e-07,
+        "18 \u2022 Hair strands": 4.853755681821781e-07,
+        "20 \u2022 Loose hair": 6.454782974785189e-07
+      },
+      "added_part_pair_frames": [],
+      "count_increase_frames": [],
+      "different_polygon_ids_same_part": []
+    }
+  }
+}
