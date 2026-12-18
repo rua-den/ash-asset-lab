@@ -1,0 +1,125 @@
+{
+  "native": {
+    "technique": "Existing physical strand centres only. Crown variant isolates verified top contour wizened paths. Temple variant also moves underlying 100/102 and brow 143 ribbons. Preserve real strand volumes, original weight map and fixed cameras.",
+    "loose_and_hair_objects": {
+      "20 • Loose hair": {
+        "groups": {
+          "Front": [
+            62,
+            64,
+            65,
+            67
+          ]
+        },
+        "geometry": {
+          "verts": 4788,
+          "changed_gt_0.1mm": 228,
+          "max_mm": 26.6184,
+          "rms_mm": 3.9207
+        },
+        "scalp_preserve_corrections": 0
+      }
+    },
+    "canonical_plane_alpha": 0.38,
+    "material_and_all_other_meshes_untouched": true,
+    "scope_variant": "crown-sweep",
+    "amplitude": 1.0,
+    "engine": "5.0.1",
+    "blend_sha256": "c15887831cfb2c0ba60cfe73348c5553440e7e3090d57aa7a34d55651ebc9dd7",
+    "bytes": 46545938
+  },
+  "topology": {
+    "checked_exact_original_triangle_indices": 9240,
+    "affected_triangles": 440,
+    "min_old_new_triangle_cosine": 0.9404319051574284,
+    "strong_inversions": 0
+  },
+  "transfer": {
+    "native_stage": "CrownSweep",
+    "preserve_all_old_bytes_and_other_accessors": true,
+    "scope": "Only Kane_Wisps positions and resultant normals; all old node/skins, Oath scarf, shape keys, morphs, animations and material textures exact.",
+    "old_runtime_sha256": "8c56bde8bac8e39c3fe647f7bb1c54603d1a9a2b490a7ed9a13f5cd7cf8b9d8b",
+    "new_runtime_sha256": "17559da0a47dcfe2faf74fce2b64deb02e4dfb5309102e61703dfaa869da35ca",
+    "changed_native_vertices": 228,
+    "native_one_to_one_exact": 4788,
+    "witness_position_error_m": 0.0,
+    "append_bytes": 114912,
+    "preserved_bin_prefix_bytes": 3175244,
+    "changed_accessors": {
+      "POSITION": 157,
+      "NORMAL": 158
+    },
+    "blender_implicit_diagonal_change_count": 2,
+    "runtime_original_indices_exact": true,
+    "exact_git_gallery_parent": "ef2acf1cedb8eaed054995f49125e6fd1bdb7574"
+  },
+  "photos": [
+    {
+      "camera": "Face-Front",
+      "raw_sha": {
+        "Goal originals": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db",
+        "Selvedge": "8a06db8f07b9dccc6db25a0af5a793a87a50bdb0f77772e809a491487b9d85d7",
+        "CrownSweep": "9247db833130cc4d4bcd5ce3444ebb2c63695b6dd1c72c5778634b65c1433732"
+      }
+    },
+    {
+      "camera": "Face-Side",
+      "raw_sha": {
+        "Goal originals": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734",
+        "Selvedge": "ea3b3875b4c096acc6996fa48213613ff99a4358ffbe1d78afbca8db5a5471d6",
+        "CrownSweep": "29a6bd6e171165448fb067dbde28084ce01534ac1aca510f16474e91536162f5"
+      }
+    },
+    {
+      "camera": "Portrait",
+      "raw_sha": {
+        "Goal originals": "db019cf0db058845f7576ebdb1432110e6fd3e0ecfd9798c3c3a29b15aa4c1c6",
+        "Selvedge": "b744ef8d0c3d77c22fb2fdf2f5ccd3e28e4d13edfbbe2ad5f67264d820724607",
+        "CrownSweep": "799eec69baf58734b60f1f997a40e9a02f9c6acab7e8921c76a2873d7371aae4"
+      }
+    }
+  ],
+  "scalp": {
+    "camera": "rear",
+    "sample_grid": "fixed 9 by 6, inside original posterior hair mass; not entire mesh",
+    "surface_hits": 54,
+    "skin_hits": 0,
+    "skin_xyz_px": []
+  },
+  "contour_from_fixed_native_frames_not_likeness_percentage": {
+    "Selvedge": {
+      "Front": {
+        "iou": 0.94032,
+        "border_symmetric_mean_px": 4.241,
+        "extra": 1806,
+        "missing": 4554
+      },
+      "Side": {
+        "iou": 0.94096,
+        "border_symmetric_mean_px": 5.591,
+        "extra": 3732,
+        "missing": 3347
+      }
+    },
+    "CrownSweep": {
+      "Front": {
+        "iou": 0.94086,
+        "border_symmetric_mean_px": 3.93,
+        "extra": 1750,
+        "missing": 4549
+      },
+      "Side": {
+        "iou": 0.94096,
+        "border_symmetric_mean_px": 5.591,
+        "extra": 3732,
+        "missing": 3347
+      }
+    }
+  },
+  "fresh_tested_F5_sha256": "9ed7553c0770e76835767da71262581577eebb4e86607ec0e010c54617800c0c",
+  "native_no_new_contacts": {
+    "quick": 9,
+    "full": 135,
+    "dense": 99
+  }
+}
