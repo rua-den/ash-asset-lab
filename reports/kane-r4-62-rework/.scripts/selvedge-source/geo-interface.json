@@ -1,0 +1,13 @@
+{
+  "artifact": "Blender authoring NPZ, supplemental cloth only",
+  "old_scarf_positions_sha256": "377fb1101048df4dcf5a604fedcb409cae78d627829a5687bead018bfe0bc0ff",
+  "positions_sha256": "050db679893fb05369190d2b8e3a37f9622223a9a4f432cda982fd22b14ea5d8",
+  "weights_order": [
+    "Head",
+    "spine_03"
+  ],
+  "old_uses_preserve_volume": false,
+  "supp_uses_preserve_volume": false,
+  "material": "R4 \u2022 Oxblood",
+  "glTF_notes": "Verified on original Orbital 7edbbc3b\u2026: imported geometry = (x,z,-y), reuse GPU skin0 Head joint 6 / spine_03 joint 4; verify by name when transplant. Reuse original Oxblood material10 and texture9; per-loop UV exported by Blender is V-up. glTF TEXCOORD_0 = (u,1-v). Use per-loop corner normals and geometric winding, duplicate UV-seam vertices if necessary. Optional separate cloth node disabled exactly when helmet worn, never hide old scarf for that. No extra animations, bones or morphs."
+}

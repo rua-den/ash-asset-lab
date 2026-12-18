@@ -1,0 +1,133 @@
+{
+  "source_branch_parent": "930bd96b29ca40bd09c4840ea92bfc35f81de3b7",
+  "owner_reference_base": "f91a632e8779bdfe6067797a36416acbb8359e1e",
+  "owner_reference_assets": "original Body-Front/Side/Back PNGs; native 38% camera proof, no AI images",
+  "artist_replay": {
+    "scope": "Append only reviewed raised Oath scarf fold; use stock Oxblood and original skinned bones. Fold off with helm, original scarf present in both states.",
+    "raw_peer_npz_sha256": "5677399de34f07eff6a41cdb98e2dba6cb3d79c94bbf83d79c6d3bab58e4613e",
+    "work_branch_parent": "930bd96b29ca40bd09c4840ea92bfc35f81de3b7",
+    "intact_old_meshes": 31,
+    "original_animation_count": 45,
+    "uv_and_topology_reproduced": true,
+    "vertices": 1106,
+    "original_helm_flag_hides_only_supplement": true,
+    "engine": "5.0.1",
+    "blend_sha256": "848636beca58bef7cf0e77ccee1e257a7b5800945febd16715eb79b895aa61ae",
+    "bytes": 46545912
+  },
+  "independent_shape_validation": {
+    "candidate": "SelvedgeRoll",
+    "source_jawpinned_native_sha256": "2781d1d5ae186ac21651261287cf9c4837e2d34b680ed96c6fb510b0304bf1b8",
+    "separate_asset_only_no_main_or_F5_edit": true,
+    "blender_artifact_sha": "d9b0ef91fb8919ad8e2356db698ab78b3d317f8291eb51f00a7a66ad86ac4380",
+    "mesh_capsule_sha": "5677399de34f07eff6a41cdb98e2dba6cb3d79c94bbf83d79c6d3bab58e4613e",
+    "qa": {
+      "body_poses_no_helmet": 234,
+      "all_45_original_3_and_focus11x9": true,
+      "new_contact_with_head_hair_armor_poses": 0,
+      "old_scarf_attached_poses": 234,
+      "helmet_on_original_garment_poses": 234,
+      "new_object_renderer_visibility_verified_not_collision_tested_while_invisible": true,
+      "endcap_weld_max_mm": 0.0,
+      "underwall_weld_max_mm": 0.4499647874953404,
+      "matcher": "technical test does not certify untested in-between times"
+    },
+    "rendering": "Actual Blender 5.0.1 fixed Goal cameras and illumination, 512 tall native close-crops; no image generation/compositing into frames. Four columns: official Goal; original; SewnOxblood; SelvedgeRoll. Rounded back reads more naturally at expense of a one-pixel reduction at the peak, which remains a little pointed in profile.",
+    "field": "Only the upper scarf ROI intersect/union with manually inscribed owner Goal; approximate 2-pixel registration tolerance. Not character likeness percentage.",
+    "registered_upper_iou": {
+      "Front": {
+        "JawPinned": 0.36208,
+        "SewnOxblood": 0.452,
+        "SelvedgeRoll": 0.45059
+      },
+      "Side": {
+        "JawPinned": 0.19441,
+        "SewnOxblood": 0.40011,
+        "SelvedgeRoll": 0.39116
+      },
+      "Back": {
+        "JawPinned": 0.38887,
+        "SewnOxblood": 0.64759,
+        "SelvedgeRoll": 0.62603
+      }
+    },
+    "godot_probe": "NOT_RUN in collar lane. Runtime owner tests separately; not a public build or merge."
+  },
+  "engine_integration": {
+    "source_npz_sha256": "e48e11e3fb5bac0aabf7174c5a4b4f3311466a7e3efd57eed8f3150c3da054b4",
+    "new_glb_sha256": "8c56bde8bac8e39c3fe647f7bb1c54603d1a9a2b490a7ed9a13f5cd7cf8b9d8b",
+    "old_glb_sha256": "7edbbc3ba1e28b85543ad2b38dd1b15ed623da021aa20e0350119253c1ba0a8f",
+    "bone_slots": {
+      "Head": 6,
+      "spine_03": 4
+    },
+    "original_bind_matrices_and_animation_and_materials_exact": true,
+    "original_pack_prefix_bytes_exact": 3100896,
+    "extra_bytes": 74348,
+    "extra_mesh_triangles": 2208,
+    "gltf_extra_mesh_vertices": 1175,
+    "native_mesh_vertices": 1106,
+    "cloth_anchors_identical_to_native_rest": 2,
+    "material_unchanged": "Kane_Oxblood",
+    "morph_deltas": 0,
+    "only_original_scene_change": "one render child under the existing shared Armature",
+    "tests": "Candidate only; validate actual Godot import & helmet visibility, plus images and pose motion independently."
+  },
+  "native_actual_replay_234_no_helmet_plus_234_with_helmet": {
+    "expected_seam_contacts": 234,
+    "unexpected_contact_geometry_groups": [],
+    "endcap_distance_max_m": 0
+  },
+  "same_camera_Blender_image_proof": [
+    {
+      "shot": "Body-Front",
+      "view": "clean",
+      "pixels": [
+        373,
+        560
+      ],
+      "sha256": "6d24c5479ba4afc744d99ab634c7d900508c1f13821b9ae917458d1033d4536f"
+    },
+    {
+      "shot": "Body-Side",
+      "view": "clean",
+      "pixels": [
+        373,
+        560
+      ],
+      "sha256": "b3e35d5d5085ea14d0b2932f8bfc38ed97267d1a2bfc2c45a1b8b8fa2fb4c6cf"
+    },
+    {
+      "shot": "Body-Back",
+      "view": "clean",
+      "pixels": [
+        373,
+        560
+      ],
+      "sha256": "8dfb84961088fdf1378b2f82e8173204ece0770ad23d3401845f97671611dcb8"
+    }
+  ],
+  "native_blend_sha256": "848636beca58bef7cf0e77ccee1e257a7b5800945febd16715eb79b895aa61ae",
+  "tested_virgin_portable_F5_archive_sha256": "f1c274cc982fd919c8471aa8ac173b11b76bc302ede38ebcb476da26b57c9d64",
+  "variants_freshly_tested": [
+    "Lab sidecar",
+    "portable GLB",
+    "fresh-unpacked ZIP"
+  ],
+  "checks_each_Godot_variant": {
+    "clip_samples": 2121,
+    "existing_helmet_toggles": 572,
+    "separate_fold_pose_checks": 468,
+    "bones": 65,
+    "clips": 45,
+    "expressions": 5,
+    "exact_old_cornea_vertices": 80
+  },
+  "not_run": [
+    "Windows native F5",
+    "FPS/GPU/performance",
+    "Godot rendered framebuffer",
+    "main production integration"
+  ],
+  "narrative": "Blender visual verified but softened cloth isn’t identical to Goal. Keep art unlocked."
+}

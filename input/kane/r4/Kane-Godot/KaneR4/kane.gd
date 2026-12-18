@@ -59,6 +59,10 @@ func _ready() -> void:
 func set_helmet(worn: bool) -> void:
     helmet_on = worn
     helmet.visible = worn
+    # The taller outer Oath fold clears exposed hair; use the exact original cuff with Vesper.
+    var outer_fold := rig.get_node_or_null("Kane_OathRaised") as MeshInstance3D
+    if outer_fold != null:
+        outer_fold.visible = not worn
     for piece in HEAD_PARTS:
         rig.get_node(piece).visible = not worn
 

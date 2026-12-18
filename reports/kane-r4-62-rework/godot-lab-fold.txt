@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"helmet_pose_checks":468,"original_joint_count":65,"runtime_mesh_vertices":1209,"scope":"Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.","supplement_triangles":2208,"verified_original_Oxblood_triangles":2944}
+SEWN exposed-only cuff import/toggle scope PASS

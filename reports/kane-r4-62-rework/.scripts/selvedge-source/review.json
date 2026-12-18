@@ -1,0 +1,38 @@
+{
+  "candidate": "SelvedgeRoll",
+  "source_jawpinned_native_sha256": "2781d1d5ae186ac21651261287cf9c4837e2d34b680ed96c6fb510b0304bf1b8",
+  "separate_asset_only_no_main_or_F5_edit": true,
+  "blender_artifact_sha": "d9b0ef91fb8919ad8e2356db698ab78b3d317f8291eb51f00a7a66ad86ac4380",
+  "mesh_capsule_sha": "5677399de34f07eff6a41cdb98e2dba6cb3d79c94bbf83d79c6d3bab58e4613e",
+  "qa": {
+    "body_poses_no_helmet": 234,
+    "all_45_original_3_and_focus11x9": true,
+    "new_contact_with_head_hair_armor_poses": 0,
+    "old_scarf_attached_poses": 234,
+    "helmet_on_original_garment_poses": 234,
+    "new_object_renderer_visibility_verified_not_collision_tested_while_invisible": true,
+    "endcap_weld_max_mm": 0.0,
+    "underwall_weld_max_mm": 0.4499647874953404,
+    "matcher": "technical test does not certify untested in-between times"
+  },
+  "rendering": "Actual Blender 5.0.1 fixed Goal cameras and illumination, 512 tall native close-crops; no image generation/compositing into frames. Four columns: official Goal; original; SewnOxblood; SelvedgeRoll. Rounded back reads more naturally at expense of a one-pixel reduction at the peak, which remains a little pointed in profile.",
+  "field": "Only the upper scarf ROI intersect/union with manually inscribed owner Goal; approximate 2-pixel registration tolerance. Not character likeness percentage.",
+  "registered_upper_iou": {
+    "Front": {
+      "JawPinned": 0.36208,
+      "SewnOxblood": 0.452,
+      "SelvedgeRoll": 0.45059
+    },
+    "Side": {
+      "JawPinned": 0.19441,
+      "SewnOxblood": 0.40011,
+      "SelvedgeRoll": 0.39116
+    },
+    "Back": {
+      "JawPinned": 0.38887,
+      "SewnOxblood": 0.64759,
+      "SelvedgeRoll": 0.62603
+    }
+  },
+  "godot_probe": "NOT_RUN in collar lane. Runtime owner tests separately; not a public build or merge."
+}
