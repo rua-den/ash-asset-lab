@@ -1,6 +1,6 @@
 # Independent runtime verification
 
-**Current model:** GoalRefine builds use new crown, real eyelid/mouth/jaw geometry, and revised material factors. See [exact current proof and asset hashes](goal-refine.md) and [safe runtime buffer comparison](goal-refine-runtime.json). Quantities from earlier checkpoints below are historical unless the current file confirms them.
+**Current build:** GoalCanon, with the additional measured chin-to-neck correction and softer cloth. See [exact baked F5 and artifact hashes](goalcanon-proof.json) and [actual engine logs](goalcanon-tests.txt); the older GoalRefine is a checkpoint only.
 
 **Asset Lab only; no change to ash-requiem or main.** From this branch, import `input/kane/r4/Kane-Godot/project.godot` in Godot 4.8 and F5. The default gallery points to `res://KaneR4/Kane-Rework.gltf`, not the original R4. This glTF deliberately references the original GLB as a raw buffer: its unmodified animation, skin and other data are not duplicated in Git. Keep the .gltf, .bin, two rebaked atlases and original GLB together. A separate portable ZIP contains the same sculpt in a single self-contained `Kane-Rework.glb`.
 

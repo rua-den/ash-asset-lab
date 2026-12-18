@@ -1,0 +1,50 @@
+canon-game-geometry-lab.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+F5 asset: res://KaneR4/Kane-Rework.gltf
+Native Bounds: {"Kane_Blackened_Plate":{"bounds_change_m":0.0208718543872237,"old_tri":56944,"tri":56944},"Kane_Face":{"bounds_change_m":0.00769845140166581,"old_tri":29844,"tri":29844},"Kane_Hair":{"bounds_change_m":0.0590626485645771,"old_tri":29720,"tri":29720},"Kane_Wisps":{"bounds_change_m":0.0985803566873074,"old_tri":9240,"tri":9240}}
+REWORK geometry PASS []
+
+
+canon-game-smoke-lab.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Engine 4.8-stable (official)
+Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46.0, 1372.0), S: (1094.0, 40.0)]
+Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
+Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
+KANE R4 PASS []
+
+
+canon-game-smoke-portable.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Engine 4.8-stable (official)
+Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46.0, 1372.0), S: (1094.0, 40.0)]
+Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
+Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
+KANE R4 PASS []
+
+
+canon-download-smoke.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Engine 4.8-stable (official)
+Viewport (1440.0, 1440.0) controls [P: (1194.0, 40.0), S: (200.0, 44.0)] [P: (46.0, 1372.0), S: (1094.0, 40.0)]
+Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41
+Walk 0.620 m | sprint 2.120 m | roll 3.150 m | jump 0.849 m
+KANE R4 PASS []
+
+
+runtime-binary-parity.json
+{
+  "source_sha256": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+  "runtime_sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d",
+  "untouched_animation_sampler_buffers": 17550,
+  "untouched_joint_matrix_count": 65,
+  "untouched_skin_accessor_count": 42,
+  "untouched_index_accessor_count": 21,
+  "untouched_morph_accessor_count": 34,
+  "triangle_count": 180666,
+  "primitive_position_buffers_changed": 20
+}

@@ -24,8 +24,8 @@ def wire_all():
   if not m.use_nodes:continue
   nt=m.node_tree;n=nt.nodes; surf=next((z for z in n if z.type=='OUTPUT_MATERIAL' and z.is_active_output),None)
   if surf is None or not surf.inputs[0].is_linked:continue
-  l=nt.links.new;old=surf.inputs[0].links[0].from_socket;w=n.new('ShaderNodeWireframe');w.use_pixel_size=True;w.inputs[0].default_value=.49
-  e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(.09,.76,.58,1.);e.inputs[1].default_value=.63
+  l=nt.links.new;old=surf.inputs[0].links[0].from_socket;w=n.new('ShaderNodeWireframe');w.use_pixel_size=True;w.inputs[0].default_value=.34
+  e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(.09,.76,.58,1.);e.inputs[1].default_value=.47
   b=n.new('ShaderNodeMixShader');l(w.outputs[0],b.inputs[0]);l(old,b.inputs[1]);l(e.outputs[0],b.inputs[2]);l(b.outputs[0],surf.inputs[0])
 def portrait_plane(c,im):
  # For a real perspective camera, place a plane on the camera frustum (including the solved film shift).
@@ -42,6 +42,7 @@ for mode in modes:
  if mode=='clay':contrast(True)
  if mode=='wire':contrast(True);wire_all()
  s.cycles.use_denoising=mode!='wire'
+ s.cycles.samples=7 if mode=='wire' else 5
  stage=out/mode;stage.mkdir(exist_ok=True,parents=True)
  for key in keys:
   if key in REF:

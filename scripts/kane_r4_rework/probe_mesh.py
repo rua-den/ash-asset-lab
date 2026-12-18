@@ -30,7 +30,7 @@ for o in s.objects:
           v=np.empty(len(x.data),'f4');x.data.foreach_get('value',v);arr[o.name+'@'+k]=v
 cams={}
 for c in s.objects:
-    if not c.name.startswith(('RW Goal | ','RW Goal detail','RW Inferred | ')) or c.type!='CAMERA':continue
+    if not c.name.startswith(('RW Goal | ','RW Goal detail','RW Inferred | ','RW Study | ')) or c.type!='CAMERA':continue
     s.camera=c;m=c.data.background_images[0];aspect=(m.image.size[0]/m.image.size[1]);s.render.resolution_x=512;s.render.resolution_y=round(512/aspect)
     x=world_to_camera_view(s,c,Vector((0,0,0)))
     mat=[list(world_to_camera_view(s,c,Vector(v))-x) for v in [(1,0,0),(0,1,0),(0,0,1)]]

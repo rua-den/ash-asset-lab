@@ -3,7 +3,7 @@
   "meshes": {
     "Kane_Blackened_Plate": {
       "exported_verts": 52609,
-      "moved_gt_0.1mm": 33948,
+      "moved_gt_0.1mm": 34109,
       "max_mapping_error_m": 0.0
     },
     "Kane_Brows": {
@@ -13,7 +13,7 @@
     },
     "Kane_Face": {
       "exported_verts": 18993,
-      "moved_gt_0.1mm": 15567,
+      "moved_gt_0.1mm": 15574,
       "max_mapping_error_m": 0.0
     },
     "Kane_Hair": {
@@ -106,19 +106,19 @@
     },
     "Kane_Oxblood": {
       "factor": [
-        0.98,
-        0.83,
-        0.78
+        0.9506,
+        0.747,
+        0.6708000000000001
       ],
-      "roughness": 0.8
+      "roughness": 0.852
     },
     "Kane_Wine": {
       "factor": [
-        1.04,
-        0.88,
-        0.84
+        1.0,
+        0.792,
+        0.7223999999999999
       ],
-      "roughness": 0.8
+      "roughness": 0.852
     },
     "Kane_Vermilion": {
       "factor": [
@@ -158,8 +158,8 @@
   "owner_rear_pigment_texels": 287660,
   "protected_side_hair_texels": 299492,
   "silver_forelock_atlas_texels": 1852,
-  "glb_sha256": "037ddd6f6457718fe26d874ba5261a79bbb90924453d81afad514e2112f5babf",
-  "glb_bytes": 25361392,
+  "glb_sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d",
+  "glb_bytes": 25361520,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }

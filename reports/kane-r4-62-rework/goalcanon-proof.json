@@ -1,0 +1,804 @@
+{
+  "candidate": "GoalCanon",
+  "source_checkpoint": "59e6cd3c7a78e93efbaa9f821752998ee8bd2d06",
+  "source_exact_editable": "480d47dcd3ac20f198f4a2b6c2c70afe8e756ce24e03cbc1b19dfd22ea8d1b3a",
+  "artifact": {
+    "native": {
+      "file": "Kane-R4-GoalCanon.blend",
+      "bytes": 46477713,
+      "sha256": "27c78cb607e978d1d09e1ef0062c31892dae73cff665f4a8a654dae765731071"
+    },
+    "runtime": {
+      "file": "Kane-Rework.glb",
+      "bytes": 25361520,
+      "sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d"
+    },
+    "f5": {
+      "file": "Kane-R4-GoalCanon-F5.zip",
+      "bytes": 16773868,
+      "sha256": "9955deb5198dbee333682dafd897246181c0518b1960301abdb19eec4ae528d6"
+    }
+  },
+  "camera_shadow_scene": {
+    "plate_count": 11,
+    "calibrated_canonical_cameras": 5,
+    "original_cropped_detail": 1,
+    "approx_original_portrait": 1,
+    "inferred_cameras": 4,
+    "enabled_reference_depth": "in-place camera front background",
+    "native_image": "6 original owner PNGs packed"
+  },
+  "lower_face_iteration": {
+    "before_after_fixed_camera": {
+      "before": {
+        "fixed_anterior_chin": {
+          "front": [
+            260.05,
+            422.74
+          ],
+          "side": [
+            154.32,
+            409.38
+          ],
+          "portrait": [
+            267.66,
+            385.82
+          ]
+        },
+        "visible_rail_proxy": {
+          "378": 102.4,
+          "386": 103.12,
+          "393": 105.89,
+          "399": 119.81,
+          "405": 170.0
+        },
+        "lowest_anterior_chin_yaw_portrait": [
+          267.66,
+          385.82
+        ],
+        "lowest_skull_front": [
+          260.05,
+          422.74
+        ],
+        "sagittal_nose_side": [
+          72.07,
+          288.69
+        ]
+      },
+      "after": {
+        "fixed_anterior_chin": {
+          "front": [
+            261.65,
+            414.24
+          ],
+          "side": [
+            153.72,
+            400.89
+          ],
+          "portrait": [
+            268.38,
+            378.45
+          ]
+        },
+        "visible_rail_proxy": {
+          "378": 102.42,
+          "386": 101.92,
+          "393": 105.99,
+          "399": 102.23,
+          "405": 108.82
+        },
+        "lowest_anterior_chin_yaw_portrait": [
+          253.7,
+          387.72
+        ],
+        "lowest_skull_front": [
+          265.93,
+          422.9
+        ],
+        "sagittal_nose_side": [
+          73.12,
+          289.6
+        ]
+      },
+      "reference": {
+        "front_lowest_skull_proxy_y": 424,
+        "portrait_hand_trace_chin_xy": [
+          271,
+          372
+        ],
+        "owner_profile_rail_px": {
+          "378": 103,
+          "386": 102,
+          "393": 108,
+          "399": 123,
+          "405": 176
+        },
+        "metric_scope": "mixed orthographic/camera gauges, not a global fit percentage."
+      },
+      "sculpt": {
+        "verts": 15382,
+        "changed_gt_0.1mm": 1931,
+        "max_mm": 7.0661,
+        "rms_mm": 0.817
+      },
+      "fixed_chin_original_vertex": 305,
+      "camera_did_not_move": true,
+      "strength": 1.0,
+      "balanced": true,
+      "sagittal_rail_guard": true,
+      "shelf_cut": true,
+      "last_undercut_rows": true,
+      "engine": "5.0.1",
+      "blend_sha256": "c4747add8e933f83fd7417e05f7cc31094434f173d5cf8aa0f2c1abb8e637822",
+      "bytes": 46472990
+    },
+    "profile_37_dense_rows": {
+      "y_range": [
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414
+      ],
+      "goal_prefix_x": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        102,
+        102,
+        102,
+        103,
+        103,
+        104,
+        105,
+        105,
+        106,
+        107,
+        109,
+        110,
+        112,
+        114,
+        117,
+        176,
+        177,
+        177,
+        178,
+        178,
+        178,
+        179,
+        179,
+        179,
+        179,
+        179
+      ],
+      "candidates": {
+        "look": {
+          "mean_error_px": 9.32,
+          "p90_error_px": 40.6,
+          "model_left_rail": [
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            103,
+            103,
+            103,
+            104,
+            104,
+            105,
+            105,
+            106,
+            107,
+            108,
+            108,
+            109,
+            110,
+            111,
+            112,
+            114,
+            115,
+            116,
+            118,
+            121,
+            124,
+            127,
+            130,
+            132,
+            141,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184
+          ]
+        },
+        "jawcloth": {
+          "mean_error_px": 10.22,
+          "p90_error_px": 35.4,
+          "model_left_rail": [
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            103,
+            103,
+            104,
+            106,
+            107,
+            109,
+            113,
+            118,
+            122,
+            125,
+            133,
+            142,
+            149,
+            152,
+            155,
+            159,
+            162,
+            165,
+            168,
+            171,
+            174,
+            177,
+            184,
+            184,
+            184,
+            183,
+            183
+          ]
+        },
+        "jawshelf": {
+          "mean_error_px": 6.97,
+          "p90_error_px": 24.0,
+          "model_left_rail": [
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            103,
+            103,
+            104,
+            105,
+            107,
+            149,
+            153,
+            156,
+            159,
+            162,
+            165,
+            168,
+            171,
+            174,
+            178,
+            184,
+            184,
+            184,
+            183,
+            183
+          ]
+        },
+        "jawcorner": {
+          "mean_error_px": 3.43,
+          "p90_error_px": 8.4,
+          "model_left_rail": [
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            102,
+            103,
+            103,
+            103,
+            104,
+            105,
+            108,
+            164,
+            167,
+            171,
+            174,
+            177,
+            181,
+            184,
+            184,
+            184,
+            183,
+            183
+          ]
+        }
+      },
+      "coords": "Dense registered triangle depth along profile y378\u2013414; isolated 512 source matte, not a likeness score",
+      "selected_candidate": "jawcorner"
+    },
+    "full_face_foreground_masks": {
+      "Front": {
+        "registered_foreground_y_below_355": {
+          "iou": 0.94242,
+          "border_symmetric_mean_px": 4.143,
+          "extra": 1826,
+          "missing": 4311
+        },
+        "row_caps": {
+          "36": [
+            [
+              135,
+              358
+            ],
+            [
+              147,
+              384
+            ]
+          ],
+          "64": [
+            [
+              118,
+              387
+            ],
+            [
+              109,
+              384
+            ]
+          ],
+          "104": [
+            [
+              92,
+              414
+            ],
+            [
+              91,
+              412
+            ]
+          ],
+          "144": [
+            [
+              82,
+              433
+            ],
+            [
+              83,
+              435
+            ]
+          ],
+          "194": [
+            [
+              73,
+              445
+            ],
+            [
+              78,
+              437
+            ]
+          ],
+          "226": [
+            [
+              82,
+              434
+            ],
+            [
+              93,
+              458
+            ]
+          ],
+          "267": [
+            [
+              93,
+              422
+            ],
+            [
+              100,
+              449
+            ]
+          ],
+          "302": [
+            [
+              116,
+              402
+            ],
+            [
+              108,
+              404
+            ]
+          ],
+          "341": [
+            [
+              134,
+              381
+            ],
+            [
+              116,
+              384
+            ]
+          ]
+        },
+        "crown_tip_goal_model_px": [
+          [
+            100,
+            88,
+            78
+          ],
+          [
+            150,
+            34,
+            34
+          ],
+          [
+            200,
+            9,
+            18
+          ],
+          [
+            250,
+            3,
+            0
+          ],
+          [
+            300,
+            15,
+            27
+          ],
+          [
+            350,
+            27,
+            30
+          ],
+          [
+            400,
+            72,
+            44
+          ],
+          [
+            430,
+            139,
+            77
+          ]
+        ],
+        "visible_hair_pixels": 61801,
+        "eyegap_pixels": 973,
+        "face_pixels": 55773
+      },
+      "Side": {
+        "registered_foreground_y_below_355": {
+          "iou": 0.94044,
+          "border_symmetric_mean_px": 6.181,
+          "extra": 3383,
+          "missing": 3737
+        },
+        "row_caps": {
+          "36": [
+            [
+              142,
+              389
+            ],
+            [
+              132,
+              402
+            ]
+          ],
+          "64": [
+            [
+              116,
+              412
+            ],
+            [
+              108,
+              416
+            ]
+          ],
+          "104": [
+            [
+              83,
+              444
+            ],
+            [
+              70,
+              438
+            ]
+          ],
+          "144": [
+            [
+              65,
+              463
+            ],
+            [
+              43,
+              457
+            ]
+          ],
+          "194": [
+            [
+              73,
+              459
+            ],
+            [
+              38,
+              459
+            ]
+          ],
+          "226": [
+            [
+              86,
+              457
+            ],
+            [
+              108,
+              448
+            ]
+          ],
+          "267": [
+            [
+              84,
+              440
+            ],
+            [
+              85,
+              442
+            ]
+          ],
+          "302": [
+            [
+              82,
+              416
+            ],
+            [
+              80,
+              427
+            ]
+          ],
+          "341": [
+            [
+              96,
+              399
+            ],
+            [
+              94,
+              393
+            ]
+          ]
+        },
+        "crown_tip_goal_model_px": [
+          [
+            100,
+            68,
+            69
+          ],
+          [
+            150,
+            34,
+            24
+          ],
+          [
+            200,
+            16,
+            16
+          ],
+          [
+            250,
+            9,
+            9
+          ],
+          [
+            300,
+            12,
+            3
+          ],
+          [
+            350,
+            19,
+            14
+          ],
+          [
+            400,
+            45,
+            33
+          ],
+          [
+            430,
+            75,
+            86
+          ]
+        ],
+        "visible_hair_pixels": 88699,
+        "eyegap_pixels": 322,
+        "face_pixels": 47429
+      },
+      "Back": {
+        "source": "Owner Body-Back crop only; no exact isolated head plane",
+        "visible_hair_pixels": 105351,
+        "eyegap_pixels": 0,
+        "face_pixels": 9919
+      }
+    }
+  },
+  "scarf": {
+    "modified_vertices_gt_point_1mm": 681,
+    "untouched_noncloth_seam_vertices": 961,
+    "material_nodes_before_after": {
+      "R4 \u2022 Oxblood": {
+        "Specular IOR Level": [
+          0.1899999976158142,
+          0.1899999976158142
+        ],
+        "Sheen Weight": [
+          0.03500000014901161,
+          0.03500000014901161
+        ],
+        "Coat Weight": [
+          0.0,
+          0.0
+        ]
+      },
+      "Kane \u2022 Oxblood": {
+        "Specular IOR Level": [
+          0.5,
+          0.23
+        ],
+        "Sheen Weight": [
+          0.01600000075995922,
+          0.01600000075995922
+        ],
+        "Coat Weight": [
+          0.0,
+          0.0
+        ]
+      },
+      "Kane \u2022 Wine": {
+        "Specular IOR Level": [
+          0.5,
+          0.23
+        ],
+        "Sheen Weight": [
+          0.0820000022649765,
+          0.0820000022649765
+        ],
+        "Coat Weight": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lights_unchanged": true
+  },
+  "qa": {
+    "native_polygon_corner_edge_arrays_equal": 93,
+    "native": {
+      "engine": "5.0.1",
+      "meshes": 31,
+      "bones": 65,
+      "actions": 45,
+      "nla_tracks": 45,
+      "morph_count": 5,
+      "landmarks": {
+        "profile_nose_tip": {
+          "px": [
+            73.11,
+            289.6
+          ],
+          "goal": [
+            74,
+            289
+          ]
+        },
+        "front_medial_lip_proxy_y": {
+          "px": 355.74,
+          "goal": 357
+        },
+        "front_lowest_skull_proxy_y": {
+          "px": 422.9,
+          "goal": 424
+        }
+      },
+      "helmet_custom_property_present": true,
+      "goal_images_packed": 6,
+      "unchanged": {
+        "meshes": true,
+        "bones": true,
+        "clips": true,
+        "morph_names": true,
+        "nla": true
+      },
+      "max_expression_delta_error_m": 1.1920928955078125e-07
+    },
+    "original_key_fingerprints": 45,
+    "glb_buffers": {
+      "source_sha256": "2b51898f599e32e17302d5244a4fb0d0d92532d30dfdc4aaedac82b634ff6d68",
+      "runtime_sha256": "c8ae62150f4c61d2b4b2b4fd4dfc5f4fa2ed083681e06b5fed7224828fcb789d",
+      "untouched_animation_sampler_buffers": 17550,
+      "untouched_joint_matrix_count": 65,
+      "untouched_skin_accessor_count": 42,
+      "untouched_index_accessor_count": 21,
+      "untouched_morph_accessor_count": 34,
+      "triangle_count": 180666,
+      "primitive_position_buffers_changed": 20
+    },
+    "F5": {
+      "engine": "4.8-stable (official)",
+      "status": "PASS",
+      "samples": 2121,
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "bone_count": 65,
+      "issues": []
+    },
+    "Windows": "NOT_RUN",
+    "GPU_FPS": "NOT_RUN",
+    "owner_acceptance": "PENDING"
+  }
+}
