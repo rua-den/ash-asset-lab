@@ -28,18 +28,24 @@ if kind=='pinned':
  # camera, physical garment attachment, or engine visibility to mask a hit.
  from heapq import heappop,heappush
  import json
- old=json.loads((R/'work'/'jawlip-pose-old.json').read_text())['poses']
- new=json.loads((R/'work'/'jawlip-pose-new.json').read_text())['poses']
- frozen=set()
- for mode,b in new.items():
-  if not mode.startswith('exposed'):continue
-  for name,row in b.items():
-   prior=old[mode][name]
-   for target,ls in row.items():
-    was={tuple(x) for x in prior.get(target,[])}
-    now={tuple(x) for x in ls}
-    if len(now)<=len(was):continue
-    for j,k in now-was:frozen.update(o.polygons[j].vertices)
+ safe_mask=R/'work/jaw-pinned-guard.indices.json'
+ if safe_mask.exists():
+  K=json.loads(safe_mask.read_text())
+  assert K['base_face_basis_sha256']==H
+  frozen=set(K['frozen_indices']);assert all(193<i<len(V) for i in frozen) and len(frozen)>30
+ else:
+  old=json.loads((R/'work'/'jawlip-pose-old.json').read_text())['poses']
+  new=json.loads((R/'work'/'jawlip-pose-new.json').read_text())['poses']
+  frozen=set()
+  for mode,b in new.items():
+   if not mode.startswith('exposed'):continue
+   for name,row in b.items():
+    prior=old[mode][name]
+    for target,ls in row.items():
+     was={tuple(x) for x in prior.get(target,[])}
+     now={tuple(x) for x in ls}
+     if len(now)<=len(was):continue
+     for j,k in now-was:frozen.update(o.polygons[j].vertices)
  dist=np.full(len(V),np.inf,dtype='f4');adj=[[] for _ in V]
  for i,j in edge:
   e=float(np.linalg.norm(V[i]-V[j]));adj[i].append((j,e));adj[j].append((i,e))

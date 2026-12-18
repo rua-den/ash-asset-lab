@@ -1,5 +1,5 @@
-# Checkpoint hiện tại — Kane R4 LipContour
+# Checkpoint hiện tại — Kane R4 JawPinned
 
-[Chỉnh môi ở profile cùng ảnh thật, 38% Goal, clay và kiểm Roll](lip-review.md) · [chất liệu giáp RimSoft giữ nguyên](rim-review.md). Đây là mốc đang thử trong ASH Asset Lab, không phải model đã chốt hoặc bản tích hợp vào ASH REQUIEM.
+[Bo hai góc hàm, hình và kiểm nghiệm](jaw-pinned-review.md) · [Profile môi LipContour](lip-review.md) · [viền đồng RimSoft](rim-review.md). Đây là mốc Lab đang thử, không phải model đã chốt hoặc bản ASH REQUIEM.
 
-Godot 4.8: project ở input/kane/r4/Kane-Godot, F5 chạy peek; file Kane-Rework.gltf giữ nguyên cấu trúc đã kiểm và đọc hai file mặt đã cập nhật. Các ảnh/mốc nguồn, hash, chuyển động và giới hạn chạy Windows được phân tách ở report trên.
+Mở input/kane/r4/Kane-Godot bằng Godot 4.8 rồi bấm F5. File Kane-Rework.gltf giữ nguyên cấu trúc; hai file dữ liệu mặt thật được cập nhật. Các ảnh Goal và giới hạn test Windows ghi trong review.
