@@ -1,0 +1,519 @@
+{
+  "native": {
+    "base_native_sha256": "4cfdd238db454e79fe8642a0978f79f04cb0d28a580c1670a2ed6f8ee0fc131c",
+    "same_original_texture_nodes": true,
+    "scope": "Sole point-domain tint on the +X ash-hair originals. No lighting/cameras, topology, eye, face, brow, wisps, skin, fixtures or pigmented image changes. Subtle warm glints retained; native emission color also follows this surface field.",
+    "original_hair_groups": {
+      "17": 0.88,
+      "18": 0.9,
+      "20": 0.74,
+      "29": 0.67,
+      "30": 0.7,
+      "44": 1.0,
+      "45": 0.94,
+      "70": 0.9,
+      "97": 0.63,
+      "98": 0.62,
+      "100": 0.56,
+      "102": 0.55,
+      "104": 0.42
+    },
+    "shader_branches_changed": [
+      "Ash / undercoat glaze in native hair flow",
+      "Ash / undercoat glaze in native hair flow.001",
+      "Ash / undercoat glaze in native hair flow.002",
+      "Ash / undercoat glaze in native hair flow.003",
+      "Ash / undercoat glaze in native hair flow.004",
+      "Ash / undercoat glaze in native hair flow.005"
+    ],
+    "point_count": 1084,
+    "max_weight": 1.0,
+    "full_strength_linear_rgb_factor": [
+      0.36,
+      0.5,
+      0.54
+    ],
+    "engine": "5.0.1",
+    "blend_sha256": "2cbfab59fcc4b270ff8c4baa6e274e03e778d6db17aeb5a64220e0db82874213",
+    "bytes": 46723104
+  },
+  "native_unchanged_scope": {
+    "unchanged_native_original_arrays": 208,
+    "unchanged_native_reference_cameras": 11,
+    "unchanged_native_skinned_objects": 32,
+    "no_model_form_changing": true
+  },
+  "runtime": {
+    "source_runtime_sha256": "971cd4783b83fe8cb2e1c5128217628f69268dd9d2aac1b8ede7f48cc2f1d652",
+    "candidate_runtime_sha256": "2d01c06a7b0054ac5294a70fe58a86341ddbef9bb14ed02273bd35d7cd73dcea",
+    "gltf_color_accessor": 8996,
+    "new_runtime_color_verts": 26199,
+    "source_colored_native_points": 1084,
+    "changed_runtime_colors": 1691,
+    "max_export_quantization_error": 7.635144444462227e-06,
+    "unique_native_positions_verified": 15166,
+    "append_bytes": 209592,
+    "scope": "Single additional normalized ushort RGBA per vertex on Kane_Hair. Position, normal, index, old PBR material/images, emission, weights, UV, morph and animations are exact. Same single material surface/draw. Native Cycles emission tint NOT transferred; runtime physically mirrors linear base color only."
+  },
+  "measure_fixed": {
+    "mid-back": {
+      "box_px": [
+        330,
+        68,
+        430,
+        187
+      ],
+      "Goal gốc": {
+        "median_rgb": [
+          38.0,
+          33.0,
+          33.0
+        ],
+        "r_minus_b": 4.0,
+        "r_minus_g": 4.0
+      },
+      "SideSweepArc": {
+        "median_rgb": [
+          63.0,
+          51.0,
+          55.0
+        ],
+        "r_minus_b": 7.0,
+        "r_minus_g": 10.0
+      },
+      "Glaze (sắc lệch)": {
+        "median_rgb": [
+          56.0,
+          49.0,
+          54.0
+        ],
+        "r_minus_b": -1.0,
+        "r_minus_g": 5.0
+      },
+      "Graphite": {
+        "median_rgb": [
+          52.0,
+          47.0,
+          50.0
+        ],
+        "r_minus_b": 1.0,
+        "r_minus_g": 5.0
+      }
+    },
+    "dorsal-crest": {
+      "box_px": [
+        335,
+        39,
+        407,
+        113
+      ],
+      "Goal gốc": {
+        "median_rgb": [
+          45.0,
+          39.0,
+          40.0
+        ],
+        "r_minus_b": 5.0,
+        "r_minus_g": 5.0
+      },
+      "SideSweepArc": {
+        "median_rgb": [
+          67.0,
+          54.0,
+          59.0
+        ],
+        "r_minus_b": 8.0,
+        "r_minus_g": 11.0
+      },
+      "Glaze (sắc lệch)": {
+        "median_rgb": [
+          59.0,
+          51.0,
+          58.0
+        ],
+        "r_minus_b": -1.0,
+        "r_minus_g": 5.0
+      },
+      "Graphite": {
+        "median_rgb": [
+          55.0,
+          48.0,
+          53.0
+        ],
+        "r_minus_b": 0.0,
+        "r_minus_g": 4.0
+      }
+    },
+    "non-silver forelock control": {
+      "box_px": [
+        121,
+        135,
+        178,
+        190
+      ],
+      "Goal gốc": {
+        "median_rgb": [
+          60.0,
+          51.0,
+          51.0
+        ],
+        "r_minus_b": 7.0,
+        "r_minus_g": 6.0
+      },
+      "SideSweepArc": {
+        "median_rgb": [
+          51.0,
+          44.0,
+          44.0
+        ],
+        "r_minus_b": 8.0,
+        "r_minus_g": 9.0
+      },
+      "Glaze (sắc lệch)": {
+        "median_rgb": [
+          51.0,
+          44.0,
+          44.0
+        ],
+        "r_minus_b": 8.0,
+        "r_minus_g": 9.0
+      },
+      "Graphite": {
+        "median_rgb": [
+          51.0,
+          44.0,
+          44.0
+        ],
+        "r_minus_b": 8.0,
+        "r_minus_g": 9.0
+      }
+    }
+  },
+  "measure_independent_neutral_camera": {
+    "Side": [
+      {
+        "roi_xyxy": [
+          330,
+          68,
+          430,
+          187
+        ],
+        "median_rgb_pre_post": [
+          [
+            90.0,
+            85.0,
+            92.0
+          ],
+          [
+            77.0,
+            76.0,
+            82.0
+          ]
+        ],
+        "max_diff_rgb": 53,
+        "differing_channels": 29673
+      },
+      {
+        "roi_xyxy": [
+          335,
+          39,
+          407,
+          113
+        ],
+        "median_rgb_pre_post": [
+          [
+            99.0,
+            93.0,
+            100.0
+          ],
+          [
+            82.0,
+            83.0,
+            89.0
+          ]
+        ],
+        "max_diff_rgb": 45,
+        "differing_channels": 12849
+      },
+      {
+        "roi_xyxy": [
+          121,
+          135,
+          178,
+          190
+        ],
+        "median_rgb_pre_post": [
+          [
+            88.0,
+            79.0,
+            81.0
+          ],
+          [
+            88.0,
+            79.0,
+            81.0
+          ]
+        ],
+        "max_diff_rgb": 1,
+        "differing_channels": 281
+      }
+    ],
+    "Front": [
+      {
+        "roi_xyxy": [
+          380,
+          63,
+          421,
+          156
+        ],
+        "median_rgb_pre_post": [
+          [
+            77.0,
+            78.0,
+            88.0
+          ],
+          [
+            77.0,
+            78.0,
+            87.0
+          ]
+        ],
+        "max_diff_rgb": 16,
+        "differing_channels": 3265
+      },
+      {
+        "roi_xyxy": [
+          110,
+          92,
+          174,
+          177
+        ],
+        "median_rgb_pre_post": [
+          [
+            98.0,
+            101.0,
+            113.0
+          ],
+          [
+            98.0,
+            101.0,
+            113.0
+          ]
+        ],
+        "max_diff_rgb": 1,
+        "differing_channels": 4
+      },
+      {
+        "roi_xyxy": [
+          155,
+          264,
+          346,
+          320
+        ],
+        "median_rgb_pre_post": [
+          [
+            197.0,
+            132.0,
+            107.0
+          ],
+          [
+            197.0,
+            132.0,
+            107.0
+          ]
+        ],
+        "max_diff_rgb": 1,
+        "differing_channels": 2
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "Kane-R4-GoalAshSideGraphite.blend": "2cbfab59fcc4b270ff8c4baa6e274e03e778d6db17aeb5a64220e0db82874213",
+    "Kane-R4-AshSideGraphite-F5.zip": "64dfd280d1097d01114f27ea72eef857d2ef989969d38ad79c52c010c90343d0"
+  },
+  "fixed_goal_frame_source": "True CPU Cycles Blender 5.0.1 with known camera and original scene lighting; neutral comparison same review-only white studio in both, never saved to asset.",
+  "source_github_verified": "6920d30a70a72537d9c2da015284e260a57a3ec1",
+  "NOT_RUN": [
+    "native Windows",
+    "performance/FPS",
+    "Godot framebuffer",
+    "production ASH REQUIEM and main integration"
+  ],
+  "no_whole_character_percent": true,
+  "actual_frame_evidence": {
+    "Camera/Face-Side.png": {
+      "sha256": "157e141092c8317ce52614f1685330c4a6507eba658c7c674bcd697b82c93a2f",
+      "size_px": [
+        560,
+        560
+      ]
+    },
+    "Camera/Face-Front.png": {
+      "sha256": "93bbb19d655b0de4e174d2645077a1b4b8f96774e143c37c522427600a8a23a1",
+      "size_px": [
+        560,
+        560
+      ]
+    },
+    "Camera/Portrait.png": {
+      "sha256": "3875f3c500a37bd8aa404e8508cb5b5e5266e28345c1ddb17b8a003ebbf4cc99",
+      "size_px": [
+        448,
+        560
+      ]
+    },
+    "Neutral-SideSweepArc/Side.png": {
+      "sha256": "2882e127269ef54efb304a004a312300c7c9089dd7b0109715e3dddbae818994",
+      "size_px": [
+        512,
+        512
+      ]
+    },
+    "Neutral-SideSweepArc/Front.png": {
+      "sha256": "a787b1e5264a974dee1c083cbadd7221a152d0e8c146e426650c5a341a72c8b1",
+      "size_px": [
+        512,
+        512
+      ]
+    },
+    "Neutral-AshSideGraphite/Side.png": {
+      "sha256": "16b4d1ed2da134229de31f92b86e5f98e2cc63758301447be6ff101855741837",
+      "size_px": [
+        512,
+        512
+      ]
+    },
+    "Neutral-AshSideGraphite/Front.png": {
+      "sha256": "435e2bc172adc78efb7093a22e4535969144d2df6646f17d138036dcf86122c0",
+      "size_px": [
+        512,
+        512
+      ]
+    }
+  },
+  "godot_import": {
+    "lab": {
+      "ash_color_probe": {
+        "linear_color_amplifies_material_albedo": true,
+        "max_linear_color_error_including_import_quantization": 0.00390630937181047,
+        "native_points": 1084,
+        "same_geometry_triangles": 29720,
+        "scope": "Actual Godot imported vertex colors and material setting; not a pixel or performance measurement.",
+        "single_surface": true,
+        "unique_colored_positions_observed": 1084
+      },
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "motion": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+    },
+    "portable": {
+      "ash_color_probe": {
+        "linear_color_amplifies_material_albedo": true,
+        "max_linear_color_error_including_import_quantization": 0.00390630937181047,
+        "native_points": 1084,
+        "same_geometry_triangles": 29720,
+        "scope": "Actual Godot imported vertex colors and material setting; not a pixel or performance measurement.",
+        "single_surface": true,
+        "unique_colored_positions_observed": 1084
+      },
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "motion": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+    },
+    "pristine": {
+      "ash_color_probe": {
+        "linear_color_amplifies_material_albedo": true,
+        "max_linear_color_error_including_import_quantization": 0.00390630937181047,
+        "native_points": 1084,
+        "same_geometry_triangles": 29720,
+        "scope": "Actual Godot imported vertex colors and material setting; not a pixel or performance measurement.",
+        "single_surface": true,
+        "unique_colored_positions_observed": 1084
+      },
+      "side_sweep_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 920,
+        "original_helmet_hides_hairs": true,
+        "scope": "Actual Godot imported hair mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 29720
+      },
+      "crown_wisp_probe": {
+        "max_position_error_mm": 0.0,
+        "native_positions_verified": 228,
+        "original_helmet_hides_wisps": true,
+        "scope": "Actual Godot imported wisp mesh, not a rendered screenshot or FPS test.",
+        "triangles_original": 9240
+      },
+      "sewn_fold_godot_probe": {
+        "helmet_pose_checks": 468,
+        "original_joint_count": 65,
+        "runtime_mesh_vertices": 1209,
+        "scope": "Actual Godot ArrayMesh, original material and skin, no framebuffer or FPS interpretation.",
+        "supplement_triangles": 2208,
+        "verified_original_Oxblood_triangles": 2944
+      },
+      "orbit_vertex_probe": {
+        "face_morph_count": 5,
+        "max_native_to_imported_position_error_m": 0.0,
+        "scope": "Actual imported Godot ArrayMesh, not an image or FPS test.",
+        "scoped_surface": 2,
+        "vertex_count": 80
+      },
+      "motion": "Rig 65 clips 45 samples 2121 helmet changes 572 hand motion 41"
+    }
+  }
+}
