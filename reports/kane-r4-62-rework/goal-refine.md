@@ -13,3 +13,5 @@ Exact input: `36a7802` editable archive, verified SHA-256 `47a1eb22…`. Actual 
 The downloaded ZIP was independently imported from a fresh extraction in Godot **4.8**. Both branch and portable versions passed **2,121** sampled ticks, **572** helmet flips, **65** bones, **45** animations, **5** morphs and **180,666** triangles, unchanged. The exact exported primitive position buffers change on 20 surfaces. All 17,550 animation sampler input/output views, 65 inverse binds, 42 skin accessors, source indices and all 34 morph accessors match original bytes. Blender morph displacement agrees within `1.2e-7 m`; original action key/curve hashes exact. No native Windows or hardware FPS validation.
 
 Closed does not mean approved: the artist reference has softer, finer single strands and slightly different mouth, jaw/scarf and plate breaks. A perspective painting and two orthographic drawings do not uniquely constrain every view. Keep the file editable and obtain owner sign-off before production.
+
+[Six canonical plates, four-column proof and eight angles for GoalRefine](goal-refine-gallery.md) · checkpoint only.

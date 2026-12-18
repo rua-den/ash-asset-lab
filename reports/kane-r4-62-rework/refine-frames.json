@@ -1,0 +1,219 @@
+{
+  "art_source_blend_sha256": "480d47dcd3ac20f198f4a2b6c2c70afe8e756ce24e03cbc1b19dfd22ea8d1b3a",
+  "canon-clean": [
+    {
+      "path": "Body-Back.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "d629038dc824b5347f39e88ba5b411fbcfbc1133e734c8044e0480698946a402"
+    },
+    {
+      "path": "Body-Front.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "2428c51dcb6f6dae7b16cf086c135f82e3b658e28d5a64365aaaa7eeb05f8c85"
+    },
+    {
+      "path": "Body-Side.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "f90f26e0fca38d647eba6b7a7c1df7588820404bd387ad7f7df140f36d6b2da1"
+    },
+    {
+      "path": "Face-Front.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "4493834b79d5e43323a5ee18ed57544df94c568d8c8ddc9a2d357949e2cfd7cf"
+    },
+    {
+      "path": "Face-Side.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "5a9b1b82e3a80591b4a2750e94d9e6b478b26720c39431859b838ea334e033e1"
+    },
+    {
+      "path": "Portrait.png",
+      "dims": [
+        410,
+        512
+      ],
+      "sha256": "709dfd02548042d2801cfd80bc8938b82c4b0849d4a3ee00dea699ac37b23ad3"
+    }
+  ],
+  "canon-clay": [
+    {
+      "path": "Body-Back.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "7e746c5cc04dcad4e4c4ca93fd35df7166060adac849a6bc4815d479eac37f62"
+    },
+    {
+      "path": "Body-Front.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "b9a36b0f20e8679f870f983460b16f084f8b44064040ae616b9eab52fd8d8396"
+    },
+    {
+      "path": "Body-Side.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "e0213aeafc725bcfb5cf22e7cc7d415a6c3ff3f41cbfe4983212ed7c8006f917"
+    },
+    {
+      "path": "Face-Front.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "386a08e0d53b066f35443c06410a23ca25bd70771a5b6a32e9c5afc00e0d22b3"
+    },
+    {
+      "path": "Face-Side.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "7b043f6d40231aaf1c4ebe9792186663692a75de6f0c654725462777a48ec819"
+    },
+    {
+      "path": "Portrait.png",
+      "dims": [
+        410,
+        512
+      ],
+      "sha256": "a4c6138148e735a04643fe650d63472a84184f1f6b1b6e2b5d96b08e4c46b606"
+    }
+  ],
+  "canon-overlay": [
+    {
+      "path": "Body-Back.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "1d7cedf9e6016ededb911438378834485ee988b04d93517e2b118ef578eafb8b"
+    },
+    {
+      "path": "Body-Front.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "cef5dba2affaac072b999ae2907323d9f6e389e5c2f1258d3e3028e8a9a4f08a"
+    },
+    {
+      "path": "Body-Side.png",
+      "dims": [
+        341,
+        512
+      ],
+      "sha256": "9807d23659149682069cda07f0bda750ce067a1d9a58bdd2b6fcd3ac72cfd36b"
+    },
+    {
+      "path": "Face-Front.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "5a6c495e9dd1fc2705d40b515d31d8d286a06c8826aa5c538ce62ac832a2063e"
+    },
+    {
+      "path": "Face-Side.png",
+      "dims": [
+        512,
+        512
+      ],
+      "sha256": "50414919d495b6447a6ecc21348785f783a89aa70c72dc79f7f3cdf70046091f"
+    },
+    {
+      "path": "Portrait.png",
+      "dims": [
+        410,
+        512
+      ],
+      "sha256": "5322f7004d1c2552e36e9b53d955b1bcee87e09afb76107c24b8e2c02af8a2a7"
+    }
+  ],
+  "eight-clean": [
+    {
+      "path": "h0-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "78ce0789346e5ad3da5c2161532577c188506e8897435d064d712e928ae6382e"
+    },
+    {
+      "path": "h135-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "b22a35b197c0123e14d71a759cc556470cb2bca474853d68782f9ad0d0b38de8"
+    },
+    {
+      "path": "h180-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "19c38a85ee2354b8891349169cebce2d616ca670b62f64fc1c6dadda7d05f24d"
+    },
+    {
+      "path": "h225-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "a69d2d8fd56251e84eaca6f87661059fb09adeb9dafc12965f295a86be1c6dd0"
+    },
+    {
+      "path": "h270-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "482499f00f97fad6fc7c3e5a5493cb61466f999f29cc94b0de214e485ae6935b"
+    },
+    {
+      "path": "h315-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "638eef86a12c9a07a6d67c2192046ad28f694ce5768d655de68c7aa5070035a4"
+    },
+    {
+      "path": "h45-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "ecbaae2021003ea87cb7f7f739bf6be2ef4c3b2799fbc7ca9e737a707063f3d9"
+    },
+    {
+      "path": "h90-color.png",
+      "dims": [
+        480,
+        480
+      ],
+      "sha256": "1cdbdb22926eb20449e45809ce93ffe9789bbace07879e81e3d4b9ec7679a340"
+    }
+  ]
+}
