@@ -13,7 +13,7 @@
     },
     "Kane_Face": {
       "exported_verts": 18993,
-      "moved_gt_0.1mm": 15574,
+      "moved_gt_0.1mm": 15645,
       "max_mapping_error_m": 0.0
     },
     "Kane_Hair": {
@@ -158,8 +158,8 @@
   "owner_rear_pigment_texels": 287660,
   "protected_side_hair_texels": 299492,
   "silver_forelock_atlas_texels": 1852,
-  "glb_sha256": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
-  "glb_bytes": 25361768,
+  "glb_sha256": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+  "glb_bytes": 25360984,
   "branch_data_bytes": 3098976,
   "notes": "PBR approximation; Cycles light and procedural BRDF responses cannot be identical in real time. Original morph, skin and animation buffer views are not overwritten."
 }

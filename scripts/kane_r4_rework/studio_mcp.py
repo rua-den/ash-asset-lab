@@ -16,4 +16,25 @@ def run_kane_stage(stage:str)->dict:
  script,prev=CHECKPOINT[stage];src=B if prev is None else (D/'delivery'/('Kane-R4-'+prev+'.blend')).resolve(strict=True)
  cmd=[BLENDER,'--background','--disable-autoexec','--threads','6',str(src),'--python-exit-code','1','--python',str(A/script),'--',str(D)]
  r=subprocess.run(cmd,cwd=D,capture_output=True,text=True,timeout=1800);return {'stage':stage,'exit':r.returncode,'result':(r.stdout+r.stderr)[-2000:]}
+
+REFINEMENTS = {
+    'sidewave': ('side_ribbon_sculpt.py', 'GoalFringeHybrid', ['GoalSideWave', '1.06']),
+    'brow_clean': ('brow_ribbon.py', 'GoalSideWave', ['GoalBrowClean', '1.15']),
+    'eye_hood': ('orbit_eye.py', 'GoalBrowClean', ['GoalEyeHood', '3.0', '2.2']),
+    'eye_goal_captures': ('capture_goal.py', 'GoalEyeHood', ['EyeHood', 'all', 'Face Front,Face Side,Portrait', '512'])
+}
+
+@M.tool()
+def run_kane_refinement(stage:str)->dict:
+    """Run exactly the documented artist stages, with fixed local file paths and no shell."""
+    if stage not in REFINEMENTS:
+        raise ValueError('Unknown refinement')
+    script, checkpoint, args = REFINEMENTS[stage]
+    src=(D/'delivery'/('Kane-R4-'+checkpoint+'.blend')).resolve(strict=True)
+    if not src.is_relative_to(D/'delivery'):
+        raise ValueError('Native refinement input must be in the workspace delivery folder.')
+    cmd=[BLENDER,'--background','--disable-autoexec','--threads','5',str(src),'--python-exit-code','9','--python',str(A/script),'--',str(D),*args]
+    r=subprocess.run(cmd,cwd=D,capture_output=True,text=True,timeout=1800)
+    return {'stage':stage,'exit':r.returncode,'result':(r.stdout+r.stderr)[-3000:]}
+
 if __name__=='__main__':M.run(transport='stdio')

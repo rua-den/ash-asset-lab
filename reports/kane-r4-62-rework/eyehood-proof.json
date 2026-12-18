@@ -1,0 +1,1283 @@
+{
+  "start_commit": "f1b515b2701a0c886128795862e15cd09ac2f74d",
+  "shape": {
+    "scope": "Real orbital sculpt: paired amber iris/glint shift anteriad in profile, native upper and lower orbit skin following; mild natural hood pilot; no material/camera/rig/clip edits.",
+    "eye_iris_glint_native_vertex_count": 1814,
+    "iris_shift_y_mm": 3.0,
+    "upper_lid_max_control_mm": 2.2,
+    "geometry": {
+      "verts": 15382,
+      "changed_gt_0.1mm": 5761,
+      "max_mm": 3.0,
+      "rms_mm": 1.1998
+    },
+    "unchanged_source_morph_names": [
+      "Blink.R",
+      "Brow Lift.R",
+      "Blink.L",
+      "Brow Lift.L",
+      "Half Smile"
+    ],
+    "engine": "5.0.1",
+    "blend_sha256": "f2798c571376f15aac970baeaa329ee3870f784135ec9b97171a1ae40acc83b0",
+    "bytes": 46483079
+  },
+  "edited_brows": {
+    "phase": "Brow only; native 206 filaments guided from registered frontal pencil line",
+    "source_sha256": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+    "strength": 1.15,
+    "delta": {
+      "verts": 3090,
+      "changed_gt_0.1mm": 3086,
+      "max_mm": 6.7563,
+      "rms_mm": 3.7895
+    },
+    "seat": {
+      "old_and_new_skin_rays": 3090,
+      "maximum_skin_follow_mm": 4.6,
+      "missing_front_skin_rays": 0,
+      "restricted_follow_mm": 4.6
+    },
+    "engine": "5.0.1",
+    "blend_sha256": "f0e02f25a69e0c0cd161982b1a7343430357a8a635187b64efd0ab7045a8078a",
+    "bytes": 46483309
+  },
+  "blender_rig_keep": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.11,
+          289.6
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.9,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "registered_eye": {
+    "before": "BrowClean",
+    "candidate": "EyeHood",
+    "actual_rows": {
+      "Front": [
+        {
+          "iris_native_material_pixels": 973,
+          "min_y_pixel": 234,
+          "median_y_pixel": 243.0,
+          "within_profile_diag_midline_227_235_px": 310.0,
+          "x_aperture_median_screen_left": 206.0,
+          "x_aperture_median_screen_right": 312.0
+        },
+        {
+          "iris_native_material_pixels": 967,
+          "min_y_pixel": 232,
+          "median_y_pixel": 244.0,
+          "within_profile_diag_midline_227_235_px": 304.0,
+          "x_aperture_median_screen_left": 207.0,
+          "x_aperture_median_screen_right": 312.0
+        }
+      ],
+      "Side": [
+        {
+          "iris_native_material_pixels": 322,
+          "min_y_pixel": 220,
+          "median_y_pixel": 230.0,
+          "within_profile_diag_midline_227_235_px": 147.0,
+          "main_iris_center_x": 145.5,
+          "manual_owner_side_mid_amber_region_center_x": 135,
+          "caution": "Native amber material division is only a proxy; painter uses no semantic material IDs."
+        },
+        {
+          "iris_native_material_pixels": 342,
+          "min_y_pixel": 219,
+          "median_y_pixel": 231.0,
+          "within_profile_diag_midline_227_235_px": 144.0,
+          "main_iris_center_x": 142.0,
+          "manual_owner_side_mid_amber_region_center_x": 135,
+          "caution": "Native amber material division is only a proxy; painter uses no semantic material IDs."
+        }
+      ]
+    },
+    "images": {
+      "Front": [
+        {
+          "file": "goal/Kane-R3-Head-Front.png",
+          "sha256": "d7758cc78d612bb7dd5c875bba8388b9f2cf221c57ced56addf99357c38710db"
+        },
+        {
+          "file": "render/BrowClean/clean/Face-Front.png",
+          "sha256": "a95d0eb4f9b37065e27e06145165dc03bfc1e8c2becb7758b0c3eaa393a996c7"
+        },
+        {
+          "file": "render/EyeHood/clean/Face-Front.png",
+          "sha256": "e19a81234945e07f774e90012eeaa36bba73ec9001a44d45d59d036efff67c30"
+        }
+      ],
+      "Side": [
+        {
+          "file": "goal/Kane-R3-Head-Side.png",
+          "sha256": "2f8a4c788b7c80f2c9872b64d2cc3b5396a381bdba558365e9c9d9d7bba3c734"
+        },
+        {
+          "file": "render/BrowClean/clean/Face-Side.png",
+          "sha256": "7bbf4996c93f8d41e4111821b0203033c25f3a1e44f724ad033b12a32df64779"
+        },
+        {
+          "file": "render/EyeHood/clean/Face-Side.png",
+          "sha256": "1812bdfb054d8fe979bd9f53a47abba4b32c58577870969b822f8c9748c8a8c3"
+        }
+      ]
+    }
+  },
+  "registered_brow": {
+    "Front": {
+      "SideWave": {
+        "brow_native_mesh_pixels": 410,
+        "in_goal_band_pct": 43.66,
+        "dist_brow_to_goal_mean_px": 1.845,
+        "visible_goal_band_unfilled_dist_px": 2.899,
+        "eye_proxy_px_unchanged_requirement": 973
+      },
+      "BrowClean": {
+        "brow_native_mesh_pixels": 533,
+        "in_goal_band_pct": 69.61,
+        "dist_brow_to_goal_mean_px": 0.849,
+        "visible_goal_band_unfilled_dist_px": 1.341,
+        "eye_proxy_px_unchanged_requirement": 973
+      },
+      "sha256_render": {
+        "SideWave": "7bfa8d8b3989486ff7ecd03f10a723a4f35bc80b740ff3e5723207d88941085e",
+        "BrowClean": "a95d0eb4f9b37065e27e06145165dc03bfc1e8c2becb7758b0c3eaa393a996c7"
+      }
+    },
+    "Side": {
+      "SideWave": {
+        "brow_native_mesh_pixels": 141,
+        "in_goal_band_pct": 75.89,
+        "dist_brow_to_goal_mean_px": 0.967,
+        "visible_goal_band_unfilled_dist_px": 4.028,
+        "eye_proxy_px_unchanged_requirement": 322
+      },
+      "BrowClean": {
+        "brow_native_mesh_pixels": 208,
+        "in_goal_band_pct": 83.17,
+        "dist_brow_to_goal_mean_px": 0.68,
+        "visible_goal_band_unfilled_dist_px": 2.589,
+        "eye_proxy_px_unchanged_requirement": 322
+      },
+      "sha256_render": {
+        "SideWave": "c9b41079ccc79ee9db064d5b2c5fe8bedffbc60f5106a4b752eac5812769e8d7",
+        "BrowClean": "7bbf4996c93f8d41e4111821b0203033c25f3a1e44f724ad033b12a32df64779"
+      }
+    }
+  },
+  "all_real_photos": [
+    {
+      "name": "EyeHood/clay/Face-Front.png",
+      "sha256": "b631bba80536e472f7e34c4746bba695f5c7336ba64a425c08760e4a3c23ac56",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/clay/Face-Side.png",
+      "sha256": "ecaa1f6df14dc45e7261cf068bc62d013e2c910490d9f63fcf00129bc9a4ba33",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/clay/Portrait.png",
+      "sha256": "795fb8730faebca241bdec76b27ebba829435974b59e93ab99bcd0d7f234a5d5",
+      "size": [
+        410,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/clean/Face-Front.png",
+      "sha256": "e19a81234945e07f774e90012eeaa36bba73ec9001a44d45d59d036efff67c30",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/clean/Face-Side.png",
+      "sha256": "1812bdfb054d8fe979bd9f53a47abba4b32c58577870969b822f8c9748c8a8c3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/clean/Portrait.png",
+      "sha256": "768da626ec6a3a4fec98ac5014e85f771ab0b7be20a166108039a2cc33a1d2c2",
+      "size": [
+        410,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/wire/Face-Front.png",
+      "sha256": "2ea0aa00c7f9fa8ed36595fe443cc3d268edc8ce4b069f80cd035282938c361e",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/wire/Face-Side.png",
+      "sha256": "69c50141fba2dd84c47610128e86daac9a98f9d0996ad64ced7b2474fa49bba4",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "EyeHood/wire/Portrait.png",
+      "sha256": "a32ee83399e5ce4f5027735388744b5db904d6eec1dc60ddf6ae88717526cfc1",
+      "size": [
+        410,
+        512
+      ]
+    },
+    {
+      "name": "eye-final-helmet/clean/Face-Front.png",
+      "sha256": "29c5c0ef574327d865b4003dd2e3888b8f6185ee40011c7eecab61eaa0da1bbb",
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "name": "eye-final-helmet/clean/Face-Side.png",
+      "sha256": "b83b4540bd6f81acda894def32ffc003112af46e090cbfa245c4f715a32f9d91",
+      "size": [
+        416,
+        416
+      ]
+    }
+  ],
+  "exact_helmet_RGB_comparison": {
+    "Face-Front": {
+      "resolution": [
+        416,
+        416
+      ],
+      "prevsha": "8fcbb3c02ce1af23b79c81dc1c6710d6f32f4f2b399953a805f8937c774e02f9",
+      "sha": "29c5c0ef574327d865b4003dd2e3888b8f6185ee40011c7eecab61eaa0da1bbb",
+      "changed_RGB_pixels": 0,
+      "max_chan_delta": 0,
+      "changed_bounds_px": null
+    },
+    "Face-Side": {
+      "resolution": [
+        416,
+        416
+      ],
+      "prevsha": "2da9e9e52179492ba6e6a7278c788dfb4bd02166ac7a8a1ee57e59af53573098",
+      "sha": "b83b4540bd6f81acda894def32ffc003112af46e090cbfa245c4f715a32f9d91",
+      "changed_RGB_pixels": 0,
+      "max_chan_delta": 0,
+      "changed_bounds_px": null
+    }
+  },
+  "face_pose": {
+    "SideWave": {
+      "source_sha256": "80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9",
+      "values": {
+        "rest": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_right_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              207,
+              461
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              206
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              141
+            ],
+            "native_glint_material_visible_px": 2,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              461
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              0
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "both_closed": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "brow_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "brow_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "half_smile": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        }
+      },
+      "scope": "Nine extra real Blender key poses, F5-equivalent face cage, no translucency, no hair occluders, skin/iris semantic contour proxy only. Not a screenshot or browser."
+    },
+    "BrowClean": {
+      "source_sha256": "f0e02f25a69e0c0cd161982b1a7343430357a8a635187b64efd0ab7045a8078a",
+      "values": {
+        "rest": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_right_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              207,
+              461
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              206
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              141
+            ],
+            "native_glint_material_visible_px": 2,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              461
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              0
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "both_closed": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "brow_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "brow_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "half_smile": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              512,
+              461
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              327
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        }
+      },
+      "scope": "Nine extra real Blender key poses, F5-equivalent face cage, no translucency, no hair occluders, skin/iris semantic contour proxy only. Not a screenshot or browser."
+    },
+    "EyeDepth": {
+      "source_sha256": "66e2fbcb7a85cc64d52e38d8b9223c483b6ccab3f2813d6bc6935790bf0650d5",
+      "values": {
+        "rest": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              478
+            ],
+            "native_glint_material_visible_px": 9,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_right_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              215,
+              478
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              207
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              153
+            ],
+            "native_glint_material_visible_px": 2,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              478
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "blink_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              0
+            ],
+            "native_glint_material_visible_px": 6,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "both_closed": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 1,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "brow_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              478
+            ],
+            "native_glint_material_visible_px": 9,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "brow_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              478
+            ],
+            "native_glint_material_visible_px": 9,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        },
+        "half_smile": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              547,
+              478
+            ],
+            "native_glint_material_visible_px": 9,
+            "median_lid_iris_boundary_y": 243.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              354
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 230.0
+          }
+        }
+      },
+      "scope": "Nine extra real Blender key poses, F5-equivalent face cage, no translucency, no hair occluders, skin/iris semantic contour proxy only. Not a screenshot or browser."
+    },
+    "EyeHood": {
+      "source_sha256": "f2798c571376f15aac970baeaa329ee3870f784135ec9b97171a1ae40acc83b0",
+      "values": {
+        "rest": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              461
+            ],
+            "native_glint_material_visible_px": 12,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_right_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              143,
+              461
+            ],
+            "native_glint_material_visible_px": 7,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_left_half": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              121
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              105
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": 232.0
+          }
+        },
+        "blink_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              461
+            ],
+            "native_glint_material_visible_px": 7,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "blink_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              0
+            ],
+            "native_glint_material_visible_px": 5,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "both_closed": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              0,
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              0
+            ],
+            "native_glint_material_visible_px": 0,
+            "median_lid_iris_boundary_y": null
+          }
+        },
+        "brow_right": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              461
+            ],
+            "native_glint_material_visible_px": 12,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "brow_left": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              461
+            ],
+            "native_glint_material_visible_px": 12,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        },
+        "half_smile": {
+          "Face Front": {
+            "amber_material_visible_raster_px": [
+              506,
+              461
+            ],
+            "native_glint_material_visible_px": 12,
+            "median_lid_iris_boundary_y": 244.0
+          },
+          "Face Side": {
+            "amber_material_visible_raster_px": [
+              344
+            ],
+            "native_glint_material_visible_px": 3,
+            "median_lid_iris_boundary_y": 231.0
+          }
+        }
+      },
+      "scope": "Nine extra real Blender key poses, F5-equivalent face cage, no translucency, no hair occluders, skin/iris semantic contour proxy only. Not a screenshot or browser."
+    }
+  },
+  "unchanged_native_runtime_motion": {
+    "source_sha256": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
+    "runtime_sha256": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 4
+  },
+  "exact_runtime_scope": {
+    "prior_scope_sha": "5888dc9fc2db0c466a6f4cd7be9d4848cc5f094a5fc47a5f06a29d9d236e34a8",
+    "candidate_scope_sha": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+    "mesh_changes": {
+      "Kane_Brows": [
+        "NORMAL",
+        "POSITION"
+      ],
+      "Kane_Face": [
+        "NORMAL",
+        "POSITION",
+        "POSITION",
+        "POSITION"
+      ]
+    },
+    "same_raw_primitive_attributes": 102,
+    "PBR_material_objects_exact_equal": true,
+    "texture_sha_prev_after": {
+      "RW-KaneFace.jpg": [
+        "696b1e1d7fea4567cc3e9710cab9438202b033c1d28145c0b8b10322283f01d8",
+        "a9e05098d20e482a63951ef5b5db9766721eb88ddeb38c2ed341bfe87e5f6ef9"
+      ],
+      "RW-KaneHair.jpg": [
+        "78eec07abd42f878a50f609194f6c42a1850af2644f07cadf4b02bcd2c91a5c3",
+        "78eec07abd42f878a50f609194f6c42a1850af2644f07cadf4b02bcd2c91a5c3"
+      ]
+    }
+  },
+  "fresh_F5_proof": {
+    "fresh_temp_path_was_new_before_import": true,
+    "zip_sha256": "98aa46de1332d2e45ace28e757ac5cbecacbd1e565b5cfab844e582f1767c05c",
+    "zip_bytes": 16785192,
+    "glb_sha256": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+    "blender_sha256": "f2798c571376f15aac970baeaa329ee3870f784135ec9b97171a1ae40acc83b0",
+    "native_godot_4_8_f5_smoke": {
+      "bone_count": 65,
+      "clips": [
+        {
+          "clip": "Idle",
+          "hand_motion_m": 0.0423,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Walk",
+          "hand_motion_m": 0.3529,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Sprint",
+          "hand_motion_m": 0.6336,
+          "loop": true,
+          "seconds": 0.667
+        },
+        {
+          "clip": "Sword_Idle",
+          "hand_motion_m": 0.0582,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sword_Attack",
+          "hand_motion_m": 1.2505,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Roll",
+          "hand_motion_m": 0.984,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Jump_Start",
+          "hand_motion_m": 0.9584,
+          "loop": false,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Jump",
+          "hand_motion_m": 0.0808,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Jump_Land",
+          "hand_motion_m": 0.8452,
+          "loop": false,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Punch_Cross",
+          "hand_motion_m": 0.5815,
+          "loop": false,
+          "seconds": 1.0
+        },
+        {
+          "clip": "Dance",
+          "hand_motion_m": 0.2496,
+          "loop": true,
+          "seconds": 1.0
+        },
+        {
+          "clip": "A_TPose",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Crouch_Fwd",
+          "hand_motion_m": 0.1117,
+          "loop": true,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Crouch_Idle",
+          "hand_motion_m": 0.0696,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Death01",
+          "hand_motion_m": 1.671,
+          "loop": false,
+          "seconds": 2.4
+        },
+        {
+          "clip": "Driving",
+          "hand_motion_m": 0.0015,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "hand_motion_m": 0.8765,
+          "loop": false,
+          "seconds": 5.2
+        },
+        {
+          "clip": "Hit_Chest",
+          "hand_motion_m": 0.1145,
+          "loop": false,
+          "seconds": 0.333
+        },
+        {
+          "clip": "Hit_Head",
+          "hand_motion_m": 0.0415,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Idle_Talking",
+          "hand_motion_m": 0.042,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Idle_Torch",
+          "hand_motion_m": 0.0503,
+          "loop": true,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Interact",
+          "hand_motion_m": 0.0341,
+          "loop": false,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Jog_Fwd",
+          "hand_motion_m": 0.7632,
+          "loop": true,
+          "seconds": 0.933
+        },
+        {
+          "clip": "PickUp_Table",
+          "hand_motion_m": 0.263,
+          "loop": false,
+          "seconds": 0.833
+        },
+        {
+          "clip": "Pistol_Aim_Down",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Up",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Idle",
+          "hand_motion_m": 0.0087,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hand_motion_m": 0.2313,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hand_motion_m": 0.0477,
+          "loop": false,
+          "seconds": 0.633
+        },
+        {
+          "clip": "Punch_Jab",
+          "hand_motion_m": 0.2062,
+          "loop": false,
+          "seconds": 0.867
+        },
+        {
+          "clip": "Push",
+          "hand_motion_m": 0.0131,
+          "loop": true,
+          "seconds": 2.667
+        },
+        {
+          "clip": "Roll_RM",
+          "hand_motion_m": 5.0066,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Sitting_Enter",
+          "hand_motion_m": 0.2896,
+          "loop": false,
+          "seconds": 1.3
+        },
+        {
+          "clip": "Sitting_Exit",
+          "hand_motion_m": 0.3534,
+          "loop": false,
+          "seconds": 1.033
+        },
+        {
+          "clip": "Sitting_Idle",
+          "hand_motion_m": 0.0016,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sitting_Talking",
+          "hand_motion_m": 0.0415,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Spell_Simple_Enter",
+          "hand_motion_m": 0.2712,
+          "loop": false,
+          "seconds": 0.533
+        },
+        {
+          "clip": "Spell_Simple_Exit",
+          "hand_motion_m": 0.2711,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Spell_Simple_Idle",
+          "hand_motion_m": 0.0588,
+          "loop": true,
+          "seconds": 2.1
+        },
+        {
+          "clip": "Spell_Simple_Shoot",
+          "hand_motion_m": 0.0386,
+          "loop": false,
+          "seconds": 0.5
+        },
+        {
+          "clip": "Swim_Fwd",
+          "hand_motion_m": 0.6994,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Swim_Idle",
+          "hand_motion_m": 0.243,
+          "loop": true,
+          "seconds": 3.333
+        },
+        {
+          "clip": "Sword_Attack_RM",
+          "hand_motion_m": 2.2055,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Walk_Formal",
+          "hand_motion_m": 0.1137,
+          "loop": true,
+          "seconds": 1.333
+        }
+      ],
+      "engine": "4.8-stable (official)",
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "issues": [],
+      "jump_height_m": 0.849267363548279,
+      "roll_m": 3.15000057220459,
+      "samples": 2121,
+      "sprint_m": 2.11999940872192,
+      "status": "PASS",
+      "walk_m": 0.619996190071106
+    }
+  },
+  "scope": "Serious art checkpoint only, no art approval, no main or game integration, Windows FPS NOT_RUN."
+}
