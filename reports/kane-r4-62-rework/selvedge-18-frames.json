@@ -1,0 +1,153 @@
+{
+  "blender_version": "5.0.1 a3db93c5b259",
+  "blend_sha256": "848636beca58bef7cf0e77ccee1e257a7b5800945febd16715eb79b895aa61ae",
+  "stable_runtime_sha": "8c56bde8bac8e39c3fe647f7bb1c54603d1a9a2b490a7ed9a13f5cd7cf8b9d8b",
+  "published_model_commit": "73262ad869e55c6c8b927775e135922f73d1e038",
+  "scope": "Actual editor-accurate Cycles framebuffer. Three original head and three original standing owner views. Eight extra body orbit viewpoints are not owner Goal plates. Camera overlay plane is physical 38% for 2 views and off for clay. No Windows/Godot framebuffer.",
+  "screenshots": [
+    {
+      "filename": "Goal-registered-Face-Front.png",
+      "pixel_dims": [
+        560,
+        560
+      ],
+      "sha256": "8a06db8f07b9dccc6db25a0af5a793a87a50bdb0f77772e809a491487b9d85d7"
+    },
+    {
+      "filename": "Goal-registered-Face-Side.png",
+      "pixel_dims": [
+        560,
+        560
+      ],
+      "sha256": "ea3b3875b4c096acc6996fa48213613ff99a4358ffbe1d78afbca8db5a5471d6"
+    },
+    {
+      "filename": "Goal-registered-Portrait.png",
+      "pixel_dims": [
+        448,
+        560
+      ],
+      "sha256": "b744ef8d0c3d77c22fb2fdf2f5ccd3e28e4d13edfbbe2ad5f67264d820724607"
+    },
+    {
+      "filename": "Goal-registered-Body-Front.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "6d24c5479ba4afc744d99ab634c7d900508c1f13821b9ae917458d1033d4536f"
+    },
+    {
+      "filename": "Goal-registered-Body-Side.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "b3e35d5d5085ea14d0b2932f8bfc38ed97267d1a2bfc2c45a1b8b8fa2fb4c6cf"
+    },
+    {
+      "filename": "Goal-registered-Body-Back.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "8dfb84961088fdf1378b2f82e8173204ece0770ad23d3401845f97671611dcb8"
+    },
+    {
+      "filename": "Turn-000.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "4f17b59a903b7d06f157b88f9b5e0cfe3e6ed2734cbcdbd36b360981ffcac96c"
+    },
+    {
+      "filename": "Turn-045.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "23ca21635109821f7f9194d7003cdd78fde62538d217164b8022c81fb146b3d3"
+    },
+    {
+      "filename": "Turn-090.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "62c9e313f70503c5b65b4b6f548a431f89f33ab5777f0b6b1ee7a319a3e90f19"
+    },
+    {
+      "filename": "Turn-135.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "6ce8e6e0a2e7335798cab1a63646a36ab4fe9aad03eb076d4a5e2693d3ed0bca"
+    },
+    {
+      "filename": "Turn-180.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "c67e3aaf8b126730211c01c9f0d4456c4c61549e967e400ce8273950f592e0de"
+    },
+    {
+      "filename": "Turn-225.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "790cedbaf43767a1dd050e59ae97ff7ee01d4c668065caa5a3947997b7477fe5"
+    },
+    {
+      "filename": "Turn-270.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "08fbf88f85537f648292778f92b5271dbfee92c511359c057de934154393b71a"
+    },
+    {
+      "filename": "Turn-315.png",
+      "pixel_dims": [
+        341,
+        512
+      ],
+      "sha256": "b5e1cdb76f5e7b797c5480b87513196a18e61decf72d921eafed79025103477f"
+    },
+    {
+      "filename": "wire-Side.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "cd600615ab11d11618537946476d926fae6092943cdcf76368791df7e69f8d22"
+    },
+    {
+      "filename": "wire-Back.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "dc1c3721c6261f946f6ff3caa4386bbfb09e0e3eda757c426b372f37f81c2bb1"
+    },
+    {
+      "filename": "clay-Side.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "9152922b6cb34c5caf6e0a80cb66c2e48379c83a16478fc6c2b9ee812506dd16"
+    },
+    {
+      "filename": "clay-Back.png",
+      "pixel_dims": [
+        373,
+        560
+      ],
+      "sha256": "44480bc18850e8fe1be11428ef603e0908c1933ab2e241fa336ad2f9ac3bd638"
+    }
+  ]
+}
