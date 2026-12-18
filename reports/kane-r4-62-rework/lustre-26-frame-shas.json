@@ -1,0 +1,215 @@
+{
+  "model": "Kane-R4-GoalNapeLustreSoft.blend",
+  "SHA256_native": "2573b04757e311d1b254fa2867484759d27ab45f6e8e5be10b280d781ff17ea7",
+  "engine": "Blender 5.0.1 actual Cycles; body standing display pose is not an added game action; portrait approximate perspective solve; eight ordinary model orbits are not owner illustrations; physical rendering differs from paper.",
+  "frames": [
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Body-Back.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "391afdc6d1048f9445a027d60536e93eadfc1eabcd8a01ab3531c9e267f83b03"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Body-Front.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "34e9f4bd4ce751c20a02ddb0e6fa6f6b24d6762790db54f715736f961e4fadc1"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Body-Side.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "579ba295de4665bc63f08c418b4b31aaa444fb2939d8a4407e80953ae726a978"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6a39fcee44826738004bb93303d30e07532006034c8d508eb6598fac60acb677"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3003cc8b02711391806e528627115ca14260c9391442031e376aebe63a671130"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clay/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "sha256": "712172b1c47227bb63f3d267daf85846da4bfe780d9b033d1beb36bfe5cd5cf7"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Body-Back.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "cb27dc890ceef07c210014ce2fd3d61582458f87d50fc5278a8ff7e3751943bb"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Body-Front.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "2441966d1629047991e06ccc7dfd4d441d603ea9fb5980467f3b3304e3ff6eab"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Body-Side.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "02218a50054e274da2677dad16e037342dad5292a7dc720735871215630803ff"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d20a5cb93e81bd12927acafda6502893bf704318d6207a01b00f9d9560d4b8d4"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9fbe764c945d493ef32df6af8917067cb7d303f3ae755f4c40bf2907ed8bdcbf"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/clean/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "sha256": "6968680f95931fe25e2ad0cfc921c193bfdcc3984e214047652549f93b1b2a45"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Body-Back.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "00537dae8e8e61eb041a14a945f7d047afb104d618500b5b0503ff49fa5c945f"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Body-Front.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "4a8edc8eafba5bd95b98444c6ea3036b413c09c488694c64e4fad5602ddd7a00"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Body-Side.png",
+      "size": [
+        341,
+        512
+      ],
+      "sha256": "b8d9710349fee845b4d8ca7642163f8315f7f2e1d87fd3f719476b24aa509e5a"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Face-Front.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3eb5163c0de3d2b4f8f3b7b68a5c73db550b07b686c5ec5e3d3d3bd6c4d6ac61"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Face-Side.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "7ba3fc700f4ef9a1e539ea5ba3430798ce16b039c3f793fff24a6b6a15a397a6"
+    },
+    {
+      "file": "NapeLustreSoft-SixGoal/wire/Portrait.png",
+      "size": [
+        410,
+        512
+      ],
+      "sha256": "8d8de37d571b35af38d3971a8ea1d53faad71ade99ce5575c2ebb2897b664de1"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h0-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "b49b31afa7a599eed9ce92f9deca8c39260bbfbfe52e9fb82c6c4fd8c1427eef"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h135-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "ab3f092c5530284ae97396a42eaf7c27018823f3c763bfde907f11fa7922afe6"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h180-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "2b7157b252f27872d697220045d10d4e35648226113ca145b5ae81c5fa8a4e67"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h225-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "2d970f2fb84e7c39e656bacf43c3791b962cfe4429afa2140af17fb917ee5e82"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h270-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "acd3ff09888529ab1e8a8ef3accf1d22c74852e84453c4b77aa7bf2dba00108b"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h315-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "262f475faf8c1343aa90f8965adc301920b1888bf84d627b4fc6893b1ff4a5a3"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h45-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "8e4eb4eade9181d6e61e351f73c8f45814f142a4c025c4a3e7b7e8ef5278507e"
+    },
+    {
+      "file": "NapeLustreSoft-EightHead/h90-color.png",
+      "size": [
+        416,
+        416
+      ],
+      "sha256": "659281abfadfd14d4896d37b159c29809d40619443752218126ffb9b2787c862"
+    }
+  ]
+}

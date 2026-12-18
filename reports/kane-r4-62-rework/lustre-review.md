@@ -13,3 +13,7 @@ Bản F5 chỉ thay dữ liệu ảnh **KaneHair** trong GLB (đã kiểm byte m
 - Blender SHA-256 `2573b04757e311d1b254fa2867484759d27ab45f6e8e5be10b280d781ff17ea7`
 - ZIP SHA-256 `a8a37fac1a3c0fe4fb08db618894a6d6b4a37899d00bc8e624bcfa80a587d977`
 - GLB SHA-256 `fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc`
+
+## Trọn sáu hình Goal và tám góc đầu của đúng bản F5 này
+
+[3 Goal đầu: ảnh gốc, wire 38%, clay, sạch](lustre-canonical-head.jpg) · [3 Goal thân: ảnh gốc, wire 38%, clay, sạch](lustre-canonical-body.jpg) · [quay 8 góc đầu](lustre-8-head.jpg) · [SHA của 26 frame Blender thật](lustre-26-frame-shas.json). Cùng đúng native `2573b047…` từ commit vật liệu, không lấy hình body cũ để thay. Set 8 góc quay là model thật nhìn từ nhiều góc, không phải 8 ảnh Goal chính thức. Commit này chỉ thêm chứng cứ, không đổi model hoặc F5.
