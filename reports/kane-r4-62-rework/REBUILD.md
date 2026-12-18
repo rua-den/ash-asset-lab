@@ -49,3 +49,8 @@ After creating GoalRefine, run `jaw_canon.py -- WORK GoalJawCorner 1 corner` fro
 ## Latest branch runtime: ArmorPlay
 
 Keep the exact GoalCanon mesh. Rebuild the protection masks per [prior armor evidence](kane-armor-stage.md). Run `armor_sculpt.py -- WORK GoalArmorSealFair 1 sealfair` on that exact GoalCanon editable. Run `armor_matte.py -- WORK GoalArmorPlay split` on SealFair; keep `goal-pbr-armor-matte-split.json` as `WORK/work/goal-pbr.json` for the runtime export. This is the independently color-tested grade. Do not promote the rejected armed-shoulder trials. On the final asset, run `capture_goal.py -- WORK armor-play all "Body Back,Body Front,Body Side" 512`; `armor_board.py` arranges the true photographs without repainting. See the [latest verified source and tests](kane-armor-play.md).
+
+
+## Latest default Lab asset: FringeHybrid
+
+Use the exact ArmorPlay source (SHA-256 `92b83e451e4b8cc912018c4d3acc35ae39683dd84990d8087b1e8a58e2ef0aed`). Run `fringe_ribbon.py -- WORK GoalFringeHybrid .83 hybrid`, then bake original R4 → rework as above with the same ArmorPlay material palette. For a matched camera proof run `capture_goal.py -- WORK FringeHybrid all "Face Front,Face Side,Portrait" 512`. To compare helmet-on before/after, this stage accepts `-- WORK snapshot clean "Face Front,Face Side" 416 helmet-on`. Both exact helmet-on pictures match ArmorPlay byte-for-byte as RGB pixel arrays (different PNG metadata may be present). Verified portable runtime remains Godot 4.8.

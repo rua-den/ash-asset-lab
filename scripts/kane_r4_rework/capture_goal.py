@@ -5,7 +5,7 @@ from mathutils import Vector
 argv=sys.argv[sys.argv.index('--')+1:];root=Path(argv[0]);out=root/'render'/argv[1];mode=argv[2];keys=argv[3].split(',');D=int(argv[4]) if len(argv)>4 else 560
 sys.path.insert(0,str(Path(__file__).resolve().parent));from reference_lab import REF,camname,proof_plane;from goal_pose import pose_to_goal
 out.mkdir(parents=True,exist_ok=True)
-s=bpy.context.scene;rig=bpy.data.objects['Armature'];rig['Helmet']=0
+s=bpy.context.scene;rig=bpy.data.objects['Armature'];rig['Helmet']=float(len(argv)>5 and argv[5]=='helmet-on');rig.update_tag()
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=4;s.cycles.max_bounces=5;s.cycles.use_denoising=mode!='wire';s.render.use_persistent_data=True
 s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG'
 def contrast(clay):
@@ -36,7 +36,8 @@ def portrait_plane(c,im):
  for vert,p in zip(ob.data.vertices,v):vert.co=p
  ob.location=c.location;return ob
 stash=[(slot,slot.material) for o in s.objects if o.type=='MESH' and o.name[:2].isdigit() for slot in o.material_slots]
-modes=['clean','clay','wire'] if mode=='all' else [mode]
+skip_ready=mode=='resume'
+modes=['clean','clay','wire'] if mode in ('all','resume') else [mode]
 for mode in modes:
  for slot,original in stash:slot.material=original
  if mode=='clay':contrast(True)
@@ -45,6 +46,9 @@ for mode in modes:
  s.cycles.samples=7 if mode=='wire' else 5
  stage=out/mode;stage.mkdir(exist_ok=True,parents=True)
  for key in keys:
+  raster_path=stage/(key.replace(' ','-')+'.png')
+  if skip_ready and raster_path.is_file() and raster_path.stat().st_size>4096:
+   print('Same-artifact persisted frame:', key,mode,flush=True);continue
   if key in REF:
    c=bpy.data.objects[camname(key)];ratio=REF[key][-1]
   elif key=='Portrait':

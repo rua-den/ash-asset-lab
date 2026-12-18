@@ -1,6 +1,6 @@
 # Independent runtime verification
 
-**Current build:** ArmorPlay: the smooth cuff/trim contour, independently selected material grade and same head/hair. See [latest visuals](kane-armor-play.md), [exact artifact and pristine Godot test](kane-armor-play-proof.json) and [runtime material values](armor-play-pbr.json). GoalCanon and GoalRefine are prior checkpoints.
+**Current build:** FringeHybrid, a narrow real-hair update over ArmorPlay. Only the three hair position buffers and the hair atlas changed relative to that exact previous F5. See [registered visual proof](fringe-review.md) and [exact final native/clean Godot evidence](fringe-final-proof.json). For the prior armor-focused PBR values see [ArmorPlay](kane-armor-play.md).
 
 **Asset Lab only; no change to ash-requiem or main.** From this branch, import `input/kane/r4/Kane-Godot/project.godot` in Godot 4.8 and F5. The default gallery points to `res://KaneR4/Kane-Rework.gltf`, not the original R4. This glTF deliberately references the original GLB as a raw buffer: its unmodified animation, skin and other data are not duplicated in Git. Keep the .gltf, .bin, two rebaked atlases and original GLB together. A separate portable ZIP contains the same sculpt in a single self-contained `Kane-Rework.glb`.
 
