@@ -15,3 +15,30 @@ void raster(int N,int W,int H,const float *uv,const float*pos,const float *fw,co
  for(int j=0;j<3;j++){float f=(1-dyp)*((1-dxp)*ref1[(fy*rw+fx)*3+j]+dxp*ref1[(fy*rw+fx+1)*3+j])+dyp*((1-dxp)*ref1[((fy+1)*rw+fx)*3+j]+dxp*ref1[((fy+1)*rw+fx+1)*3+j]);float s=(1-dqy)*((1-dqx)*ref2[(sy*rw+sx)*3+j]+dqx*ref2[(sy*rw+sx+1)*3+j])+dqy*((1-dqx)*ref2[((sy+1)*rw+sx)*3+j]+dqx*ref2[((sy+1)*rw+sx+1)*3+j]);dst[3*k+j]=clamp(lroundf((1-ws)*((1-wf)*dst[3*k+j]+wf*f)+ws*s),0,255);}
  }}
 }
+
+/* Native optional nape albedo lift. It is painted locally on existing UVs, not a light or a camera projection. */
+static float linearise(float u) {return u<=.04045f?u/12.92f:powf((u+.055f)/1.055f,2.4f);}
+static float encsrgb(float u) {return u<=.0031308f?u*12.92f:1.055f*powf(u,1.f/2.4f)-.055f;}
+void add_linear_colour(int N,int W,int H,const float *uv,const float *weights,const int *idx,uint8_t *rgb,uint8_t* mask,float R,float G,float B) {
+ const float C[3]={R,G,B};
+ float cmap[256];for(int i=0;i<256;i++)cmap[i]=linearise(i/255.f);
+ for(int t=0;t<N;t++) {
+  int a=idx[3*t],b=idx[3*t+1],c=idx[3*t+2];if(fmaxf(weights[a],fmaxf(weights[b],weights[c]))<.0015f)continue;
+  float x0=uv[a*2]*W-.5f,y0=uv[a*2+1]*H-.5f;
+  float x1=uv[b*2]*W-.5f,y1=uv[b*2+1]*H-.5f;
+  float x2=uv[c*2]*W-.5f,y2=uv[c*2+1]*H-.5f;
+  int l=clamp(floorf(fminf(x0,fminf(x1,x2))),0,W-1),r=clamp(ceilf(fmaxf(x0,fmaxf(x1,x2))),0,W-1);
+  int u=clamp(floorf(fminf(y0,fminf(y1,y2))),0,H-1),d=clamp(ceilf(fmaxf(y0,fmaxf(y1,y2))),0,H-1);
+  float ux=x1-x0,uy=y1-y0,vx=x2-x0,vy=y2-y0,den=ux*vy-uy*vx;
+  if(fabsf(den)<1.e-6f)continue;
+  for(int y=u;y<=d;y++)for(int x=l;x<=r;x++){
+   int off=y*W+x;if(mask[off])continue;
+   float px=x-x0,py=y-y0,v=(px*vy-py*vx)/den,w=(ux*py-uy*px)/den,f=1.f-v-w;
+   if(v<-.0001f||w<-.0001f||f<-.0001f)continue;
+   float k=fminf(1.f, fmaxf(0.f,weights[a]*f+weights[b]*v+weights[c]*w));
+   if(k<.0015f)continue;
+   for(int j=0;j<3;j++) {float q=fminf(1.f,cmap[rgb[off*3+j]]+k*C[j]);rgb[off*3+j]=clamp(lroundf(255.f*encsrgb(q)),0,255);}
+   mask[off]=1;
+  }
+ }
+}

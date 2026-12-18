@@ -1,6 +1,6 @@
 # Independent runtime verification
 
-**Current build:** EyeHood. Front and profile-derived brow and orbital sculpture; native Face/Brows positions and normals plus the face atlas changed. Hair atlas/positions, armor, node/material objects, bindings, original curves and morph buffers are identical to SideWave. [Exact art and face motion checks](eyehood-review.md) · [full native and clean F5 receipts](eyehood-proof.json).
+**Current build:** NapeLustreSoft, applying a subtle posterior cap colour with no change to any mesh or PBR material object. `Kane-Rework.gltf` and `Kane-Rework.bin` are byte-identical to EyeHood; only the existing hair colour atlas plus the QA receipt were updated. [Art proof](lustre-review.md) · [exact body and animation buffers / clean F5](lustre-proof.json).
 
 **Asset Lab only; no change to ash-requiem or main.** From this branch, import `input/kane/r4/Kane-Godot/project.godot` in Godot 4.8 and F5. The default gallery points to `res://KaneR4/Kane-Rework.gltf`, not the original R4. This glTF deliberately references the original GLB as a raw buffer: its unmodified animation, skin and other data are not duplicated in Git. Keep the .gltf, .bin, two rebaked atlases and original GLB together. A separate portable ZIP contains the same sculpt in a single self-contained `Kane-Rework.glb`.
 
@@ -25,3 +25,6 @@ The latest game atlas also restricts ear pigment to the physical ears and remove
 ### Latest eye-specific check
 
 Verified half/full blinks and other expression-state samples on the actual native face export cage. The chosen EyeHood has full-closed iris and glint hidden in registered front and profile tests. Two 416² helmet-on Blender frames match SideWave exactly as RGB pixels; the unselected Depth-only study left a one-pixel side glint at full closure. No artist decision or Windows/GPU test is implied.
+
+
+NapeLustreSoft has only a physically scoped `KaneHair` base-colour image diff, 13,469 changed atlas texels before JPEG. All 108 native mesh primitive attributes compare byte-exact; original binds/skins/indices/morph/17,550 clip buffers remain exact. Camera proof is Blender Cycles, not a simulated Godot framebuffer. Linux headless does not verify hardware lighting or FPS.

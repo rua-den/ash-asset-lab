@@ -36,5 +36,7 @@ for m,n in zip(oo['meshes'],nn['meshes']):
    assert u.keys()==v.keys()
    for k in u:eq(u[k],v[k],'morph surface');MM+=1
 d={'source_sha256':hashlib.sha256(O).hexdigest(),'runtime_sha256':hashlib.sha256(N).hexdigest(),'untouched_animation_sampler_buffers':AN,'untouched_joint_matrix_count':JJ,'untouched_skin_accessor_count':SW,'untouched_index_accessor_count':IND,'untouched_morph_accessor_count':MM,'triangle_count':TRI,'primitive_position_buffers_changed':changed}
-assert TRI==180666 and changed>0
+assert TRI==180666
+if len(sys.argv)>4 and sys.argv[4]=="albedo-only": assert changed==0,(changed, "unexpected moving surfaces in an albedo-only patch")
+else: assert changed>0
 (root/'work/runtime-binary-parity.json').write_text(json.dumps(d,indent=2)+'\n');print(d)

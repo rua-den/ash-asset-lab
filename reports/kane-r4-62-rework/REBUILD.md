@@ -64,3 +64,8 @@ Use exact FringeHybrid edit SHA-256 `d749676f57ab928f7b8c8834d5f790cfd8fe4327e6a
 ## Rebuild current EyeHood stage
 
 On exact SideWave native SHA-256 `80f9fdff6423f18fde0cdbeff8e96c9398f831ef6020173c53661c69569790d9`, run `brow_ribbon.py -- WORK GoalBrowClean 1.15`. Then run `orbit_eye.py -- WORK GoalEyeHood 3.0 2.2` on the resulting GoalBrowClean .blend. Both are scoped bpy procedures on the existing rig mesh and use the actual packed front and side Goal. Rebuild with exactly the same SideWave material palette and original R4 glTF source. `capture_goal.py -- WORK EyeHood all "Face Front,Face Side,Portrait" 512` yields the clean/overlay/clay proofs. The fixed optional MCP steps `sidewave`, `brow_clean`, `eye_hood`, `eye_goal_captures` are also available. `face_motion_probe.py` evaluates the original shape keys without resaving changes. [Current proof and hashes](eyehood-proof.json).
+
+
+## Rebuild NapeLustreSoft albedo-only stage
+
+On exact native EyeHood SHA-256 `f2798c571376f15aac970baeaa329ee3870f784135ec9b97171a1ae40acc83b0`, run `nape_lustre.py -- WORK GoalNapeLustreSoft .53` or fixed optional local MCP step `nape_lustre_soft`. It marks only the existing posterior cap and adds the same authored linear albedo used by the optional `RW.NapeLustre` stage of `render_atlas.c` + `runtime.py`. Running the new exporter without that attribute reproduces EyeHood's exact old GLB. Preserve the original palettes from EyeHood and keep all camera registration. `capture_goal.py -- WORK LustreProof all "Rear detail" 512` gives actual registered three modes. [Verified runtime and camera evidence](lustre-proof.json).

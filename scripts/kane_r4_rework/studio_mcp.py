@@ -21,6 +21,7 @@ REFINEMENTS = {
     'sidewave': ('side_ribbon_sculpt.py', 'GoalFringeHybrid', ['GoalSideWave', '1.06']),
     'brow_clean': ('brow_ribbon.py', 'GoalSideWave', ['GoalBrowClean', '1.15']),
     'eye_hood': ('orbit_eye.py', 'GoalBrowClean', ['GoalEyeHood', '3.0', '2.2']),
+    'nape_lustre_soft': ('nape_lustre.py', 'GoalEyeHood', ['GoalNapeLustreSoft', '.53']),
     'eye_goal_captures': ('capture_goal.py', 'GoalEyeHood', ['EyeHood', 'all', 'Face Front,Face Side,Portrait', '512'])
 }
 

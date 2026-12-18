@@ -1,0 +1,796 @@
+{
+  "root_scope": "ASH Asset Lab only; no game integration or main",
+  "source_head": "1c07280f56977b6be442389fcac3024d5b05e51d",
+  "real_camera_patches": {
+    "owner_note": "Measured original owner Body-Back head crop on the same 416px straight-rear frame. 225° images are only real model views, no guessed owner benchmarks. Actual new layer is matte albedo/UV, no light change. Measurements are local, not likeness score.",
+    "rgb_fixed_patch_measurements": {
+      "lower_central": {
+        "roi_screen_xyxy": [
+          120,
+          257,
+          299,
+          295
+        ],
+        "matching_canonical_cap_pixels": 4303,
+        "owner_RGB": [
+          27.0,
+          23.0,
+          26.0
+        ],
+        "candidate": {
+          "StableEyeOrbit": {
+            "RGB": [
+              19.0,
+              14.0,
+              17.0
+            ],
+            "median_rgb_distance_to_owner": 15.033,
+            "luma_25_50_75": [
+              14.33,
+              17.0,
+              22.33
+            ]
+          },
+          "NapeLustreSoftOrbit": {
+            "RGB": [
+              27.0,
+              22.0,
+              25.0
+            ],
+            "median_rgb_distance_to_owner": 1.414,
+            "luma_25_50_75": [
+              22.0,
+              24.33,
+              29.0
+            ]
+          },
+          "NapeLustreOrbit": {
+            "RGB": [
+              31.0,
+              26.0,
+              28.0
+            ],
+            "median_rgb_distance_to_owner": 5.385,
+            "luma_25_50_75": [
+              25.33,
+              28.67,
+              32.67
+            ]
+          }
+        }
+      },
+      "lower_deep": {
+        "roi_screen_xyxy": [
+          143,
+          269,
+          275,
+          310
+        ],
+        "matching_canonical_cap_pixels": 2555,
+        "owner_RGB": [
+          29.0,
+          25.0,
+          28.0
+        ],
+        "candidate": {
+          "StableEyeOrbit": {
+            "RGB": [
+              18.0,
+              14.0,
+              16.0
+            ],
+            "median_rgb_distance_to_owner": 19.647,
+            "luma_25_50_75": [
+              14.0,
+              16.33,
+              19.5
+            ]
+          },
+          "NapeLustreSoftOrbit": {
+            "RGB": [
+              25.0,
+              20.0,
+              23.0
+            ],
+            "median_rgb_distance_to_owner": 8.124,
+            "luma_25_50_75": [
+              20.67,
+              23.0,
+              25.0
+            ]
+          },
+          "NapeLustreOrbit": {
+            "RGB": [
+              29.0,
+              24.0,
+              26.0
+            ],
+            "median_rgb_distance_to_owner": 2.236,
+            "luma_25_50_75": [
+              23.33,
+              26.67,
+              28.67
+            ]
+          }
+        }
+      },
+      "lower_with_rolloff": {
+        "roi_screen_xyxy": [
+          117,
+          220,
+          307,
+          300
+        ],
+        "matching_canonical_cap_pixels": 8847,
+        "owner_RGB": [
+          29.0,
+          25.0,
+          28.0
+        ],
+        "candidate": {
+          "StableEyeOrbit": {
+            "RGB": [
+              23.0,
+              20.0,
+              22.0
+            ],
+            "median_rgb_distance_to_owner": 9.849,
+            "luma_25_50_75": [
+              16.0,
+              22.0,
+              33.33
+            ]
+          },
+          "NapeLustreSoftOrbit": {
+            "RGB": [
+              32.0,
+              28.0,
+              31.0
+            ],
+            "median_rgb_distance_to_owner": 5.196,
+            "luma_25_50_75": [
+              24.0,
+              31.33,
+              40.0
+            ]
+          },
+          "NapeLustreOrbit": {
+            "RGB": [
+              37.0,
+              32.0,
+              35.0
+            ],
+            "median_rgb_distance_to_owner": 12.728,
+            "luma_25_50_75": [
+              28.0,
+              35.33,
+              44.0
+            ]
+          }
+        }
+      },
+      "upper_neighbour": {
+        "roi_screen_xyxy": [
+          143,
+          212,
+          261,
+          260
+        ],
+        "matching_canonical_cap_pixels": 2834,
+        "owner_RGB": [
+          34.0,
+          30.0,
+          33.0
+        ],
+        "candidate": {
+          "StableEyeOrbit": {
+            "RGB": [
+              30.0,
+              24.0,
+              27.0
+            ],
+            "median_rgb_distance_to_owner": 9.381,
+            "luma_25_50_75": [
+              19.67,
+              27.0,
+              35.0
+            ]
+          },
+          "NapeLustreSoftOrbit": {
+            "RGB": [
+              38.0,
+              32.0,
+              35.0
+            ],
+            "median_rgb_distance_to_owner": 4.899,
+            "luma_25_50_75": [
+              29.0,
+              35.67,
+              42.0
+            ]
+          },
+          "NapeLustreOrbit": {
+            "RGB": [
+              43.0,
+              36.0,
+              39.0
+            ],
+            "median_rgb_distance_to_owner": 12.369,
+            "luma_25_50_75": [
+              33.42,
+              39.67,
+              45.67
+            ]
+          }
+        }
+      }
+    },
+    "other_angles_change": {
+      "NapeLustreSoftOrbit": {
+        "0": {
+          "max_channel_units": 1,
+          "RGB_changed_pixels": 53,
+          "RGB_gt_4_px": 0,
+          "changed_bounds_px": [
+            4,
+            52,
+            378,
+            388
+          ]
+        },
+        "90": {
+          "max_channel_units": 21,
+          "RGB_changed_pixels": 10287,
+          "RGB_gt_4_px": 4037,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        },
+        "180": {
+          "max_channel_units": 19,
+          "RGB_changed_pixels": 19711,
+          "RGB_gt_4_px": 8879,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        },
+        "225": {
+          "max_channel_units": 18,
+          "RGB_changed_pixels": 15281,
+          "RGB_gt_4_px": 6559,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        }
+      },
+      "NapeLustreOrbit": {
+        "0": {
+          "max_channel_units": 1,
+          "RGB_changed_pixels": 69,
+          "RGB_gt_4_px": 0,
+          "changed_bounds_px": [
+            4,
+            11,
+            413,
+            407
+          ]
+        },
+        "90": {
+          "max_channel_units": 29,
+          "RGB_changed_pixels": 11613,
+          "RGB_gt_4_px": 4386,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        },
+        "180": {
+          "max_channel_units": 26,
+          "RGB_changed_pixels": 21557,
+          "RGB_gt_4_px": 9743,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        },
+        "225": {
+          "max_channel_units": 25,
+          "RGB_changed_pixels": 17051,
+          "RGB_gt_4_px": 7228,
+          "changed_bounds_px": [
+            0,
+            0,
+            415,
+            415
+          ]
+        }
+      }
+    },
+    "real_render_hashes": {
+      "StableEyeOrbit": {
+        "0": "5d98d1826d95ea82faf6779de6190debd37f4ca44dac6ece5fe792d2df1bfa1e",
+        "90": "d7392ed832af02bc26ba61a9f3947ccbe10e1761b131661deb55462152af262c",
+        "180": "d25192d80d1936c92189d51caf7be9699dffe87879cfcea04a02b41221ba2a00",
+        "225": "fac821a2fbc1133b80c5fc6d659026eafac1963a642301b444c236322b747b68"
+      },
+      "NapeLustreSoftOrbit": {
+        "0": "b49b31afa7a599eed9ce92f9deca8c39260bbfbfe52e9fb82c6c4fd8c1427eef",
+        "90": "659281abfadfd14d4896d37b159c29809d40619443752218126ffb9b2787c862",
+        "180": "2b7157b252f27872d697220045d10d4e35648226113ca145b5ae81c5fa8a4e67",
+        "225": "2d970f2fb84e7c39e656bacf43c3791b962cfe4429afa2140af17fb917ee5e82"
+      },
+      "NapeLustreOrbit": {
+        "0": "dd366e1bdf1193f7d0329d6724848d9a9e8174b1c9905c6a42f0dbca51ffbf38",
+        "90": "9d3a6cda17bf661bb00a1e81efcb8302b66a7d55867e85959813e2ff9f92e1bf",
+        "180": "072d76ea181b39dc7febb952d8cc4954ec72ccbda554188ec4a9c2352e4ef138",
+        "225": "b78099116384ea296d8b23cc3c91f87ed70b9328169d45f5b22f6765811f00a0"
+      }
+    }
+  },
+  "native_paint": {
+    "scope": "Material-only after sculpt-only test was blocked; physically scoped posterior native cap attribute only. Body-Back official crop and actual opposed look-around considered separately.",
+    "double_check": "Geometry, cameras, light rig, hairline guides and other materials unchanged.",
+    "goal_view": "Rw rear crop, unchanged image; human/audited dark patch not glamour light",
+    "mesh": "17 • Ash hair",
+    "exact_supported_cap_vertex_count": 1154,
+    "painted_real_vertices_0_01": 281,
+    "maximum_coverage": 0.47168099880218506,
+    "strength": 0.53,
+    "linear_add_colour_rgb": [
+      0.026,
+      0.0225,
+      0.0247
+    ],
+    "nodes": [
+      "Principled BSDF",
+      "Painted light",
+      "RW | Back graphite",
+      "Emission",
+      "RW | clean temple fibres",
+      "Emission.001"
+    ],
+    "engine": "5.0.1",
+    "blend_sha256": "2573b04757e311d1b254fa2867484759d27ab45f6e8e5be10b280d781ff17ea7",
+    "bytes": 46480560
+  },
+  "actual_blender_registered_plates": [
+    {
+      "file": "LustreProof/clay/Rear-detail.png",
+      "sha256": "9bd24e62f6c93319ed7c7398ce34fb80fdc817c259725c70df9938fa275646ab",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "LustreProof/clean/Rear-detail.png",
+      "sha256": "d5511338ad18cc331222434e796b1a4c715c86241b40bf1f002d65ad793f7611",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "LustreProof/wire/Rear-detail.png",
+      "sha256": "869d905555fa2955a18de6d122e461b11d69f2d8503444b5e1e979427c99f921",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "lustre-final-helmet/clean/Face-Front.png",
+      "sha256": "404c5acfe0e40d01cecd361704739468a19e88b635af1f67f4f115a8d8aa4258",
+      "pixels": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "lustre-final-helmet/clean/Face-Side.png",
+      "sha256": "e792a011512ec937b9b577c31fb6b52346001085f31c1bc8269f7075ee8f4f0b",
+      "pixels": [
+        416,
+        416
+      ]
+    }
+  ],
+  "helmet_check": {
+    "Face-Front.png": {
+      "size": [
+        416,
+        416
+      ],
+      "old": "29c5c0ef574327d865b4003dd2e3888b8f6185ee40011c7eecab61eaa0da1bbb",
+      "new": "404c5acfe0e40d01cecd361704739468a19e88b635af1f67f4f115a8d8aa4258",
+      "changed_rgb_pixels": 0,
+      "max_rgb_change": 0,
+      "pixels_with_change_gt4": 0,
+      "significant_bounds": null
+    },
+    "Face-Side.png": {
+      "size": [
+        416,
+        416
+      ],
+      "old": "b83b4540bd6f81acda894def32ffc003112af46e090cbfa245c4f715a32f9d91",
+      "new": "e792a011512ec937b9b577c31fb6b52346001085f31c1bc8269f7075ee8f4f0b",
+      "changed_rgb_pixels": 0,
+      "max_rgb_change": 0,
+      "pixels_with_change_gt4": 0,
+      "significant_bounds": null
+    }
+  },
+  "rig_source_parity": {
+    "engine": "5.0.1",
+    "meshes": 31,
+    "bones": 65,
+    "actions": 45,
+    "nla_tracks": 45,
+    "morph_count": 5,
+    "landmarks": {
+      "profile_nose_tip": {
+        "px": [
+          73.11,
+          289.6
+        ],
+        "goal": [
+          74,
+          289
+        ]
+      },
+      "front_medial_lip_proxy_y": {
+        "px": 355.74,
+        "goal": 357
+      },
+      "front_lowest_skull_proxy_y": {
+        "px": 422.9,
+        "goal": 424
+      }
+    },
+    "helmet_custom_property_present": true,
+    "goal_images_packed": 6,
+    "unchanged": {
+      "meshes": true,
+      "bones": true,
+      "clips": true,
+      "morph_names": true,
+      "nla": true
+    },
+    "max_expression_delta_error_m": 1.1920928955078125e-07
+  },
+  "raw_runtime_bytes": {
+    "source_sha256": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+    "runtime_sha256": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
+    "untouched_animation_sampler_buffers": 17550,
+    "untouched_joint_matrix_count": 65,
+    "untouched_skin_accessor_count": 42,
+    "untouched_index_accessor_count": 21,
+    "untouched_morph_accessor_count": 34,
+    "triangle_count": 180666,
+    "primitive_position_buffers_changed": 0
+  },
+  "runtime_only_hair_albedo_diff": {
+    "stable_source_glb": "4fd9990bb734f4a7ae1dbe8c0404c8afe4db547d69364cf5d2b81dea9cfc1cab",
+    "candidate_glb": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
+    "unchanged_mesh_attrib_accessors_count": 108,
+    "only_changed_image_bytes": {
+      "KaneHair": [
+        "78eec07abd42f878a50f609194f6c42a1850af2644f07cadf4b02bcd2c91a5c3",
+        "a6fd8f204ee21470d0bc8187ee16f323f6ff5caf3f23ab3b087fb903ea7cca47"
+      ]
+    },
+    "scope_atlas_texels": 13469,
+    "assertions": "All mesh position/normal/UV/color/weight/joint attribute accessors compare byte-exact. Original material objects and scene rig identical. Exactly KaneHair bytes changed."
+  },
+  "real_portable_test": {
+    "fresh_temp_path_was_new_before_import": true,
+    "zip_sha256": "a8a37fac1a3c0fe4fb08db618894a6d6b4a37899d00bc8e624bcfa80a587d977",
+    "zip_bytes": 16784843,
+    "glb_sha256": "fc25724c0a7c2e5da4b139acb8185c7ec1e44eb78536463a3b686e9030c385cc",
+    "blender_sha256": "2573b04757e311d1b254fa2867484759d27ab45f6e8e5be10b280d781ff17ea7",
+    "native_godot_4_8_f5_smoke": {
+      "bone_count": 65,
+      "clips": [
+        {
+          "clip": "Idle",
+          "hand_motion_m": 0.0423,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Walk",
+          "hand_motion_m": 0.3529,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Sprint",
+          "hand_motion_m": 0.6336,
+          "loop": true,
+          "seconds": 0.667
+        },
+        {
+          "clip": "Sword_Idle",
+          "hand_motion_m": 0.0582,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sword_Attack",
+          "hand_motion_m": 1.2505,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Roll",
+          "hand_motion_m": 0.984,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Jump_Start",
+          "hand_motion_m": 0.9584,
+          "loop": false,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Jump",
+          "hand_motion_m": 0.0808,
+          "loop": true,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Jump_Land",
+          "hand_motion_m": 0.8452,
+          "loop": false,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Punch_Cross",
+          "hand_motion_m": 0.5815,
+          "loop": false,
+          "seconds": 1.0
+        },
+        {
+          "clip": "Dance",
+          "hand_motion_m": 0.2496,
+          "loop": true,
+          "seconds": 1.0
+        },
+        {
+          "clip": "A_TPose",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 2.5
+        },
+        {
+          "clip": "Crouch_Fwd",
+          "hand_motion_m": 0.1117,
+          "loop": true,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Crouch_Idle",
+          "hand_motion_m": 0.0696,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Death01",
+          "hand_motion_m": 1.671,
+          "loop": false,
+          "seconds": 2.4
+        },
+        {
+          "clip": "Driving",
+          "hand_motion_m": 0.0015,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "hand_motion_m": 0.8765,
+          "loop": false,
+          "seconds": 5.2
+        },
+        {
+          "clip": "Hit_Chest",
+          "hand_motion_m": 0.1145,
+          "loop": false,
+          "seconds": 0.333
+        },
+        {
+          "clip": "Hit_Head",
+          "hand_motion_m": 0.0415,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Idle_Talking",
+          "hand_motion_m": 0.042,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Idle_Torch",
+          "hand_motion_m": 0.0503,
+          "loop": true,
+          "seconds": 1.267
+        },
+        {
+          "clip": "Interact",
+          "hand_motion_m": 0.0341,
+          "loop": false,
+          "seconds": 2.0
+        },
+        {
+          "clip": "Jog_Fwd",
+          "hand_motion_m": 0.7632,
+          "loop": true,
+          "seconds": 0.933
+        },
+        {
+          "clip": "PickUp_Table",
+          "hand_motion_m": 0.263,
+          "loop": false,
+          "seconds": 0.833
+        },
+        {
+          "clip": "Pistol_Aim_Down",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Neutral",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Aim_Up",
+          "hand_motion_m": 0.0,
+          "loop": false,
+          "seconds": 0.167
+        },
+        {
+          "clip": "Pistol_Idle",
+          "hand_motion_m": 0.0087,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Reload",
+          "hand_motion_m": 0.2313,
+          "loop": false,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Pistol_Shoot",
+          "hand_motion_m": 0.0477,
+          "loop": false,
+          "seconds": 0.633
+        },
+        {
+          "clip": "Punch_Jab",
+          "hand_motion_m": 0.2062,
+          "loop": false,
+          "seconds": 0.867
+        },
+        {
+          "clip": "Push",
+          "hand_motion_m": 0.0131,
+          "loop": true,
+          "seconds": 2.667
+        },
+        {
+          "clip": "Roll_RM",
+          "hand_motion_m": 5.0066,
+          "loop": false,
+          "seconds": 1.467
+        },
+        {
+          "clip": "Sitting_Enter",
+          "hand_motion_m": 0.2896,
+          "loop": false,
+          "seconds": 1.3
+        },
+        {
+          "clip": "Sitting_Exit",
+          "hand_motion_m": 0.3534,
+          "loop": false,
+          "seconds": 1.033
+        },
+        {
+          "clip": "Sitting_Idle",
+          "hand_motion_m": 0.0016,
+          "loop": true,
+          "seconds": 1.667
+        },
+        {
+          "clip": "Sitting_Talking",
+          "hand_motion_m": 0.0415,
+          "loop": true,
+          "seconds": 2.933
+        },
+        {
+          "clip": "Spell_Simple_Enter",
+          "hand_motion_m": 0.2712,
+          "loop": false,
+          "seconds": 0.533
+        },
+        {
+          "clip": "Spell_Simple_Exit",
+          "hand_motion_m": 0.2711,
+          "loop": false,
+          "seconds": 0.433
+        },
+        {
+          "clip": "Spell_Simple_Idle",
+          "hand_motion_m": 0.0588,
+          "loop": true,
+          "seconds": 2.1
+        },
+        {
+          "clip": "Spell_Simple_Shoot",
+          "hand_motion_m": 0.0386,
+          "loop": false,
+          "seconds": 0.5
+        },
+        {
+          "clip": "Swim_Fwd",
+          "hand_motion_m": 0.6994,
+          "loop": true,
+          "seconds": 1.333
+        },
+        {
+          "clip": "Swim_Idle",
+          "hand_motion_m": 0.243,
+          "loop": true,
+          "seconds": 3.333
+        },
+        {
+          "clip": "Sword_Attack_RM",
+          "hand_motion_m": 2.2055,
+          "loop": false,
+          "seconds": 1.533
+        },
+        {
+          "clip": "Walk_Formal",
+          "hand_motion_m": 0.1137,
+          "loop": true,
+          "seconds": 1.333
+        }
+      ],
+      "engine": "4.8-stable (official)",
+      "hand_motion_clips": 41,
+      "helmet_switches": 572,
+      "issues": [],
+      "jump_height_m": 0.849267363548279,
+      "roll_m": 3.15000057220459,
+      "samples": 2121,
+      "sprint_m": 2.11999940872192,
+      "status": "PASS",
+      "walk_m": 0.619996190071106
+    }
+  },
+  "limits": [
+    "Native 5.0.1 CPU and Godot 4.8 Linux. No Windows native, hardware FPS or screenshot shell GUI.",
+    "Measurements only on a few native cap region coordinates and matching owner Body-Back pixels. Not a whole-model art rating.",
+    "Unchanged coarse lock shapes remain different from the drawing."
+  ]
+}

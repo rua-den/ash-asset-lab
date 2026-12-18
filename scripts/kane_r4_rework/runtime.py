@@ -35,6 +35,9 @@ def rotate(n,a,b):
 # Compile only local, included raster source.
 so=work/'paint.so';subprocess.run(['cc','-O3','-shared','-fPIC',str(cores/'render_atlas.c'),'-lm','-o',str(so)],check=True)
 dll=ctypes.CDLL(str(so));dll.raster.argtypes=[ctypes.c_int]*3+[ctypes.c_void_p]*9+[ctypes.c_int]*2+[ctypes.c_float];dll.raster.restype=None
+dll.add_linear_colour.argtypes=[ctypes.c_int]*3+[ctypes.c_void_p]*5+[ctypes.c_float]*3
+dll.add_linear_colour.restype=None
+
 pal_path=work/"goal-pbr.json"; palette=json.loads(pal_path.read_text()) if pal_path.exists() else {}; summary["goal_materials"]=palette
 refs=[np.asarray(Image.open(root/('goal/Kane-R3-Head-'+k+'.png')).convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS),dtype='u1') for k in ('Front','Side')]
 def bc(a):return a.ctypes.data_as(ctypes.c_void_p)
@@ -78,6 +81,12 @@ for m in j['meshes']:
    donor=np.empty((1024,1024,3),'u1');donor[:]=[147,156,170]
    dll.raster(len(tri),w,h,*[bc(q) for q in (uv,coords,ww,zz,tri,img,silvermask,donor,donor)],1024,1024,1.)
    np.maximum(mask,silvermask,out=mask);summary['silver_forelock_atlas_texels']=int(silvermask.sum())
+  under=tag+'@RW.NapeLustre'
+  if under in b1.files and m['name']=='Kane_Hair':
+   # Actual support of the native cap-only attribute, matching the Blender albedo operation.
+   weights=np.ascontiguousarray(b1[under][ind],'f4');nr=np.zeros_like(mask)
+   dll.add_linear_colour(len(tri),w,h,*[bc(q) for q in (uv,weights,tri,img,nr)],.026,.0225,.0247)
+   np.maximum(mask,nr,out=mask);summary['nape_lustre_albedo_texels']=int(nr.sum())
   # Guard only two-texel border outside changed UV regions.
   dist,xy=ndimage.distance_transform_edt(~mask.astype(bool),return_indices=True);ed=(dist>0)&(dist<=1.5);img[ed]=img[xy[0][ed],xy[1][ed]]
   dest=out/('RW-'+image['name']+'.jpg');Image.fromarray(img).save(dest,quality=94,subsampling=0,optimize=True);textures[ix]=(dest.name,dest.read_bytes());image['mimeType']='image/jpeg'
