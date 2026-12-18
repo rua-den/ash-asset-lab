@@ -36,3 +36,6 @@ Blender **5.0.1** giữ nguyên 31 mesh skinned, 65 xương, 45 Action/NLA, 5 mo
 Godot **4.8** đã import cả branch sidecar lẫn bản ZIP giải nén vào thư mục mới không có cache; F5 smoke qua **2.121** mẫu chuyển động và **572** lần đổi trạng thái mũ. Trên nhánh này mở `input/kane/r4/Kane-Godot/project.godot`, bấm F5. Chưa test trên Windows thật hay FPS.
 
 **Hash:** Blender `92b83e451e4b8cc912018c4d3acc35ae39683dd84990d8087b1e8a58e2ef0aed`; ZIP `06b9df37aeb4648179d2d2280863861da36ac5b908b908a791736b4f848d52c4`; GLB trong ZIP `efe82d86863da46ae6c399242cd2e28a381eca30be69a63f56d64a94a4edd497`. [Biên bản máy và đầy đủ SHA ảnh](kane-armor-play-proof.json).
+
+
+**[Mở đủ 6 góc Goal chính thức, vòng quay 8 góc và SHA của 30 ảnh Blender](armor-play-gallery.md).**

@@ -1,0 +1,246 @@
+{
+  "exact_play_blend_sha": "92b83e451e4b8cc912018c4d3acc35ae39683dd84990d8087b1e8a58e2ef0aed",
+  "scope": "six canonical owner views, each with clean actual Blender frame, wireproof (38% real registered owner overlay) and clay. Eight extra angles are same-mesh body orbit, not alternate owner goals; three-quarter face matching uses a practical perspective fit. Four extra frames are original action samples, not videos or Godot renders.",
+  "images": [
+    {
+      "name": "armor-play/clay/Body-Back.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "c9741ca286339fa40a21c789a7f1c20572b2921fdddcba8d65c73c7c300c7fa8"
+    },
+    {
+      "name": "armor-play/clay/Body-Front.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "101dcabcdee788216ee51aaa781b7c0b6e3d4bb4a33496f4bcec5621d9357e6d"
+    },
+    {
+      "name": "armor-play/clay/Body-Side.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "82771bad6f69785e3bda121a7aab364792b34fa93dddf37cea43f7dc99ff7491"
+    },
+    {
+      "name": "armor-play/clay/Face-Front.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "33ca3a4d74ffd2746390c9aa1c508b007849bc93e2857c97f2d8245614f24638"
+    },
+    {
+      "name": "armor-play/clay/Face-Side.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "61b7ecda9c7d90d1dbfe06eb862d1c44abbe30eceb31080148813391da30f369"
+    },
+    {
+      "name": "armor-play/clay/Portrait.png",
+      "pixels": [
+        410,
+        512
+      ],
+      "sha256": "8fdc31e05bb72911e5731f6b13532412e4a41b12661e3ec12922a1674aba4a3d"
+    },
+    {
+      "name": "armor-play/clean/Body-Back.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "58acf99a98d1d1e54bcd2658df7f2ddb80c89191629e3d99571291662c5cec93"
+    },
+    {
+      "name": "armor-play/clean/Body-Front.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "39193f92389d5cc5bce000da6ed41f74e87dc3a13d5c2e9093824a2b5b0f3e0f"
+    },
+    {
+      "name": "armor-play/clean/Body-Side.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "0c7946c2c74a6a0ba5238b81afcc204f8c73a7f8afbfba9d7185d2d185e233d5"
+    },
+    {
+      "name": "armor-play/clean/Face-Front.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "32806d88a8baf792559bd5e0b4e14bd01060d3393243be5fd95fd43949a83e81"
+    },
+    {
+      "name": "armor-play/clean/Face-Side.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "473dfd59285759b66cab7328a91203f105dfa4f5895ed2c0ff3a8434b8d6a10f"
+    },
+    {
+      "name": "armor-play/clean/Portrait.png",
+      "pixels": [
+        410,
+        512
+      ],
+      "sha256": "e3273a77f8a7f9353e18b6c13dee26d10558691655bddfc1785adc95d050509e"
+    },
+    {
+      "name": "armor-play/wire/Body-Back.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "879e8d73bea7895a315d223e716b72f1bba03505aa3dc2ce6dc4ffaeff5801ed"
+    },
+    {
+      "name": "armor-play/wire/Body-Front.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "257a3bd9171de2a7bbd4d46cd94380e1183d907385833ec660810967c15ffa43"
+    },
+    {
+      "name": "armor-play/wire/Body-Side.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "b2862c6635510cd4d98901c8cc5c3f718f668f1a2cb4a82c671b6f9828e7e5d3"
+    },
+    {
+      "name": "armor-play/wire/Face-Front.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "2455a37a8841e3f1011917353327c5f13a1040369c23c290a809a37ecf13472d"
+    },
+    {
+      "name": "armor-play/wire/Face-Side.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "sha256": "9a2ecbc2f1e9bbf9a2aeb6f2f37530de2c2f1e1bc14f22c478dd205b025e605a"
+    },
+    {
+      "name": "armor-play/wire/Portrait.png",
+      "pixels": [
+        410,
+        512
+      ],
+      "sha256": "0897cfc7df687131ad88825a06d09620e3e52121c2c7da4fcafd8397d0866a8b"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-000.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "b966d4751e9adc790217dd90ec82c9705019f9aca4998e0f1984f8a58b8e4fd1"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-045.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "7de6a44f3605a9c74f26e318aeee063534124a28b4b3ba5393aacbf450d19b72"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-090.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "5ea850ab84c603c184d1a6b8606a2330094dc6061d44a3e10675e1c6f5f689e5"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-135.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "a9116f2bb4d85a06f7f1d82f3d768e665bd4d9d736b88cee9d238dd7f4cb3aa9"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-180.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "347da713b573e48022fd04a85db09dcdc69249ccbfe6b0c2bfaf845460671d57"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-225.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "ae3ffdbecf703f3a72b807cde17a9ef2aec04df499a5b3917332f847044434f5"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-270.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "c2a3acf22e5b17f7cbcad77a020e05aecc5034ea416c1d1c9a02577f92067e75"
+    },
+    {
+      "name": "armor-play-orbit/Kane-Body-315.png",
+      "pixels": [
+        341,
+        512
+      ],
+      "sha256": "45877f3f8f0f5c162e7d13d76005a2e6c39f99f6b1eb754b1c89a0c76c3fd002"
+    },
+    {
+      "name": "armor-play-excursions/b160@Punch_Jab@6-color.png",
+      "pixels": [
+        333,
+        476
+      ],
+      "sha256": "2765efcf3edb06e5c6711e345eca5cebc43ec92ccac2ce0b51e437e7f6d60052"
+    },
+    {
+      "name": "armor-play-excursions/b180@Roll@11-color.png",
+      "pixels": [
+        333,
+        476
+      ],
+      "sha256": "db3744a9fa8e7862c6499ce58011fc3ab0301413ef63f9795a1b9e5ebefaaa1d"
+    },
+    {
+      "name": "armor-play-excursions/b195@Sword_Attack@11-color.png",
+      "pixels": [
+        499,
+        476
+      ],
+      "sha256": "c23bf9897b81dc1c8dfef40a690cbaba27667e14338758b17ff704a80f0a27c5"
+    },
+    {
+      "name": "armor-play-excursions/b35@Jump_Start@20-color.png",
+      "pixels": [
+        499,
+        476
+      ],
+      "sha256": "916007e9081b67c09954f3a94f6b8a49fb42a732ef8f452ff39b90c451cc448f"
+    }
+  ]
+}
