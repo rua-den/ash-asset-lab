@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "asset_lab_base": "c3f78604a3462326619a5bd14c5bae2e641ec0c0",
+  "game_test_commit": "a8c971b4a13131f27517b4bc8c783bc45f282fcf",
+  "game_test_tree": "6f1b4c88d0d169ae5fbcfe29e361fb2414ba9b10",
+  "assets": {
+    "vesper": {
+      "name": "Vesper Final Fit",
+      "asset_lab_source_commit": "0233f9854442fbc400f9034327186b5fdbc255b9",
+      "asset_lab_source_path": "input/weapons/vesper-final-fit/Vesper-Blueprint-Final-Fit.glb",
+      "bundle_path": "input/weapons/vesper-final-fit/Vesper-Blueprint-Final-Fit.glb",
+      "game_test_path": "game/weapons/katana/vesper.glb",
+      "sha256": "7817d7ccaedc8c6bee38393f79506953122c2a8bae176da0472638176fc7f4c1",
+      "git_blob": "c91ab8c00f643069f61466a4117898693209c388",
+      "byte_size": 167688,
+      "documentation": "reports/weapons/vesper-final-fit/README.md"
+    },
+    "moon": {
+      "name": "MOON R02",
+      "asset_lab_source_commit": "d84c97c6a24707ce8670ca1949b2aaed1c099fb8",
+      "asset_lab_source_path": "input/weapons/moon-visual-correction-r01/MOON-r02.glb",
+      "bundle_path": "input/weapons/moon-visual-correction-r02/MOON-r02.glb",
+      "game_test_path": "game/weapons/gauntlets/moon.glb",
+      "sha256": "ae9302a601eedcd561ca05676d8c0132a43c8921e6cd68a8549552b515183159",
+      "git_blob": "33df843181c8cb706d735d0e56eb8c82e9d20ddb",
+      "byte_size": 1006744,
+      "documentation": "reports/weapons/moon-visual-correction-r02/README.md"
+    }
+  }
+}

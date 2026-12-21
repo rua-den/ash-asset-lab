@@ -1,0 +1,12 @@
+Godot 4.8 Linux, clean archive of the exact game test tree. Both checksums and both canonical validators succeeded.
+Vesper-Blueprint-Final-Fit.glb: OK
+MOON-r02.glb: OK
+MOON_MOUNTS checks=22 failures=0 []
+GEAR_FIT_SMOKE checks=127 failures=0 []
+GAUNTLET_BODY_SMOKE checks=20 failures=0 []
+GAUNTLET_CHAIN_SMOKE checks=25 failures=0 []
+LOADOUT_SMOKE checks=60 failures=0 []
+WEAPON_SWITCH_SMOKE checks=32 failures=0 []
+EQUIPPED_VESPER_BLUEPRINT_UPDATE_1_GEAR_FIT_SMOKE checks=176 failures=0 []
+
+The clean editor import reports 6 pre-existing missing optional Quaternius material maps and no MOON/Vesper import errors.

@@ -1,0 +1,48 @@
+{
+  "camera_segmentation_identical": true,
+  "baseline_face_edge_iou": [
+    0.85815,
+    0.85174
+  ],
+  "final_face_edge_iou": [
+    0.88357,
+    0.94516
+  ],
+  "guard_cutout_comparison": {
+    "upper": {
+      "Update 1": {
+        "area_goal_pixels": 395,
+        "area_asset_pixels": 689,
+        "iou": 0.56874
+      },
+      "Final Fit": {
+        "area_goal_pixels": 395,
+        "area_asset_pixels": 431,
+        "iou": 0.85618
+      }
+    },
+    "lower": {
+      "Update 1": {
+        "area_goal_pixels": 405,
+        "area_asset_pixels": 692,
+        "iou": 0.5048
+      },
+      "Final Fit": {
+        "area_goal_pixels": 405,
+        "area_asset_pixels": 456,
+        "iou": 0.87991
+      }
+    }
+  },
+  "mean_edge_view_envelope_delta_pixels": {
+    "Update 1": {
+      "guard and ferrule": 2.267,
+      "blade web": 1.0
+    },
+    "Final Fit": {
+      "guard and ferrule": 1.779,
+      "blade web": 0.0
+    }
+  },
+  "limits": "Measurements reflect two registered illustrative projections and calibrated masks, not overall match. Highlights can be excluded by segmentation; unrevealed surfaces and materials are unscored."
+}

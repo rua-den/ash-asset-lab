@@ -1,0 +1,70 @@
+{
+  "tool": "Godot 4.8.stable, clean detached Linux archive",
+  "game_tree_exactly_archived": "6f1b4c88d0d169ae5fbcfe29e361fb2414ba9b10",
+  "game_test_commit_head": "a8c971b4a13131f27517b4bc8c783bc45f282fcf",
+  "same_source_and_game_bytes": true,
+  "canonical_glb_validators": {
+    "vesper": {
+      "valid": true,
+      "errors": [],
+      "bytes": 167688,
+      "meshes": 1,
+      "primitives": 6,
+      "triangles": 3094,
+      "vertices": 5962,
+      "nodes": 3,
+      "materials": 6,
+      "skins": 0,
+      "joints": 0,
+      "animations": 0,
+      "extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "textures": []
+    },
+    "moon": {
+      "valid": true,
+      "errors": [],
+      "bytes": 1006744,
+      "meshes": 22,
+      "primitives": 44,
+      "triangles": 19680,
+      "vertices": 26696,
+      "nodes": 23,
+      "materials": 4,
+      "skins": 0,
+      "joints": 0,
+      "animations": 0,
+      "extensions_used": [
+        "KHR_materials_clearcoat"
+      ],
+      "textures": [
+        {
+          "mime": "image/png",
+          "width": 56,
+          "height": 4,
+          "bytes": 107
+        },
+        {
+          "mime": "image/png",
+          "width": 56,
+          "height": 4,
+          "bytes": 100
+        }
+      ]
+    }
+  },
+  "headless_checks": {
+    "MOON_MOUNTS": 22,
+    "GEAR_FIT_SMOKE": 127,
+    "GAUNTLET_BODY_SMOKE": 20,
+    "GAUNTLET_CHAIN_SMOKE": 25,
+    "LOADOUT_SMOKE": 60,
+    "WEAPON_SWITCH_SMOKE": 32,
+    "EQUIPPED_VESPER_BLUEPRINT_UPDATE_1_GEAR_FIT_SMOKE": 176
+  },
+  "assertions_passed": 462,
+  "asset_import_failures": 0,
+  "inherited_optional_texture_warnings": 6,
+  "scope_limit": "Read-only Asset Lab package check; not independent art sign-off, Windows, full gameplay, or a claim that all MOON pose contact is fixed."
+}

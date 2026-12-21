@@ -53,3 +53,10 @@ Only the long cape was reshaped, using the project's
 [standing](art/characters/kagari/reference-v1.2/01_Standing/03_Profiles.png) and
 [running](art/characters/kagari/reference-v1.2/02_Running/03_Profiles.png)
 studies. The viewer uses the existing textures, skeleton and motion sources.
+
+## Vesper Final Fit and MOON R02 staged for ASH REQUIEM
+
+- [Vesper Final Fit review](../reports/weapons/vesper-final-fit/README.md) — [scoped project rights](../input/weapons/vesper-final-fit/Vesper-Blueprint-Final-Fit.glb.LICENSE.txt); byte-exact from [the existing Asset Lab source](https://github.com/rua-den/ash-asset-lab/commit/0233f9854442fbc400f9034327186b5fdbc255b9).
+- [MOON R02 review](../reports/weapons/moon-visual-correction-r02/README.md) — [scoped project rights](../input/weapons/moon-visual-correction-r02/MOON-r02.glb.LICENSE.txt); byte-exact from [the existing Asset Lab source](https://github.com/rua-den/ash-asset-lab/commit/d84c97c6a24707ce8670ca1949b2aaed1c099fb8).
+
+Both are original ASH project assets staged for the requested handoff, not repository or Godot runtime defaults. Private concept boards, editable production BLENDs, and Goal overlays are not redistributed. See the [combined handoff](../reports/weapons/combined/README.md).
