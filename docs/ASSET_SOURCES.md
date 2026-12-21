@@ -57,3 +57,5 @@ studies. The viewer uses the existing textures, skeleton and motion sources.
 ### Vesper Blueprint Update 1
 
 [Single runtime interchange asset and authoring provenance](../input/weapons/vesper-update-1/PROVENANCE.txt): original ASH artwork reconstructed from the owner's reference and anchored to the accepted Vesper r02 fit. The owner-provided reference, its overlays, raw render batches and temporary Godot project are excluded from Git. The small final GLB is for isolated Asset Lab review only; no release integration. Existing Ronin geometry and animation visible in the [review board](../reports/weapons/vesper-update-1/README.md) use the already documented ASH CC0 inputs, not redistributed copies.
+
+[Final Fit successor](../reports/weapons/vesper-final-fit/README.md): smaller independently traced apertures, edge-on guard and ferrule adjustment, and wrap registration. Original owner Goal and private review resources remain outside Git. Review only; original Update 1 GLB and evidence remain intact.

@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+VESPER_RIG_POSE idle palm_distance=0.0 tip_distance=0.0 alignment=1.00000011920929
+VESPER_RIG_POSE light attack palm_distance=0.00000006143906 tip_distance=0.0 alignment=0.99999994039536
+VESPER_RIG_POSE after attack palm_distance=0.00000005960464 tip_distance=0.0 alignment=1.0
+EQUIPPED_VESPER_BLUEPRINT_UPDATE_1_GEAR_FIT_SMOKE checks=176 failures=0 []
