@@ -64,3 +64,7 @@ Both are original ASH project assets staged for the requested handoff, not repos
 ## Kane R4 JawPinned — shipped ASH REQUIEM appearance
 
 - [Game-matched runtime snapshot and source provenance](../input/kane/jawpinned/README.md). This preserves the optional JawPinned skin from game main, including its authored helmet and lip material pass, without merging alternate Kane candidates.
+
+## Published weapon art goals
+
+The owner later supplied and approved public archiving of [three MOON and Vesper concept PNGs](art/weapons/goals/README.md). This is a separate art reference archive, not part of the older GLB handoff or the game's runtime.
