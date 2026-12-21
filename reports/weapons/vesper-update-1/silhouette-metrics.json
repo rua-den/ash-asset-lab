@@ -1,0 +1,75 @@
+{
+  "method": "Approximate pixel silhouette IoU, broadside/edge only, background mask + alpha threshold; image origin is blueprint model grip and original +0.95 m tip, no best-fit translation. This is not total design likeness; highlights, unseen depth, and color/material inference are unscored.",
+  "face": {
+    "aggregate": {
+      "intersection_pixels": 74453,
+      "union_pixels": 86760,
+      "mask_iou": 0.85815,
+      "reference_pixels": 79368,
+      "render_pixels": 81845,
+      "intersection_fraction_of_goal": 0.93807
+    },
+    "regions": {
+      "pommel/handle": {
+        "intersection_pixels": 15746,
+        "union_pixels": 17552,
+        "mask_iou": 0.89711,
+        "reference_pixels": 17270,
+        "render_pixels": 16028,
+        "intersection_fraction_of_goal": 0.91175
+      },
+      "guard": {
+        "intersection_pixels": 13547,
+        "union_pixels": 15902,
+        "mask_iou": 0.85191,
+        "reference_pixels": 15479,
+        "render_pixels": 13970,
+        "intersection_fraction_of_goal": 0.87519
+      },
+      "blade": {
+        "intersection_pixels": 45160,
+        "union_pixels": 53306,
+        "mask_iou": 0.84718,
+        "reference_pixels": 46619,
+        "render_pixels": 51847,
+        "intersection_fraction_of_goal": 0.9687
+      }
+    }
+  },
+  "edge": {
+    "aggregate": {
+      "intersection_pixels": 23669,
+      "union_pixels": 27789,
+      "mask_iou": 0.85174,
+      "reference_pixels": 25916,
+      "render_pixels": 25542,
+      "intersection_fraction_of_goal": 0.9133
+    },
+    "regions": {
+      "pommel/handle": {
+        "intersection_pixels": 10301,
+        "union_pixels": 11822,
+        "mask_iou": 0.87134,
+        "reference_pixels": 11186,
+        "render_pixels": 10937,
+        "intersection_fraction_of_goal": 0.92088
+      },
+      "guard": {
+        "intersection_pixels": 3539,
+        "union_pixels": 4139,
+        "mask_iou": 0.85504,
+        "reference_pixels": 3746,
+        "render_pixels": 3932,
+        "intersection_fraction_of_goal": 0.94474
+      },
+      "blade": {
+        "intersection_pixels": 9829,
+        "union_pixels": 11828,
+        "mask_iou": 0.83099,
+        "reference_pixels": 10984,
+        "render_pixels": 10673,
+        "intersection_fraction_of_goal": 0.89485
+      }
+    }
+  }
+}

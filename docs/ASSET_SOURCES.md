@@ -53,3 +53,7 @@ Only the long cape was reshaped, using the project's
 [standing](art/characters/kagari/reference-v1.2/01_Standing/03_Profiles.png) and
 [running](art/characters/kagari/reference-v1.2/02_Running/03_Profiles.png)
 studies. The viewer uses the existing textures, skeleton and motion sources.
+
+### Vesper Blueprint Update 1
+
+[Single runtime interchange asset and authoring provenance](../input/weapons/vesper-update-1/PROVENANCE.txt): original ASH artwork reconstructed from the owner's reference and anchored to the accepted Vesper r02 fit. The owner-provided reference, its overlays, raw render batches and temporary Godot project are excluded from Git. The small final GLB is for isolated Asset Lab review only; no release integration. Existing Ronin geometry and animation visible in the [review board](../reports/weapons/vesper-update-1/README.md) use the already documented ASH CC0 inputs, not redistributed copies.
