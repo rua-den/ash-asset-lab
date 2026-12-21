@@ -1,0 +1,9 @@
+{
+  "mode": "props",
+  "root_names": [
+    "Ember_GripRoot",
+    "Rime_GripRoot"
+  ],
+  "meshes": 98,
+  "geometry_pose_fingerprint_before_and_after": "e1df1cdea26654854932c930567fe95c80e5e163a5e5b9e8f36ef981bdfc8fbf"
+}
