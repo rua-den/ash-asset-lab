@@ -57,3 +57,7 @@ studies. The viewer uses the existing textures, skeleton and motion sources.
 ## MOON visual correction R01
 
 [Source and rights](../input/weapons/moon-visual-correction-r01/MOON-r01.glb.LICENSE.txt) · [art and technical review](../reports/weapons/moon-visual-correction-r01/README.md). Original MOON meshes/PBR palette derived from the owner’s concept sheets; references are not redistributed.
+
+## MOON visual correction R02
+
+[Source and rights](../input/weapons/moon-visual-correction-r01/MOON-r02.glb.LICENSE.txt) · [art and technical review](../reports/weapons/moon-visual-correction-r01/README.md). Original MOON meshes/PBR palette derived from the owner’s concept sheets; references are not redistributed.

@@ -1,0 +1,172 @@
+{
+  "blender": "5.0.1",
+  "native_original_mounts": {
+    "FistL": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "FistL_Digit01",
+        "FistL_Digit02",
+        "FistL_Digit03",
+        "FistL_Digit04",
+        "FistL_Thumb"
+      ]
+    },
+    "FistR": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "FistR_Digit01",
+        "FistR_Digit02",
+        "FistR_Digit03",
+        "FistR_Digit04",
+        "FistR_Thumb"
+      ]
+    },
+    "ShinL": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "ShinL_Knee"
+      ]
+    },
+    "ShinR": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "ShinR_Knee"
+      ]
+    },
+    "FootL": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "FootL_Instep1",
+        "FootL_Instep2"
+      ]
+    },
+    "FootR": {
+      "parent": "RadiantFists",
+      "max_mount_delta": 0.0,
+      "moving_children": [
+        "FootR_Instep1",
+        "FootR_Instep2"
+      ]
+    }
+  },
+  "private_images_in_native": [],
+  "native_pieces": 22,
+  "poses_sampled": 225,
+  "actual_input_capture_ticks": {
+    "cross": 17,
+    "high-kick": 27,
+    "idle": 2,
+    "jab": 9,
+    "jump": 140,
+    "land-ankle": 176,
+    "land-wrist": 180,
+    "run": 122,
+    "spin-kick": 39
+  },
+  "stock_boot_present": [
+    "boot_l",
+    "boot_r"
+  ],
+  "world_y_metres": {
+    "armor_world_min": -0.151714,
+    "host_world_min": -0.186353,
+    "worst_armor_below_same_host": 0.076445
+  },
+  "triangles_identical_pre_vs_post_batch": true,
+  "all_r01_original_node_transforms_and_hierarchy_unchanged": true,
+  "r01_overlap_frames": {
+    "FistL:FistR": 0,
+    "FootL:FootR": 0,
+    "ShinL:ShinR": 0,
+    "FistL:ShinL": 2,
+    "FistL:ShinR": 0,
+    "FistR:ShinR": 0,
+    "FistR:ShinL": 0,
+    "FootL:ShinR": 0,
+    "FootR:ShinL": 0,
+    "ShinL:FootL": 0,
+    "ShinR:FootR": 16
+  },
+  "primitive_surfaces_before": 132,
+  "primitive_surfaces_after": 44,
+  "overlap_frames": {
+    "FistL:FistR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FootL:FootR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "ShinL:ShinR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FistL:ShinL": {
+      "affected_frames": 1,
+      "peak_triangle_pairs": 18,
+      "example": [
+        [
+          180,
+          "land",
+          18
+        ]
+      ]
+    },
+    "FistL:ShinR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FistR:ShinR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FistR:ShinL": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FootL:ShinR": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "FootR:ShinL": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "ShinL:FootL": {
+      "affected_frames": 0,
+      "peak_triangle_pairs": 0,
+      "example": []
+    },
+    "ShinR:FootR": {
+      "affected_frames": 13,
+      "peak_triangle_pairs": 433,
+      "example": [
+        [
+          168,
+          "land",
+          37
+        ],
+        [
+          169,
+          "land",
+          419
+        ]
+      ]
+    }
+  },
+  "guardrail": "World-space triangle surface pairs in the sampled Linux character/action. This is not proof of zero clipping, accepted artistry, or Windows performance."
+}

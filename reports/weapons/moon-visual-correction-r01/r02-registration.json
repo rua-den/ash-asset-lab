@@ -1,0 +1,30 @@
+{
+  "gauntlet": {
+    "front": {
+      "old": 92.4,
+      "new": 92.8
+    },
+    "side": {
+      "old": 82.5,
+      "new": 83.9
+    },
+    "quarter": {
+      "old": 89.3,
+      "new": 89.3
+    }
+  },
+  "greave": {
+    "front": {
+      "old": 78.1,
+      "new": 78.3
+    },
+    "side": {
+      "old": 65.0,
+      "new": 65.9
+    },
+    "quarter": {
+      "old": 71.0,
+      "new": 72.4
+    }
+  }
+}

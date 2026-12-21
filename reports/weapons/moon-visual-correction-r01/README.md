@@ -1,5 +1,9 @@
 # MOON visual correction R01
 
+## R02 art revision
+
+[Start with the R02 test and handoff](R02.md) · [before/after review](review-r02.html). R01 is retained below for comparison.
+
 [Offline public comparison and game captures](review.html) · [GLB](../../../input/weapons/moon-visual-correction-r01/MOON-r01.glb). Full artist BLEND and owner-only Goal overlays are delivered privately in accordance with repository storage rules.
 
 **Build:** independently modeled replacement surfaces on the original r03 mounting hierarchy from ASH game art/radiant-fists-r03 @ 75f1a7c225dbbb10aa9d2417ff6ae9d04435360d. Four pieces, six original identity frames (FistL/R, ShinL/R, FootL/R); component pivots for each finger, thumb, knee and instep. No armature, boot body, heel, sole, combat logic or animation added to the GLB. Runtime uses existing equipment/character animation.
