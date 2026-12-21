@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+JUPITER_R4_IMPORT meshes=32 tris=6592 emissive=0 skeletons=0 status=PASS
+
+GLB SHA-256 2ba0d79ffbb90e7c70d1fee23533d14d09257c441f660ccde76c37191b58a783
+Native texture embedded: Jupiter-ruby-fold; no external URI.

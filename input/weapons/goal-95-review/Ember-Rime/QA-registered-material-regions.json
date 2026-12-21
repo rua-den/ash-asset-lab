@@ -1,0 +1,253 @@
+{
+  "method": "Hand-bounded material regions in original Goal coordinates, common opaque interior; matched fixed view; gentle 1.1px Gaussian, displayed luminance MAE not a score. Directional lights, wear and handed drawing make residuals expected.",
+  "regions": {
+    "under_cap_2": {
+      "region_on_goal_pixels": [
+        [
+          343,
+          222
+        ],
+        [
+          374,
+          224
+        ],
+        [
+          405,
+          211
+        ],
+        [
+          376,
+          237
+        ]
+      ],
+      "sample_pixels": 443,
+      "v4": {
+        "mean_abs_luma_error_0_to_255": 52.28,
+        "median_render_RGB": [
+          35.0,
+          36.0,
+          40.0
+        ]
+      },
+      "C": {
+        "mean_abs_luma_error_0_to_255": 51.01,
+        "median_render_RGB": [
+          38.0,
+          40.0,
+          43.0
+        ]
+      },
+      "D": {
+        "mean_abs_luma_error_0_to_255": 42.7,
+        "median_render_RGB": [
+          52.0,
+          50.0,
+          51.0
+        ]
+      },
+      "E": {
+        "mean_abs_luma_error_0_to_255": 36.53,
+        "median_render_RGB": [
+          62.0,
+          59.0,
+          51.0
+        ]
+      },
+      "median_Goal_RGB": [
+        85.0,
+        73.0,
+        65.0
+      ]
+    },
+    "under_cap_5": {
+      "region_on_goal_pixels": [
+        [
+          616,
+          287
+        ],
+        [
+          646,
+          284
+        ],
+        [
+          670,
+          268
+        ],
+        [
+          643,
+          297
+        ]
+      ],
+      "sample_pixels": 348,
+      "v4": {
+        "mean_abs_luma_error_0_to_255": 27.97,
+        "median_render_RGB": [
+          31.0,
+          35.0,
+          42.0
+        ]
+      },
+      "C": {
+        "mean_abs_luma_error_0_to_255": 27.66,
+        "median_render_RGB": [
+          31.0,
+          36.0,
+          41.0
+        ]
+      },
+      "D": {
+        "mean_abs_luma_error_0_to_255": 27.09,
+        "median_render_RGB": [
+          34.0,
+          35.0,
+          40.0
+        ]
+      },
+      "E": {
+        "mean_abs_luma_error_0_to_255": 24.23,
+        "median_render_RGB": [
+          72.0,
+          65.0,
+          57.0
+        ]
+      },
+      "median_Goal_RGB": [
+        59.0,
+        51.0,
+        47.0
+      ]
+    },
+    "pommel_leaves": {
+      "region_on_goal_pixels": [
+        [
+          1262,
+          258
+        ],
+        [
+          1355,
+          207
+        ],
+        [
+          1405,
+          218
+        ],
+        [
+          1410,
+          342
+        ],
+        [
+          1330,
+          367
+        ],
+        [
+          1256,
+          317
+        ]
+      ],
+      "sample_pixels": 18285,
+      "v4": {
+        "mean_abs_luma_error_0_to_255": 41.4,
+        "median_render_RGB": [
+          94.0,
+          80.0,
+          66.0
+        ]
+      },
+      "C": {
+        "mean_abs_luma_error_0_to_255": 48.14,
+        "median_render_RGB": [
+          112.0,
+          96.0,
+          79.0
+        ]
+      },
+      "D": {
+        "mean_abs_luma_error_0_to_255": 40.43,
+        "median_render_RGB": [
+          90.0,
+          75.0,
+          62.0
+        ]
+      },
+      "E": {
+        "mean_abs_luma_error_0_to_255": 43.47,
+        "median_render_RGB": [
+          87.0,
+          72.0,
+          60.0
+        ]
+      },
+      "median_Goal_RGB": [
+        59.0,
+        48.0,
+        43.0
+      ]
+    },
+    "gem_body": {
+      "region_on_goal_pixels": [
+        [
+          1421,
+          208
+        ],
+        [
+          1454,
+          214
+        ],
+        [
+          1484,
+          252
+        ],
+        [
+          1483,
+          311
+        ],
+        [
+          1454,
+          341
+        ],
+        [
+          1420,
+          329
+        ]
+      ],
+      "sample_pixels": 7034,
+      "v4": {
+        "mean_abs_luma_error_0_to_255": 23.57,
+        "median_render_RGB": [
+          52.0,
+          21.0,
+          20.0
+        ]
+      },
+      "C": {
+        "mean_abs_luma_error_0_to_255": 32.5,
+        "median_render_RGB": [
+          49.0,
+          19.0,
+          16.0
+        ]
+      },
+      "D": {
+        "mean_abs_luma_error_0_to_255": 32.49,
+        "median_render_RGB": [
+          49.0,
+          20.0,
+          16.0
+        ]
+      },
+      "E": {
+        "mean_abs_luma_error_0_to_255": 32.51,
+        "median_render_RGB": [
+          49.0,
+          20.0,
+          16.0
+        ]
+      },
+      "median_Goal_RGB": [
+        62.0,
+        28.0,
+        26.0
+      ]
+    }
+  }
+}

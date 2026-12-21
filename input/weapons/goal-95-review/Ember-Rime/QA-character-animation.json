@@ -1,0 +1,30 @@
+{
+  "test": "Numerical signature of V4 versus final V5 original Kane meshes, armature rest bones, and animation channels and keyframe handles. Not a dynamic gameplay test.",
+  "matches": true,
+  "v4": {
+    "existing_crest_shells": 34,
+    "existing_crest_shell_hash": "5ce40a852f71f947b54cb3efc3452d1fc4027b4ebbc715bd055734dd912c2ee4",
+    "actions": 4,
+    "fcurves": 2600,
+    "keyframes": 21020,
+    "actions_hash": "03f8a90e10d469d2ccda1904d3c1dc30cd9391b72c60715db053d1efa11ed345",
+    "armatures": 1,
+    "rest_bones": 65,
+    "rest_skeleton_hash": "3757e1240375b746d262fc81db9943a856484b7572398f075be7ddef6fbb9856",
+    "Kane_character_meshes": 7,
+    "Kane_character_mesh_hash": "0540b03c50c91254c3e22dcc96d59eef3ef33cefb5060c0f750ce89d96e5696d"
+  },
+  "v5": {
+    "existing_crest_shells": 34,
+    "existing_crest_shell_hash": "5ce40a852f71f947b54cb3efc3452d1fc4027b4ebbc715bd055734dd912c2ee4",
+    "actions": 4,
+    "fcurves": 2600,
+    "keyframes": 21020,
+    "actions_hash": "03f8a90e10d469d2ccda1904d3c1dc30cd9391b72c60715db053d1efa11ed345",
+    "armatures": 1,
+    "rest_bones": 65,
+    "rest_skeleton_hash": "3757e1240375b746d262fc81db9943a856484b7572398f075be7ddef6fbb9856",
+    "Kane_character_meshes": 7,
+    "Kane_character_mesh_hash": "0540b03c50c91254c3e22dcc96d59eef3ef33cefb5060c0f750ce89d96e5696d"
+  }
+}
