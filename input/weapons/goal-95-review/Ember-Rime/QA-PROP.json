@@ -1,0 +1,10 @@
+{
+  "blender": "4.3.2",
+  "source_binary": "V4",
+  "unchanged_roots_grip_armature_hash": "f90c47fb3a2aff491cf4844b31bf733d616013a2cfafdc06b1827915f6739eb8",
+  "same_static_overlaps": null,
+  "static_contact_pairs": null,
+  "frame": 1,
+  "mesh_objects": 166,
+  "mesh_triangles": 66628
+}

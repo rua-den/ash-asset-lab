@@ -1,0 +1,6 @@
+# ASH Asset Lab — Goal review rubric, 2026-12-21
+Comparison uses the previously published 45/35/20 method for visual review. 95% is a target, not a preset outcome.
+- Form (45): proportions, contours, relative placement and thickness of distinctive parts, and the rhythm of ornament. Inspect the same broadside projection, then a secondary pose where possible. No credit for camera or object manipulation that hides missing parts.
+- Materials and visible detail (35): color proportions, surface sheen, contrast, and recognizable target details on the real mesh. Original Goal art is not required to match the physically rendered lighting pixel-for-pixel.
+- Readability and fit (20): clearly identifiable in the whole-character photo without VFX, looks held instead of floating, no new static collision or obvious unsupported pieces. Pose only.
+A rating of 95 means most differences are tiny and visible only in deliberate close inspection; one obvious missing motif, silhouette gap or incorrect held pose should not receive 95 overall merely from a high silhouette score. Rounded target scores are visual estimates. Not a guarantee of gameplay, animation, view from unspecified angles, or actual GPU performance.

@@ -1,0 +1,128 @@
+{
+  "calibration": "The 1150x767 downsample of the owner board. Wide inset hand-picked coordinates; one shared fixed comparison frame for R3+R4; 0.00215 scene unit / pixel, roll +0.13, center=[293,395]. Curated 11 pts, not pixel similarity, no fit/colour data.",
+  "avg_residual_px": 0.85,
+  "max_residual_px": 1.89,
+  "landmarks": {
+    "Crown cap": {
+      "goal": [
+        247,
+        141
+      ],
+      "p_model": [
+        247.9,
+        141.0
+      ],
+      "residual_px": 0.88
+    },
+    "Crown extremity": {
+      "goal": [
+        308,
+        84
+      ],
+      "p_model": [
+        308.0,
+        84.0
+      ],
+      "residual_px": 0.02
+    },
+    "Crown outer crescent I": {
+      "goal": [
+        365,
+        273
+      ],
+      "p_model": [
+        364.4,
+        273.5
+      ],
+      "residual_px": 0.8
+    },
+    "Crown outer crescent II": {
+      "goal": [
+        349,
+        214
+      ],
+      "p_model": [
+        349.6,
+        214.3
+      ],
+      "residual_px": 0.67
+    },
+    "Crown inner crescent": {
+      "goal": [
+        266,
+        263
+      ],
+      "p_model": [
+        266.3,
+        261.1
+      ],
+      "residual_px": 1.89
+    },
+    "Heel cap": {
+      "goal": [
+        181,
+        664
+      ],
+      "p_model": [
+        179.5,
+        664.0
+      ],
+      "residual_px": 1.5
+    },
+    "Heel extremity": {
+      "goal": [
+        208,
+        728
+      ],
+      "p_model": [
+        208.0,
+        728.0
+      ],
+      "residual_px": 0.05
+    },
+    "Heel outer crescent I": {
+      "goal": [
+        332,
+        516
+      ],
+      "p_model": [
+        332.0,
+        517.8
+      ],
+      "residual_px": 1.81
+    },
+    "Heel outer crescent II": {
+      "goal": [
+        305,
+        579
+      ],
+      "p_model": [
+        305.2,
+        579.0
+      ],
+      "residual_px": 0.19
+    },
+    "Heel inner crescent": {
+      "goal": [
+        222,
+        531
+      ],
+      "p_model": [
+        222.1,
+        531.1
+      ],
+      "residual_px": 0.15
+    },
+    "gem centre": {
+      "goal": [
+        293,
+        395
+      ],
+      "p_model": [
+        293.2,
+        393.6
+      ],
+      "residual_px": 1.4
+    }
+  }
+}

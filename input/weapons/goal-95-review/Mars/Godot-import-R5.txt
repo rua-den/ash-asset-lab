@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MARS_R5_GODOT_PASS 4.8-stable (official) {"res://Mars-R5-Curled-Display.glb":{"import":"PASS","mesh_instances":20},"res://Mars-R5-GripParts.glb":{"import":"PASS","mesh_instances":3}}
