@@ -1,0 +1,10 @@
+ASH ASSET LAB / DESIGN REVIEW
+
+Goal-fit is design-team visual judgment, not an objective percent of all matching pixels.
+Form 45% — visible proportions, contour, rhythm of layers and recognizable shape.
+Materials and visible detail 35% — colors, sheen, separation and local accents, under the illustrated reference and actual Blender studio render.
+Character read 20% — immediately readable at character scale and believable fixed hand pose.
+Each criterion is scored out of 100, and the weighted total is rounded to the nearest percent:
+0.45*form + 0.35*materials_and_detail + 0.20*character_read.
+Where an earlier report quoted one view's silhouette IoU, do not compare it as the same score.
+These three candidates have not been approved, pushed into main, or integrated in the game.

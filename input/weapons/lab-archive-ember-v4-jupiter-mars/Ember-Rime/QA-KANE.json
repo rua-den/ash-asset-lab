@@ -1,0 +1,59 @@
+{
+  "blender": "4.3.2",
+  "unchanged_roots_hilts_armature_hash": "d9c1573c0018cb1332c56c4eef511af2bf3b446e1771d08e1da8db608606004b",
+  "r3_v4_same_hilt_and_pose": true,
+  "edited_blade_meshes": 62,
+  "same_static_overlaps": true,
+  "v4_static_contact_pairs": {
+    "Indigo soft grip core": {
+      "Kane_Gloves": 249
+    },
+    "Leather / restrained foil seam": {
+      "Kane_Gloves": 67
+    },
+    "Leather / restrained foil seam.001": {
+      "Kane_Gloves": 16
+    },
+    "Leather / soft overlap.001": {
+      "Kane_Gloves": 18
+    },
+    "Leather / soft overlap.002": {
+      "Kane_Gloves": 102
+    },
+    "Leather / soft overlap.003": {
+      "Kane_Gloves": 72
+    },
+    "Leather / soft overlap.004": {
+      "Kane_Gloves": 49
+    },
+    "Leather / soft overlap.005": {
+      "Kane_Gloves": 42
+    },
+    "Indigo soft grip core.001": {
+      "Kane_Gloves": 246
+    },
+    "Leather / restrained foil seam.004": {
+      "Kane_Gloves": 63
+    },
+    "Leather / restrained foil seam.005": {
+      "Kane_Gloves": 23
+    },
+    "Leather / soft overlap.007": {
+      "Kane_Gloves": 17
+    },
+    "Leather / soft overlap.008": {
+      "Kane_Gloves": 109
+    },
+    "Leather / soft overlap.009": {
+      "Kane_Gloves": 77
+    },
+    "Leather / soft overlap.010": {
+      "Kane_Gloves": 60
+    },
+    "Leather / soft overlap.011": {
+      "Kane_Gloves": 41
+    }
+  },
+  "frame": 10,
+  "mesh_triangles": 40580
+}

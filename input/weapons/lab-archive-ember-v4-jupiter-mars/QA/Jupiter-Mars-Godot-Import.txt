@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"emission_surfaces":0,"file":"Jupiter-R3.glb","mesh_instances":24,"skeletons":0,"triangles":6136}
+{"emission_surfaces":0,"file":"Mars-R3-GripParts.glb","mesh_instances":3,"skeletons":0,"triangles":3164}
+{"emission_surfaces":0,"file":"Mars-R3-Curled-Display.glb","mesh_instances":20,"skeletons":0,"triangles":11664}
