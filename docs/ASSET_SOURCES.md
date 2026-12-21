@@ -60,3 +60,7 @@ studies. The viewer uses the existing textures, skeleton and motion sources.
 - [MOON R02 review](../reports/weapons/moon-visual-correction-r02/README.md) — [scoped project rights](../input/weapons/moon-visual-correction-r02/MOON-r02.glb.LICENSE.txt); byte-exact from [the existing Asset Lab source](https://github.com/rua-den/ash-asset-lab/commit/d84c97c6a24707ce8670ca1949b2aaed1c099fb8).
 
 Both are original ASH project assets staged for the requested handoff, not repository or Godot runtime defaults. Private concept boards, editable production BLENDs, and Goal overlays are not redistributed. See the [combined handoff](../reports/weapons/combined/README.md).
+
+## Kane R4 JawPinned — shipped ASH REQUIEM appearance
+
+- [Game-matched runtime snapshot and source provenance](../input/kane/jawpinned/README.md). This preserves the optional JawPinned skin from game main, including its authored helmet and lip material pass, without merging alternate Kane candidates.
