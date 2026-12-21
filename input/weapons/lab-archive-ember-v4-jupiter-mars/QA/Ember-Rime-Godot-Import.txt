@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"emission_surfaces":0,"file":"ASH-Ember-Rime-V4.glb","mesh_instances":130,"skeletons":0,"triangles":40580}
