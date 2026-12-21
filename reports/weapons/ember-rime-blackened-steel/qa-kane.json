@@ -1,0 +1,9 @@
+{
+  "mode": "kane",
+  "root_names": [
+    "Ember_GripRoot",
+    "Rime_GripRoot"
+  ],
+  "meshes": 98,
+  "geometry_pose_fingerprint_before_and_after": "1d66549983636fde6f6858d381d65991e6def0db7007737fa4f0a96e34ba7223"
+}
