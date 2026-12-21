@@ -1,0 +1,25 @@
+{
+  "baseline_r34_motion_sha256": "0c07428c82648e6fa5b2177da16c06bed9ad05f1e9f8db625602e55422ba4aa9",
+  "godot": "4.8.stable.official.6b1d9928d",
+  "fresh_weapon_only_import": {
+    "status": "PASS",
+    "whip_mesh_instances": 3,
+    "bow_mesh_instances": 26,
+    "character_armatures": 0
+  },
+  "whip_scratch_mount": {
+    "status": "PASS",
+    "samples": 126,
+    "stock_links": 18,
+    "max_position_drift": 0,
+    "max_basis_drift": 0
+  },
+  "bow_blender_preview": {
+    "status": "PASS",
+    "blender": "4.3.2",
+    "mesh_hash_unchanged": 22,
+    "rest_bone_count": 65,
+    "hand_bone": "hand_l"
+  },
+  "gameplay_and_framebuffer": "NOT_RUN"
+}

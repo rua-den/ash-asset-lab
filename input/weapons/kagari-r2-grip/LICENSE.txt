@@ -1,0 +1,2 @@
+ASH REQUIEM project artwork — Kagari Gravechain and Lunar Bow R2.
+Original game-art mesh and material candidates authored for ASH REQUIEM. The project owner requested publication in the ASH Asset Lab repository on 2026-12-21. Publication is for the ASH REQUIEM project; no additional third-party rights or general downstream license are asserted. The weapon-only files include no Kagari character mesh, gameplay script, or third-party texture pack.
