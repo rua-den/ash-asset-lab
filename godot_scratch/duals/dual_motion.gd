@@ -3,6 +3,12 @@ extends RefCounted
 ## is never spun independently, and the two bone lengths remain unchanged.
 const Keys := preload("res://duals/dual_beat_keys.gd")
 const Craft := preload("res://duals/dual_craft.gd")
+# World-space animation pose accents from the reference silhouette. Values are
+# shoulder-to-elbow, elbow-to-wrist directions, not independent prop rotations.
+const LINE_POSES := {
+	"r": [Vector3(46.0, 50.0, 55.0), Vector3(.466940,-.511449,.721379), Vector3(.605823,-.698802,.380333), Vector3(.789799,.585855,-.181635)],
+	"l": [Vector3(61.0, 66.0, 71.0), Vector3(-.166324,-.552891,.816485), Vector3(-.437264,-.650832,.620660), Vector3(-.665671,.698273,.263243)],
+}
 # Owner-reviewed Lab static fit (JawPinned Outward V4 frame 10). V5/E
 # preserves those two attachment matrices. These origins and proper bases
 # were converted through the same Kane rest bones; they are not finger-root proxies.
@@ -134,7 +140,29 @@ func pose(frame: float) -> void:
 		var target := Transform3D(hand_basis,palm - hand_basis * (anchors[side] as Vector3))
 		_solve("upperarm_"+side,"lowerarm_"+side,"hand_"+side,target,
 			Vector3(.8 if side=="l" else -.8,-.71,-.18))
+		_line_pose(side, frame)
 	rig.force_update_all_bone_transforms()
+
+func _line_pose(side: String, frame: float) -> void:
+	var card: Array = LINE_POSES[side]
+	var section: Vector3 = card[0]
+	var weight := Craft.bump(frame,section.x,section.y,section.z)
+	if weight <= 0.0:
+		return
+	var top: Vector3 = rig.get_bone_global_pose(index["upperarm_"+side]).origin
+	var elbow: Vector3 = rig.get_bone_global_pose(index["lowerarm_"+side]).origin
+	var wrist: Transform3D = rig.get_bone_global_pose(index["hand_"+side])
+	var pose_elbow := top + (card[1] as Vector3)*top.distance_to(elbow)
+	var pose_wrist := pose_elbow + (card[2] as Vector3)*elbow.distance_to(wrist.origin)
+	var axis: Vector3 = (card[2] as Vector3).normalized()
+	# This roll is authored on the entire wrist, not on the prop. It keeps
+	# the fixed grip's depth offset behind the forearm's front-view line.
+	var outward := (card[3] as Vector3).slide(axis).normalized()
+	var target_hand := Basis(outward,axis,outward.cross(axis)) * (binds[side] as Basis).inverse()
+	var eased_basis := Basis(wrist.basis.get_rotation_quaternion().slerp(target_hand.get_rotation_quaternion(),weight))
+	var target := Transform3D(eased_basis,wrist.origin.lerp(pose_wrist,weight))
+	var elbow_hint := (elbow-top).lerp(pose_elbow-top,weight)
+	_solve("upperarm_"+side,"lowerarm_"+side,"hand_"+side,target,elbow_hint)
 
 func grip(side: String) -> Transform3D:
 	var p := rig.get_bone_global_pose(index["hand_"+side])
