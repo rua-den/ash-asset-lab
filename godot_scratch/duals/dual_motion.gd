@@ -141,6 +141,8 @@ func pose(frame: float) -> void:
 		_solve("upperarm_"+side,"lowerarm_"+side,"hand_"+side,target,
 			Vector3(.8 if side=="l" else -.8,-.71,-.18))
 		_line_pose(side, frame)
+		if side == "r":
+			_j3_followthrough(frame)
 	rig.force_update_all_bone_transforms()
 
 func _line_pose(side: String, frame: float) -> void:
@@ -163,6 +165,21 @@ func _line_pose(side: String, frame: float) -> void:
 	var target := Transform3D(eased_basis,wrist.origin.lerp(pose_wrist,weight))
 	var elbow_hint := (elbow-top).lerp(pose_elbow-top,weight)
 	_solve("upperarm_"+side,"lowerarm_"+side,"hand_"+side,target,elbow_hint)
+
+# A short edge-first dress of the whole arm after the exact contact pose.
+# Source has no event/timing changes; this local blend fades back to the study.
+func _j3_followthrough(frame: float) -> void:
+	var weight := Craft.blend_cards(frame,50.0,51.65,52.05,54.5)
+	if weight <= 0.0:
+		return
+	var shoulder: Vector3 = rig.get_bone_global_pose(index["upperarm_r"]).origin
+	var elbow: Vector3 = rig.get_bone_global_pose(index["lowerarm_r"]).origin
+	var hand: Transform3D = rig.get_bone_global_pose(index["hand_r"])
+	var whole := hand.basis * (binds["r"] as Basis)
+	var swing := Basis(whole.y.cross(whole.x).normalized(),deg_to_rad(27.0)*weight)
+	var target := Transform3D(swing*hand.basis,hand.origin+Vector3(.037,-.034,.031)*weight)
+	var pole := elbow-shoulder+Vector3(.022,-.025,.005)*weight
+	_solve("upperarm_r","lowerarm_r","hand_r",target,pole)
 
 func grip(side: String) -> Transform3D:
 	var p := rig.get_bone_global_pose(index["hand_"+side])

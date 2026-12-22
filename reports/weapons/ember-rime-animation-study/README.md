@@ -9,3 +9,5 @@
 - Boot mesh [baseline](sole-baseline-samples.json) and [study](sole-samples.json) minimum sample elevations. Floor top is −0.019 m. [Sampled skin proximity](glove-proximity.json) is not a global mesh-intersection proof.
 
 **Pose follow-up:** [J3/J4 forearm-line correction and same-camera evidence](forearm-line/README.md).
+
+[Post-contact J3 continuation evidence](j3-followthrough/README.md).
