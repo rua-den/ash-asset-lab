@@ -79,6 +79,10 @@ func pose(frame: float) -> void:
 		var i := int(pair.x)
 		var u: float = pair.y
 		var palm: Vector3 = _position(keys,1,i,u)
+		if frame > Keys.CROSS_PASS.x and frame < Keys.CROSS_PASS.y:
+			var t := (frame - Keys.CROSS_PASS.x) / (Keys.CROSS_PASS.y - Keys.CROSS_PASS.x)
+			var pass_offset: Vector3 = Keys.CROSS_PASS_L if side == "l" else Keys.CROSS_PASS_R
+			palm += pass_offset * pow(sin(PI*t),2.0)
 		var sword: Basis = Basis(_basis(keys[i]).get_rotation_quaternion().slerp(_basis(keys[i+1]).get_rotation_quaternion(),u))
 		var hand_basis: Basis = sword * (binds[side] as Basis).inverse()
 		var target := Transform3D(hand_basis,palm - hand_basis * (anchors[side] as Vector3))

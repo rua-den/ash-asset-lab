@@ -1,0 +1,21 @@
+{
+  "asset_sha256": "7c25b2dcba0d4a05b9c272632dd8435b5f258e96625e8397f5666bce0ac71bc8",
+  "checked_pair_frames": 10,
+  "certified_disjoint_by_bound": 435,
+  "full_timeline_samples": 445,
+  "maximum_transverse_radius_m": {
+    "r": 0.08342219889163971,
+    "l": 0.0758383646607399
+  },
+  "axial_bounds_m": {
+    "r": [
+      -0.17980702221393585,
+      0.5500058531761169
+    ],
+    "l": [
+      -0.16346092522144318,
+      0.500005304813385
+    ]
+  },
+  "overlap_frames": []
+}

@@ -54,6 +54,13 @@ const LEFT := [
  [107,Vector3(.46,1.12,.37),Vector3(.49,.80,.33),Vector3(.98,-.1,-.09)],
  [111,Vector3(.49,1.12,.35),Vector3(.54,.79,.29),Vector3(1,0,-.12)],
 ]
+## Seamless 86..91 follow-through accents: run the same two wrists in
+## staggered depths after the crossed contact. Each vector peaks at frame 88.5
+## and fades to zero (including tangent) at the original endpoint keys.
+const CROSS_PASS := Vector2(86.0, 91.0)
+const CROSS_PASS_R := Vector3(0.0, -0.012, 0.045)
+const CROSS_PASS_L := Vector3(0.0, 0.145, -0.080)
+
 ## [frame, small hip travel, body turn, dip, shoulder counter-twist].
 const BODY := [
  [0, Vector3(0,-.04,0), -12., 4., 6.],

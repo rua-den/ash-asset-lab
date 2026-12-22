@@ -1,0 +1,83 @@
+{
+  "scene": "res://duals/dual_view.tscn",
+  "viewer_setter": "set_review_frame",
+  "viewer_uses_source_frames": true,
+  "source_fps": 30,
+  "fps": 120,
+  "duration_seconds": 3.7,
+  "output_file": "res://qa-output/dual-viewer-trace.json",
+  "bones": {
+    "wrist_r": "hand_r",
+    "wrist_l": "hand_l",
+    "shoulder_r": "upperarm_r",
+    "shoulder_l": "upperarm_l",
+    "foot_r": "foot_r",
+    "foot_l": "foot_l",
+    "hips": "pelvis"
+  },
+  "hands": {
+    "r": {
+      "mesh": "EmberMesh",
+      "grip": "EmberGrip",
+      "tip": "EmberTip",
+      "mesh_edge_local": [
+        0.03630384738650508,
+        -0.9993407980588691,
+        0
+      ],
+      "cutting_base_fraction": 0.27
+    },
+    "l": {
+      "mesh": "RimeMesh",
+      "grip": "RimeGrip",
+      "tip": "RimeTip",
+      "mesh_edge_local": [
+        0.03630384738650508,
+        -0.9993407980588691,
+        0
+      ],
+      "cutting_base_fraction": 0.27
+    }
+  },
+  "marker_frames": {
+    "ready": 0,
+    "recovered": 111,
+    "actions": [
+      {
+        "name": "opening",
+        "hand": "r",
+        "begin": 14,
+        "contact": 17,
+        "end": 20
+      },
+      {
+        "name": "return",
+        "hand": "l",
+        "begin": 30,
+        "contact": 33,
+        "end": 36
+      },
+      {
+        "name": "down",
+        "hand": "r",
+        "begin": 47,
+        "contact": 50,
+        "end": 53
+      },
+      {
+        "name": "low",
+        "hand": "l",
+        "begin": 63,
+        "contact": 66,
+        "end": 69
+      },
+      {
+        "name": "crossing",
+        "hand": "rl",
+        "begin": 83,
+        "contact": 86,
+        "end": 89
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "fps": 120,
+  "sample_count": 445,
+  "ready_grip_separation_m": 0.903891,
+  "hands": {
+    "r": {
+      "grip_error_mm": 0.0,
+      "max_relative_slip_deg": 1.9e-05,
+      "ready_outward_cos": 0.79007,
+      "recovery_outward_cos": 0.79007,
+      "recovery_delta_deg": 0.0,
+      "max_commanded_angle_step_deg": 7.626666,
+      "max_grip_world_step_m": 0.033495
+    },
+    "l": {
+      "grip_error_mm": 0.0,
+      "max_relative_slip_deg": 2.7e-05,
+      "ready_outward_cos": 0.581082,
+      "recovery_outward_cos": 0.581082,
+      "recovery_delta_deg": 0.0,
+      "max_commanded_angle_step_deg": 7.726216,
+      "max_grip_world_step_m": 0.040902
+    }
+  },
+  "actions": [
+    {
+      "name": "opening",
+      "contact_source_frame": 17.0,
+      "active_hands": {
+        "r": {
+          "edge_lead": 0.98523,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 107.15572,
+          "tip_displacement_m": 1.415131
+        }
+      },
+      "hips_shift_m": 0.107036,
+      "minimum_foot_drift_within_window_m": 0.0
+    },
+    {
+      "name": "return",
+      "contact_source_frame": 33.0,
+      "active_hands": {
+        "l": {
+          "edge_lead": 0.875866,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 107.467905,
+          "tip_displacement_m": 1.335203
+        }
+      },
+      "hips_shift_m": 0.097797,
+      "minimum_foot_drift_within_window_m": 0.0
+    },
+    {
+      "name": "down",
+      "contact_source_frame": 50.0,
+      "active_hands": {
+        "r": {
+          "edge_lead": 0.973585,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 118.433611,
+          "tip_displacement_m": 1.408557
+        }
+      },
+      "hips_shift_m": 0.083647,
+      "minimum_foot_drift_within_window_m": 0.0
+    },
+    {
+      "name": "low",
+      "contact_source_frame": 66.0,
+      "active_hands": {
+        "l": {
+          "edge_lead": 0.871219,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 117.762865,
+          "tip_displacement_m": 1.303028
+        }
+      },
+      "hips_shift_m": 0.114816,
+      "minimum_foot_drift_within_window_m": 0.0
+    },
+    {
+      "name": "crossing",
+      "contact_source_frame": 86.0,
+      "active_hands": {
+        "r": {
+          "edge_lead": 0.918864,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 118.390375,
+          "tip_displacement_m": 1.419353
+        },
+        "l": {
+          "edge_lead": 0.615431,
+          "positive_steps": 24,
+          "meaningful_steps": 24,
+          "arc_total_deg": 114.922999,
+          "tip_displacement_m": 1.105219
+        }
+      },
+      "hips_shift_m": 0.091323,
+      "minimum_foot_drift_within_window_m": 0.0
+    }
+  ],
+  "tip_to_actual_mesh_vertex_mm": {
+    "l": 0.140409,
+    "r": 0.154476
+  },
+  "min_blade_centerline_distance_m": 0.06048,
+  "closest_blade_time_s": 2.866667,
+  "flags": [],
+  "failures": []
+}
