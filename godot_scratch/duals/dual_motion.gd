@@ -2,7 +2,21 @@ extends RefCounted
 ## Manipulates the original skeleton using authored whole-hand keys. The blade
 ## is never spun independently, and the two bone lengths remain unchanged.
 const Keys := preload("res://duals/dual_beat_keys.gd")
-const SOCKET := Vector3(90.0, 0.0, 90.0)
+# Owner-reviewed Lab static fit (JawPinned Outward V4 frame 10). V5/E
+# preserves those two attachment matrices. These origins and proper bases
+# were converted through the same Kane rest bones; they are not finger-root proxies.
+const FIT := {
+	"r": Transform3D(Basis(
+		Vector3(0.92554956, 0.36027936, -0.11643366),
+		Vector3(0.03362334, 0.22809171, 0.97305891),
+		Vector3(0.37713004, -0.90452929, 0.19899671)),
+		Vector3(-0.02971368, 0.08525001, -0.00000016)),
+	"l": Transform3D(Basis(
+		Vector3(-0.83634178, 0.52642902, -0.15298665),
+		Vector3(-0.03038293, 0.23412752, 0.97173102),
+		Vector3(0.54736588, 0.81734745, -0.17981584)),
+		Vector3(0.02971393, 0.08525006, 0.00000010)),
+}
 var rig: Skeleton3D
 var index: Dictionary = {}
 var start: Array[Transform3D] = []
@@ -16,14 +30,9 @@ func setup(skel: Skeleton3D) -> void:
 		index[rig.get_bone_name(i)] = i
 		start.append(rig.get_bone_pose(i))
 	for side: String in ["r","l"]:
-		var hand: int = index["hand_"+side]
-		var mean := Vector3.ZERO
-		for k: String in ["index","middle","ring","pinky"]:
-			mean += rig.get_bone_global_rest(index[k+"_01_"+side]).origin
-		anchors[side] = (rig.get_bone_global_rest(hand).affine_inverse() * (mean * .25)) * .9
-		var mirrored := side == "l"
-		var blade_basis := Basis(Vector3.UP if mirrored else Vector3.DOWN, Vector3.RIGHT, Vector3.FORWARD if mirrored else Vector3.BACK)
-		binds[side] = Basis.from_euler(SOCKET * PI / 180.0) * blade_basis
+		var fit: Transform3D = FIT[side]
+		anchors[side] = fit.origin
+		binds[side] = fit.basis.orthonormalized()
 		var foot: int = index["foot_"+side]
 		feet[side] = rig.get_bone_global_pose(foot)
 

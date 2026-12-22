@@ -24,3 +24,5 @@ Visual: in the actual capture, the sequence reads as two blades with noticeable 
 - [Motion metrics](motion-check.json) · [exact V5/E geometry report](two-prop-clearance.json) · [live keyboard checks](viewer-controls.txt).
 - Final two-prop check was independently repeated in **Blender 5.0.1** against the exact published V5/E shape and the actual Godot transforms. Animation authoring and playback were native Godot, not Blender MCP.
 - Published as an **Asset Lab pilot**, not owner visual approval or production integration. No edits to ASH REQUIEM. The full rendered MP4 is owner-facing chat media rather than a tracked render batch. Only the tight follow-through was refreshed after clearance; unchanged cuts and camera were preserved.
+
+**Latest grip-only follow-up:** [Measured hand-to-hilt correction and new QA](GRIP-FIT.md). This original pilot evidence remains an archive of the previous version.
