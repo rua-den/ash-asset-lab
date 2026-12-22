@@ -2,6 +2,7 @@ extends RefCounted
 ## Manipulates the original skeleton using authored whole-hand keys. The blade
 ## is never spun independently, and the two bone lengths remain unchanged.
 const Keys := preload("res://duals/dual_beat_keys.gd")
+const Craft := preload("res://duals/dual_craft.gd")
 # Owner-reviewed Lab static fit (JawPinned Outward V4 frame 10). V5/E
 # preserves those two attachment matrices. These origins and proper bases
 # were converted through the same Kane rest bones; they are not finger-root proxies.
@@ -23,6 +24,13 @@ var start: Array[Transform3D] = []
 var anchors: Dictionary = {}
 var binds: Dictionary = {}
 var feet: Dictionary = {}
+# Kane's rigid toe cap projects beyond its anatomical ball. Measured in the
+# JawPinned rest axes at ready, from the sole vertices supporting a pitched boot.
+const TOE_BOX_FROM_BALL := {
+	"r": Vector3(-.037669, -.025548, .094974),
+	"l": Vector3(-.011535, -.024344, .118684),
+}
+var boot_pivots: Dictionary = {}
 
 func setup(skel: Skeleton3D) -> void:
 	rig = skel
@@ -35,6 +43,7 @@ func setup(skel: Skeleton3D) -> void:
 		binds[side] = fit.basis.orthonormalized()
 		var foot: int = index["foot_"+side]
 		feet[side] = rig.get_bone_global_pose(foot)
+		boot_pivots[side] = rig.get_bone_global_pose(index["ball_"+side]).origin + TOE_BOX_FROM_BALL[side]
 
 func _segment(rows: Array, time: float) -> Vector2:
 	for n: int in rows.size() - 1:
@@ -62,13 +71,24 @@ func pose(frame: float) -> void:
 		rig.set_bone_pose_position(i,t.origin)
 		rig.set_bone_pose_rotation(i,t.basis.get_rotation_quaternion())
 		rig.set_bone_pose_scale(i,t.basis.get_scale())
-	var r := _segment(Keys.BODY,frame)
+	var source := Craft.clock(frame)
+	# Shoulder preparation leads the main accent; after it the torso settles
+	# later than the hands. No sources or sockets outside this study are touched.
+	var body_time := source + 1.55*Craft.bump(frame,38,45,49) - 1.45*Craft.bump(frame,50,54,60) + 1.1*Craft.bump(frame,60,64,66)
+	var r := _segment(Keys.BODY,body_time)
 	var bi := int(r.x)
 	var ease := smoothstep(0,1,r.y)
 	var shift: Vector3 = _position(Keys.BODY,1,bi,r.y)
 	var yaw := lerpf(Keys.BODY[bi][2],Keys.BODY[bi+1][2],ease)
 	var lean := lerpf(Keys.BODY[bi][3],Keys.BODY[bi+1][3],ease)
 	var twist := lerpf(Keys.BODY[bi][4],Keys.BODY[bi+1][4],ease)
+	var lift := Craft.bump(frame,38,45.6,50)
+	var settle := Craft.bump(frame,48.8,54.5,60.3)
+	var gather := Craft.bump(frame,55.8,61.5,67.2)
+	var release := Craft.bump(frame,64.5,70.6,76)
+	shift += Vector3(-.048,.055,-.015)*lift + Vector3(.031,-.061,.019)*settle + Vector3(.038,-.042,-.012)*gather + Vector3(-.040,.027,.012)*release
+	lean += -7.0*lift + 9.0*settle - 3.0*release
+	twist += 8.0*lift - 9.0*settle + 6.0*gather - 8.0*release
 	var hip: int = index["pelvis"]
 	var h := rig.get_bone_global_pose(hip)
 	h.origin += shift
@@ -80,11 +100,19 @@ func pose(frame: float) -> void:
 	rig.set_bone_global_pose(chest,c)
 	for side: String in ["r","l"]:
 		var foot: Transform3D = feet[side]
+		# Keep one foot planted. Rotate the trailing boot around the measured
+		# physical sole toe rather than translating the foot through the floor.
+		var roll := (14.0*lift if side=="l" else 16.0*gather)
+		if roll != 0.0:
+			var pivot: Vector3 = boot_pivots[side]
+			var rotate := Basis(Vector3.RIGHT,deg_to_rad(roll))
+			foot.origin = pivot + rotate*(foot.origin-pivot)
+			foot.basis = rotate*foot.basis
 		_solve("thigh_"+side,"calf_"+side,"foot_"+side,foot,
 			Vector3(.25 if side=="l" else -.25,.05,1))
 	for side: String in ["r","l"]:
 		var keys: Array = Keys.LEFT if side == "l" else Keys.RIGHT
-		var pair := _segment(keys,frame)
+		var pair := _segment(keys,source)
 		var i := int(pair.x)
 		var u: float = pair.y
 		var palm: Vector3 = _position(keys,1,i,u)
@@ -93,6 +121,15 @@ func pose(frame: float) -> void:
 			var pass_offset: Vector3 = Keys.CROSS_PASS_L if side == "l" else Keys.CROSS_PASS_R
 			palm += pass_offset * pow(sin(PI*t),2.0)
 		var sword: Basis = Basis(_basis(keys[i]).get_rotation_quaternion().slerp(_basis(keys[i+1]).get_rotation_quaternion(),u))
+		var mix := (Craft.blend_cards(source,38,41,55,60) if side == "r" else Craft.blend_cards(source,57,60.5,71.5,76))
+		if mix > 0.0:
+			var cards: Array = Craft.EMBER_ACCENT if side == "r" else Craft.RIME_ACCENT
+			var read := _segment(cards,source)
+			var k := int(read.x)
+			var shaped := _position(cards,1,k,read.y)
+			palm = palm.lerp(shaped,mix)
+			var q := _basis(cards[k]).get_rotation_quaternion().slerp(_basis(cards[k+1]).get_rotation_quaternion(),read.y)
+			sword = Basis(sword.get_rotation_quaternion().slerp(q,mix))
 		var hand_basis: Basis = sword * (binds[side] as Basis).inverse()
 		var target := Transform3D(hand_basis,palm - hand_basis * (anchors[side] as Vector3))
 		_solve("upperarm_"+side,"lowerarm_"+side,"hand_"+side,target,

@@ -30,3 +30,13 @@ vertices and compare the physical wrap against the visible glove. Start inside
 For the before case use `39cf2b9` with unchanged tools transplanted into an
 isolated checkout. The distance metric covers sampled vertices of the central
 wrap, not metal trim, and uses the original skin weights in each actual scene.
+
+## Animation study: local timing and boot geometry
+
+Create `qa-output` under `godot_scratch`, run the native sampler (top of this file) against the study and the unmodified grip reference `7a5ef3e`. Use the study copy of `review-config.example.json` for both runs so the same authored per-hand grip references are measured.
+
+    python3 duals/qa/compare_craft.py /absolute/path/to/grip-baseline-trace.json qa-output/dual-viewer-trace.json qa-output/craft-metrics.json
+    godot --headless --audio-driver Dummy --path . --script res://duals/qa/sole_probe.gd -- qa-output/sole.json
+
+The boot probe writes frame, right minimum world Y, left minimum world Y.
+Compare with the stage plane at −0.019 m, not world Y = 0.

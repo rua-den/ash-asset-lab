@@ -28,3 +28,7 @@ Edit `dual_beat_keys.gd` to adjust palm path, blade presentation axis, weight tr
 - **Ember & Rime V5/E:** `input/weapons/goal-95-review/Ember-Rime/ASH-Ember-Rime-V5.glb`, SHA-256 `7c25b2dcba0d4a05b9c272632dd8435b5f258e96625e8397f5666bce0ac71bc8`. Original materials and mesh parts loaded directly; no duplicate binaries or replacement geometry committed. Uniformly resize about native grip to match the reviewed lengths (Ember 0.55m; Rime 0.50m) and register the original geometry's edge and tip in a proper (non-mirrored) basis. World model +Z points forward, +X is anatomical left. `EmberGrip/{EmberTip,EmberEdge}` and `RimeGrip/{RimeTip,RimeEdge}` expose actual grip-local geometry axes for tooling.
 - Reviewed sources pin to Asset Lab main `b0c1383cfba357326387a35b7c2e729ccc8824b5`. Authored natively in Godot 4.8; neither Blender nor AI images are required. Original assets keep their existing licensing/provenance.
 - Not production approved. Owner still judges sword readability, moment-to-moment timing and close-up armor/hand clearance. Windows/mobile and in-game integration are outside this pilot.
+
+## Optional J3–J4 rhythm study
+
+On the experiment branch, see [the research, notes and workflow](ANIMATION-STUDY.md) and [same-camera Godot A/B](../../reports/weapons/ember-rime-animation-study/README.md). The grip-only pilot remains available on its own branch.

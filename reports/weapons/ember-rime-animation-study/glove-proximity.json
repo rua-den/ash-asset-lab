@@ -1,0 +1,338 @@
+{
+  "0.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.004717018327937694,
+      "surface_dist_median_mm": 2.68922233954072,
+      "surface_dist_p90_mm": 7.498552557080984,
+      "hilt_mid_coverage_within_3mm": 0.5392491467576792,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.852112676056338,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1543,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989531001756328
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.005148924628883833,
+      "surface_dist_median_mm": 2.8086204547435045,
+      "surface_dist_p90_mm": 6.920529529452324,
+      "hilt_mid_coverage_within_3mm": 0.537269372693727,
+      "near_3mm_per_octant": [
+        0.5365853658536586,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6417910447761194,
+        0.6850828729281768,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5723684210526315
+      ],
+      "physical_surface_intersections": 1574,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269499272632
+    }
+  },
+  "111.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.004717018327937694,
+      "surface_dist_median_mm": 2.68922233954072,
+      "surface_dist_p90_mm": 7.498552557080984,
+      "hilt_mid_coverage_within_3mm": 0.5392491467576792,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.852112676056338,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1543,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989531001756328
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.005148924628883833,
+      "surface_dist_median_mm": 2.8086204547435045,
+      "surface_dist_p90_mm": 6.920529529452324,
+      "hilt_mid_coverage_within_3mm": 0.537269372693727,
+      "near_3mm_per_octant": [
+        0.5365853658536586,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6417910447761194,
+        0.6850828729281768,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5723684210526315
+      ],
+      "physical_surface_intersections": 1574,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269499272632
+    }
+  },
+  "17.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.002805876420097775,
+      "surface_dist_median_mm": 2.692400012165308,
+      "surface_dist_p90_mm": 7.496721111238003,
+      "hilt_mid_coverage_within_3mm": 0.5392491467576792,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.852112676056338,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1541,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989530666063804
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.002379968464083504,
+      "surface_dist_median_mm": 2.7936685364693403,
+      "surface_dist_p90_mm": 6.944093015044931,
+      "hilt_mid_coverage_within_3mm": 0.5402214022140222,
+      "near_3mm_per_octant": [
+        0.5414634146341464,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6268656716417911,
+        0.7071823204419889,
+        0.9060402684563759,
+        0.6269430051813472,
+        0.5855263157894737
+      ],
+      "physical_surface_intersections": 1576,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269548589888
+    }
+  },
+  "33.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.0035666066651174333,
+      "surface_dist_median_mm": 2.684592502191663,
+      "surface_dist_p90_mm": 7.515439577400686,
+      "hilt_mid_coverage_within_3mm": 0.5406143344709897,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.8661971830985915,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1545,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989530927798179
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.0012179947361801169,
+      "surface_dist_median_mm": 2.8078032191842794,
+      "surface_dist_p90_mm": 6.915951147675514,
+      "hilt_mid_coverage_within_3mm": 0.5365313653136531,
+      "near_3mm_per_octant": [
+        0.5365853658536586,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6417910447761194,
+        0.6795580110497238,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5723684210526315
+      ],
+      "physical_surface_intersections": 1574,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987268854950769
+    }
+  },
+  "50.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.005869277629244607,
+      "surface_dist_median_mm": 2.687010681256652,
+      "surface_dist_p90_mm": 7.496363949030638,
+      "hilt_mid_coverage_within_3mm": 0.5392491467576792,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.852112676056338,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1541,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989531067652776
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.00031864982474871795,
+      "surface_dist_median_mm": 2.804972929880023,
+      "surface_dist_p90_mm": 6.9340695627033755,
+      "hilt_mid_coverage_within_3mm": 0.5380073800738008,
+      "near_3mm_per_octant": [
+        0.5317073170731708,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6268656716417911,
+        0.6961325966850829,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5855263157894737
+      ],
+      "physical_surface_intersections": 1572,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269548589888
+    }
+  },
+  "66.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.0023614031761098886,
+      "surface_dist_median_mm": 2.687599742785096,
+      "surface_dist_p90_mm": 7.50838788226247,
+      "hilt_mid_coverage_within_3mm": 0.5406143344709897,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.8661971830985915,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1545,
+      "proximal_index_to_pinky_handle_axis_cos": 0.998953078697789
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.006126342668721918,
+      "surface_dist_median_mm": 2.8052458073943853,
+      "surface_dist_p90_mm": 6.9213430397212505,
+      "hilt_mid_coverage_within_3mm": 0.537269372693727,
+      "near_3mm_per_octant": [
+        0.5365853658536586,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6417910447761194,
+        0.6850828729281768,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5723684210526315
+      ],
+      "physical_surface_intersections": 1578,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269984128224
+    }
+  },
+  "86.0": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.0014143155340207159,
+      "surface_dist_median_mm": 2.6879373472183943,
+      "surface_dist_p90_mm": 7.5085680000484,
+      "hilt_mid_coverage_within_3mm": 0.5406143344709897,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.8661971830985915,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1545,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989530841313178
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.007183763045759406,
+      "surface_dist_median_mm": 2.7987316716462374,
+      "surface_dist_p90_mm": 6.940320506691937,
+      "hilt_mid_coverage_within_3mm": 0.5402214022140222,
+      "near_3mm_per_octant": [
+        0.5414634146341464,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6268656716417911,
+        0.7071823204419889,
+        0.9060402684563759,
+        0.6269430051813472,
+        0.5855263157894737
+      ],
+      "physical_surface_intersections": 1578,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269459716182
+    }
+  },
+  "88.5": {
+    "l": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1465,
+      "surface_dist_nearest_mm": 0.003967753400502261,
+      "surface_dist_median_mm": 2.6834735181182623,
+      "surface_dist_p90_mm": 7.51708121970296,
+      "hilt_mid_coverage_within_3mm": 0.5406143344709897,
+      "near_3mm_per_octant": [
+        0.537117903930131,
+        0.6403940886699507,
+        0.9141104294478528,
+        0.8661971830985915,
+        0.47643979057591623,
+        0.00625,
+        0.43478260869565216,
+        0.5
+      ],
+      "physical_surface_intersections": 1545,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9989531649908335
+    },
+    "r": {
+      "glove_vertices": 2026,
+      "hilt_sample_vertices": 1355,
+      "surface_dist_nearest_mm": 0.0025209697014361154,
+      "surface_dist_median_mm": 2.8016569558531046,
+      "surface_dist_p90_mm": 6.924046576023102,
+      "hilt_mid_coverage_within_3mm": 0.5380073800738008,
+      "near_3mm_per_octant": [
+        0.5317073170731708,
+        0.30687830687830686,
+        0.039473684210526314,
+        0.6417910447761194,
+        0.6850828729281768,
+        0.912751677852349,
+        0.6269430051813472,
+        0.5855263157894737
+      ],
+      "physical_surface_intersections": 1578,
+      "proximal_index_to_pinky_handle_axis_cos": 0.9987269776445876
+    }
+  }
+}
