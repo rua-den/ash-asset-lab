@@ -1,0 +1,35 @@
+{
+  "0-50": {
+    "arm_deg": 54.9999787632172,
+    "blade_deg": 55.0000060839739,
+    "grip_offset_px": 0.00000105798244476318,
+    "grip_offset_ratio_to_screen_forearm": 0.000000197654320921666,
+    "projected_turn_deg": 0.0000287185120434702,
+    "spatial_turn_deg": 0.000033644985043336
+  },
+  "0-66": {
+    "arm_deg": 128.129704300804,
+    "blade_deg": 127.999985348087,
+    "grip_offset_px": 0.00127553939819336,
+    "grip_offset_ratio_to_screen_forearm": 0.000243036151150497,
+    "projected_turn_deg": 0.129720193356712,
+    "spatial_turn_deg": 0.293040648561655
+  },
+  "1-50": {
+    "arm_deg": 43.6329662106177,
+    "blade_deg": 43.6328842483477,
+    "grip_offset_px": 1.24912965297699,
+    "grip_offset_ratio_to_screen_forearm": 0.21662009476621,
+    "projected_turn_deg": 0.0000844242168124404,
+    "spatial_turn_deg": 0.000033644985043336
+  },
+  "1-66": {
+    "arm_deg": 86.0887219970271,
+    "blade_deg": 85.7074813281244,
+    "grip_offset_px": 1.83123993873596,
+    "grip_offset_ratio_to_screen_forearm": 0.408362209985828,
+    "projected_turn_deg": 0.38123850778806,
+    "spatial_turn_deg": 0.293040648561655
+  },
+  "pass": true
+}

@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "J3": {
+      "contact_frame": 50,
+      "contact_blade_projection": {
+        "front": 0.5107,
+        "oblique": 0.7854
+      },
+      "pelvis_y_range_mm": 95.29,
+      "setup_mm_per_source_frame": 200.771,
+      "accent_mm_per_source_frame": 304.572
+    },
+    "J4": {
+      "contact_frame": 66,
+      "contact_blade_projection": {
+        "front": 0.6816,
+        "oblique": 0.1386
+      },
+      "pelvis_y_range_mm": 51.68,
+      "setup_mm_per_source_frame": 274.769,
+      "accent_mm_per_source_frame": 274.451
+    }
+  },
+  "study": {
+    "J3": {
+      "contact_frame": 50,
+      "contact_blade_projection": {
+        "front": 0.8798,
+        "oblique": 0.9137
+      },
+      "pelvis_y_range_mm": 195.55,
+      "setup_mm_per_source_frame": 25.288,
+      "accent_mm_per_source_frame": 509.603
+    },
+    "J4": {
+      "contact_frame": 66,
+      "contact_blade_projection": {
+        "front": 0.9641,
+        "oblique": 0.4215
+      },
+      "pelvis_y_range_mm": 120.45,
+      "setup_mm_per_source_frame": 148.272,
+      "accent_mm_per_source_frame": 399.778
+    }
+  },
+  "outside_study_max_delta": 0
+}

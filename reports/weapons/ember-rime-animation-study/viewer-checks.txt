@@ -1,0 +1,9 @@
+Candidate motion SHA256: 8c004e7411003f6b24259f7f0a453fb544a3e1cde8ffad34d8f28b1ad15f5619
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+VIEWER_ENTRY checks=15 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DUAL_FIXTURE bones=65 half_frames=223 carrier_gap_m=0.000000 closest_palms_m=0.239 five_beats=true
+
+Framebuffer A/B: 51 frames (32..82) per camera. Both cameras: the 37 frames 39..75 differ; the other 14 match the exact grip baseline PNG bytes. Captures from Godot 4.8, GL Compatibility, without effects.
